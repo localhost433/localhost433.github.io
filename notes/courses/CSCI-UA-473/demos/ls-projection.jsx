@@ -34,7 +34,7 @@ function draw(s, C) {
      Anchored to the scene's centring point rather than to a corner of the plane:
      the corners swing off the canvas once the reader turns the scene, and a caption
      that slides out of frame is worse than one that does not track its subject. */
-  s.text("the column space of X — every Xw lives here", [1.45, 1.1, 0],
+  s.text("the column space of X: every Xw lives here", [1.45, 1.1, 0],
     { dx: 0, dy: 116, align: "center", size: 12, color: C.acc });
 
   // the two columns, and ŷ written as a combination of them
@@ -68,7 +68,7 @@ export default function LsProjection() {
   return (
     <Figure
       title="Least squares in three dimensions: the two columns of X span a plane, y stands off it, and the fitted prediction is the point of the plane directly below y, with the residual meeting the plane at a right angle."
-      caption="**Drag to turn the scene.** The model can only produce points **in the plane** — that is what `ŷ = Xw` means. Least squares picks the one whose residual is orthogonal to every column, which is the normal equations `Xᵀ(y − ŷ) = 0` read as a picture. Turn until you are looking edge-on along the plane: `ŷ` stays in it from every angle, and the right angle at its foot holds."
+      caption="**Drag to turn the scene.** The model can only produce points **in the plane**: that is what `ŷ = Xŵ` means. Least squares picks the one whose residual is orthogonal to every column, which is the normal equations `Xᵀ(y − ŷ) = 0` read as a picture. Turn until you are looking edge-on along the plane: `ŷ` stays in it from every angle, and the right angle at its foot holds."
     >
       <Canvas3D height={310} sway={{ amp: 0.30, seconds: 14 }} interactive labels={LABELS(C)}
         initialView={{ yaw: -0.72, pitch: 0.42 }} sceneOpts={{ center: [1.45, 1.1, 0.55], scale: 62, cy: 152 }}

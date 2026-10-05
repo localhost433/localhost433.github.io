@@ -107,7 +107,7 @@ export default function ComponentsDiagram() {
   };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The components of a learning system: the unknown target f, the training data D drawn from it, the hypothesis set H, the learning algorithm A that sees only D and H, and the final hypothesis g that approximates f.",
-    caption: "Built in the order the lecture builds it. **The algorithm never sees the target** \u2014 everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption is doing."
+    caption: "Built in the order the lecture builds it. **The algorithm never sees the target.** Everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption does."
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {
@@ -132,7 +132,7 @@ export default function ComponentsDiagram() {
     y: 460,
     fontSize: "11.5",
     fill: C.acc
-  }, "everything the algorithm can see \u2014 the target f is outside it")), /*#__PURE__*/React.createElement(Node, {
+  }, "everything the algorithm can see (the target f is outside it)")), /*#__PURE__*/React.createElement(Node, {
     n: N.f,
     at: 0,
     label: "Unknown Target Function",

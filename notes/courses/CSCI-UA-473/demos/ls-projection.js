@@ -39,7 +39,7 @@ function draw(s, C) {
      Anchored to the scene's centring point rather than to a corner of the plane:
      the corners swing off the canvas once the reader turns the scene, and a caption
      that slides out of frame is worse than one that does not track its subject. */
-  s.text("the column space of X — every Xw lives here", [1.45, 1.1, 0], {
+  s.text("the column space of X: every Xw lives here", [1.45, 1.1, 0], {
     dx: 0,
     dy: 116,
     align: "center",
@@ -135,7 +135,7 @@ export default function LsProjection() {
   const C = useClassColors();
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Least squares in three dimensions: the two columns of X span a plane, y stands off it, and the fitted prediction is the point of the plane directly below y, with the residual meeting the plane at a right angle.",
-    caption: "**Drag to turn the scene.** The model can only produce points **in the plane** \u2014 that is what `\u0177 = Xw` means. Least squares picks the one whose residual is orthogonal to every column, which is the normal equations `X\u1D40(y \u2212 \u0177) = 0` read as a picture. Turn until you are looking edge-on along the plane: `\u0177` stays in it from every angle, and the right angle at its foot holds."
+    caption: "**Drag to turn the scene.** The model can only produce points **in the plane**: that is what `\u0177 = X\u0175` means. Least squares picks the one whose residual is orthogonal to every column, which is the normal equations `X\u1D40(y \u2212 \u0177) = 0` read as a picture. Turn until you are looking edge-on along the plane: `\u0177` stays in it from every angle, and the right angle at its foot holds."
   }, /*#__PURE__*/React.createElement(Canvas3D, {
     height: 310,
     sway: {

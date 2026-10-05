@@ -99,7 +99,7 @@ export default function HypothesisSpaceTwoViews() {
   }).join(" ");
   return /*#__PURE__*/React.createElement(Figure, {
     title: "One hypothesis set drawn twice: on the left each hypothesis is a boundary across the input space, on the right each is a single point in a space of functions, with the target sitting outside the region in both readings.",
-    caption: "Left, a hypothesis is a **line on the input space** and `H` is a family of lines. Right, the same hypothesis is a **point** and `H` is the region those points fill. The dashed link is the whole figure: *one line on the left is one point on the right*. `f` is curved, so it is outside `H` in both pictures at once - that distance is what no amount of data removes."
+    caption: "Left, a hypothesis is a **line on the input space** and `H` is a family of lines. Right, the same hypothesis is a **point** and `H` is the region those points fill. The dashed link is the whole figure: *one line on the left is one point on the right*. `f` is curved, so it is outside `H` in both pictures at once, and that distance is what no amount of data removes."
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {
@@ -187,7 +187,7 @@ export default function HypothesisSpaceTwoViews() {
     y: LY + 16,
     fontSize: "11",
     fill: C.muted
-  }, "D \u2014 the sample"), /*#__PURE__*/React.createElement("rect", {
+  }, "D: the sample"), /*#__PURE__*/React.createElement("rect", {
     x: RX,
     y: RY,
     width: RW,
@@ -220,7 +220,7 @@ export default function HypothesisSpaceTwoViews() {
     w: 200,
     size: 12.5,
     fill: C.acc,
-    tex: "\\mathbb H \\;-\\; \\text{the lines}"
+    tex: "\\mathbb H \\;:\\; \\text{the lines}"
   }), DOTS.map(([x, y], i) => /*#__PURE__*/React.createElement("circle", {
     key: i,
     cx: x,

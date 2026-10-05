@@ -141,7 +141,7 @@ export default mcq({
   }, {
     stem: "With noisy targets $y = f(x) + \\varepsilon$ ($\\mathbb E[\\varepsilon] = 0$, variance $\\sigma^2$), where does $\\sigma^2$ appear in $\\mathbb E_D[E_{\\text{out}}]$?",
     choices: [{
-      text: "As a separate added term, so that $\\mathbb E_D[E_{\\text{out}}] = \\text{bias} + \\text{var} + \\sigma^2$",
+      text: "As an added term: $\\text{bias} + \\text{var} + \\sigma^2$",
       correct: true
     }, {
       text: "Inside var, which is zero without noise and grows as $\\sigma^2$ grows"
@@ -167,7 +167,7 @@ export default mcq({
   }, {
     stem: "$\\mathbb H_1$'s bias at $N = 2$ is about 0.207, while its best line ($a = 3/\\pi$, $b = 0$) has error about 0.196. Why do they differ?",
     choices: [{
-      text: "$\\bar g$ is the average of lines learned from two points, not the best line in $\\mathbb H_1$",
+      text: "$\\bar g$ averages learned lines; it is not the best line in $\\mathbb H_1$",
       correct: true
     }, {
       text: "The bias includes some of the variance, which is why it comes out the larger"

@@ -73,11 +73,11 @@ class BallPlot extends Plot {
   }
 }
 
-const NAME = (p) => (p === Infinity ? "L∞ — the square; every point of the boundary is a coordinate at its maximum"
-  : Math.abs(p - 1) < 0.02 ? "L₁ — the lasso's diamond"
-  : Math.abs(p - 2) < 0.02 ? "L₂ — ridge's circle"
-  : p < 1 ? "p < 1 — non-convex, corners sharper still"
-  : p > 2 ? "p > 2 — rounder, the corners sliding off the axes towards the square"
+const NAME = (p) => (p === Infinity ? "L∞: the square; every point of the boundary has a coordinate at its maximum"
+  : Math.abs(p - 1) < 0.02 ? "L₁: the lasso's diamond"
+  : Math.abs(p - 2) < 0.02 ? "L₂: ridge's circle"
+  : p < 1 ? "p < 1: non-convex, corners sharper still"
+  : p > 2 ? "p > 2: rounder, the corners sliding off the axes towards the square"
   : "between the two taught cases");
 
 const SHOW = (p) => (p === Infinity ? "∞" : p.toFixed(2));
@@ -114,22 +114,21 @@ export default function App() {
       </div>
       <canvas ref={ref} style={{ width: "100%", maxWidth: W, aspectRatio: "1 / 1", alignSelf: "center" }}
         aria-label={`Unit ball of the L${SHOW(p)} norm`} />
-      <p style={{ ...readoutStyle(C), margin: 0 }}>{'{'} w : ‖w‖ₚ ≤ 1 {'}'}   —   {NAME(p)}</p>
+      <p style={{ ...readoutStyle(C), margin: 0 }}>{'{'} w : ‖w‖ₚ ≤ 1 {'}'}: {NAME(p)}</p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Every point on a coloured curve is exactly one unit away from the origin under
-        that norm; the two grey outlines are p = 1 and p = 2, held for reference. The
+        Every point on the coloured curve is exactly one unit from the origin under that
+        norm; the two grey outlines are p = 1 and p = 2, held for reference. The
         feature worth carrying into L5 is the corner. At p = 1 the ball touches each axis
         at a sharp point, and a point on an axis is a coefficient that is exactly zero.
         At p = 2 the boundary is smooth everywhere, so there is no reason for a solution
         to land on an axis rather than beside it. At p = ∞ the corners are back, but at
-        the diagonals, where both coefficients are equal and neither is zero — which is
-        why the endpoint that produces sparsity is p = 1 and not simply "a pointy ball".
+        the diagonals, where both coefficients are equal and neither is zero. That is
+        why sparsity comes from p = 1 and not simply from "a pointy ball".
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         ‖w‖<sub>∞</sub> = max<sub>i</sub> |w<sub>i</sub>|, the largest coordinate. This is a
         norm on a <em>vector</em>; the largest singular value is the operator norm of a
-        <em> matrix</em>, a different object that happens to share the "sup over something"
-        definition.
+        <em> matrix</em>, a different object that shares the "sup over something" definition.
       </p>
     </div>
   );

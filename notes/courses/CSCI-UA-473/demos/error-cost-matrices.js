@@ -11,8 +11,8 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Lines, Arrow, useTypeset 
    its cost puts the asymmetry where it belongs: in the picture, not in the reader's
    arithmetic.
 
-   The bottom row is the note's own addition and the thing practice question 6
-   asks for: which way the decision threshold moves relative to symmetric costs. */
+   The bottom row is the note's own addition and the thing the last two practice
+   questions ask about: which way the decision threshold moves relative to symmetric costs. */
 
 const CW = 104,
   CH = 42,
@@ -52,7 +52,7 @@ export default function ErrorCostMatrices() {
   }]];
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The fingerprint verifier's error measure: the two-by-two confusion structure, then the same structure costed for a supermarket and for a bank, showing opposite asymmetries.",
-    caption: "Same classifier, same data, opposite operating points. The error measure is **not something the data tells you** \u2014 it encodes what a mistake costs where the model is deployed, which puts it in the same category as the choice of `\u210D`: an assumption imported from outside by the designer."
+    caption: "Same classifier, same data, opposite operating points. The error measure is **not something the data tells you**: it encodes what a mistake costs where the model is deployed, which puts it in the same category as the choice of `\u210D`: an assumption imported from outside by the designer."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 760 428",
     maxWidth: 760,
@@ -100,7 +100,7 @@ export default function ErrorCostMatrices() {
     fontSize: "12.5",
     fill: C.fg,
     fontWeight: "600"
-  }, "Supermarket \u2014 discounts for loyal customers"), /*#__PURE__*/React.createElement(TableGrid, {
+  }, "Supermarket: discounts for loyal customers"), /*#__PURE__*/React.createElement(TableGrid, {
     x: 20,
     y: 248,
     cw: CW2,
@@ -128,7 +128,7 @@ export default function ErrorCostMatrices() {
     fontSize: "12.5",
     fill: C.fg,
     fontWeight: "600"
-  }, "Bank \u2014 security access"), /*#__PURE__*/React.createElement(TableGrid, {
+  }, "Bank: security access"), /*#__PURE__*/React.createElement(TableGrid, {
     x: 400,
     y: 248,
     cw: CW2,

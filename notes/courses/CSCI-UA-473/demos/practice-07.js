@@ -37,7 +37,7 @@ export default mcq({
   }, {
     stem: "SGD runs with a small constant learning rate on a logistic loss that has a minimizer $w^\\ast$. After many steps, what does $w$ do?",
     choices: [{
-      text: "Never settles: jitters around $w^\\ast$, where single gradients are not 0",
+      text: "Jitters around $w^\\ast$, where single gradients are not 0",
       correct: true
     }, {
       text: "Settles at $w^\\ast$ exactly, because each step is an unbiased estimate"

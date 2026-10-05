@@ -45,7 +45,7 @@ export default function MatvecColumnView() {
   return (
     <Figure
       title="Matrix-vector multiplication read as a linear combination of columns, on the lecture's IT-spending example: the answer is the first column scaled by the desktop price plus the second column scaled by the laptop price."
-      caption="One row of `A` is one company, one column is one kind of equipment. Reading across rows gives each company's bill; **reading down columns gives the same answer as a combination of two vectors**, which is the reading note 05 needs when `Xw` has to land in the column space of `X`."
+      caption="One row of `A` is one company, one column is one kind of equipment. Reading across rows gives each company's bill; **reading down columns gives the same answer as a combination of two vectors**. Note 05 needs that second reading when `Xw` has to land in the column space of `X`."
     >
       <div ref={box}>
         <FigureSvg viewBox="0 0 740 386" maxWidth={740}
@@ -64,8 +64,8 @@ export default function MatvecColumnView() {
 
           <Lines x={452} y={70} size={12} fill={C.muted} lines={[
             "The space has been transformed",
-            "from “unit price of equipment”",
-            "to “total spending by company”.",
+            "from \"unit price of equipment\"",
+            "to \"total spending by company\".",
           ]} />
           <Lines x={452} y={140} size={12} fill={C.fg} lines={[
             "Same product, read down the",

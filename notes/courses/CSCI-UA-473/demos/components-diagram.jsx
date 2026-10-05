@@ -52,7 +52,7 @@ export default function ComponentsDiagram() {
   return (
     <Figure
       title="The components of a learning system: the unknown target f, the training data D drawn from it, the hypothesis set H, the learning algorithm A that sees only D and H, and the final hypothesis g that approximates f."
-      caption="Built in the order the lecture builds it. **The algorithm never sees the target** — everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption is doing."
+      caption="Built in the order the lecture builds it. **The algorithm never sees the target.** Everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption does."
     >
       <div ref={box}>
         <FigureSvg viewBox="0 0 790 476" maxWidth={760}
@@ -61,7 +61,7 @@ export default function ComponentsDiagram() {
           <g style={fade(6)}>
             <rect x={62} y={110} width={424} height={334} rx={12} fill={C.acc} fillOpacity={0.05}
               stroke={C.acc} strokeWidth="1.2" strokeDasharray="7 5" />
-            <text x={66} y={460} fontSize="11.5" fill={C.acc}>everything the algorithm can see — the target f is outside it</text>
+            <text x={66} y={460} fontSize="11.5" fill={C.acc}>everything the algorithm can see (the target f is outside it)</text>
           </g>
 
           <Node n={N.f} at={0} label="Unknown Target Function" tex="f : \mathcal X \to \mathcal Y" />

@@ -47,7 +47,7 @@ export default function BinToLearningMap() {
   return (
     <Figure
       title="The ball-and-bin experiment relabelled as learning: a marble is an input point, a red marble means the hypothesis disagrees with the target, the bin's red fraction is the out-of-sample error and the sample's red fraction is the in-sample error."
-      caption="Same picture, two vocabularies. Everything Hoeffding says about the bin it says about the errors — **for one hypothesis fixed before the data is drawn**, which is the clause the next section spends itself on."
+      caption="Same picture, two vocabularies. Everything Hoeffding says about the bin it says about the errors, **for one hypothesis fixed before the data is drawn**, which is the clause the next section spends itself on."
     >
       <FigureSvg viewBox="0 0 764 436" maxWidth={764}
         ariaLabel="Left: a bin of 54 marbles, 7 red, above a drawn sample of 10 marbles of which 2 are red. Right: a table mapping each part of the bin experiment onto its counterpart in learning.">

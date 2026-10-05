@@ -72,7 +72,7 @@ export default function HypothesisSpaceTwoViews() {
   return (
     <Figure
       title="One hypothesis set drawn twice: on the left each hypothesis is a boundary across the input space, on the right each is a single point in a space of functions, with the target sitting outside the region in both readings."
-      caption="Left, a hypothesis is a **line on the input space** and `H` is a family of lines. Right, the same hypothesis is a **point** and `H` is the region those points fill. The dashed link is the whole figure: *one line on the left is one point on the right*. `f` is curved, so it is outside `H` in both pictures at once - that distance is what no amount of data removes."
+      caption="Left, a hypothesis is a **line on the input space** and `H` is a family of lines. Right, the same hypothesis is a **point** and `H` is the region those points fill. The dashed link is the whole figure: *one line on the left is one point on the right*. `f` is curved, so it is outside `H` in both pictures at once, and that distance is what no amount of data removes."
     >
       <div ref={box}>
         <FigureSvg viewBox="0 0 764 372" maxWidth={764}
@@ -108,7 +108,7 @@ export default function HypothesisSpaceTwoViews() {
           {/* the sample, which is on screen from the start: it is the only thing given */}
           {POS.map(([u, v], i) => <circle key={"p" + i} cx={px(u)} cy={py(v)} r="4.5" fill={C.pos} />)}
           {NEG.map(([u, v], i) => <circle key={"n" + i} cx={px(u)} cy={py(v)} r="4.5" fill={C.neg} />)}
-          <text x={LX + 6} y={LY + 16} fontSize="11" fill={C.muted}>D — the sample</text>
+          <text x={LX + 6} y={LY + 16} fontSize="11" fill={C.muted}>D: the sample</text>
 
           {/* ---------- right: the space of functions ---------- */}
           <rect x={RX} y={RY} width={RW} height={RH} rx="14" fill="none"
@@ -119,7 +119,7 @@ export default function HypothesisSpaceTwoViews() {
             <ellipse cx={EC[0]} cy={EC[1]} rx={ER[0]} ry={ER[1]}
               fill={C.acc} fillOpacity="0.12" stroke={C.acc} strokeWidth="1.5" strokeOpacity="0.55" />
             <TeX x={EC[0] - ER[0] + 16} y={EC[1] - ER[1] + 22} w={200} size={12.5} fill={C.acc}
-              tex="\mathbb H \;-\; \text{the lines}" />
+              tex="\mathbb H \;:\; \text{the lines}" />
             {DOTS.map(([x, y], i) => (
               <circle key={i} cx={x} cy={y} r="4" fill={C.muted} fillOpacity={i === G ? 0 : 0.95} />
             ))}

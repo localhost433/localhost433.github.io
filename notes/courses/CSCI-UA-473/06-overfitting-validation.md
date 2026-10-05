@@ -5,7 +5,7 @@ date: "2026-09-22"
 
 ## Roadmap
 
-*Slide 3.* Three items. The middle one does most of the work:
+*Slide 3.* The lecture has three parts, and the middle one does most of the work:
 
 1. Overfitting and its causes
 2. Tools to combat overfitting: regularization, then validation and cross-validation
@@ -57,7 +57,7 @@ to the same small sample:
 | 50th-order polynomial, **no noise** | 2nd order | 0.029 | 0.120 |
 | | 10th order | $10^{-5}$ | **7680** |
 
-Two things in this table are counterintuitive, and both matter:
+Two entries in this table are counterintuitive:
 
 - **Top half.** The target *is* a 10th-order polynomial, so $\mathbb H_{10}$ contains
   $f$, and it still loses badly to $\mathbb H_2$, which does not. Containing the target is
@@ -89,10 +89,10 @@ $$
 = E_{\text{in}}(w) + \frac{\lambda}{N}\ w^{\mathsf T}w .
 $$
 
-The deck calls it **weight decay**. Note the factor of $N$, because the two lines of the
-slide only agree under one reading. LFD defines
-$E_{\text{in}}(w) = \frac1N (y - Xw)^{\mathsf T}(y - Xw)$, so the second line is correct
-and the first should carry a $\frac1N$ on the RSS. Read that way, the objective is L5's
+The deck calls it **weight decay**. The two lines of the slide agree only under one
+reading, so watch the factor of $N$. LFD defines
+$E_{\text{in}}(w) = \frac1N (y - Xw)^{\mathsf T}(y - Xw)$, which makes the second line
+correct and means the first should carry a $\frac1N$ on the RSS. Read that way, the objective is L5's
 $\operatorname{RSS} + \lambda w^{\mathsf T}w$ divided by $N$. It has the same minimizer,
 and $\lambda$ means the same number in both lectures. Read the first line literally
 instead, and this lecture's $\lambda$ is $N$ times L5's. Quiz answers should say which
@@ -101,8 +101,8 @@ convention they use.
 The figure sweeps $\lambda$ over $0,\ 0.0001,\ 0.01,\ 1$ on the five-point example above:
 the wild quartic at $\lambda = 0$, a near-perfect parabola already at $\lambda = 0.0001$,
 and a curve too flat to follow the data by $\lambda = 1$. The arrow under it runs from
-overfitting to underfitting. The thing to notice is how *little* regularization the fix
-takes: the second panel is barely regularized at all. L5's
+overfitting to underfitting. Notice how *little* regularization the fix takes: the second
+panel is barely regularized at all. L5's
 [coefficient paths](note.html?course=CSCI-UA-473&note=05-linear-regression) show the same
 knob from the coefficients' side.
 
@@ -335,9 +335,9 @@ the average of $K$ of them.
 
 *Slide 22.* Regularization gave a knob on complexity, and validation a way to set it. The
 knob balances two things: lowering $E_{\text{in}}$ (training), and bounding the
-$E_{\text{in}}$-$E_{\text{out}}$ gap (generalization). But both tools assume a hypothesis
-set has already been chosen. Can anything be said about $\mathbb H$ before learning
-starts?
+$E_{\text{in}}$-$E_{\text{out}}$ gap (generalization). Both tools assume a hypothesis
+set has already been chosen, though, and say nothing about $\mathbb H$ itself before
+learning starts.
 
 *Slide 23.* Three ways to measure the complexity of $\mathbb H$, each for a different
 setting:
@@ -464,7 +464,7 @@ too makes the high-degree fits blow up, with variances of $10^3$ and more, which
 forty-sample average cannot display. The deck's own example, next, is the other extreme:
 the $x$'s are random and there is no noise.
 
-Where the sum bottoms out. The minimum of $\textbf{bias} + \textbf{var}$ is where the two
+The minimum of $\textbf{bias} + \textbf{var}$ is where the two
 **slopes cancel**, with bias falling exactly as fast as variance rises. It is not in
 general where the curves cross. A two-line counterexample: if
 $\operatorname{bias}(M) = 1/M^2$ and $\operatorname{var}(M) = M/8$, the curves cross at
@@ -519,13 +519,13 @@ The verdict (slide 34):
 $\mathbb H_0$ wins, by a wide margin. The slide's banner: "Match the model complexity to
 the data resources and not the target complexity."
 
-Checked for this note. For $\mathbb H_1$, integrating numerically over the two $x$'s
+Checking the numbers: for $\mathbb H_1$, integrating numerically over the two $x$'s
 gives bias 0.207 and variance 1.676, so the slide's 1.69 is a simulation estimate running
 slightly high; the verdict does not change. $\mathbb H_0$'s numbers are exact by hand. $\bar g = \mathbb E[b] = 0$, so bias
 $= \mathbb E[\sin^2(\pi x)] = \tfrac12$. And $b$ is the mean of $N$ values each with
 variance $\tfrac12$, so var $= \tfrac{1}{2N}$.
 
-Two details worth taking from the tables:
+Two details from the tables:
 
 - $\mathbb H_1$'s bias (0.21) is *not* its best-in-class error (0.20). $\bar g$ is the
   average of what learning produces, not the best line in the set, and the two need not
@@ -557,7 +557,7 @@ $N$:
 - A harder $f$ raises the bias of a small $\mathbb H$, which pushes the best choice toward
   bigger sets. That is L4's statement.
 - A small $N$ raises the variance of a big $\mathbb H$, which pushes the best choice back
-  toward smaller ones. That is this lecture's statement, and at $N = 2$ it wins by a mile.
+  toward smaller ones. That is this lecture's statement, and at $N = 2$ it wins by a wide margin.
 - Slide 5's third row is a claim about a *fixed* $\mathbb H$. The part of a harder target
   that $\mathbb H$ cannot represent acts like noise, so the same fit overfits more. It
   does not say which $\mathbb H$ to switch to.

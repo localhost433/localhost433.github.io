@@ -61,7 +61,7 @@ export default function ParadigmsTree() {
   return (
     <Figure
       title="The six learning paradigms as cards, each naming where its supervision signal comes from, what its training data looks like and the lecture's example."
-      caption="Sorted by **where the signal comes from**, which is the axis that actually separates them — not by how much data each one needs. A described scenario can always be placed by asking who or what is doing the supervising."
+      caption="Sorted by **where the signal comes from**, which is the axis that actually separates them, rather than how much data each one needs. A described scenario can always be placed by asking who or what is doing the supervising."
     >
       <FigureSvg viewBox="0 0 764 326" maxWidth={764}
         ariaLabel="Six cards: supervised, unsupervised, semi-supervised, self-supervised, transfer and reinforcement learning, each with the source of its supervision signal, the shape of its training data and an example from the lecture.">

@@ -55,7 +55,7 @@ export default function ParadigmsTree() {
   const C = useClassColors();
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The six learning paradigms as cards, each naming where its supervision signal comes from, what its training data looks like and the lecture's example.",
-    caption: "Sorted by **where the signal comes from**, which is the axis that actually separates them \u2014 not by how much data each one needs. A described scenario can always be placed by asking who or what is doing the supervising."
+    caption: "Sorted by **where the signal comes from**, which is the axis that actually separates them, rather than how much data each one needs. A described scenario can always be placed by asking who or what is doing the supervising."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 764 326",
     maxWidth: 764,

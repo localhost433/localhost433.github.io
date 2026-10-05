@@ -87,7 +87,7 @@ export default function DesignMatrixAnatomy() {
   }, t);
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The shapes of linear regression on four examples and two features: the design matrix with its leading column of ones, the weight vector, and the target vector, each with its dimensions named.",
-    caption: "Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model \u2014 that is what bias absorption means. Getting this orientation wrong makes `X\u1D40X` the wrong size and every formula after slide 12 unreadable."
+    caption: "Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model. That is what bias absorption means. Getting this orientation wrong makes `X\u1D40X` the wrong size and every formula after slide 12 unreadable."
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {
@@ -111,7 +111,7 @@ export default function DesignMatrixAnatomy() {
     size: 12,
     fill: C.fg,
     anchor: "middle",
-    lines: ["X — the design matrix"]
+    lines: ["X: the design matrix"]
   }), /*#__PURE__*/React.createElement(Lines, {
     x: XX - 44,
     y: CELLS_Y + 2 * CH,
@@ -159,7 +159,7 @@ export default function DesignMatrixAnatomy() {
     anchor: "middle",
     step: step,
     at: S_W,
-    lines: ["w — what is learned"]
+    lines: ["w: what is learned"]
   }), op("\u2248", 464, CELLS_Y + 2 * CH + 6, S_Y), /*#__PURE__*/React.createElement(TableGrid, {
     x: YX,
     y: CELLS_Y,
@@ -178,7 +178,7 @@ export default function DesignMatrixAnatomy() {
     anchor: "middle",
     step: step,
     at: S_Y,
-    lines: ["y — credit line"]
+    lines: ["y: credit line"]
   }), /*#__PURE__*/React.createElement("g", {
     style: {
       transition: "opacity .45s ease",
@@ -233,7 +233,7 @@ export default function DesignMatrixAnatomy() {
     w: 330,
     size: 13,
     fill: C.acc,
-    tex: "w_0 \\;\\text{\u2014 the intercept: how far the hyperplane}"
+    tex: "w_0 \\;\\text{is the intercept: how far the hyperplane}"
   }), /*#__PURE__*/React.createElement(Lines, {
     x: 64,
     y: 318,
@@ -246,7 +246,7 @@ export default function DesignMatrixAnatomy() {
     w: 340,
     size: 13,
     fill: C.fg,
-    tex: "[w_1,\\dots,w_d] \\;\\text{\u2014 the hyperplane's}"
+    tex: "[w_1,\\dots,w_d] \\;\\text{set the hyperplane's}"
   }), /*#__PURE__*/React.createElement(Lines, {
     x: 404,
     y: 318,

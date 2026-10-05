@@ -73,11 +73,11 @@ export default function JointMarginalGrid() {
   return (
     <Figure
       title="A joint probability table with its margins: row sums give the marginal of X, column sums give the marginal of Y, and dividing one row by its own margin gives the conditional distribution of Y given that value of X."
-      caption="Marginalizing is **summing along a direction**; conditioning is **taking one line and rescaling it to sum to 1**. The sum in the definition of a marginal is doing nothing more exotic than the right-hand column of this table."
+      caption="Marginalizing is **summing along a direction**; conditioning is **taking one line and rescaling it to sum to 1**. The sum in the definition of a marginal is just the right-hand column of this table."
     >
       <div ref={box}>
         <FigureSvg viewBox="0 0 764 262" maxWidth={764}
-          ariaLabel="A three by four joint probability table with a margin column of row sums 0.30, 0.40, 0.30 and a margin row of column sums 0.15, 0.40, 0.30, 0.15 totalling 1.00; beside it the middle row divided by 0.40 to give a conditional distribution summing to 1.">
+          ariaLabel="A three by four joint probability table with a margin column of row sums 0.30, 0.40, 0.30 and a margin row of column sums 0.14, 0.40, 0.32, 0.14 totalling 1.00; beside it the middle row divided by 0.40 to give a conditional distribution summing to 1.">
 
           <rect x={X0} y={bandY} width={CW * 5} height={CH} fill={C.acc} fillOpacity={active < 0 ? 0 : 0.1}
             style={{ transition: "y .5s ease, fill-opacity .4s ease" }} />

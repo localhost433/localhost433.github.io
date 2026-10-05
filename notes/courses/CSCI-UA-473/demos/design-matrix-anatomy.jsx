@@ -65,7 +65,7 @@ export default function DesignMatrixAnatomy() {
   return (
     <Figure
       title="The shapes of linear regression on four examples and two features: the design matrix with its leading column of ones, the weight vector, and the target vector, each with its dimensions named."
-      caption="Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model — that is what bias absorption means. Getting this orientation wrong makes `XᵀX` the wrong size and every formula after slide 12 unreadable."
+      caption="Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model. That is what bias absorption means. Getting this orientation wrong makes `XᵀX` the wrong size and every formula after slide 12 unreadable."
     >
       <div ref={box}>
         <FigureSvg viewBox="0 0 764 372" maxWidth={764}
@@ -77,7 +77,7 @@ export default function DesignMatrixAnatomy() {
             rowHead={["x^1", "x^2", "x^3", "x^4"]} />
           {bracket(XCELLS, CELLS_Y, 4 * CH, 3, CW, 0)}
           <Lines x={XCELLS + XW / 2} y={XY - 22} size={12} fill={C.fg} anchor="middle"
-            lines={["X — the design matrix"]} />
+            lines={["X: the design matrix"]} />
           <Lines x={XX - 44} y={CELLS_Y + 2 * CH} size={11} fill={C.muted} anchor="middle"
             lines={["one row", "= one", "example"]} />
           <TeX x={XCELLS + CW / 2} y={CELLS_Y + 4 * CH + 34} w={200} anchor="middle" size={11.5}
@@ -98,7 +98,7 @@ export default function DesignMatrixAnatomy() {
           </g>
           {bracket(WX, WY, 3 * CH, 1, CW, S_W)}
           <Lines x={WX + CW / 2} y={WY - 16} size={12} fill={C.fg} anchor="middle" step={step} at={S_W}
-            lines={["w — what is learned"]} />
+            lines={["w: what is learned"]} />
 
           {/* ---- y ---- */}
           {op("\u2248", 464, CELLS_Y + 2 * CH + 6, S_Y)}
@@ -106,7 +106,7 @@ export default function DesignMatrixAnatomy() {
             step={step} at={S_Y} />
           {bracket(YX, CELLS_Y, 4 * CH, 1, CW + 8, S_Y)}
           <Lines x={YX + (CW + 8) / 2} y={CELLS_Y - 16} size={12} fill={C.pos} anchor="middle"
-            step={step} at={S_Y} lines={["y — credit line"]} />
+            step={step} at={S_Y} lines={["y: credit line"]} />
 
           {/* ---- the shapes, named ---- */}
           <g style={{ transition: "opacity .45s ease", opacity: step >= S_NOTE ? 1 : 0 }}>
@@ -126,10 +126,10 @@ export default function DesignMatrixAnatomy() {
           {/* ---- the two jobs the weight vector is doing ---- */}
           <g style={{ transition: "opacity .45s ease", opacity: step >= S_NOTE ? 1 : 0 }}>
             <TeX x={64} y={300} w={330} size={13} fill={C.acc}
-              tex="w_0 \;\text{— the intercept: how far the hyperplane}" />
+              tex="w_0 \;\text{is the intercept: how far the hyperplane}" />
             <Lines x={64} y={318} size={12.5} fill={C.acc} lines={["sits from the origin"]} />
             <TeX x={404} y={300} w={340} size={13} fill={C.fg}
-              tex="[w_1,\dots,w_d] \;\text{— the hyperplane's}" />
+              tex="[w_1,\dots,w_d] \;\text{set the hyperplane's}" />
             <Lines x={404} y={318} size={12.5} fill={C.fg} lines={["orientation in d dimensions"]} />
             <TeX x={64} y={350} w={660} size={13} fill={C.muted}
               tex="\text{and the whole of training is } \; \hat w = \arg\min_w (y - Xw)^{\mathsf T}(y - Xw) \; = \; (X^{\mathsf T}X)^{-1}X^{\mathsf T}y ." />

@@ -40,7 +40,7 @@ export default mcq({
     {
       stem: "In the perceptron figure, choose \"Non-separable · planted contradiction\" and run. What happens?",
       choices: [
-        { text: "It stops only at the 1500-update cap, with errors left", correct: true },
+        { text: "It runs to the update cap, with errors left", correct: true },
         { text: "It stops once the misclassified count stops falling" },
         { text: "It stops at the best line the data admit, one error left" },
         { text: "It converges, but after many more updates than usual" },
@@ -70,7 +70,7 @@ export default mcq({
     {
       stem: "The deck calls nearest neighbors non-parametric and a neural network parametric. What separates the two?",
       choices: [
-        { text: "Whether the parameter count grows with training set size $N$", correct: true },
+        { text: "Whether the parameter count grows with $N$", correct: true },
         { text: "Whether the model has any trainable parameters at all" },
         { text: "Whether the output is a linear function of the parameters" },
         { text: "Whether the model can draw a non-linear decision boundary" },

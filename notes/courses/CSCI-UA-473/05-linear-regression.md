@@ -53,10 +53,10 @@ Two readings of that factorization, and the deck names both:
 | $P(x)$ | **input distribution** | the relative importance of the input samples |
 | $P(y \mid x)$ | **target distribution** | what we are really interested in finding out |
 
-And the reconciliation with the old picture: a noisy target is a deterministic target
-$\hat y = \mathbb E[y \mid x]$ **plus** added noise $\hat y - f(x)$, the residual. The
-deterministic $f$ of L3 was never wrong, it was the conditional mean all along; what L5
-adds is everything the conditional mean throws away.
+This reconciles with the old picture: a noisy target is a deterministic target
+$f(x) = \mathbb E[y \mid x]$ **plus** noise $\varepsilon = y - f(x)$, so that
+$y = f(x) + \varepsilon$. The deterministic $f$ of L3 was never wrong. It was the conditional
+mean all along, and what L5 adds is the part the conditional mean leaves out.
 
 Worth holding onto for L4's sake: this is why $E_{\text{out}}$ can be bounded below away
 from zero no matter how good $\mathbb H$ is. The noise is in $P(y\mid x)$, not in the
@@ -75,7 +75,7 @@ code. The goal is to estimate **the amount of credit line to lend**, $y$.
 
 This is deliberately the same scenario L3 used for classification, moved one step over: L3
 asked approve/reject with $\mathcal Y = \{+1,-1\}$, L5 asks *how much* with
-$\mathcal Y = \mathbb R$. The deck flags what the feature list forces you to deal with -
+$\mathcal Y = \mathbb R$. The deck flags what the feature list forces you to deal with,
 some variables are continuous, some binary, and some **categorical**, taking only finitely
 many values.
 
@@ -98,7 +98,7 @@ becomes six binary columns, each level getting the identity row with a single 1:
 | Doctoral | `0 0 0 0 1 0` |
 | Post-doctoral | `0 0 0 0 0 1` |
 
-L3 already gave the *why* - one-hot avoids imposing a false ordering and false spacing on
+L3 already gave the *why*: one-hot avoids imposing a false ordering and false spacing on
 levels that have neither. Note that education is a case where an ordering arguably does
 exist; what does not exist is a defensible claim that Doctoral minus Graduate equals
 Graduate minus Undergraduate, which is what a single numeric column would assert.
@@ -158,7 +158,7 @@ input as a $(d+1)$-dimensional vector $x = [1, x_1, \dots, x_d]$. The geometry t
 attaches to the split:
 
 - $[w_1, \dots, w_d]$ defines a **hyperplane** in $d$ dimensions.
-- $w_0$, the **bias**, defines the intercept - how far the hyperplane sits from the origin
+- $w_0$, the **bias**, defines the intercept, meaning how far the hyperplane sits from the origin
   on the $y$-axis.
 
 Every shape in one picture, before the algebra starts moving them around:
@@ -179,7 +179,7 @@ $$
 $$
 
 **Residual Sum of Squares.** Note what is *not* there: no $\frac{1}{N}$, no
-$\frac{1}{2}$ - it is a bare sum. The constant would not change $\hat w$, but it does
+$\frac{1}{2}$. It is a bare sum. The constant would not change $\hat w$, but it does
 change every formula you copy from elsewhere, so use the deck's.
 
 The subscript on $h_w$ is deliberate: the deck says it makes explicit that $h$ is a
@@ -277,7 +277,7 @@ z_j = \frac{\hat w_j}{\hat\sigma \sqrt{v_j}},
 $$
 
 and informally, the smaller $|z_j|$, the less important feature $j$. Note that this is not
-$\hat w_j$ on its own - a large coefficient on a feature whose estimate is unstable (large
+$\hat w_j$ on its own: a large coefficient on a feature whose estimate is unstable (large
 $v_j$) scores low, which is exactly the correction that raw-coefficient reading misses.
 
 **Per-group: the F-statistic.** To assess a group of coefficients simultaneously, compare a
@@ -297,7 +297,7 @@ models that are not one inside the other.
 restriction is unnecessary. Replace the raw inputs with fixed non-linear functions:
 
 $$
-h_w(x) = w_0 + \sum_{i=1}^{d} w_i\,\phi(x_i),
+h_w(x) = w_0 + \sum_{i=1}^{d} w_i\,\phi_i(x),
 $$
 
 where the $\phi$ are the **basis functions**. The deck's three families:
@@ -308,7 +308,7 @@ where the $\phi$ are the **basis functions**. The deck's three families:
 | Basis expansion | $x_{i+1} = x_1^2$, $x_{i+2} = x_1^3$ |
 | Composition of variables | $x_{i+1} = x_1 \cdot x_2$ |
 
-The last row is worth noticing - interaction terms arrive by the same door, and cost
+The last row is worth noticing: interaction terms arrive by the same door, and cost
 nothing extra in the machinery.
 
 ## Polynomial regression
@@ -322,7 +322,7 @@ y = w_0 + w_1\phi_1(x_1) + \dots + w_n\phi_n(x_1)
 $$
 
 Non-linear in $x$, still linear in $w = [w_0, \dots, w_n]$, so estimating $\hat w$ follows
-*the same process as before* - the same $(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$, with $X$ now
+*the same process as before*, the same $(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$, with $X$ now
 the design matrix of powers.
 
 The section closes on a figure fitting polynomial models of increasing degree to a fixed
@@ -344,7 +344,7 @@ Linear models with many variables, fitted by least squares, have **two flaws**:
    know which handful of variables carry the predictive power.
 
 Subset selection addresses both: identify which subset of features shows strong effects and
-use only those. The framing the deck gives it - and this is the link back to L4 - is that
+use only those. The framing the deck gives it, and this is the link back to L4, is that
 you are **limiting the capacity of your hypothesis space**.
 
 The methods named (slide 22):
@@ -354,7 +354,7 @@ The methods named (slide 22):
 | **Best-subset selection** | efficient algorithms exist for $d$ as high as 30 or 40 |
 | **Forward-stepwise** / **backward-stepwise** | |
 | **Forward-stagewise regression** | |
-| **Shrinkage** - ridge and lasso | listed here as a subset-selection method, then given its own section |
+| **Shrinkage** (ridge and lasso) | listed here as a subset-selection method, then given its own section |
 
 The $d \approx 30$-$40$ ceiling on best-subset is the whole motivation for the rest of the
 list: exhaustive search over $2^d$ subsets stops being possible almost immediately, so the
@@ -379,7 +379,7 @@ $$
 \operatorname{RSS}(D,w,\lambda) = (y - Xw)^{\mathsf T}(y - Xw) + \lambda\, w^{\mathsf T}w,
 $$
 
-and - the reason ridge is the one that gets taught first - the solution is still closed
+and, the reason ridge is the one that gets taught first, the solution is still closed
 form:
 
 $$
@@ -389,6 +389,9 @@ $$
 That $\lambda I$ is also the repair for the invertibility caveat back in the training
 section: adding it makes the matrix invertible for any $\lambda > 0$ regardless of the rank
 of $X$, so ridge gives a unique solution even when plain least squares has infinitely many.
+As written, the penalty also covers $w_0$ because the bias is absorbed into $w$. Software
+usually leaves the intercept unpenalized, so that shifting all the targets by a constant does
+not change the other weights.
 
 The deck also gives the **effective degrees of freedom**,
 
@@ -396,9 +399,9 @@ $$
 d(\lambda) = \sum_{i=1}^{d}\frac{d_i^2}{d_i^2 + \lambda},
 $$
 
-which is the $x$-axis of the coefficient-profile figure. At $\lambda = 0$ every term is 1
+where the $d_i$ are the singular values of the (centered) input matrix $X$. It is the $x$-axis of the coefficient-profile figure. At $\lambda = 0$ every term is 1
 and $d(\lambda) = d$; as $\lambda$ grows each term decays and the effective parameter count
-falls continuously. That is what "a lever on capacity" means quantitatively - the model
+falls continuously. That is what "a lever on capacity" means quantitatively: the model
 does not lose parameters, it loses *effective* ones.
 
 ### Lasso ($L_1$)
@@ -415,10 +418,10 @@ it directly: it **acts like a sparsity penalty**. The coefficient-profile figure
 against the shrinkage factor
 
 $$
-s = \frac{t}{\sum_{j=1}^{d}\lvert w_j\rvert},
+s = \frac{t}{\sum_{j=1}^{d}\lvert \hat w_j^{\text{LS}}\rvert},
 $$
 
-and no closed form is given, because there is none.
+where $\hat w^{\text{LS}}$ is the unconstrained least-squares solution, so $s = 1$ means no shrinkage. No closed form is given, because there is none.
 
 ### Ridge vs. lasso
 
@@ -428,7 +431,7 @@ show the same elliptical error contours around the unconstrained $\hat w$, with 
 
 | | Feasible region in 2-D | Consequence |
 |---|---|---|
-| **Lasso** ($L_1$) | a **diamond**, with corners on the axes | the contour typically first touches a corner, where a coefficient is exactly zero - sparsity |
+| **Lasso** ($L_1$) | a **diamond**, with corners on the axes | the contour typically first touches a corner, where a coefficient is exactly zero, giving sparsity |
 | **Ridge** ($L_2$) | a **circle**, no corners | the contour touches at a generic point; coefficients shrink but none is exactly zero |
 
 Both panels below share one budget slider, one set of error contours, and one OLS
@@ -444,7 +447,7 @@ The slide generalizes both into one penalty with an arbitrary exponent,
 
 $$
 \hat w = \arg\min_{w}\left[\sum_{i=1}^{N}\Big(y^i - w_0 - \sum_{j=1}^{d}x^i_j w_j\Big)^2
-+ \lambda\sum_{j=1}^{d} w_j^{\,q}\right],
++ \lambda\sum_{j=1}^{d} \lvert w_j\rvert^{q}\right],
 $$
 
 with $q = 1$ and $q = 2$ the two cases taught. The corners are the whole story: sparsity is
@@ -458,32 +461,11 @@ $x_2$ a near-copy of $x_1$:
 ```
 
 Two things to read off it. Ridge shrinks every coefficient toward zero and never lands on
-it, so at any $\lambda$ all six are nonzero - which is why "you want a sparse solution, so
+it, so at any $\lambda$ all six are nonzero, which is why "you want a sparse solution, so
 use $L_2$" is false. And on the correlated pair the two penalties fail differently: ridge
 splits the shared signal between $x_1$ and $x_2$, lasso keeps one and zeroes the other. The
 data cannot tell the pair apart, so neither answer is *right*; the point is that the penalty
 decides, not the data.
-
-## What changed from the pre-lecture draft
-
-This note replaces a stub written on 16 September against the syllabus bullets, before the
-deck was posted. Recording the corrections, because the pattern of error is instructive:
-
-- **Missed entirely:** the noisy-targets section, the categorical-encoding section, and the
-  credit-line thread that carries the whole lecture. The syllabus bullet list did not
-  mention any of them.
-- **Wrongly sized:** subset selection was guessed at "one bullet" and is a full section
-  with five named methods.
-- **Open question, resolved:** $X$ is $N \times (d+1)$, rows are examples, bias column
-  included.
-- **Open question, resolved:** the loss is a bare RSS - no $\frac{1}{N}$, no
-  $\frac{1}{2N}$.
-- **Guessed right:** linearity in the parameters, the normal equations, the projection
-  reading, and the $\lambda I$ repair of the singular case.
-- **Not in the deck at all:** cross-validation, which the syllabus puts on 09/22.
-
-The lesson for the next stub, if there is one: the syllabus predicts the *named* topics and
-is silent about the setup a lecture needs before it can state them.
 
 ## Practice
 

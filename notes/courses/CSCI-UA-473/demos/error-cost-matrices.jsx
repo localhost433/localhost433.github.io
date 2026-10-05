@@ -10,8 +10,8 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Lines, Arrow, useTypeset 
    its cost puts the asymmetry where it belongs: in the picture, not in the reader's
    arithmetic.
 
-   The bottom row is the note's own addition and the thing practice question 6
-   asks for: which way the decision threshold moves relative to symmetric costs. */
+   The bottom row is the note's own addition and the thing the last two practice
+   questions ask about: which way the decision threshold moves relative to symmetric costs. */
 
 const CW = 104, CH = 42, CW2 = 86, CH2 = 40;
 
@@ -37,7 +37,7 @@ export default function ErrorCostMatrices() {
   return (
     <Figure
       title="The fingerprint verifier's error measure: the two-by-two confusion structure, then the same structure costed for a supermarket and for a bank, showing opposite asymmetries."
-      caption="Same classifier, same data, opposite operating points. The error measure is **not something the data tells you** — it encodes what a mistake costs where the model is deployed, which puts it in the same category as the choice of `ℍ`: an assumption imported from outside by the designer."
+      caption="Same classifier, same data, opposite operating points. The error measure is **not something the data tells you**: it encodes what a mistake costs where the model is deployed, which puts it in the same category as the choice of `ℍ`: an assumption imported from outside by the designer."
     >
       <FigureSvg viewBox="0 0 760 428" maxWidth={760}
         ariaLabel="Top: a two by two table of no error, false accept, false reject, no error. Bottom: the supermarket cost matrix with 0, 1, 10, 0 and the bank cost matrix with 0, 1000, 10, 0, each cell shaded by its cost.">
@@ -62,7 +62,7 @@ export default function ErrorCostMatrices() {
         <line x1={20} y1={206} x2={740} y2={206} stroke={C.border} strokeWidth="1" />
 
         {/* supermarket */}
-        <text x={20} y={236} fontSize="12.5" fill={C.fg} fontWeight="600">Supermarket — discounts for loyal customers</text>
+        <text x={20} y={236} fontSize="12.5" fill={C.fg} fontWeight="600">Supermarket: discounts for loyal customers</text>
         <TableGrid x={20} y={248} cw={CW2} ch={CH2} cells={costCells(C, [[0, 1], [10, 0]], 10)} C={C} texHead
           colHead={["f\\text{: accept}", "f\\text{: reject}"]}
           rowHead={["h\\text{: accept}", "h\\text{: reject}"]} />
@@ -71,7 +71,7 @@ export default function ErrorCostMatrices() {
           lines={["fears the false reject: lean toward accepting"]} />
 
         {/* bank */}
-        <text x={400} y={236} fontSize="12.5" fill={C.fg} fontWeight="600">Bank — security access</text>
+        <text x={400} y={236} fontSize="12.5" fill={C.fg} fontWeight="600">Bank: security access</text>
         <TableGrid x={400} y={248} cw={CW2} ch={CH2} cells={costCells(C, [[0, 1000], [10, 0]], 1000)} C={C} texHead
           colHead={["f\\text{: accept}", "f\\text{: reject}"]}
           rowHead={["h\\text{: accept}", "h\\text{: reject}"]} />

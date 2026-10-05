@@ -120,9 +120,9 @@ $$
 Learning means choosing $w$ to make this as large as possible: **maximum likelihood
 estimation**. In practice you minimize $-\frac1N \log P(Y \mid X)$, the negative log
 likelihood. The deck says this is "for computational stability" and that the two problems
-are equivalent because $-\log$ is monotonically decreasing. Both claims hold, and the first one
-is concrete. With $N = 1100$ examples each predicted at probability $\tfrac12$, the product is
-$2^{-1100}$. The smallest positive double is about $2^{-1074}$, so the product rounds to
+are equivalent because $-\log$ is monotonically decreasing. Both claims hold. For the first, take
+$N = 1100$ examples each predicted at probability $\tfrac12$: the product is
+$2^{-1100}$, and the smallest positive double is about $2^{-1074}$, so it rounds to
 0 and every $w$ ties. The log turns the product into a sum of moderate numbers. The
 $\frac1N$ is a positive constant and does not move the minimizer.
 
@@ -166,7 +166,7 @@ Taken literally, the slide's two formulas disagree in two ways:
 
 *Slide 11.* Linear regression set the gradient to zero and solved: $\hat w =
 (X^{\mathsf T}X)^{-1}X^{\mathsf T}y$. PLA had its own update rule,
-$w(t+1) \leftarrow w(t) + y(t)\,x(t)$. Neither works here. The gradient of the logistic
+$w(t+1) \leftarrow w(t) + y(t)\,x(t)$. Neither applies here. The gradient of the logistic
 loss is
 
 $$
@@ -176,7 +176,7 @@ $$
 
 and $w$ sits inside the $\sigma$'s. Setting this to zero gives $d + 1$ equations that are
 transcendental in $w$, with no formula for the solution. PLA does not apply either, because
-it is built for the hard threshold. Hence gradient descent.
+it is built for the hard threshold. That leaves gradient descent.
 
 Two facts the deck does not state, both of which decide what gradient descent can do here:
 
@@ -255,9 +255,9 @@ $$
 The norms cancel, which is why the deck calls the result a **fixed learning rate**
 algorithm. The rate on the *gradient* is fixed, but the *step length*
 $\eta\|\nabla E_{\text{in}}\|$ still shrinks automatically as the slope flattens near the
-minimum. **The slide writes $\Delta w = \eta\,\nabla E_{\text{in}}$ and drops the minus
-sign.** That update would step uphill. The correct update is
-$\Delta w = -\eta\,\nabla E_{\text{in}}$, and it is what slide 16 actually uses.
+minimum. The slide writes $\Delta w = \eta\,\nabla E_{\text{in}}$ and drops the minus
+sign, which would step uphill. The correct update is
+$\Delta w = -\eta\,\nabla E_{\text{in}}$, and slide 16 uses it.
 
 ### The algorithm
 
@@ -276,7 +276,7 @@ when a maximum number of iterations is reached, or both. The first alone is unre
 flat regions, and the second alone ignores convergence. On separable data (above), the
 gradient only approaches zero as $\|w\| \to \infty$, so only the iteration cap stops it.
 
-It is worth reading $g_t$ as a weighted PLA. Each example contributes $-y_i x_i$, which is
+You can read $g_t$ as a weighted PLA. Each example contributes $-y_i x_i$, which is
 PLA's update direction with the sign flipped for descent, weighted by
 $\sigma(-y_i\,w^{\mathsf T}x_i)$. That weight is the probability the model currently
 gives to the *wrong* label. Badly misclassified points weigh nearly 1, confidently correct
@@ -336,16 +336,18 @@ one batch step costs as much as $N$ SGD steps.
 What the figure shows, starting at $E_{\text{in}} = 1.48$ with a minimum of $0.50$:
 
 - **Early, the cheap steps win.** At the default $\eta = 0.5$, one epoch brings batch
-  descent to 1.28, mini-batch to 0.87 and SGD to 0.55: forty rough steps beat one
-  careful one.
+  descent to 1.28, while mini-batch and SGD usually land between 0.5 and 0.9 (0.75 and
+  0.69 on the first draw). Forty rough steps beat one careful one.
 - **Late, the noise costs.** At $\eta = 2$, batch descent reaches the minimum within the
-  twelve epochs. SGD at the same $\eta$ ends at 1.6, because a step sized for the average
-  gradient is too big for a single example's.
-- **Too large.** From $\eta = 8$ up, the batch path bounces from wall to wall across the
-  valley, which is slide 14's middle panel.
+  twelve epochs. SGD at the same $\eta$ stalls above it, usually somewhere between 0.6 and
+  1.1 depending on the draw, because a step sized for the average gradient is too big for
+  a single example's.
+- **Too large.** At $\eta = 8$ batch descent still converges. From $\eta = 12$ up, its path
+  bounces from wall to wall across the valley, which is slide 14's middle panel.
 - **Separable data.** The toggle swaps in data that a threshold on $x$ separates. There is
   no $w^\ast$ any more; $E_{\text{in}}$ keeps falling and $\|w\|$ keeps growing, faster the
-  larger $\eta$ ($\|w\| \approx 6$ after twelve epochs at $\eta = 8$).
+  larger $\eta$ (batch reaches $\|w\| \approx 6$ after twelve epochs at $\eta = 8$, SGD
+  several times that).
 
 ## Non-linear transformations
 
@@ -399,8 +401,8 @@ that wraps islands around individual points. The slide's list prints $x_1^3x_2$ 
 and omits $x_1x_2^3$; the version above is corrected. The slide's conclusion is
 [L6](note.html?course=CSCI-UA-473&note=06-overfitting-validation)'s: balance the complexity
 of the hypothesis set against the data, rather than reaching for whatever transform
-separates the sample. Going from 3 weights to 15 is exactly the move from
-$\mathbb H_2$ to $\mathbb H_{10}$ in L6's slide 6 table.
+separates the sample. Going from 3 weights to 15 is the same kind of jump as L6's move from
+$\mathbb H_2$ to $\mathbb H_{10}$ (3 weights to 11, in one variable).
 
 ## From probabilities to classes
 
@@ -462,7 +464,7 @@ $$
 \frac{2}{1/P + 1/R} = \frac{2}{\frac{TP + FP}{TP} + \frac{TP + FN}{TP}} = \frac{2\,TP}{2\,TP + FP + FN}.
 $$
 
-The harmonic mean is dragged toward the smaller of the two, so a classifier cannot buy a high
+The harmonic mean is dragged toward the smaller of the two, so a classifier cannot get a high
 F1 by maxing one and ignoring the other. F1 never looks at TN. MCC is the one metric on the
 list that uses all four cells symmetrically: swap which class you call positive and MCC is
 unchanged, while precision, recall and F1 are not.
@@ -520,8 +522,9 @@ It is also **threshold-invariant**, because it never picks one threshold.
 | 0 | every positive ranked *below* every negative |
 
 The last row needs a comment the slide doesn't give. A model with AUC 0 has perfect
-ranking information, reversed: flip its output and the AUC becomes 1. In general, AUC
-below 0.5 means the model has learned the signal backwards, not that it has learned nothing.
+ranking information, reversed: flip its output and the AUC becomes 1. In general, an AUC
+below 0.5 means the model has learned the signal backwards, which is more useful than
+having learned nothing.
 
 The figure below brings slides 25 and 30-33 together. The two humps are the model's
 scores for each class, and the threshold slider is slide 25's dashed line. The confusion

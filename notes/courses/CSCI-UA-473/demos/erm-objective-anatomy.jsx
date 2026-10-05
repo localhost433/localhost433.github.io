@@ -21,9 +21,9 @@ const TERMS = [
   { ax: 300, lx: 214, tone: "acc",
     label: ["the empirical risk: the average", "loss over the N samples you", "actually have"] },
   { ax: 500, lx: 452, tone: "neg",
-    label: ["how much", "you care —", "the only", "free knob"] },
+    label: ["how much", "you care:", "the only", "free knob"] },
   { ax: 560, lx: 546, tone: "pos",
-    label: ["a penalty on the model", "itself, not on its fit", "— extra constraints"] },
+    label: ["a penalty on the model", "itself, not on its fit", "(extra constraints)"] },
 ];
 
 const TRANSLATE = [
@@ -42,7 +42,7 @@ export default function ErmObjectiveAnatomy() {
   return (
     <Figure
       title="The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's."
-      caption="Everything the lectures do to question 2 — generalization — lives in the last two terms. **`λ` is the only knob here that is yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
+      caption="Everything the lectures do about question 2 (generalization) lives in the last two terms. **`λ` is the only knob here that is purely yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
     >
       <FigureSvg viewBox="0 0 764 404" maxWidth={764}
         ariaLabel="The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with each term labelled and a table translating the notation.">

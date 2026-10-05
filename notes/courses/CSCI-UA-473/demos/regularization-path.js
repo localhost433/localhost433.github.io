@@ -297,7 +297,7 @@ export default function App() {
       flexWrap: "wrap"
     }
   }, /*#__PURE__*/React.createElement(Panel, {
-    title: "Ridge \u2014 RSS + \u03BB\u2016w\u2016\u2082\xB2",
+    title: "Ridge: RSS + \u03BB\u2016w\u2016\u2082\xB2",
     path: ridge,
     ols: ols,
     trueW: trueW,
@@ -306,7 +306,7 @@ export default function App() {
     C: C,
     colorOf: colorOf
   }), /*#__PURE__*/React.createElement(Panel, {
-    title: "Lasso \u2014 RSS + \u03BB\u2016w\u2016\u2081",
+    title: "Lasso: RSS + \u03BB\u2016w\u2016\u2081",
     path: lasso,
     ols: ols,
     trueW: trueW,
@@ -320,5 +320,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Same sixty rows and six standardized features in both panels; the outlines are the unregularized least-squares coefficients, the bars are the fit at this \u03BB, and the lower plots trace every coefficient as \u03BB grows. The truth is w = [4, 0, \u22123, 0, 2, 0], with x\u2082 a near-copy of x\u2081 (correlation 0.9) that carries no signal of its own. Read left to right: ridge shrinks everything smoothly and never produces a zero, and on the correlated pair it splits the shared weight between x\u2081 and x\u2082 as \u03BB grows. The lasso drops coefficients one at a time, in the order of how little they earn, and on the pair it keeps one and zeroes the other. Drag \u03BB up until the lasso is left with three coefficients: those are the three real ones. Push it further and it drops those too - the penalty does not know which zeros are true."));
+  }, "Same sixty rows and six standardized features in both panels; the outlines are the unregularized least-squares coefficients, the bars are the fit at this \u03BB, and the lower plots trace every coefficient as \u03BB grows. The truth is w = [4, 0, \u22123, 0, 2, 0], with x\u2082 a near-copy of x\u2081 (correlation 0.9) that carries no signal of its own. Read left to right: ridge shrinks everything smoothly and never produces a zero, and on the correlated pair it splits the shared weight between x\u2081 and x\u2082 as \u03BB grows. The lasso drops coefficients one at a time, in the order of how little they earn, and on the pair it keeps one and zeroes the other. Drag \u03BB up until the lasso is left with three coefficients: these are usually the real signals, though x\u2082 may stand in for x\u2081. Push it further and it drops those too, since the penalty does not know which coefficients are true."));
 }

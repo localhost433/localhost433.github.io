@@ -184,7 +184,7 @@ function Panel({
       margin: 0,
       color: zero ? C.pos : C.muted
     }
-  }, sol.active ? zero ? "w₁ is exactly 0 - the feature is dropped" : "both coefficients nonzero" : "budget not binding - this is the OLS solution"));
+  }, sol.active ? zero ? "w₁ is exactly 0 (the feature is dropped)" : "both coefficients nonzero" : "budget not binding: this is the OLS solution"));
 }
 export default function App() {
   const C = useClassColors();
@@ -245,12 +245,12 @@ export default function App() {
     }
   }, /*#__PURE__*/React.createElement(Panel, {
     kind: "l1",
-    title: "Lasso - L\u2081, |w\u2081| + |w\u2082| \u2264 t",
+    title: "Lasso, L\u2081: |w\u2081| + |w\u2082| \u2264 t",
     t: t,
     C: C
   }), /*#__PURE__*/React.createElement(Panel, {
     kind: "l2",
-    title: "Ridge - L\u2082, \u2016w\u2016\u2082 \u2264 t",
+    title: "Ridge, L\u2082: \u2016w\u2016\u2082 \u2264 t",
     t: t,
     C: C
   })), /*#__PURE__*/React.createElement("p", {

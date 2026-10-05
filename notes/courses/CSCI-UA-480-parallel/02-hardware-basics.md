@@ -4,7 +4,7 @@ date: "2026-09-08"
 ---
 
 *Reading: Pacheco & Malensek §2.1-2.2. The schedule note for this lecture: "Now is a good
-time to review what you learned about caches in CSO" - see
+time to review what you learned about caches in CSO." See
 [CSO 09](note.html?course=CSCI-UA-201&note=09-func-cache) and
 [CSO 10](note.html?course=CSCI-UA-201&note=10-cache-perf).*
 
@@ -16,19 +16,19 @@ section.*
 
 ## Where the hardware came from
 
-The lecture is mostly a history, but the history is the argument: each generation added a
-different *kind* of parallelism, and the fourth one is where the programmer starts having
-to participate.
+The lecture is mostly a history, and the history is the argument. Each generation added a
+different kind of parallelism, and the fourth is where the programmer starts having to
+participate.
 
 | Machine | Year | Notable |
 |---|---|---|
 | ENIAC (Eckert & Mauchly) | 1946 | first working electronic computer; 18,000 vacuum tubes, 1,800 instructions/sec, 3,000 ft³; reprogrammed by rearranging cords |
 | EDSAC 1 (Wilkes, from von Neumann's concept) | 1949 | first **stored-program** computer; 650 instructions/sec, 1,400 ft³ |
-| UNIVAC | 1950s | 2nd generation - transistors (invented 1947) replace vacuum tubes |
-| - | 1960s | 3rd generation - integrated circuits; hundreds, then thousands, then millions, then billions of transistors per IC |
+| UNIVAC | 1950s | 2nd generation: transistors (invented 1947) replace vacuum tubes |
+| - | 1960s | 3rd generation: integrated circuits; hundreds, then thousands, then millions, then billions of transistors per IC |
 
-Note the direction of the ENIAC → EDSAC step: reprogramming stopped being a hardware
-operation and became a data operation. Everything after is scaling.
+In the step from ENIAC to EDSAC, reprogramming stopped being a hardware operation and
+became a data operation. Everything after that is scaling.
 
 | Processor | Year | Transistors | Area | Clock | First to... |
 |---|---|---|---|---|---|
@@ -36,7 +36,7 @@ operation and became a data operation. Everything after is scaling.
 | Intel 8086 | 1979 | 29,000 | 33 mm² | 5 MHz | define the basic IA32 architecture |
 | Intel 80486 | 1989 | 1,200,000 | 81 mm² | 25 MHz | pipeline IA32; carry on-chip cache |
 | Pentium | 1993 | 3,100,000 | 296 mm² | 60 MHz | be a superscalar IA32 |
-| Pentium 4 | - | - | - | - | be the **last single-core** |
+| Pentium 4 | - | - | - | - | be the last single-core |
 
 And where it landed: AMD Threadripper (32 cores), IBM Power10 (15-30), Intel Xeon (28),
 Apple M5 Max (18-core CPU, up to 40-core GPU, 16-core Neural Engine, up to 614 GB/s memory
@@ -47,41 +47,40 @@ bandwidth), Intel Panther Lake (Core Ultra Series 3 mobile).
 | Gen | Era | Mechanism | Kind of parallelism |
 |---|---|---|---|
 | 1st | 1970s | single-cycle implementation | none |
-| 2nd | 1980s | pipelining | **temporal** |
-| 3rd | 1990s | superscalar / ILP | **spatial** |
+| 2nd | 1980s | pipelining | temporal |
+| 3rd | 1990s | superscalar / ILP | spatial |
 | 4th | 2000s | simultaneous multithreading | across threads |
 
-**2nd - pipelining.** The hardware is divided into stages (fetch, decode, issue, execute,
+**2nd: pipelining.** The hardware is divided into stages (fetch, decode, issue, execute,
 commit), and the number of stages grows each generation. Minimum CPI (cycles per
-instruction) is 1. In many cases CPI exceeds 1, because of conditional branches and because
-of dependencies among instructions - an instruction must wait for another's result.
+instruction) is 1. CPI often exceeds 1, because of conditional branches and because of
+dependencies among instructions, where one must wait for another's result.
 
-*Enhancements alongside:* cache memory, virtual memory, multi-level caches, the TLB.
+Alongside came cache memory, virtual memory, multi-level caches and the TLB.
 
-**3rd - instruction-level parallelism.** Executing several instructions at once is
-**superscalar** capability, and performance is now measured as instructions *per* cycle
-(IPC) rather than cycles per instruction. **Speculative execution** - predicting branch
-direction - is introduced to keep the superscalar width fed, and it lets some instructions
-execute **out of order**.
+**3rd: instruction-level parallelism.** Executing several instructions at once is
+**superscalar** capability, and performance is now measured as instructions per cycle
+(IPC) rather than cycles per instruction. **Speculative execution**, which predicts branch
+direction, keeps the superscalar width fed and lets some instructions execute **out of
+order**.
 
-**4th - simultaneous multithreading** (Intel's hyperthreading). Double or triple some
-pipeline resources so several programs occupy the pipeline at once, which uses the
+**4th: simultaneous multithreading** (Intel's hyperthreading). Some pipeline resources are
+doubled or tripled so that several threads occupy the pipeline at once, which uses the
 execution resources better.
 
-The break between the third and fourth rows is the one to hold onto. Pipelining,
-superscalar, out-of-order and speculation all extract parallelism the programmer never
-wrote; SMT is the first that needs more than one thread to exist before it does anything.
-L3 makes this explicit, and the book draws the same line (§2.3): it counts as *parallel
-hardware* only what the programmer can see, meaning code has to change to exploit it, so
-pipelining and multiple issue are treated as extensions of the von Neumann model rather
-than as parallel hardware.
+The break between the third and fourth rows matters most. Pipelining, superscalar,
+out-of-order execution and speculation all extract parallelism the programmer never wrote.
+SMT is the first that needs more than one thread to exist before it does anything. L3 makes
+this explicit, and the book draws the same line (§2.3): it counts as parallel hardware only
+what the programmer can see, meaning code has to change to exploit it. Pipelining and
+multiple issue are therefore treated as extensions of the von Neumann model.
 
 ## Hardware multithreading
 
 *§2.2.6.* ILP runs out on dependent code; the book's example is
 `f[i] = f[i-1] + f[i-2]`, where no two iterations can overlap. **Thread-level parallelism**
-(TLP) instead keeps the core busy with a different thread when the current one stalls, which
-needs thread switching to be very fast. Three schemes:
+(TLP) instead keeps the core busy with a different thread when the current one stalls,
+which needs thread switching to be very fast. There are three schemes:
 
 | Scheme | When it switches | Upside | Downside |
 |---|---|---|---|
@@ -89,34 +88,33 @@ needs thread switching to be very fast. Three schemes:
 | **Coarse-grained** | only when a thread stalls on something slow, such as a load from main memory | switching need not be instantaneous | the core idles on short stalls, and each switch costs time |
 | **Simultaneous (SMT)** | a variant of fine-grained: several threads issue into the superscalar core's functional units in the same cycle | uses the superscalar width | thread slowdown, eased by giving "preferred" threads priority |
 
-The figure below runs all of them on the same four threads. **One liberty, mine and not the
-book's:** on a core that can issue four instructions per cycle, "switch after each
-instruction" becomes "switch after each cycle", which is how the standard textbook picture
-of these schemes draws it; on a single-issue pipeline the two are the same thing.
+The figure below runs all of them on the same four threads. It takes one liberty that is
+mine and not the book's. On a core that can issue four instructions per cycle, "switch after
+each instruction" becomes "switch after each cycle", which is how the standard textbook
+picture of these schemes draws it. On a single-issue pipeline the two are the same thing.
 
 ```artifact src=demos/issue-slots.jsx
 ```
 
 Three things to read off it:
 
-1. **Two kinds of unused slot.** A whole empty cycle means every thread the core can use is
-   stalled; a slot left over in a busy cycle means the thread that issued ran out of
+1. There are two kinds of unused slot. A whole empty cycle means every thread the core can
+   use is stalled. A slot left over in a busy cycle means the thread that issued ran out of
    independent instructions. Fine-grained and coarse-grained multithreading only fill empty
-   cycles, and with four threads they actually leave *more* slots over (12 for superscalar,
+   cycles, and with four threads they actually leave more slots over (12 for superscalar,
    22 for fine-grained), because the threads they switch in rarely have four instructions
-   ready. SMT is the only scheme that can shrink both, since it is the only one that takes
-   instructions from several threads in the same cycle; with four threads it does (9 left
-   over), while with two the outlines stay about level.
-2. **Threads per cycle.** SMT is the only scheme with more than one thread in a column,
-   which is what "hyperthreading executes several threads at the same time" means in HW1's
-   terms.
-3. **One thread.** At one thread every grid is the superscalar grid: hardware
-   multithreading does nothing for a program that has only one thread to give it, which is
-   this lecture's dividing line again.
+   ready. SMT is the only scheme that can shrink both, since it alone takes instructions
+   from several threads in the same cycle. With four threads it does (9 left over), while
+   with two the outlines stay about level.
+2. SMT is the only scheme with more than one thread in a column, which is what
+   "hyperthreading executes several threads at the same time" means in HW1's terms.
+3. With one thread, every grid is the superscalar grid. Hardware multithreading does
+   nothing for a program that has only one thread to give it, which is this lecture's
+   dividing line again.
 
 ## Processes, multitasking, threads
 
-**Process** - an instance of a program being executed. Its components:
+A **process** is an instance of a program being executed. Its components:
 
 - the executable machine language program
 - a block of memory
@@ -124,11 +122,11 @@ Three things to read off it:
 - security information
 - information about its state
 
-**Multitasking** - the illusion that a single-processor system runs multiple programs
+**Multitasking** is the illusion that a single-processor system runs multiple programs
 simultaneously. Each process takes a turn (a time slice) and then waits for another. With
 several cores, a few processes genuinely run in parallel.
 
-**Threading** - threads live inside processes and let a program be divided into more or
+**Threads** live inside processes and let a program be divided into more or
 less independent tasks. The hope is that when one thread blocks waiting on a resource,
 another has work to do.
 
@@ -137,10 +135,9 @@ needs only its own **program counter** and its own **call stack**. That is why s
 between threads is much faster than switching between processes ("lighter weight"). A
 thread **forks** off the process when it starts and **joins** it when it ends.
 
-So: several processes run multitasked, and each process may consist of several threads.
-Multitasking is a scheduling illusion on one core and real parallelism on several; the
-distinction is worth keeping straight because "concurrent" and "parallel" are not the same
-claim.
+Several processes run multitasked, and each process may consist of several threads.
+Multitasking is a scheduling illusion on one core and real parallelism on several, and
+"concurrent" and "parallel" are not the same claim.
 
 ## The status quo
 
@@ -154,14 +151,14 @@ claim.
 
 ## How advances happen
 
-A three-way loop rather than a chain (slide 26): the **software community** supplies wishes
-(performance) and restrictions, **computer architecture** supplies design, and **process
-technology** supplies restrictions and capabilities. Each constrains the other two.
+Slide 26 shows a three-way loop rather than a chain. The software community supplies wishes
+(performance) and restrictions, computer architecture supplies design, and process
+technology supplies restrictions and capabilities. Each constrains the other two.
 
 ## From the reading
 
-Material from §2.1-2.2 that the slides leave out or hand to CSO. It is part of the
-assigned reading, so it is fair game for homework.
+This covers material from §2.1-2.2 that the slides leave out or hand to CSO. It is part of
+the assigned reading, so it is fair game for homework.
 
 ### The von Neumann bottleneck
 
@@ -204,14 +201,14 @@ When there is a choice, the line to evict is usually the **least recently used**
 The book's example is `y[i] += A[i][j]*x[j]` with the loops in two orders, `MAX = 4`, a
 cache line holding one row of four `double`s, and a direct-mapped cache holding only two
 lines. Looping `i` outside and `j` inside walks each row in order: **4 misses**, one per
-row. Swapping the loops walks down columns, and every access touches a different row, and
+row. Swapping the loops walks down columns, so every access touches a different row, and
 rows 2 and 3 evict rows 0 and 1 before they are reused: **16 misses**, every access. At
 `MAX = 1000` the book measured the first order at about three times faster. The programmer
-never controls the cache directly, but controls this.
+never controls the cache directly, but does control access order.
 
 ### Virtual memory
 
-*§2.2.4.* Main memory acts as a cache for secondary storage. Programs are divided into
+*§2.2.4.* Main memory acts as a cache for secondary storage (disk). Programs are divided into
 **pages** (commonly 4 to 16 KB) and compiled with **virtual** page numbers. At run time a
 **page table** maps them to physical addresses, which also keeps programs from overwriting
 each other. With 32-bit addresses and 4 KB pages, the low 12 bits ($2^{12} = 4096$) are

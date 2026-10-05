@@ -120,8 +120,8 @@ export default function App() {
         aᵀ(x − proj) = {Math.abs(dotRes) < 5e-4 ? "0" : dotRes.toFixed(6)}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Drag either arrow head. The dashed line is the subspace spanned by a, and the orange dashed
-        segment is the residual x − proj. However you move the two vectors, the last
+        Drag either arrow head. The dashed line is the subspace spanned by a, and the dashed segment
+        from x to its projection is the residual x − proj. However you move the two vectors, the last
         readout stays zero: the residual is orthogonal to a, and that single fact is what
         defines the projection. L5 uses it in exactly this form, with the column space of
         X in place of the line through a, which is why the normal equations read

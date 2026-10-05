@@ -96,8 +96,8 @@ function Panel({ kind, title, t, C }) {
       </p>
       <p style={{ ...labelStyle(C), margin: 0, color: zero ? C.pos : C.muted }}>
         {sol.active
-          ? (zero ? "w₁ is exactly 0 - the feature is dropped" : "both coefficients nonzero")
-          : "budget not binding - this is the OLS solution"}
+          ? (zero ? "w₁ is exactly 0 (the feature is dropped)" : "both coefficients nonzero")
+          : "budget not binding: this is the OLS solution"}
       </p>
     </div>
   );
@@ -121,8 +121,8 @@ export default function App() {
         <button type="button" style={buttonStyle(C)} onClick={preset(3.3)}>slack</button>
       </div>
       <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-        <Panel kind="l1" title="Lasso - L₁, |w₁| + |w₂| ≤ t" t={t} C={C} />
-        <Panel kind="l2" title="Ridge - L₂, ‖w‖₂ ≤ t" t={t} C={C} />
+        <Panel kind="l1" title="Lasso, L₁: |w₁| + |w₂| ≤ t" t={t} C={C} />
+        <Panel kind="l2" title="Ridge, L₂: ‖w‖₂ ≤ t" t={t} C={C} />
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Both panels share the same error contours and the same OLS solution; only the

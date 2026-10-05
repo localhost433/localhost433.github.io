@@ -42,7 +42,7 @@ export default function BinToLearningMap() {
   }
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The ball-and-bin experiment relabelled as learning: a marble is an input point, a red marble means the hypothesis disagrees with the target, the bin's red fraction is the out-of-sample error and the sample's red fraction is the in-sample error.",
-    caption: "Same picture, two vocabularies. Everything Hoeffding says about the bin it says about the errors \u2014 **for one hypothesis fixed before the data is drawn**, which is the clause the next section spends itself on."
+    caption: "Same picture, two vocabularies. Everything Hoeffding says about the bin it says about the errors, **for one hypothesis fixed before the data is drawn**, which is the clause the next section spends itself on."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 764 436",
     maxWidth: 764,

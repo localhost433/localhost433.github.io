@@ -30,12 +30,12 @@ const TERMS = [{
   ax: 500,
   lx: 452,
   tone: "neg",
-  label: ["how much", "you care —", "the only", "free knob"]
+  label: ["how much", "you care:", "the only", "free knob"]
 }, {
   ax: 560,
   lx: 546,
   tone: "pos",
-  label: ["a penalty on the model", "itself, not on its fit", "— extra constraints"]
+  label: ["a penalty on the model", "itself, not on its fit", "(extra constraints)"]
 }];
 const TRANSLATE = [["M", "h", "a hypothesis"], ["M^\\star", "f", "the unknown target"], ["\\mathcal H", "\\mathbb H", "the hypothesis space"], ["\\Delta(y, M, x)", "\\ell\\big(h(x), f(x)\\big)", "the point-wise loss"], ["\\tfrac{1}{N}\\sum_n \\Delta", "E_{\\text{in}}(h)", "the in-sample error"]];
 export default function ErmObjectiveAnatomy() {
@@ -49,7 +49,7 @@ export default function ErmObjectiveAnatomy() {
   };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's.",
-    caption: "Everything the lectures do to question 2 \u2014 generalization \u2014 lives in the last two terms. **`\u03BB` is the only knob here that is yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
+    caption: "Everything the lectures do about question 2 (generalization) lives in the last two terms. **`\u03BB` is the only knob here that is purely yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 764 404",
     maxWidth: 764,

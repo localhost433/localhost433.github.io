@@ -134,8 +134,8 @@ export default function App() {
         <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New data</button>
       </div>
       <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-        <Panel title="Ridge — RSS + λ‖w‖₂²" path={ridge} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
-        <Panel title="Lasso — RSS + λ‖w‖₁" path={lasso} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
+        <Panel title="Ridge: RSS + λ‖w‖₂²" path={ridge} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
+        <Panel title="Lasso: RSS + λ‖w‖₁" path={lasso} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Same sixty rows and six standardized features in both panels; the outlines are the
@@ -146,8 +146,9 @@ export default function App() {
         and on the correlated pair it splits the shared weight between x₁ and x₂ as λ
         grows. The lasso drops coefficients one at a time, in the order of how little
         they earn, and on the pair it keeps one and zeroes the other. Drag λ up until the
-        lasso is left with three coefficients: those are the three real ones. Push it
-        further and it drops those too - the penalty does not know which zeros are true.
+        lasso is left with three coefficients: these are usually the real signals, though
+        x₂ may stand in for x₁. Push it further and it drops those too, since the penalty
+        does not know which coefficients are true.
       </p>
     </div>
   );

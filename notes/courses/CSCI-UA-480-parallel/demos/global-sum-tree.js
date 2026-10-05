@@ -1,6 +1,6 @@
 /* AUTO-GENERATED from global-sum-tree.jsx by `npm run build:artifacts`. Do not edit. */
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle } from "@course";
+import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle, useTypeset } from "@course";
 import { treeSum, naiveSum, masterWork } from "@course/logic";
 
 /* The global sum from L1 (note 01; L1 slides 37-45, book Fig 1.1), with the slide's
@@ -18,6 +18,7 @@ export default function GlobalSumTree() {
   const naive = React.useMemo(() => naiveSum(L1_VALUES), []);
   const w8 = masterWork(8),
     w1000 = masterWork(1000);
+  useTypeset([]);
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The global sum of eight cores' values, collected naively by core 0 or in a tree, drawn at the same vertical scale.",
     caption: `L1 slide 43's numbers. Both versions do 7 additions in total and reach ${tree.total}; they differ in how many of those additions core 0 must do one after another. Naively that is every one of them, 7 steps; in the tree the other additions happen in parallel with core 0's, and core 0 waits through only 3 rounds. At 1000 cores it is ${w1000.naive} steps against ${w1000.tree}: $p - 1$ against $\\lceil \\log_2 p \\rceil$.`

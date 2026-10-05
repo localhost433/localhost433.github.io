@@ -343,11 +343,11 @@ export default function App() {
       ...readoutStyle(C),
       margin: 0
     }
-  }, "validation picks M = ", picked, ":  E_val = ", eval_[picked].toFixed(3), "   E_test (fresh ", NTEST, " points) = ", etest[picked].toFixed(3), etest[picked] > eval_[picked] ? "   — the validation number is optimistic" : ""), /*#__PURE__*/React.createElement("p", {
+  }, "validation picks M = ", picked, ":  E_val = ", eval_[picked].toFixed(3), "   E_test (fresh ", NTEST, " points) = ", etest[picked].toFixed(3), etest[picked] > eval_[picked] ? "   (the validation number is optimistic)" : ""), /*#__PURE__*/React.createElement("p", {
     style: {
       ...labelStyle(C),
       margin: 0,
       lineHeight: 1.5
     }
-  }, "The lower solid curve is E_in, the upper one is E_out, and the shaded area between them is the generalization gap - the only quantity Hoeffding bounds. Read the two primary questions off the picture: E_in falling is question two getting easier, the shaded area widening is question one getting harder, and neither curve alone tells you where to stand. The grey dashed line marks the degree that actually minimizes E_out; nothing you can compute from the training set alone points at it. The dashed curve is what you ", /*#__PURE__*/React.createElement("em", null, "can"), " compute: the error on ten held-out validation points, drawn hollow in the right panel. Press the button to let it choose M, then read its error at that degree against the fresh test sample. The validation error is usually the smaller of the two, because you chose the degree that made it small: that is selection bias, the M-bins argument one level up, and it is why the test set has to stay untouched until the choice is made."));
+  }, "The lower solid curve is E_in, the upper one is E_out, and the shaded area between them is the generalization gap, the only quantity Hoeffding bounds. Read the two primary questions off the picture: E_in falling is question two getting easier, the shaded area widening is question one getting harder, and neither curve alone tells you where to stand. The grey dashed line marks the degree that actually minimizes E_out; nothing you can compute from the training set alone points at it. The dashed curve is what you ", /*#__PURE__*/React.createElement("em", null, "can"), " compute: the error on ten held-out validation points, drawn hollow in the right panel. Press the button to let it choose M, then read its error at that degree against the fresh test sample. The validation error is usually the smaller of the two, because you chose the degree that made it small: that is selection bias, the M-bins argument one level up, and it is why the test set has to stay untouched until the choice is made."));
 }

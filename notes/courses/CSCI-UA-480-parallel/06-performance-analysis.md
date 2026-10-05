@@ -128,7 +128,7 @@ parallelize well; ordinary programs typically do worse.
 
 ### Be careful about T
 
-Both times are wall-clock times, and slide 10 lists what moves them besides the algorithm:
+Both times are wall-clock times. Slide 10 lists what moves them besides the algorithm:
 the programmer's skill, the compiler (GNU C++ versus Intel C++), its switches (optimization
 on or off), the operating system, the filesystem holding the input, and even the time of
 day, through other workloads and network traffic.
@@ -151,7 +151,7 @@ $$S = \frac{20}{18/p + 2} \le \frac{20}{2} = 10$$
 
 even with a thousand cores.
 
-The reading adds what L5 did not: three reasons not to give up.
+The reading adds three reasons not to give up that L5 did not cover.
 
 1. **The law holds the problem size fixed.** For many problems the inherently serial
    fraction shrinks as the problem grows; the mathematical form of this is **Gustafson's
@@ -235,7 +235,7 @@ int main() {
 }
 ```
 
-> **Beyond the slide —** the slide declares `total` as a `clock_t` along with `start` and
+> **Beyond the slide.** The slide declares `total` as a `clock_t` along with `start` and
 > `end`. `clock_t` is an integer type on Linux, so the division's fraction is thrown away
 > (anything under a second prints as 0), and passing an integer to `%f` is undefined
 > behavior. It needs to be a `double`, as above. Two more traps in the same example: with
@@ -286,7 +286,7 @@ in OpenMP. The other rules from the same section:
 - **Time the part of interest**, not the whole program: sorting the keys, not reading and
   printing them. That is why `time prog` is often the wrong tool.
 - **Check the timer's resolution**, the shortest nonzero duration it can report. A
-  millisecond timer needs millions of sub-nanosecond instructions before it moves.
+  millisecond timer doesn't move until roughly a million instructions have run.
 - **Report the minimum** over several runs, not the mean or median: nothing outside the
   program makes it run faster than its best, so the minimum is the least disturbed run.
 - **Run at most one thread per core.** More adds scheduling time and makes timings much
@@ -295,7 +295,7 @@ in OpenMP. The other rules from the same section:
 
 ## Two kinds of problems
 
-Slide 21. Know which one you are parallelizing:
+Slide 21 separates two goals, and it helps to know which one you are after:
 
 - **Capacity computing:** solve as many small or medium problems as possible at the same
   time.
@@ -327,7 +327,7 @@ $$\text{ET} = \frac{\text{seconds}}{\text{program}} = \frac{\text{instructions}}
 IPC is $1/\text{CPI}$, and CT (cycle time) is $1/\text{clock rate}$. The slides' four
 examples, worked:
 
-**Clock rate** (slide 25). A program takes 10 s on machine A at 4 GHz. Machine B should
+**Clock rate** (slide 25): a program takes 10 s on machine A at 4 GHz. Machine B should
 take 6 s, but its design needs 1.2 times as many cycles. With total cycles $\text{IC}
 \times \text{CPI}$ written as $N$:
 
@@ -335,14 +335,14 @@ $$10 = \frac{N}{4\,\text{GHz}}, \qquad 6 = \frac{1.2N}{f} \quad\Rightarrow\quad 
 
 A 1.67× shorter time needs a 2× faster clock, because every cycle now does less.
 
-**CPI** (slide 26). Same ISA, same program, so the same IC. A: 250 ps cycle, CPI 2.0.
+**CPI** (slide 26): same ISA, same program, so the same IC. A: 250 ps cycle, CPI 2.0.
 B: 500 ps cycle, CPI 1.2.
 
 $$\text{ET}_A = \text{IC} \times 2.0 \times 250 = 500\,\text{IC ps}, \qquad \text{ET}_B = \text{IC} \times 1.2 \times 500 = 600\,\text{IC ps}$$
 
 A is faster, by $600/500 = 1.2\times$, despite the higher CPI.
 
-**Instruction count** (slides 27-28). Classes A, B and C take 1, 2 and 3 cycles, on the
+**Instruction count** (slides 27-28): classes A, B and C take 1, 2 and 3 cycles, on the
 same machine, so CT is common.
 
 | Sequence | Mix (A, B, C) | IC | Cycles | CPI |
@@ -352,7 +352,7 @@ same machine, so CT is common.
 
 The second sequence is faster ($10/9 = 1.11\times$) with more instructions.
 
-**MIPS** (slides 29-30). Two compilers, a 4 GHz machine, the same classes. MIPS is
+**MIPS** (slides 29-30): two compilers, a 4 GHz machine, the same classes. MIPS is
 millions of instructions per second.
 
 | Compiler | Mix (millions) | Cycles | ET | MIPS |
@@ -395,5 +395,4 @@ Slide 33:
   another parallel version.
 - Scalability and efficiency measure the quality of the code.
 
-A speedup, then, is only as meaningful as three things stated alongside it: which serial
-program it divides, at what problem size, and timed how.
+A speedup needs three things stated beside it: which serial program it divides, at what problem size, and how it was timed.

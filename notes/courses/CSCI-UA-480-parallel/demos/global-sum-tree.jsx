@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle } from "@course";
+import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle, useTypeset } from "@course";
 import { treeSum, naiveSum, masterWork } from "@course/logic";
 
 /* The global sum from L1 (note 01; L1 slides 37-45, book Fig 1.1), with the slide's
@@ -17,6 +17,7 @@ export default function GlobalSumTree() {
   const tree = React.useMemo(() => treeSum(L1_VALUES), []);
   const naive = React.useMemo(() => naiveSum(L1_VALUES), []);
   const w8 = masterWork(8), w1000 = masterWork(1000);
+  useTypeset([]);
   return (
     <Figure
       title="The global sum of eight cores' values, collected naively by core 0 or in a tree, drawn at the same vertical scale."

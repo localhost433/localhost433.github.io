@@ -10,17 +10,17 @@ post.*
 ## Concurrency is not parallelism
 
 [L4](note.html?course=CSCI-UA-480-parallel&note=04-software-basics) ended on how to design
-a parallel program. This deck opens by separating two words that get used as if they meant
-the same thing (slide 2):
+a parallel program. This deck opens by separating two words that are often used as synonyms
+(slide 2):
 
 | | Definition | Needs |
 |---|---|---|
 | **Concurrency** | at least two tasks make progress in the same time frame, not necessarily at the same instant | one processing unit is enough; time-slicing counts |
 | **Parallelism** | at least two tasks execute literally at the same time | hardware with multiple processing units |
 
-Concurrency is the more general concept. Slide 7 draws it as nested sets: all programs
-contain the concurrent programs, which contain the parallel programs. Every parallel program
-is concurrent; a concurrent program on one core is not parallel.
+Concurrency is the more general concept. Slide 7 draws nested sets: all programs contain the
+concurrent programs, which contain the parallel programs. Every parallel program is
+concurrent, but a concurrent program on one core is not parallel.
 
 ### Concurrency alone can help
 
@@ -33,17 +33,16 @@ request 2 needs 2.
 | Concurrent | r1, r2, r1, r2, then r1 four times | 8 | 4 | 6 |
 
 Same single unit, same 8 units of total work, and the average drops from 7 to 6. Nothing ran
-in parallel; the short request stopped waiting behind the long one. The price is on the
-same table: r1 now finishes at 8 instead of 6. Concurrency moved latency from r2 to r1, and
-the average improved because r2 gained more than r1 lost.
+in parallel; the short request stopped waiting behind the long one. The table also shows the
+price: r1 now finishes at 8 instead of 6. Concurrency moved latency from r2 to r1, and the
+average improved because r2 gained more than r1 lost.
 
-Put the two together and you get slide 8's formula: **concurrency + parallelism = high
-performance.**
+Slide 8 combines the two: **concurrency + parallelism = high performance.**
 
 ## Do 2 cores give 2x? Amdahl's law
 
-Does unlimited hardware buy unlimited parallelism, and do 2 cores give a 2x speedup
-(slide 9)? No, and Amdahl's law (1967) is the first reason why.
+Slide 9 asks whether unlimited hardware gives unlimited parallelism, and whether 2 cores
+give a 2x speedup. Neither holds, and Amdahl's law (1967) is the first reason.
 
 The derivation (slide 11), with $T_{seq}$ the sequential time, $p$ the number of cores and
 $F$ the fraction of the program that is sequential:
@@ -55,8 +54,8 @@ $$\text{Speedup} = \frac{T_{seq}}{T_{par}} = \frac{1}{F + \frac{1-F}{p}}$$
 Slide 10 draws it: the sequential block keeps its full length at 1, 2, 3 and 4 CPUs, and
 only the parallelizable block gets sliced.
 
-Not on the slide, but it follows in one line: as $p \to \infty$ the second term vanishes and
-the speedup approaches $1/F$. With $F = 0.1$:
+It follows in one line, though the slide does not say so: as $p \to \infty$ the second term
+vanishes and the speedup approaches $1/F$. With $F = 0.1$:
 
 | $p$ | 2 | 4 | 8 | 16 | $\infty$ |
 |---|---|---|---|---|---|
@@ -66,13 +65,13 @@ Going from 8 to 16 cores buys 1.36x, not 2x. And $F$ is a fraction of *execution
 the sequential machine, not of lines of code, which is part of why slide 12 says it is not
 easy to find.
 
-What Amdahl was saying (slide 12): **don't invest blindly in a large number of processors**;
-in some cases a faster core makes more sense than many. Was he right? In 1967 many programs
-had long sequential parts. That is not necessarily the case now.
+Amdahl's advice (slide 12): **don't invest blindly in a large number of processors**; in
+some cases a faster core makes more sense than many. In 1967 many programs had long
+sequential parts. That is not necessarily true now.
 
 ### What the law leaves out
 
-Slide 13's figure shows execution alternating between sequential and parallel regions, and
+Slide 13's figure shows execution alternating between sequential and parallel regions and
 marks two costs the formula has no term for:
 
 - **Sequential-to-parallel synchronization**, paid at every fork and every join.
@@ -100,13 +99,13 @@ Slide 16's summary:
   parallelizing the rest.
 - Amdahl ignores the overhead of synchronization, communication, the OS, and so on, and
   assumes the load is balanced.
-- So use it as a **guideline and theoretical bound only**. A real program does no better
-  than the law predicts, and usually worse.
+- So use it as a **guideline and theoretical bound only**. A real program usually does
+  worse than the law predicts.
 
 ## Analyzing without running: the DAG model
 
-Can we judge a parallel algorithm without executing it (slide 17)? The DAG model (slide 18)
-is the tool for that: modeling, analyzing and optimizing a parallel algorithm or workflow.
+Slide 17 asks how to judge a parallel algorithm without executing it. The DAG model
+(slide 18) is the tool: it models, analyzes and optimizes a parallel algorithm or workflow.
 
 - A **vertex** is a unit of execution: an instruction, a basic block, a function, any
   granularity you decide on. The following slides take it to be an instruction.
@@ -134,9 +133,9 @@ $T_1 / T_P$, and the span law gives $T_1/T_P \le T_1/T_\infty$. So parallelism i
 on speedup no matter how many processors you add. On slide 23, eight processors finish in 8
 cycles, which is the span, for a speedup of 6.25; a ninth processor has nothing to do.
 
-Amdahl's sequential time $F \cdot T_{seq}$ is span of exactly this kind: no number of cores
-shortens it. The DAG model finds that chain in the dependence structure instead of asking you
-to estimate $F$.
+Amdahl's sequential time $F \cdot T_{seq}$ is span of this kind: no number of cores shortens
+it. The DAG model finds that chain in the dependence structure instead of asking you to
+estimate $F$.
 
 ## Programming model
 
@@ -149,7 +148,7 @@ answers three sets of questions:
 | **Data** | shared or private? how is shared data accessed, or private data communicated? |
 | **Synchronization** | what operations coordinate parallelism? which operations are atomic (indivisible)? |
 
-Slide 25 adds that the hardware itself can be **heterogeneous**, and boxes the sentence the
+Slide 25 adds that the hardware itself can be **heterogeneous**, and boxes a sentence the
 course keeps returning to:
 
 > The whole challenge of parallel programming is to make the best use of the underlying
@@ -160,11 +159,11 @@ course keeps returning to:
 
 Slide 27 is the list the rest of the deck works through:
 
-1. **Extra overhead**: synchronization and communication.
-2. **Artificial dependencies.**
-3. **Contention** for hardware resources.
-4. **Coherence.**
-5. **Load imbalance.**
+1. Extra overhead: synchronization and communication.
+2. Artificial dependencies.
+3. Contention for hardware resources.
+4. Coherence.
+5. Load imbalance.
 
 ### Artificial dependencies
 
@@ -189,8 +188,8 @@ void modify_result(...) {
 
 > *What is wrong with that program when we try to parallelize the iterations?*
 
-The slide leaves it open. **My reading, to confirm against the recording.** Two things chain
-each iteration to the one before it:
+The slide leaves it open. **The reading below is mine; confirm it against the recording.**
+Two things chain each iteration to the one before it:
 
 1. Every iteration writes the same global `result`. Parallel iterations race on it (L4's
    critical section), and a lock around it serializes them again.
@@ -198,20 +197,20 @@ each iteration to the one before it:
    not known until iteration $i$ finishes, so starting iterations together means running some
    that the serial program never would.
 
-The dependency is *artificial* when it comes from how the code is written and not from the
-computation. If each iteration's value does not actually depend on the earlier ones, the
-shared global is the only thing linking them: give each iteration its own local result, run
-them in parallel, then take the first one that crosses the threshold and discard the rest.
-If `modify_result` really accumulates (`result = result + ...`), the dependency is real and
-no rewrite removes it. "Artificial" is a claim about the computation, not the syntax.
+A dependency is *artificial* when it comes from how the code is written and not from the
+computation. If each iteration's value does not depend on the earlier ones, the shared
+global is the only thing linking them. Give each iteration its own local result, run them in
+parallel, then take the first one that crosses the threshold and discard the rest. If
+`modify_result` really accumulates (`result = result + ...`), the dependency is real and no
+rewrite removes it.
 
 ### Contention and coherence
 
 **Contention** gets no slide of its own. L3 showed the basic case: a bus is shared by every
 connected device, and contention rises as devices are added. Threads competing for any shared
-hardware resource pay the same way.
+hardware resource pay the same price.
 
-**Coherence** (slide 29) costs performance three ways:
+**Coherence** (slide 29) costs performance in three ways:
 
 - Extra bandwidth, which is a scarce resource.
 - Latency due to the protocol.
@@ -222,9 +221,9 @@ The protocols themselves (snooping, directory, write-invalidate, MESI) are in L3
 
 ### Load imbalance
 
-Slide 30's figure: four threads start at a synchronization point, each does a different
-amount of work, and all of them wait at the next synchronization point for the slowest.
-Everything below the shorter bars is idle time. The slide's line under it:
+Slide 30's figure shows four threads that start at a synchronization point, each do a
+different amount of work, and all wait at the next synchronization point for the slowest.
+The gap below each shorter bar is idle time. The slide's line under it:
 
 > Load imbalance is more severe as the number of synchronization points increases.
 
@@ -235,15 +234,15 @@ end, the total is $\max_i \sum_k w_{i,k}$. A sum of maxima is never smaller than
 of the sums, and it is strictly larger unless one thread is the slowest in every phase.
 Each extra synchronization point stops the imbalance from averaging out.
 
-If you cannot eliminate it, at least reduce it (slide 31).
+If imbalance cannot be eliminated, slide 31 says to reduce it:
 
 | | How | Cost |
 |---|---|---|
 | **Static assignment** | a fixed number of threads from the start, each given a predefined amount of work | nothing adjusts if the estimate was wrong |
 | **Dynamic assignment** | number of threads and amount of work not known in advance; threads are created and given work as the program runs | has its overhead |
 
-The same split as L4's static and dynamic threads, now seen from the load side rather than
-the resource side.
+This is L4's static and dynamic threads again, seen from the load side instead of the
+resource side.
 
 ## Patterns
 
@@ -262,7 +261,7 @@ Iterations, geometric and hybrid get no slides of their own.
 
 ### Task level
 
-Here the application is broken into tasks decided **offline**, a priori (slides 34-35). The
+Here the application is broken into tasks decided **offline**, before the program runs (slides 34-35). The
 figure has five independent tasks of different lengths, A to E, spread over four cores, with
 C and E sharing one core. The slide's verdict: generally, this scheme **does not have strong
 scalability**. The number of tasks is fixed when the program is written, so it does not grow
@@ -287,9 +286,9 @@ for (k = 1; k < maxN; k++)
     if (m[k] > max) max = m[k];
 ```
 
-**Worth noticing (mine).** With `maxN` at $10^9$, the sequential version reads the array
-once and the task version reads it three times, once per core. By L3's thesis, the memory
-traffic is the expensive part and it just tripled. The split buys three cores' worth of
+**An observation of mine.** With `maxN` at $10^9$, the sequential version reads the array
+once and the task version reads it three times, once per core. By L3's thesis, memory
+traffic is the expensive part, and it just tripled. The split buys three cores' worth of
 arithmetic and pays for it in memory bandwidth.
 
 ### Divide and conquer
@@ -329,8 +328,7 @@ Three things differ from the sequential version on slide 38:
 ### Pipeline
 
 A pipeline applies a series of ordered but independent stages to data (slides 40-41).
-Iteration $i$'s
-stage C2 overlaps iteration $i+1$'s stage C1, and so on down the diagonal.
+Iteration $i$'s stage C2 overlaps iteration $i+1$'s stage C1, and so on down the diagonal.
 
 How:
 
@@ -360,8 +358,8 @@ while (!done) {
 | 6 | two cores per stage | about 19 (from the figure) | about 2.5 |
 
 **Why 3 cores give 1.41 and not 3 (mine).** Compress is 4 of every 6 units, so the compress
-core runs flat out and the other two wait on it: $34 = 1 + 8 \times 4 + 1$, the first read,
-eight compressions back to back, the last write. The read and write cores are each busy 8
+core runs flat out and the other two wait on it. The finish time is $34 = 1 + 8 \times 4 + 1$: the first read,
+eight compressions back to back, then the last write. The read and write cores are each busy 8
 units out of 34. That is load imbalance again, across stages instead of across threads, and
 a pipeline's throughput is set by its slowest stage.
 
@@ -372,13 +370,13 @@ function calls. Whenever a thread is done with its task, it takes another one fr
 repository.
 
 This is slide 31's dynamic assignment built into the design: a thread that finishes early
-simply takes more work, so the load balances itself. The cost is the repository, which every
-thread touches. It is a shared structure, and every take is a synchronization on it, the
-same shape as L4's histogram, where many tasks converged on one bin.
+takes more work, so the load balances itself. The cost is the repository, which every thread
+touches. It is a shared structure and every take synchronizes on it, the same shape as L4's
+histogram, where many tasks converged on one bin.
 
 ## Conclusions
 
-Slide 45 puts the pieces together as six steps:
+Slide 45 combines the pieces into six steps:
 
 1. Problem definition
 2. Partitioning
@@ -388,6 +386,6 @@ Slide 45 puts the pieces together as six steps:
 6. Implementation in a parallel language: pick the parallel pattern; decide static threads,
    dynamic threads, or SPMD
 
-This is L4's PCAM with a step before it and a step after it, and with this deck's two
-analysis tools placed where they apply: Amdahl and the DAG at communication, the DAG again
-at aggregation.
+This is L4's PCAM with a step before and a step after, and with this deck's two analysis
+tools placed where they apply: Amdahl and the DAG at communication, the DAG again at
+aggregation.

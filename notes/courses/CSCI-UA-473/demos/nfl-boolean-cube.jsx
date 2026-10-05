@@ -119,7 +119,7 @@ export default function NflCube() {
     : !consistent.length
       ? "Nothing in H fits this sample: the bias has ruled the target out entirely."
       : decided === 0
-        ? `All ${consistent.length} surviving hypotheses disagree about every one of the ${unseen.length} unseen vertices \u2014 each one votes exactly 0.50. The sample has told you nothing about them, and a bigger sample would not change that.`
+        ? `All ${consistent.length} surviving hypotheses disagree about every one of the ${unseen.length} unseen vertices: each one votes exactly 0.50. The sample has told you nothing about them, and a bigger sample would not change that.`
         : `The surviving hypotheses agree about ${decided} of the ${unseen.length} unseen vertices.` +
           (T ? ` Off-training error against the target: ${offTraining}, versus 0.50 for a coin.` : "");
 
