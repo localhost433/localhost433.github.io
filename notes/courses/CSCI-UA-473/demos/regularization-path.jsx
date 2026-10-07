@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic";
 
 /* Coefficient paths under ridge and lasso (note 05, after the closing slide of FML05).
@@ -128,10 +128,10 @@ export default function App() {
           onChange={(e) => setLi(+e.target.value)} aria-label="Regularization strength lambda, on a log scale"
           style={{ flex: "1 1 160px", minWidth: "140px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "6em" }}>λ = {lam < 1 ? lam.toFixed(2) : lam < 10 ? lam.toFixed(1) : Math.round(lam)}</span>
-        <button type="button" style={buttonStyle(C)} onClick={preset(0.1)}>≈ OLS</button>
-        <button type="button" style={buttonStyle(C)} onClick={preset(10)}>λ = 10</button>
-        <button type="button" style={buttonStyle(C)} onClick={preset(100)}>λ = 100</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New data</button>
+        <button type="button" {...btn()} onClick={preset(0.1)}>≈ OLS</button>
+        <button type="button" {...btn()} onClick={preset(10)}>λ = 10</button>
+        <button type="button" {...btn()} onClick={preset(100)}>λ = 100</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New data</button>
       </div>
       <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
         <Panel title="Ridge: RSS + λ‖w‖₂²" path={ridge} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />

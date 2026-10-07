@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
 
 /* What drives overfitting (note 06, L6 slides 5-6).
@@ -89,9 +89,9 @@ export default function App() {
         <Slider C={C} label="target degree Q_f" value={Q} set={setQ} min={1} max={50} step={1} show={(v) => v} />
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-        <button type="button" style={buttonStyle(C, N === 15 && sigma === 0.5 && Q === 10)} onClick={() => preset(15, 0.5, 10)}>Slide 6 left: degree 10 + noise</button>
-        <button type="button" style={buttonStyle(C, N === 15 && sigma === 0 && Q === 50)} onClick={() => preset(15, 0, 50)}>Slide 6 right: degree 50, no noise</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New draw</button>
+        <button type="button" {...btn(N === 15 && sigma === 0.5 && Q === 10)} onClick={() => preset(15, 0.5, 10)}>Slide 6 left: degree 10 + noise</button>
+        <button type="button" {...btn(N === 15 && sigma === 0 && Q === 50)} onClick={() => preset(15, 0, 50)}>Slide 6 right: degree 50, no noise</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New draw</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "center" }}>
         <canvas ref={ref} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}

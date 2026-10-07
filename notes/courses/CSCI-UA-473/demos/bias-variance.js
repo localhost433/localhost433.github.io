@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from bias-variance.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
 
 /* High bias against high variance, on the complexity curve (note 06, L6 slides 25-28).
@@ -345,23 +346,23 @@ export default function App() {
       margin: 0,
       minWidth: "3.5em"
     }
-  }, "M = ", M), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, M === 1),
+  }, "M = ", M), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(M === 1), {
     onClick: () => setM(1)
-  }, "High bias (M = 1)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, M === 4),
+  }), "High bias (M = 1)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(M === 4), {
     onClick: () => setM(4)
-  }, "Balanced (M = 4)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, M === 9),
+  }), "Balanced (M = 4)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(M === 9), {
     onClick: () => setM(9)
-  }, "High variance (M = 9)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "High variance (M = 9)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "Resample")), /*#__PURE__*/React.createElement("div", {
+  }), "Resample")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

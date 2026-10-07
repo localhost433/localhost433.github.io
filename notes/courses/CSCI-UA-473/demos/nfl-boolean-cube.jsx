@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, labelStyle } from "@course";
+import { useClassColors, btn, labelStyle } from "@course";
 import { VERTICES, analyzeNFL } from "@course/logic";
 
 /* No free lunch on the Boolean cube (note 03, L3 slides 50-54).
@@ -140,8 +140,8 @@ export default function NflCube() {
       <div style={{ display: "flex", flexDirection: "column", gap: "8px", color: C.fg }}>
         <div style={rowStyle}>
           <span style={labelStyle(C)}>Hypothesis set</span>
-          <button type="button" aria-pressed={!linearOnly} onClick={() => setLinearOnly(false)} style={buttonStyle(C, !linearOnly)}>All 256 functions</button>
-          <button type="button" aria-pressed={linearOnly} onClick={() => setLinearOnly(true)} style={buttonStyle(C, linearOnly)}>Linear threshold (104)</button>
+          <button type="button" aria-pressed={!linearOnly} onClick={() => setLinearOnly(false)} {...btn(!linearOnly)}>All 256 functions</button>
+          <button type="button" aria-pressed={linearOnly} onClick={() => setLinearOnly(true)} {...btn(linearOnly)}>Linear threshold (104)</button>
         </div>
         <div style={rowStyle}>
           <span style={labelStyle(C)}>Target</span>
@@ -150,7 +150,7 @@ export default function NflCube() {
             <option value="par">Parity of bits (not a threshold function)</option>
             <option value="man">None: click cycles unseen, +1, −1</option>
           </select>
-          <button type="button" onClick={() => setD(seedFor(target))} style={buttonStyle(C, false)}>↻ Reset sample</button>
+          <button type="button" onClick={() => setD(seedFor(target))} {...btn(false)}>↻ Reset sample</button>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
           <svg width="360" height="300" viewBox="0 0 360 300" role="img" aria-label="Boolean cube with labels and hypothesis votes"

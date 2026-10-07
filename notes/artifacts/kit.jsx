@@ -123,7 +123,7 @@ export function KnobBar({ knobs, value, onChange }) {
               const on = value[k.id] === o.value;
               return (
                 <button key={String(o.value)} type="button" aria-pressed={on}
-                  className={"mm-knob__opt" + (on ? " mm-knob__opt--on" : "")}
+                  className="ui-btn ui-btn--outline ui-btn--size-sm"
                   onClick={() => onChange(k.id, o.value)}>{o.label}</button>
               );
             })}
@@ -447,10 +447,10 @@ export function Mcq({ questions: rawQuestions = [] }) {
   return (
     <div className="ui-mcq">
       <div className="ui-quiz__nav">
-        <button type="button" className="ui-quiz__btn" onClick={() => go(-1)} disabled={cur === 0}
+        <button type="button" className="ui-btn ui-btn--outline ui-btn--size-sm" onClick={() => go(-1)} disabled={cur === 0}
           aria-label="Previous question">&lsaquo; Prev</button>
         <span className="ui-quiz__pos" aria-live="polite">Question {cur + 1} of {n}</span>
-        <button type="button" className="ui-quiz__btn" onClick={() => go(1)} disabled={cur === n - 1}
+        <button type="button" className="ui-btn ui-btn--outline ui-btn--size-sm" onClick={() => go(1)} disabled={cur === n - 1}
           aria-label="Next question">Next &rsaquo;</button>
       </div>
       {/* Keyed on both the question index and the answered flag: MathJax
@@ -480,7 +480,7 @@ export function Mcq({ questions: rawQuestions = [] }) {
           })}
         </div>
         {!answered ? (
-          <button type="button" className="ui-mcq__show" onClick={() => choose(-1)}>Show answer</button>
+          <button type="button" className="ui-btn ui-btn--link ui-mcq__show" onClick={() => choose(-1)}>Show answer</button>
         ) : (
           <p className="ui-mcq__why">{renderCaption(q.why)}</p>
         )}

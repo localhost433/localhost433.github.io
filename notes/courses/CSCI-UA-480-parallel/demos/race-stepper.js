@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from race-stepper.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, buttonStyle, labelStyle, MONO } from "@course";
+import { useColors, btn, labelStyle, MONO } from "@course";
 import { raceInit, raceStep, raceRun, raceCanStep, raceNextOp, raceOps, raceEnumerate, raceDoomed, raceRandomRun, raceFailureProbability } from "@course/logic";
 
 /* The race on x += my_val (note 04; L4 slide 7, book §2.4.3), stepped one machine
@@ -186,12 +187,11 @@ export default function RaceStepper() {
           paddingLeft: inCs ? 14 : 0
         }
       }, LINES[op](tid)))];
-    })), /*#__PURE__*/React.createElement("button", {
+    })), /*#__PURE__*/React.createElement("button", _extends({
       type: "button",
       disabled: !raceCanStep(s, tid),
-      onClick: () => setS(raceStep(s, tid)),
-      style: buttonStyle(C, false, !raceCanStep(s, tid))
-    }, th.done ? `Thread ${tid} is done` : blocked ? `Thread ${tid} waits for the lock` : `Step thread ${tid}`));
+      onClick: () => setS(raceStep(s, tid))
+    }, btn(undefined, !raceCanStep(s, tid))), th.done ? `Thread ${tid} is done` : blocked ? `Thread ${tid} waits for the lock` : `Step thread ${tid}`));
   };
   const lost = done && s.x !== expected;
   const c = useLock ? counts.locked : counts.plain;
@@ -233,40 +233,40 @@ export default function RaceStepper() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "lock around x += my_val"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, !useLock),
+  }, "lock around x += my_val"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(!useLock), {
     "aria-pressed": !useLock,
     onClick: () => toggleLock(false)
-  }, "off"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, useLock),
+  }), "off"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(useLock), {
     "aria-pressed": useLock,
     onClick: () => toggleLock(true)
-  }, "on"), /*#__PURE__*/React.createElement("span", {
+  }), "on"), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 8
     }
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, false, useLock),
+  }), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(undefined, useLock), {
     disabled: useLock,
     onClick: () => setS(raceRun(raceInit(), BOOK_ORDER))
-  }, "The book's order"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "The book's order"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setS(raceRun(raceInit({
       useLock
     }), [...ops.map(() => 0), ...ops.map(() => 1)]))
-  }, "One after the other"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "One after the other"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: random
-  }, "Random order"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "Random order"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => reset()
-  }, "Reset")), /*#__PURE__*/React.createElement("div", {
+  }), "Reset")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",

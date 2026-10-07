@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from complexity-tradeoff.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
 /* Slide 27's tradeoff picture, with the second axis the slide keeps separate made
    movable (note 04).
@@ -215,15 +216,15 @@ export default function App() {
       margin: 0,
       minWidth: "8.5em"
     }
-  }, c === C_BASE ? "baseline" : c < C_BASE ? "simpler f" : "more complex f"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, c === C_BASE),
+  }, c === C_BASE ? "baseline" : c < C_BASE ? "simpler f" : "more complex f"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(c === C_BASE), {
     onClick: () => setC(C_BASE)
-  }, "reset"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, c === C_MAX),
+  }), "reset"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(c === C_MAX), {
     onClick: () => setC(C_MAX)
-  }, "a much harder f")), /*#__PURE__*/React.createElement("canvas", {
+  }), "a much harder f")), /*#__PURE__*/React.createElement("canvas", {
     ref: ref,
     style: {
       width: "100%",

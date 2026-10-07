@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D } from "@course/logic";
 
 /* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07,
@@ -181,8 +181,8 @@ export default function App() {
         <input type="range" min="0" max={ETAS.length - 1} step="1" value={ei} onChange={(e) => setEi(+e.target.value)}
           aria-label="Learning rate eta" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "4.5em" }}>η = {eta}</span>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>Redraw SGD samples</button>
-        <button type="button" style={buttonStyle(C, sep)} onClick={() => setSep((s) => !s)}>Separable data</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Redraw SGD samples</button>
+        <button type="button" {...btn(sep)} onClick={() => setSep((s) => !s)}>Separable data</button>
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
         {METHODS.map((m, k) => (

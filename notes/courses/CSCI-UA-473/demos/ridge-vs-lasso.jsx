@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { lassoFit, ridgeFit, ellipseLoss, l1norm, l2norm } from "@course/logic";
 
 /* The closing slide of FML05, made to move. Same elliptical error contours in both
@@ -116,9 +116,9 @@ export default function App() {
           aria-label="Constraint budget t"
           style={{ flex: "1 1 160px", minWidth: "140px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "4.5em" }}>t = {t.toFixed(2)}</span>
-        <button type="button" style={buttonStyle(C)} onClick={preset(0.45)}>tight</button>
-        <button type="button" style={buttonStyle(C)} onClick={preset(1.0)}>moderate</button>
-        <button type="button" style={buttonStyle(C)} onClick={preset(3.3)}>slack</button>
+        <button type="button" {...btn()} onClick={preset(0.45)}>tight</button>
+        <button type="button" {...btn()} onClick={preset(1.0)}>moderate</button>
+        <button type="button" {...btn()} onClick={preset(3.3)}>slack</button>
       </div>
       <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
         <Panel kind="l1" title="Lasso, L₁: |w₁| + |w₂| ≤ t" t={t} C={C} />

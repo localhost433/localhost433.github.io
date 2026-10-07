@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from global-sum-tree.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle, useTypeset } from "@course";
+import { useColors, Figure, SumTree, btn, labelStyle, readoutStyle, useTypeset } from "@course";
 import { treeSum, naiveSum, masterWork } from "@course/logic";
 
 /* The global sum from L1 (note 01; L1 slides 37-45, book Fig 1.1), with the slide's
@@ -34,17 +35,17 @@ export default function GlobalSumTree() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "collect at core 0"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, mode === "naive"),
+  }, "collect at core 0"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(mode === "naive"), {
     "aria-pressed": mode === "naive",
     onClick: () => setMode("naive")
-  }, "every core sends to core 0"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, mode === "tree"),
+  }), "every core sends to core 0"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(mode === "tree"), {
     "aria-pressed": mode === "tree",
     onClick: () => setMode("tree")
-  }, "tree")), /*#__PURE__*/React.createElement(SumTree, {
+  }), "tree")), /*#__PURE__*/React.createElement(SumTree, {
     C: C,
     mode: mode,
     rounds: tree.rounds,

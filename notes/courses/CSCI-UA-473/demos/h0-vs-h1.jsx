@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, linesExperiment, SINPI } from "@course/logic";
 
 /* The lecture's worked example (note 06, L6 slides 29-34), with the one control the
@@ -87,9 +87,9 @@ export default function App() {
         <input type="range" min="2" max={NMAX} step="1" value={N} onChange={(e) => setN(+e.target.value)}
           aria-label="Number of training points N" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "3.5em" }}>N = {N}</span>
-        <button type="button" style={buttonStyle(C, N === 2)} onClick={() => setN(2)}>N = 2 (slide)</button>
-        <button type="button" style={buttonStyle(C, N === 4)} onClick={() => setN(4)}>N = 4</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New datasets</button>
+        <button type="button" {...btn(N === 2)} onClick={() => setN(2)}>N = 2 (slide)</button>
+        <button type="button" {...btn(N === 4)} onClick={() => setN(4)}>N = 4</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New datasets</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start", justifyContent: "center" }}>
         <canvas ref={r0} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}

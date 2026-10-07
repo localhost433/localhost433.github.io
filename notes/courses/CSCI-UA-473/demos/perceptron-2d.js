@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from perceptron-2d.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle } from "@course";
 import { misclassified, perceptronStep, generateSplit, scalePoints, errorRate } from "@course/logic";
 const BASE_L = 5,
   S = 340,
@@ -328,104 +329,91 @@ export default function PerceptronDemo() {
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "data"), /*#__PURE__*/React.createElement("button", {
+  }, "data"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": kind === "sep",
     onClick: () => {
       setKind("sep");
       resetData("sep");
-    },
-    style: buttonStyle(C, kind === "sep")
-  }, "Separable \xB7 20 points"), /*#__PURE__*/React.createElement("button", {
+    }
+  }, btn(kind === "sep")), "Separable \xB7 20 points"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": kind === "non",
     onClick: () => {
       setKind("non");
       resetData("non");
-    },
-    style: buttonStyle(C, kind === "non")
-  }, "Non-separable \xB7 planted contradiction"), /*#__PURE__*/React.createElement("button", {
+    }
+  }, btn(kind === "non")), "Non-separable \xB7 planted contradiction"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": kind === "empty",
     onClick: () => {
       setKind("empty");
       resetData("empty");
-    },
-    style: buttonStyle(C, kind === "empty")
-  }, "Empty \xB7 click to add points")), /*#__PURE__*/React.createElement("div", {
+    }
+  }, btn(kind === "empty")), "Empty \xB7 click to add points")), /*#__PURE__*/React.createElement("div", {
     role: "group",
     "aria-label": "click adds",
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "click adds"), /*#__PURE__*/React.createElement("button", {
+  }, "click adds"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": addCls === 1,
-    onClick: () => setAddCls(1),
-    style: buttonStyle(C, addCls === 1)
-  }, "+1"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setAddCls(1)
+  }, btn(addCls === 1)), "+1"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": addCls === -1,
-    onClick: () => setAddCls(-1),
-    style: buttonStyle(C, addCls === -1)
-  }, "\u22121")), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setAddCls(-1)
+  }, btn(addCls === -1)), "\u22121")), /*#__PURE__*/React.createElement("div", {
     role: "group",
     "aria-label": "pick",
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "pick"), /*#__PURE__*/React.createElement("button", {
+  }, "pick"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": pickMode === "rand",
-    onClick: () => setPickMode("rand"),
-    style: buttonStyle(C, pickMode === "rand")
-  }, "Random misclassified"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setPickMode("rand")
+  }, btn(pickMode === "rand")), "Random misclassified"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": pickMode === "first",
-    onClick: () => setPickMode("first"),
-    style: buttonStyle(C, pickMode === "first")
-  }, "Lowest index"))), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setPickMode("first")
+  }, btn(pickMode === "first")), "Lowest index"))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
       gap: "8px",
       alignItems: "center"
     }
-  }, /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
-    onClick: () => resetData(kind),
-    style: buttonStyle(C)
-  }, "\u21BB New data"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => resetData(kind)
+  }, btn()), "\u21BB New data"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     onClick: () => {
       setRunning(false);
       step();
-    },
-    style: buttonStyle(C)
-  }, "Step"), /*#__PURE__*/React.createElement("button", {
+    }
+  }, btn()), "Step"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     onClick: () => {
       if (running) setRunning(false);else {
         setCapHit(false);
         setRunning(true);
       }
-    },
-    style: buttonStyle(C)
-  }, running ? "Ⅱ Pause" : "▶ Run"), /*#__PURE__*/React.createElement("button", {
+    }
+  }, btn()), running ? "Ⅱ Pause" : "▶ Run"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
-    onClick: () => resetRun(),
-    style: buttonStyle(C)
-  }, "Reset w to 0"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => resetRun()
+  }, btn()), "Reset w to 0"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
-    onClick: () => resetRun(randomW()),
-    style: buttonStyle(C)
-  }, "Random start w"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => resetRun(randomW())
+  }, btn()), "Random start w"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": scale === 2,
     onClick: toggleScale,
-    disabled: !pts.length,
-    style: buttonStyle(C, scale === 2)
-  }, "Inputs \xD72")), /*#__PURE__*/React.createElement("div", {
+    disabled: !pts.length
+  }, btn(scale === 2)), "Inputs \xD72")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

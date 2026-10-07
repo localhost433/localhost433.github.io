@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
 
 /* High bias against high variance, on the complexity curve (note 06, L6 slides 25-28).
@@ -143,10 +143,10 @@ export default function App() {
         <input type="range" min="0" max={MAXM} step="1" value={M} onChange={(e) => setM(+e.target.value)}
           aria-label="Polynomial degree M" style={{ flex: "1 1 140px", minWidth: "120px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "3.5em" }}>M = {M}</span>
-        <button type="button" style={buttonStyle(C, M === 1)} onClick={() => setM(1)}>High bias (M = 1)</button>
-        <button type="button" style={buttonStyle(C, M === 4)} onClick={() => setM(4)}>Balanced (M = 4)</button>
-        <button type="button" style={buttonStyle(C, M === 9)} onClick={() => setM(9)}>High variance (M = 9)</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>Resample</button>
+        <button type="button" {...btn(M === 1)} onClick={() => setM(1)}>High bias (M = 1)</button>
+        <button type="button" {...btn(M === 4)} onClick={() => setM(4)}>Balanced (M = 4)</button>
+        <button type="button" {...btn(M === 9)} onClick={() => setM(9)}>High variance (M = 9)</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Resample</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start", justifyContent: "center" }}>
         <canvas ref={ref} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}

@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from norm-balls.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
 /* The unit balls of the Lp norms L2 introduces. Worth a picture because the shapes,
    not the formulas, are what later arguments rest on: L5's lasso gets its sparsity
@@ -126,12 +127,12 @@ export default function App() {
       p
     });
   });
-  const preset = target => /*#__PURE__*/React.createElement("button", {
+  const preset = target => /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
-    key: String(target),
-    style: buttonStyle(C, p === target),
+    key: String(target)
+  }, btn(p === target), {
     onClick: () => setS(sOf(target))
-  }, "p = ", target === Infinity ? "∞" : target);
+  }), "p = ", target === Infinity ? "∞" : target);
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",

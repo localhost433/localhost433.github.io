@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from regularization-path.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic";
 
 /* Coefficient paths under ridge and lasso (note 05, after the closing slide of FML05).
@@ -274,23 +275,23 @@ export default function App() {
       margin: 0,
       minWidth: "6em"
     }
-  }, "\u03BB = ", lam < 1 ? lam.toFixed(2) : lam < 10 ? lam.toFixed(1) : Math.round(lam)), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, "\u03BB = ", lam < 1 ? lam.toFixed(2) : lam < 10 ? lam.toFixed(1) : Math.round(lam)), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(0.1)
-  }, "\u2248 OLS"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "\u2248 OLS"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(10)
-  }, "\u03BB = 10"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "\u03BB = 10"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(100)
-  }, "\u03BB = 100"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "\u03BB = 100"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "New data")), /*#__PURE__*/React.createElement("div", {
+  }), "New data")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: "16px",

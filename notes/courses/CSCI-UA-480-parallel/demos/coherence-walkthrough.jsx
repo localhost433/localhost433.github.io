@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, FigureSvg, Box, Arrow, Sym, buttonStyle, labelStyle, readoutStyle, MONO } from "@course";
+import { useColors, FigureSvg, Box, Arrow, Sym, btn, labelStyle, readoutStyle, MONO } from "@course";
 import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic";
 
 /* Slide 34's coherence example (note 03; L3 slides 33-36, book §2.3.5), stepped.
@@ -141,12 +141,12 @@ export default function CoherenceWalkthrough() {
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>protocol</span>
         {COHERENCE_MODES.map((m) => (
-          <button key={m} type="button" style={buttonStyle(C, mode === m)} aria-pressed={mode === m}
+          <button key={m} type="button" {...btn(mode === m)} aria-pressed={mode === m}
             onClick={() => setMode(m)}>{MODE_LABEL[m]}</button>
         ))}
         <span style={{ width: 8 }} />
-        <button type="button" style={buttonStyle(C, false, k === 0)} disabled={k === 0} onClick={() => setK(k - 1)}>◂ Back</button>
-        <button type="button" style={buttonStyle(C, false, k === 3)} disabled={k === 3} onClick={() => setK(k + 1)}>Next ▸</button>
+        <button type="button" {...btn(undefined, k === 0)} disabled={k === 0} onClick={() => setK(k - 1)}>◂ Back</button>
+        <button type="button" {...btn(undefined, k === 3)} disabled={k === 3} onClick={() => setK(k + 1)}>Next ▸</button>
         <span style={{ ...labelStyle(C), minWidth: "8em" }}>{k === 0 ? "before time 0" : gated ? "about to run time 2" : `after time ${k - 1}`}</span>
       </div>
       <div style={{ ...labelStyle(C), display: "flex", gap: "4px 14px", flexWrap: "wrap", alignItems: "center" }}>
@@ -217,7 +217,7 @@ export default function CoherenceWalkthrough() {
         <div style={{ border: `1px solid ${C.fg}`, borderRadius: 8, padding: "10px 12px", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span style={{ fontSize: 14 }}>Core 1 is about to run <code style={{ fontFamily: MONO }}>z1 = 4*x;</code> Predict first: what will z1 be?</span>
           {[8, 28].map((v) => (
-            <button key={v} type="button" style={buttonStyle(C)} onClick={() => setGuess({ ...guess, [mode]: v })}>{v}</button>
+            <button key={v} type="button" {...btn()} onClick={() => setGuess({ ...guess, [mode]: v })}>{v}</button>
           ))}
         </div>
       ) : (

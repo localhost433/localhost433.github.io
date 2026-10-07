@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from coherence-walkthrough.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, FigureSvg, Box, Arrow, Sym, buttonStyle, labelStyle, readoutStyle, MONO } from "@course";
+import { useColors, FigureSvg, Box, Arrow, Sym, btn, labelStyle, readoutStyle, MONO } from "@course";
 import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic";
 
 /* Slide 34's coherence example (note 03; L3 slides 33-36, book §2.3.5), stepped.
@@ -339,27 +339,27 @@ export default function CoherenceWalkthrough() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "protocol"), COHERENCE_MODES.map(m => /*#__PURE__*/React.createElement("button", {
+  }, "protocol"), COHERENCE_MODES.map(m => /*#__PURE__*/React.createElement("button", _extends({
     key: m,
-    type: "button",
-    style: buttonStyle(C, mode === m),
+    type: "button"
+  }, btn(mode === m), {
     "aria-pressed": mode === m,
     onClick: () => setMode(m)
-  }, MODE_LABEL[m])), /*#__PURE__*/React.createElement("span", {
+  }), MODE_LABEL[m])), /*#__PURE__*/React.createElement("span", {
     style: {
       width: 8
     }
-  }), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, false, k === 0),
+  }), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(undefined, k === 0), {
     disabled: k === 0,
     onClick: () => setK(k - 1)
-  }, "\u25C2 Back"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, false, k === 3),
+  }), "\u25C2 Back"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(undefined, k === 3), {
     disabled: k === 3,
     onClick: () => setK(k + 1)
-  }, "Next \u25B8"), /*#__PURE__*/React.createElement("span", {
+  }), "Next \u25B8"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...labelStyle(C),
       minWidth: "8em"
@@ -562,15 +562,15 @@ export default function CoherenceWalkthrough() {
     style: {
       fontFamily: MONO
     }
-  }, "z1 = 4*x;"), " Predict first: what will z1 be?"), [8, 28].map(v => /*#__PURE__*/React.createElement("button", {
+  }, "z1 = 4*x;"), " Predict first: what will z1 be?"), [8, 28].map(v => /*#__PURE__*/React.createElement("button", _extends({
     key: v,
-    type: "button",
-    style: buttonStyle(C),
+    type: "button"
+  }, btn(), {
     onClick: () => setGuess({
       ...guess,
       [mode]: v
     })
-  }, v))) : /*#__PURE__*/React.createElement("p", {
+  }), v))) : /*#__PURE__*/React.createElement("p", {
     style: {
       margin: 0,
       fontSize: 14,

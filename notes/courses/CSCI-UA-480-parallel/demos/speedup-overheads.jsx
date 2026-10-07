@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, readoutStyle, labelStyle } from "@course";
 import { OVERHEAD_SCENARIOS, overheadRun } from "@course/logic";
 
 /* Where the parallel run-time goes (note 06; L6 slides 5-6, book §2.6.1).
@@ -29,7 +29,7 @@ export default function SpeedupOverheads() {
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
         {Object.entries(OVERHEAD_SCENARIOS).map(([k, s]) => (
-          <button key={k} type="button" style={buttonStyle(C, key === k)} aria-pressed={key === k}
+          <button key={k} type="button" {...btn(key === k)} aria-pressed={key === k}
             onClick={() => setKey(k)}>{s.label}</button>
         ))}
       </div>

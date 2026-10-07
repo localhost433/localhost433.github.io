@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, MONO, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useColors, Figure, FigureSvg, Sym, MONO, btn, readoutStyle, labelStyle } from "@course";
 import { timingRun } from "@course/logic";
 
 /* Three clocks on one threaded region (note 06; L6 slides 16-20, book §2.6.4).
@@ -29,10 +29,10 @@ export default function TimingClocks() {
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
         <span style={labelStyle(C)}>threads</span>
         {[1, 2, 4].map((n) => (
-          <button key={n} type="button" style={buttonStyle(C, threads === n)} aria-pressed={threads === n}
+          <button key={n} type="button" {...btn(threads === n)} aria-pressed={threads === n}
             onClick={() => setThreads(n)}>{n}</button>
         ))}
-        <button type="button" style={buttonStyle(C, waits, threads < 2)} disabled={threads < 2} aria-pressed={waits}
+        <button type="button" {...btn(waits, threads < 2)} disabled={threads < 2} aria-pressed={waits}
           onClick={() => setWaits((w) => !w)}>thread B waits for a message</button>
       </div>
       <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={560} align="left"

@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetrics } from "@course/logic";
 
 /* One threshold, four counts, every metric, and the ROC (note 07, L7 slides 25-33).
@@ -148,9 +148,9 @@ export default function App() {
         <span style={{ ...readoutStyle(C), margin: 0 }}>{(prev * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%</span>
       </div>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-        <button type="button" style={buttonStyle(C)} onClick={() => { setPi(0); setTheta(0.99); }}>Slide 30: 0.1% prevalence</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>Slide 35: the COVID test</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => {
+        <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>Slide 30: 0.1% prevalence</button>
+        <button type="button" {...btn()} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>Slide 35: the COVID test</button>
+        <button type="button" {...btn()} onClick={() => {
           // Slide 32: the most specific threshold that still has sensitivity 0.95.
           const tt = d / 2 - 1.6448536;
           setTheta(Math.min(0.99, Math.max(0.01, Math.round(sigmoid(tt) * 100) / 100)));

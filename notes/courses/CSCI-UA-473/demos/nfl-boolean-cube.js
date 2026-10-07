@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from nfl-boolean-cube.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, labelStyle } from "@course";
+import { useClassColors, btn, labelStyle } from "@course";
 import { VERTICES, analyzeNFL } from "@course/logic";
 
 /* No free lunch on the Boolean cube (note 03, L3 slides 50-54).
@@ -162,17 +163,15 @@ export default function NflCube() {
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "Hypothesis set"), /*#__PURE__*/React.createElement("button", {
+  }, "Hypothesis set"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": !linearOnly,
-    onClick: () => setLinearOnly(false),
-    style: buttonStyle(C, !linearOnly)
-  }, "All 256 functions"), /*#__PURE__*/React.createElement("button", {
+    onClick: () => setLinearOnly(false)
+  }, btn(!linearOnly)), "All 256 functions"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     "aria-pressed": linearOnly,
-    onClick: () => setLinearOnly(true),
-    style: buttonStyle(C, linearOnly)
-  }, "Linear threshold (104)")), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setLinearOnly(true)
+  }, btn(linearOnly)), "Linear threshold (104)")), /*#__PURE__*/React.createElement("div", {
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
@@ -189,11 +188,10 @@ export default function NflCube() {
     value: "par"
   }, "Parity of bits (not a threshold function)"), /*#__PURE__*/React.createElement("option", {
     value: "man"
-  }, "None: click cycles unseen, +1, \u22121")), /*#__PURE__*/React.createElement("button", {
+  }, "None: click cycles unseen, +1, \u22121")), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
-    onClick: () => setD(seedFor(target)),
-    style: buttonStyle(C, false)
-  }, "\u21BB Reset sample")), /*#__PURE__*/React.createElement("div", {
+    onClick: () => setD(seedFor(target))
+  }, btn(false)), "\u21BB Reset sample")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

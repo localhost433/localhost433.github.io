@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from overfitting-causes.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
 
 /* What drives overfitting (note 06, L6 slides 5-6).
@@ -204,19 +205,19 @@ export default function App() {
       flexWrap: "wrap",
       gap: "8px"
     }
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, N === 15 && sigma === 0.5 && Q === 10),
+  }, /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(N === 15 && sigma === 0.5 && Q === 10), {
     onClick: () => preset(15, 0.5, 10)
-  }, "Slide 6 left: degree 10 + noise"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, N === 15 && sigma === 0 && Q === 50),
+  }), "Slide 6 left: degree 10 + noise"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(N === 15 && sigma === 0 && Q === 50), {
     onClick: () => preset(15, 0, 50)
-  }, "Slide 6 right: degree 50, no noise"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "Slide 6 right: degree 50, no noise"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "New draw")), /*#__PURE__*/React.createElement("div", {
+  }), "New draw")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

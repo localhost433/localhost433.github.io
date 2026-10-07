@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from speedup-overheads.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, readoutStyle, labelStyle } from "@course";
 import { OVERHEAD_SCENARIOS, overheadRun } from "@course/logic";
 
 /* Where the parallel run-time goes (note 06; L6 slides 5-6, book §2.6.1).
@@ -35,13 +36,13 @@ export default function SpeedupOverheads() {
       gap: "6px",
       alignItems: "center"
     }
-  }, Object.entries(OVERHEAD_SCENARIOS).map(([k, s]) => /*#__PURE__*/React.createElement("button", {
+  }, Object.entries(OVERHEAD_SCENARIOS).map(([k, s]) => /*#__PURE__*/React.createElement("button", _extends({
     key: k,
-    type: "button",
-    style: buttonStyle(C, key === k),
+    type: "button"
+  }, btn(key === k), {
     "aria-pressed": key === k,
     onClick: () => setKey(k)
-  }, s.label))), /*#__PURE__*/React.createElement(FigureSvg, {
+  }), s.label))), /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: `0 0 ${CORE_X + 4 * (COL_W + GAP) + 150} ${BASE + 40}`,
     maxWidth: 560,
     align: "left",

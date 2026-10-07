@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from logistic-gd.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D } from "@course/logic";
 
 /* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07,
@@ -345,15 +346,15 @@ export default function App() {
       margin: 0,
       minWidth: "4.5em"
     }
-  }, "\u03B7 = ", eta), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, "\u03B7 = ", eta), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "Redraw SGD samples"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, sep),
+  }), "Redraw SGD samples"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(sep), {
     onClick: () => setSep(s => !s)
-  }, "Separable data")), /*#__PURE__*/React.createElement("div", {
+  }), "Separable data")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",

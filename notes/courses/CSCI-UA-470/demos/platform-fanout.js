@@ -366,7 +366,7 @@ export default function PlatformFanout() {
     return /*#__PURE__*/React.createElement("button", {
       key: p.key,
       type: "button",
-      className: "pf-btn" + (on ? " pf-btn--on" : ""),
+      className: "ui-btn ui-btn--outline ui-btn--size-sm",
       "aria-pressed": on,
       onMouseEnter: () => setActive(p.key),
       onFocus: () => setActive(p.key),

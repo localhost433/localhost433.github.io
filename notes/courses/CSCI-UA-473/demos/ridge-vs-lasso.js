@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from ridge-vs-lasso.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { lassoFit, ridgeFit, ellipseLoss, l1norm, l2norm } from "@course/logic";
 
 /* The closing slide of FML05, made to move. Same elliptical error contours in both
@@ -225,19 +226,19 @@ export default function App() {
       margin: 0,
       minWidth: "4.5em"
     }
-  }, "t = ", t.toFixed(2)), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, "t = ", t.toFixed(2)), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(0.45)
-  }, "tight"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "tight"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(1.0)
-  }, "moderate"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "moderate"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: preset(3.3)
-  }, "slack")), /*#__PURE__*/React.createElement("div", {
+  }), "slack")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       gap: "16px",

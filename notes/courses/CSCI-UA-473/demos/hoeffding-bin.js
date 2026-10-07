@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from hoeffding-bin.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, HistogramPlot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, HistogramPlot } from "@course";
 import { rng, sampleNus, missRate, hoeffding } from "@course/logic";
 
 /* The bin experiment with the bound drawn on top of it. Two claims from note 04 are
@@ -145,25 +145,25 @@ export default function App() {
       gap: "8px",
       flexWrap: "wrap"
     }
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "Resample"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "Resample"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => {
       setEps(0.1);
       setN(250);
     }
-  }, "\u03B5 = 0.10, N = 250"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "\u03B5 = 0.10, N = 250"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => {
       setEps(0.05);
       setN(1000);
     }
-  }, "half \u03B5, 4\xD7 N")), /*#__PURE__*/React.createElement("canvas", {
+  }), "half \u03B5, 4\xD7 N")), /*#__PURE__*/React.createElement("canvas", {
     ref: ref,
     style: {
       width: "100%",

@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, buttonStyle, labelStyle, MONO } from "@course";
+import { useColors, btn, labelStyle, MONO } from "@course";
 import {
   raceInit, raceStep, raceRun, raceCanStep, raceNextOp, raceOps, raceEnumerate,
   raceDoomed, raceRandomRun, raceFailureProbability,
@@ -108,7 +108,7 @@ export default function RaceStepper() {
           })}
         </ol>
         <button type="button" disabled={!raceCanStep(s, tid)} onClick={() => setS(raceStep(s, tid))}
-          style={buttonStyle(C, false, !raceCanStep(s, tid))}>
+          {...btn(undefined, !raceCanStep(s, tid))}>
           {th.done ? `Thread ${tid} is done` : blocked ? `Thread ${tid} waits for the lock` : `Step thread ${tid}`}
         </button>
       </div>
@@ -127,14 +127,14 @@ export default function RaceStepper() {
       <h2 className="sr-only">Step two threads through x += my_val one machine operation at a time, with or without a lock, see the moment an update is lost, and run random orders.</h2>
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>lock around x += my_val</span>
-        <button type="button" style={buttonStyle(C, !useLock)} aria-pressed={!useLock} onClick={() => toggleLock(false)}>off</button>
-        <button type="button" style={buttonStyle(C, useLock)} aria-pressed={useLock} onClick={() => toggleLock(true)}>on</button>
+        <button type="button" {...btn(!useLock)} aria-pressed={!useLock} onClick={() => toggleLock(false)}>off</button>
+        <button type="button" {...btn(useLock)} aria-pressed={useLock} onClick={() => toggleLock(true)}>on</button>
         <span style={{ width: 8 }} />
-        <button type="button" style={buttonStyle(C, false, useLock)} disabled={useLock}
+        <button type="button" {...btn(undefined, useLock)} disabled={useLock}
           onClick={() => setS(raceRun(raceInit(), BOOK_ORDER))}>The book's order</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setS(raceRun(raceInit({ useLock }), [...ops.map(() => 0), ...ops.map(() => 1)]))}>One after the other</button>
-        <button type="button" style={buttonStyle(C)} onClick={random}>Random order</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => reset()}>Reset</button>
+        <button type="button" {...btn()} onClick={() => setS(raceRun(raceInit({ useLock }), [...ops.map(() => 0), ...ops.map(() => 1)]))}>One after the other</button>
+        <button type="button" {...btn()} onClick={random}>Random order</button>
+        <button type="button" {...btn()} onClick={() => reset()}>Reset</button>
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap",

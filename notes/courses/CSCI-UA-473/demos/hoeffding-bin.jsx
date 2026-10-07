@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, HistogramPlot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, HistogramPlot } from "@course";
 import { rng, sampleNus, missRate, hoeffding } from "@course/logic";
 
 /* The bin experiment with the bound drawn on top of it. Two claims from note 04 are
@@ -66,9 +66,9 @@ export default function App() {
         {row("ε", slider({ min: 0.02, max: 0.3, step: 0.01, value: eps, "aria-label": "Tolerance epsilon", onChange: (e) => setEps(+e.target.value) }), "ε = " + eps.toFixed(2))}
       </div>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>Resample</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => { setEps(0.1); setN(250); }}>&#949; = 0.10, N = 250</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => { setEps(0.05); setN(1000); }}>half &#949;, 4&#215; N</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Resample</button>
+        <button type="button" {...btn()} onClick={() => { setEps(0.1); setN(250); }}>&#949; = 0.10, N = 250</button>
+        <button type="button" {...btn()} onClick={() => { setEps(0.05); setN(1000); }}>half &#949;, 4&#215; N</button>
       </div>
       <canvas ref={ref} style={{ width: "100%", maxWidth: W, aspectRatio: `${W} / ${H}`, alignSelf: "center" }}
         aria-label={`Histogram of nu over ${TRIALS} samples; ${(miss * 100).toFixed(1)} percent missed by more than epsilon, against a bound of ${(bound * 100).toFixed(1)} percent`} />

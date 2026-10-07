@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle } from "@course";
 import { misclassified, perceptronStep, generateSplit, scalePoints, errorRate } from "@course/logic";
 
 const BASE_L = 5, S = 340, CAP = 1500;
@@ -216,40 +216,40 @@ export default function PerceptronDemo() {
             <span style={labelStyle(C)}>data</span>
             <button type="button" aria-pressed={kind === "sep"}
               onClick={() => { setKind("sep"); resetData("sep"); }}
-              style={buttonStyle(C, kind === "sep")}>Separable · 20 points</button>
+              {...btn(kind === "sep")}>Separable · 20 points</button>
             <button type="button" aria-pressed={kind === "non"}
               onClick={() => { setKind("non"); resetData("non"); }}
-              style={buttonStyle(C, kind === "non")}>Non-separable · planted contradiction</button>
+              {...btn(kind === "non")}>Non-separable · planted contradiction</button>
             <button type="button" aria-pressed={kind === "empty"}
               onClick={() => { setKind("empty"); resetData("empty"); }}
-              style={buttonStyle(C, kind === "empty")}>Empty · click to add points</button>
+              {...btn(kind === "empty")}>Empty · click to add points</button>
           </div>
           <div role="group" aria-label="click adds" style={rowStyle}>
             <span style={labelStyle(C)}>click adds</span>
             <button type="button" aria-pressed={addCls === 1}
-              onClick={() => setAddCls(1)} style={buttonStyle(C, addCls === 1)}>+1</button>
+              onClick={() => setAddCls(1)} {...btn(addCls === 1)}>+1</button>
             <button type="button" aria-pressed={addCls === -1}
-              onClick={() => setAddCls(-1)} style={buttonStyle(C, addCls === -1)}>−1</button>
+              onClick={() => setAddCls(-1)} {...btn(addCls === -1)}>−1</button>
           </div>
           <div role="group" aria-label="pick" style={rowStyle}>
             <span style={labelStyle(C)}>pick</span>
             <button type="button" aria-pressed={pickMode === "rand"}
-              onClick={() => setPickMode("rand")} style={buttonStyle(C, pickMode === "rand")}>Random misclassified</button>
+              onClick={() => setPickMode("rand")} {...btn(pickMode === "rand")}>Random misclassified</button>
             <button type="button" aria-pressed={pickMode === "first"}
-              onClick={() => setPickMode("first")} style={buttonStyle(C, pickMode === "first")}>Lowest index</button>
+              onClick={() => setPickMode("first")} {...btn(pickMode === "first")}>Lowest index</button>
           </div>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
-          <button type="button" onClick={() => resetData(kind)} style={buttonStyle(C)}>↻ New data</button>
-          <button type="button" onClick={() => { setRunning(false); step(); }} style={buttonStyle(C)}>Step</button>
+          <button type="button" onClick={() => resetData(kind)} {...btn()}>↻ New data</button>
+          <button type="button" onClick={() => { setRunning(false); step(); }} {...btn()}>Step</button>
           <button type="button" onClick={() => {
             if (running) setRunning(false);
             else { setCapHit(false); setRunning(true); }
-          }} style={buttonStyle(C)}>{running ? "Ⅱ Pause" : "▶ Run"}</button>
-          <button type="button" onClick={() => resetRun()} style={buttonStyle(C)}>Reset w to 0</button>
-          <button type="button" onClick={() => resetRun(randomW())} style={buttonStyle(C)}>Random start w</button>
+          }} {...btn()}>{running ? "Ⅱ Pause" : "▶ Run"}</button>
+          <button type="button" onClick={() => resetRun()} {...btn()}>Reset w to 0</button>
+          <button type="button" onClick={() => resetRun(randomW())} {...btn()}>Random start w</button>
           <button type="button" aria-pressed={scale === 2} onClick={toggleScale}
-            disabled={!pts.length} style={buttonStyle(C, scale === 2)}>Inputs ×2</button>
+            disabled={!pts.length} {...btn(scale === 2)}>Inputs ×2</button>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
           <canvas ref={cv} onClick={onCanvasClick} aria-label="Perceptron data and separating line"

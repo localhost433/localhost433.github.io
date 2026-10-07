@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from bias-absorption-3d.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, Canvas3D } from "@course";
+import { useClassColors, btn, readoutStyle, Canvas3D } from "@course";
 import { Slider } from "@kit";
 import { LIFT_POINTS, clipHalfPlane } from "@course/logic";
 
@@ -193,21 +194,19 @@ export default function BiasAbsorption() {
       flexDirection: "column",
       gap: "6px"
     }
-  }, /*#__PURE__*/React.createElement("button", {
+  }, /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     onClick: () => setView({
       yaw: -1.05,
       pitch: 0.58
-    }),
-    style: buttonStyle(C)
-  }, "\u21BB Reset view"), /*#__PURE__*/React.createElement("button", {
+    })
+  }, btn()), "\u21BB Reset view"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button",
     onClick: () => setView({
       yaw: 0,
       pitch: Math.PI / 2
-    }),
-    style: buttonStyle(C)
-  }, "View from above"))), /*#__PURE__*/React.createElement(Canvas3D, {
+    })
+  }, btn()), "View from above"))), /*#__PURE__*/React.createElement(Canvas3D, {
     height: H,
     interactive: true,
     view: view,

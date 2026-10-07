@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
 /* The unit balls of the Lp norms L2 introduces. Worth a picture because the shapes,
    not the formulas, are what later arguments rest on: L5's lasso gets its sparsity
@@ -93,7 +93,7 @@ export default function App() {
   });
 
   const preset = (target) => (
-    <button type="button" key={String(target)} style={buttonStyle(C, p === target)}
+    <button type="button" key={String(target)} {...btn(p === target)}
       onClick={() => setS(sOf(target))}>
       p = {target === Infinity ? "∞" : target}
     </button>

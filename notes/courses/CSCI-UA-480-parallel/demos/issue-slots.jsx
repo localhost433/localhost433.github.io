@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, buttonStyle, labelStyle, THREAD_NAMES, MONO } from "@course";
+import { useColors, Figure, FigureSvg, btn, labelStyle, THREAD_NAMES, MONO } from "@course";
 import { issueSchedule, ISSUE_TECHNIQUES } from "@course/logic";
 
 /* Issue slots under four ways of feeding a 4-wide core (note 02; book §2.2.5-2.2.6,
@@ -151,7 +151,7 @@ export default function IssueSlots() {
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>threads available</span>
         {[1, 2, 4].map((n) => (
-          <button key={n} type="button" style={buttonStyle(C, threads === n)} aria-pressed={threads === n}
+          <button key={n} type="button" {...btn(threads === n)} aria-pressed={threads === n}
             onClick={() => setThreads(n)}>{n}</button>
         ))}
       </div>

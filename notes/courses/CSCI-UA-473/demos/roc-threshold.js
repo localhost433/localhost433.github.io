@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from roc-threshold.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetrics } from "@course/logic";
 
 /* One threshold, four counts, every metric, and the ROC (note 07, L7 slides 25-33).
@@ -348,30 +349,30 @@ export default function App() {
       gap: "8px",
       flexWrap: "wrap"
     }
-  }, /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => {
       setPi(0);
       setTheta(0.99);
     }
-  }, "Slide 30: 0.1% prevalence"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "Slide 30: 0.1% prevalence"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => {
       setPi(1);
       setD(D_COVID);
       setTheta(0.5);
     }
-  }, "Slide 35: the COVID test"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "Slide 35: the COVID test"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => {
       // Slide 32: the most specific threshold that still has sensitivity 0.95.
       const tt = d / 2 - 1.6448536;
       setTheta(Math.min(0.99, Math.max(0.01, Math.round(sigmoid(tt) * 100) / 100)));
     }
-  }, "Slide 32: sensitivity 0.95")), /*#__PURE__*/React.createElement("div", {
+  }), "Slide 32: sensitivity 0.95")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

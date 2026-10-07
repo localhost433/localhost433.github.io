@@ -402,16 +402,9 @@ html.dark-mode {
 .pf-legend { justify-content: center; padding-left: 0; margin-bottom: .3rem; row-gap: .3rem; }
 .pf-controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: center;
   gap: .4rem; margin: 0 0 .5rem; font-size: .72rem; color: var(--mm-muted); }
-.pf-btn { font-family: inherit; font-size: .72rem; cursor: pointer; padding: .12rem .55rem; border-radius: 999px;
-  border: 1.5px solid var(--mm-cell-bd); background: var(--mm-cell-bg); color: hsl(var(--foreground));
-  transition: background .15s, border-color .15s, color .15s; }
-.pf-btn:hover { border-color: var(--mm-ptr); }
-.pf-btn:focus-visible { outline: none; border-color: var(--mm-ptr);
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--mm-ptr) 30%, transparent); }
-.pf-btn--on { background: var(--mm-ptr-bg); border-color: var(--mm-ptr); color: var(--mm-ptr); font-weight: 700; }
 .pf-route { transition: opacity .15s ease; }
 .pf-hit { fill: transparent; pointer-events: all; cursor: pointer; }
-@media (prefers-reduced-motion: reduce) { .pf-route, .pf-btn { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .pf-route { transition: none; } }
 
 /* ---- comparison captions (CompareTitles / CompareCaption), shared tagged "A vs B"
    labels for any compare figure; tags reuse mm-cap-tag, columns scale via --cols. ---- */
@@ -496,13 +489,8 @@ html.dark-mode {
   padding: .4rem .6rem; background: var(--mm-panel-bg); border: 1px solid var(--mm-panel-bd); border-radius: 7px; }
 .mm-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-width: 0; }
 .mm-knob__label { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-muted); }
-.mm-knob__opts { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: 2px; padding: 2px; border-radius: 7px;
-  background: var(--mm-code-bg); border: 1px solid var(--mm-panel-bd); }
-.mm-knob__opt { appearance: none; border: none; cursor: pointer; font: inherit; font-size: .76rem;
-  padding: .2rem .55rem; border-radius: 5px; color: var(--mm-muted); background: transparent;
-  transition: background .12s, color .12s; white-space: nowrap; }
-.mm-knob__opt:hover { color: hsl(var(--foreground)); }
-.mm-knob__opt--on { background: var(--mm-ptr-bg); color: var(--mm-ptr); font-weight: 600; }
+/* The options are .ui-btn toggles (theme.css); this only lays them out. */
+.mm-knob__opts { display: inline-flex; flex-wrap: wrap; max-width: 100%; gap: .3rem; }
 
 /* Predict keeps the current state visible: prior-step memory as context, question below. */
 .mm-predict-wrap { display: flex; flex-direction: column; gap: .55rem; }
@@ -557,7 +545,7 @@ html.dark-mode {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mm-knob__opt, .mm-predict__choice, .mm-predict__skip { transition: none; }
+  .mm-predict__choice, .mm-predict__skip { transition: none; }
 }
 
 /* ---- build-exercise (bex-) shared styles ---- */

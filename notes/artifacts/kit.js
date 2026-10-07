@@ -246,7 +246,7 @@ export function KnobBar({
       key: String(o.value),
       type: "button",
       "aria-pressed": on,
-      className: "mm-knob__opt" + (on ? " mm-knob__opt--on" : ""),
+      className: "ui-btn ui-btn--outline ui-btn--size-sm",
       onClick: () => onChange(k.id, o.value)
     }, o.label);
   })))));
@@ -699,7 +699,7 @@ export function Mcq({
     className: "ui-quiz__nav"
   }, /*#__PURE__*/React.createElement("button", {
     type: "button",
-    className: "ui-quiz__btn",
+    className: "ui-btn ui-btn--outline ui-btn--size-sm",
     onClick: () => go(-1),
     disabled: cur === 0,
     "aria-label": "Previous question"
@@ -708,7 +708,7 @@ export function Mcq({
     "aria-live": "polite"
   }, "Question ", cur + 1, " of ", n), /*#__PURE__*/React.createElement("button", {
     type: "button",
-    className: "ui-quiz__btn",
+    className: "ui-btn ui-btn--outline ui-btn--size-sm",
     onClick: () => go(1),
     disabled: cur === n - 1,
     "aria-label": "Next question"
@@ -737,7 +737,7 @@ export function Mcq({
     }, "\u2717 ") : null, renderCaption(c.text));
   })), !answered ? /*#__PURE__*/React.createElement("button", {
     type: "button",
-    className: "ui-mcq__show",
+    className: "ui-btn ui-btn--link ui-mcq__show",
     onClick: () => choose(-1)
   }, "Show answer") : /*#__PURE__*/React.createElement("p", {
     className: "ui-mcq__why"

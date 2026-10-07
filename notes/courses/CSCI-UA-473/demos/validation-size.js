@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from validation-size.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "@course/logic";
 
 /* How big should the validation set be? (note 06, L6 slides 11-15.)
@@ -240,23 +241,23 @@ export default function App() {
       margin: 0,
       minWidth: "4.5em"
     }
-  }, "K = ", K), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, K === 2),
+  }, "K = ", K), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(K === 2), {
     onClick: () => setK(2)
-  }, "K = 2"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, K === 8),
+  }), "K = 2"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(K === 8), {
     onClick: () => setK(8)
-  }, "K = 8 (20%)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, K === 28),
+  }), "K = 8 (20%)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(K === 28), {
     onClick: () => setK(28)
-  }, "K = 28"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "K = 28"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "New datasets")), /*#__PURE__*/React.createElement("div", {
+  }), "New datasets")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",

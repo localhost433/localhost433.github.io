@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from union-bound-bins.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, sampleNus, hoeffding, unionBound, vacuousAt } from "@course/logic";
 
 /* Why one bin is verification and many bins is learning. Each bin is a hypothesis
@@ -144,11 +145,11 @@ export default function App() {
       margin: 0,
       minWidth: "4.5em"
     }
-  }, "M = ", M), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }, "M = ", M), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "Resample")), /*#__PURE__*/React.createElement("canvas", {
+  }), "Resample")), /*#__PURE__*/React.createElement("canvas", {
     ref: ref,
     style: {
       width: "100%",

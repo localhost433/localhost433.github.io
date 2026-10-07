@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, useTypeset } from "@course";
+import { useColors, Figure, SumTree, btn, labelStyle, useTypeset } from "@course";
 import { treeSum } from "@course/logic";
 
 /* Adding the local arrays (note 04; L4 slide 33, book Fig 2.23): eight threads
@@ -27,8 +27,8 @@ export default function LocalArrayTree() {
       <span data-artifact-title hidden>Adding the local arrays in a tree</span>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>show</span>
-        <button type="button" style={buttonStyle(C, !numbers)} aria-pressed={!numbers} onClick={() => setNumbers(false)}>slide 33 (thread numbers)</button>
-        <button type="button" style={buttonStyle(C, numbers)} aria-pressed={numbers} onClick={() => setNumbers(true)}>L1's numbers flowing through it</button>
+        <button type="button" {...btn(!numbers)} aria-pressed={!numbers} onClick={() => setNumbers(false)}>slide 33 (thread numbers)</button>
+        <button type="button" {...btn(numbers)} aria-pressed={numbers} onClick={() => setNumbers(true)}>L1's numbers flowing through it</button>
       </div>
       <SumTree C={C} mode="tree" rounds={rounds} values={numbers ? L1_VALUES : null} />
     </Figure>

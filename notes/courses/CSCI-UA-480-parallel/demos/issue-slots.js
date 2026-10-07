@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from issue-slots.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, buttonStyle, labelStyle, THREAD_NAMES, MONO } from "@course";
+import { useColors, Figure, FigureSvg, btn, labelStyle, THREAD_NAMES, MONO } from "@course";
 import { issueSchedule, ISSUE_TECHNIQUES } from "@course/logic";
 
 /* Issue slots under four ways of feeding a 4-wide core (note 02; book §2.2.5-2.2.6,
@@ -277,13 +277,13 @@ export default function IssueSlots() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "threads available"), [1, 2, 4].map(n => /*#__PURE__*/React.createElement("button", {
+  }, "threads available"), [1, 2, 4].map(n => /*#__PURE__*/React.createElement("button", _extends({
     key: n,
-    type: "button",
-    style: buttonStyle(C, threads === n),
+    type: "button"
+  }, btn(threads === n), {
     "aria-pressed": threads === n,
     onClick: () => setThreads(n)
-  }, n))), /*#__PURE__*/React.createElement("div", {
+  }), n))), /*#__PURE__*/React.createElement("div", {
     style: {
       ...labelStyle(C),
       display: "flex",

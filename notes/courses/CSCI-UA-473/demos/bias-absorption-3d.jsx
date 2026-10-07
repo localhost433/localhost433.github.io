@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, Canvas3D } from "@course";
+import { useClassColors, btn, readoutStyle, Canvas3D } from "@course";
 import { Slider } from "@kit";
 import { LIFT_POINTS, clipHalfPlane } from "@course/logic";
 
@@ -99,8 +99,8 @@ export default function BiasAbsorption() {
             ))}
           </div>
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
-            <button type="button" onClick={() => setView({ yaw: -1.05, pitch: 0.58 })} style={buttonStyle(C)}>↻ Reset view</button>
-            <button type="button" onClick={() => setView({ yaw: 0, pitch: Math.PI / 2 })} style={buttonStyle(C)}>View from above</button>
+            <button type="button" onClick={() => setView({ yaw: -1.05, pitch: 0.58 })} {...btn()}>↻ Reset view</button>
+            <button type="button" onClick={() => setView({ yaw: 0, pitch: Math.PI / 2 })} {...btn()}>View from above</button>
           </div>
         </div>
         <Canvas3D height={H} interactive view={view} onView={setView}

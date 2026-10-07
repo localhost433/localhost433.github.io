@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "@course/logic";
 
 /* How big should the validation set be? (note 06, L6 slides 11-15.)
@@ -110,10 +110,10 @@ export default function App() {
         <input type="range" min="1" max={KMAX} step="1" value={K} onChange={(e) => setK(+e.target.value)}
           aria-label="Validation set size K" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "4.5em" }}>K = {K}</span>
-        <button type="button" style={buttonStyle(C, K === 2)} onClick={() => setK(2)}>K = 2</button>
-        <button type="button" style={buttonStyle(C, K === 8)} onClick={() => setK(8)}>K = 8 (20%)</button>
-        <button type="button" style={buttonStyle(C, K === 28)} onClick={() => setK(28)}>K = 28</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New datasets</button>
+        <button type="button" {...btn(K === 2)} onClick={() => setK(2)}>K = 2</button>
+        <button type="button" {...btn(K === 8)} onClick={() => setK(8)}>K = 8 (20%)</button>
+        <button type="button" {...btn(K === 28)} onClick={() => setK(28)}>K = 28</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New datasets</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start", justifyContent: "center" }}>
         <canvas ref={ref} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}

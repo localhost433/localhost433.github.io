@@ -14,7 +14,7 @@
      the shared Mcq renders identically in every course; values are that file's
      --mm-* literals, not the HSL tokens above, so the look does not shift. */
   --ui-muted:#5a6270;     --ui-panel-bg:#f5f7fa;  --ui-panel-bd:#e2e7ee;
-  --ui-accent:#5b53d6;    --ui-accent-bg:#ecebfb;
+  --ui-accent:#5b53d6;    --ui-accent-bg:#ecebfb;   --ui-on-accent:#ffffff;
   --ui-ok:#16a34a;        --ui-danger:#dc2626;
   --ui-chip-bg:#eef1f6;   --ui-chip-bd:#dde3ec;   --ui-chip-fg:#1f2733;
 }
@@ -30,7 +30,7 @@ html.dark-mode {
   --ring: 212.7 26.8% 83.9%;          --radius: 0.5rem;
 
   --ui-muted:#9aa5b3;     --ui-panel-bg:#131b26;  --ui-panel-bd:#26303d;
-  --ui-accent:#a78bfa;    --ui-accent-bg:#2a2450;
+  --ui-accent:#a78bfa;    --ui-accent-bg:#2a2450;   --ui-on-accent:#17132e;
   --ui-ok:#4ade80;        --ui-danger:#f87171;
   --ui-chip-bg:#1b2532;   --ui-chip-bd:#33404f;   --ui-chip-fg:#e7ebf1;
 }
@@ -44,30 +44,51 @@ html.dark-mode {
 }
 
 /* Button */
+/* Button: the one control style for every demo in every course. Three kinds, told
+   apart at a glance:
+   - outline (the default for demo controls): a neutral one-shot action, "New data".
+   - outline + aria-pressed: a toggle or one-of-N choice. Pressed takes the accent
+     (the same purple as the sliders) so the current setting reads from across the
+     card; unpressed toggles are outline buttons, so a row of them stays quiet.
+   - default: the accent-filled primary, one per card at most ("Check").
+   Before this, 473/480 drew theirs from an inline buttonStyle() whose pressed state
+   was a grey fill one shade off the background, 470 had pill toggles, and the quiz
+   nav was a third look; inline styles also cannot express hover or focus. */
 .ui-btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
   white-space: nowrap; border-radius: calc(var(--radius) - 2px);
-  font-size: .875rem; font-weight: 500; line-height: 1;
+  font: inherit; font-size: .8125rem; font-weight: 500; line-height: 1;
+  height: 2rem; padding: 0 .8rem;
   border: 1px solid transparent; cursor: pointer; user-select: none;
-  transition: background-color .15s, color .15s, border-color .15s, opacity .15s;
-  height: 2.25rem; padding: 0 1rem;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color .12s, color .12s, border-color .12s, box-shadow .12s, transform .06s;
 }
-.ui-btn:disabled { opacity: .5; pointer-events: none; }
-.ui-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
-.ui-btn--default { background: hsl(var(--primary)); color: hsl(var(--primary-foreground)); }
-.ui-btn--default:hover { background: hsl(var(--primary) / .9); }
+.ui-btn:active:not(:disabled) { transform: translateY(1px); }
+.ui-btn:disabled { opacity: .45; cursor: not-allowed; }
+.ui-btn:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px var(--ui-accent); }
+
+.ui-btn--default { background: var(--ui-accent); color: var(--ui-on-accent); }
+.ui-btn--default:hover:not(:disabled) { background: color-mix(in srgb, var(--ui-accent) 88%, hsl(var(--foreground))); }
 .ui-btn--secondary { background: hsl(var(--secondary)); color: hsl(var(--secondary-foreground)); }
-.ui-btn--secondary:hover { background: hsl(var(--secondary) / .8); }
+.ui-btn--secondary:hover:not(:disabled) { background: hsl(var(--secondary) / .8); }
 .ui-btn--destructive { background: hsl(var(--destructive)); color: hsl(var(--destructive-foreground)); }
-.ui-btn--destructive:hover { background: hsl(var(--destructive) / .9); }
+.ui-btn--destructive:hover:not(:disabled) { background: hsl(var(--destructive) / .9); }
 .ui-btn--outline { border-color: hsl(var(--border)); background: hsl(var(--background)); color: hsl(var(--foreground)); }
-.ui-btn--outline:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
+.ui-btn--outline:hover:not(:disabled) { border-color: color-mix(in srgb, var(--ui-accent) 55%, hsl(var(--border))); background: hsl(var(--accent)); }
 .ui-btn--ghost { background: transparent; color: hsl(var(--foreground)); }
-.ui-btn--ghost:hover { background: hsl(var(--accent)); color: hsl(var(--accent-foreground)); }
-.ui-btn--link { background: transparent; color: hsl(var(--primary)); text-decoration: underline; text-underline-offset: 4px; height: auto; padding: 0; }
-.ui-btn--size-sm { height: 2rem; padding: 0 .75rem; font-size: .8125rem; }
-.ui-btn--size-lg { height: 2.5rem; padding: 0 2rem; }
-.ui-btn--size-icon { height: 2.25rem; width: 2.25rem; padding: 0; }
+.ui-btn--ghost:hover:not(:disabled) { background: hsl(var(--accent)); }
+.ui-btn--link { background: transparent; color: var(--ui-muted); text-decoration: underline;
+  text-underline-offset: 3px; height: auto; padding: 0; font-weight: 400; }
+.ui-btn--link:hover:not(:disabled) { color: hsl(var(--foreground)); }
+
+/* Pressed toggles, whatever the variant. */
+.ui-btn[aria-pressed="true"] { border-color: var(--ui-accent); background: var(--ui-accent-bg);
+  color: var(--ui-accent); font-weight: 600; }
+.ui-btn[aria-pressed="true"]:hover:not(:disabled) { background: var(--ui-accent-bg); border-color: var(--ui-accent); }
+
+.ui-btn--size-sm { height: 1.75rem; padding: 0 .65rem; font-size: .78rem; }
+.ui-btn--size-lg { height: 2.5rem; padding: 0 1.5rem; }
+.ui-btn--size-icon { height: 2rem; width: 2rem; padding: 0; }
 /* size "default" needs no rule, base .ui-btn height applies */
 
 /* Card */
@@ -138,7 +159,8 @@ html.dark-mode {
 .ui-btn-group .ui-btn { border-radius: 0; border: 1px solid hsl(var(--border)); margin-left: -1px; }
 .ui-btn-group .ui-btn:first-child { border-top-left-radius: calc(var(--radius) - 2px); border-bottom-left-radius: calc(var(--radius) - 2px); margin-left: 0; }
 .ui-btn-group .ui-btn:last-child { border-top-right-radius: calc(var(--radius) - 2px); border-bottom-right-radius: calc(var(--radius) - 2px); }
-.ui-btn-group .ui-btn:focus-visible { position: relative; z-index: 1; }
+.ui-btn-group .ui-btn:focus-visible, .ui-btn-group .ui-btn[aria-pressed="true"] { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .ui-btn { transition: none; } .ui-btn:active:not(:disabled) { transform: none; } }
 
 /* Visually-hidden heading for screen readers. Three CSCI-UA-473 demos have used
    this class since they were written, but no rule ever defined it, so their
@@ -159,12 +181,6 @@ html.dark-mode {
 .ui-quiz__nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
 .ui-quiz__pos { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
   color: var(--ui-muted); }
-.ui-quiz__btn { appearance: none; cursor: pointer; font: inherit; font-size: .78rem;
-  padding: .28rem .6rem; border-radius: 7px; border: 1px solid var(--ui-panel-bg);
-  background: var(--ui-panel-bg); color: hsl(var(--foreground)); }
-.ui-quiz__btn:hover:not(:disabled) { border-color: var(--ui-accent); color: var(--ui-accent); }
-.ui-quiz__btn:disabled { opacity: .45; cursor: default; }
-
 /* MCQ; paged multiple-choice quiz (reuses .ui-quiz nav). No score. */
 .ui-mcq { display: flex; flex-direction: column; gap: .6rem; }
 .ui-mcq__stem { margin: 0; font-size: .9rem; line-height: 1.5; color: hsl(var(--foreground)); }
@@ -180,7 +196,5 @@ html.dark-mode {
 .ui-mcq__choice--wrong { border-color: var(--ui-danger); background: color-mix(in srgb, var(--ui-danger) 12%, transparent); }
 .ui-mcq__mark { font-weight: 700; color: var(--ui-ok); }
 .ui-mcq__mark--no { color: var(--ui-danger); }
-.ui-mcq__show { align-self: flex-start; appearance: none; cursor: pointer; font: inherit; font-size: .74rem;
-  background: none; border: none; color: var(--ui-muted); text-decoration: underline; padding: 0; }
-.ui-mcq__show:hover { color: hsl(var(--foreground)); }
-.ui-mcq__why { margin: 0; font-size: .85rem; line-height: 1.45; color: hsl(var(--foreground)); }
+.ui-mcq__show { margin-top: .6rem; }
+.ui-mcq__why { margin: .7rem 0 0; font-size: .85rem; line-height: 1.45; color: hsl(var(--foreground)); }

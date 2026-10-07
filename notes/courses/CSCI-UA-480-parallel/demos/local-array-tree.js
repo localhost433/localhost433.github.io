@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from local-array-tree.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, useTypeset } from "@course";
+import { useColors, Figure, SumTree, btn, labelStyle, useTypeset } from "@course";
 import { treeSum } from "@course/logic";
 
 /* Adding the local arrays (note 04; L4 slide 33, book Fig 2.23): eight threads
@@ -34,17 +35,17 @@ export default function LocalArrayTree() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "show"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, !numbers),
+  }, "show"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(!numbers), {
     "aria-pressed": !numbers,
     onClick: () => setNumbers(false)
-  }, "slide 33 (thread numbers)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, numbers),
+  }), "slide 33 (thread numbers)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(numbers), {
     "aria-pressed": numbers,
     onClick: () => setNumbers(true)
-  }, "L1's numbers flowing through it")), /*#__PURE__*/React.createElement(SumTree, {
+  }), "L1's numbers flowing through it")), /*#__PURE__*/React.createElement(SumTree, {
     C: C,
     mode: "tree",
     rounds: rounds,

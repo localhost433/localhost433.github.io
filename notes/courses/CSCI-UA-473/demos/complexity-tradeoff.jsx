@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
 /* Slide 27's tradeoff picture, with the second axis the slide keeps separate made
    movable (note 04).
@@ -130,8 +130,8 @@ export default function App() {
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "8.5em" }}>
           {c === C_BASE ? "baseline" : c < C_BASE ? "simpler f" : "more complex f"}
         </span>
-        <button type="button" style={buttonStyle(C, c === C_BASE)} onClick={() => setC(C_BASE)}>reset</button>
-        <button type="button" style={buttonStyle(C, c === C_MAX)} onClick={() => setC(C_MAX)}>a much harder f</button>
+        <button type="button" {...btn(c === C_BASE)} onClick={() => setC(C_BASE)}>reset</button>
+        <button type="button" {...btn(c === C_MAX)} onClick={() => setC(C_MAX)}>a much harder f</button>
       </div>
       <canvas ref={ref} style={{ width: "100%", maxWidth: W, aspectRatio: `${W} / ${H}`, alignSelf: "center" }}
         aria-label={`Tradeoff curves at target complexity ${c.toFixed(1)}; the optimal complexity of H is ${star.toFixed(1)}`} />

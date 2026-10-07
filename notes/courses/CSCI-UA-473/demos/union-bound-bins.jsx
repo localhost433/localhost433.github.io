@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, sampleNus, hoeffding, unionBound, vacuousAt } from "@course/logic";
 
 /* Why one bin is verification and many bins is learning. Each bin is a hypothesis
@@ -80,7 +80,7 @@ export default function App() {
         <input type="range" min="1" max="40" step="1" value={M} onChange={(e) => setM(+e.target.value)}
           aria-label="Number of hypotheses M" style={{ flex: "1 1 130px", minWidth: "110px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "4.5em" }}>M = {M}</span>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>Resample</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Resample</button>
       </div>
       <canvas ref={ref} style={{ width: "100%", maxWidth: W, aspectRatio: `${W} / ${H}`, alignSelf: "center" }}
         aria-label={`${M} bins each with true fraction ${MU}; the best-looking bin reports ${best.toFixed(3)}`} />

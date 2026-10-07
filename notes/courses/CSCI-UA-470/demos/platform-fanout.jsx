@@ -173,7 +173,7 @@ export default function PlatformFanout() {
   const btn = (p) => {
     const on = active === p.key;
     return (
-      <button key={p.key} type="button" className={"pf-btn" + (on ? " pf-btn--on" : "")} aria-pressed={on}
+      <button key={p.key} type="button" className="ui-btn ui-btn--outline ui-btn--size-sm" aria-pressed={on}
         onMouseEnter={() => setActive(p.key)} onFocus={() => setActive(p.key)} onBlur={() => setActive(null)}
         onClick={() => setActive((a) => (a === p.key ? null : p.key))}
         onKeyDown={(e) => { if (e.key === "Escape") { setActive(null); e.currentTarget.blur(); } }}>

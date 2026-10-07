@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, sineSample, sineSampleRandom, polyFit, polyEval, rmse, eoutNoisy, argmin, TARGET } from "@course/logic";
 
 /* The two primary questions, drawn against each other. E_in answers "is E_in small",
@@ -132,8 +132,8 @@ export default function App() {
         <input type="range" min="0" max={MAXM} step="1" value={M} onChange={(e) => setM(+e.target.value)}
           aria-label="Polynomial degree M" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "3.5em" }}>M = {M}</span>
-        <button type="button" style={buttonStyle(C, M === picked)} onClick={() => setM(picked)}>Pick M by validation</button>
-        <button type="button" style={buttonStyle(C)} onClick={() => setSeed((s) => s + 1)}>New sample</button>
+        <button type="button" {...btn(M === picked)} onClick={() => setM(picked)}>Pick M by validation</button>
+        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New sample</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start",
         justifyContent: "center" }}>

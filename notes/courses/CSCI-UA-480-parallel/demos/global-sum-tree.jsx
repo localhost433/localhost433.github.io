@@ -1,5 +1,5 @@
 import React from "react";
-import { useColors, Figure, SumTree, buttonStyle, labelStyle, readoutStyle, useTypeset } from "@course";
+import { useColors, Figure, SumTree, btn, labelStyle, readoutStyle, useTypeset } from "@course";
 import { treeSum, naiveSum, masterWork } from "@course/logic";
 
 /* The global sum from L1 (note 01; L1 slides 37-45, book Fig 1.1), with the slide's
@@ -26,8 +26,8 @@ export default function GlobalSumTree() {
       <span data-artifact-title hidden>The global sum: one master core or a tree</span>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>collect at core 0</span>
-        <button type="button" style={buttonStyle(C, mode === "naive")} aria-pressed={mode === "naive"} onClick={() => setMode("naive")}>every core sends to core 0</button>
-        <button type="button" style={buttonStyle(C, mode === "tree")} aria-pressed={mode === "tree"} onClick={() => setMode("tree")}>tree</button>
+        <button type="button" {...btn(mode === "naive")} aria-pressed={mode === "naive"} onClick={() => setMode("naive")}>every core sends to core 0</button>
+        <button type="button" {...btn(mode === "tree")} aria-pressed={mode === "tree"} onClick={() => setMode("tree")}>tree</button>
       </div>
       <SumTree C={C} mode={mode} rounds={tree.rounds} steps={naive.steps} values={L1_VALUES} />
       <p style={{ ...readoutStyle(C), margin: 0 }}>

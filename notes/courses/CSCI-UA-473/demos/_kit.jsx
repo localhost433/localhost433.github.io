@@ -65,10 +65,15 @@ export function useClassColors() {
   }), [theme]);
 }
 
-export function buttonStyle(C, active) {
-  return { background: active ? C.border : C.bg, border: `1px solid ${active ? C.fg : C.border}`,
-    borderRadius: "6px", color: C.fg, padding: "6px 10px", cursor: "pointer", font: "inherit",
-    fontWeight: active ? 500 : 400 };
+/* Props for a demo button: spread them, `<button type="button" {...btn(active)}>`.
+   The look lives in theme.css's .ui-btn, shared with every other course, because
+   hover, focus and pressed states need CSS (an inline style cannot express them).
+   Pass a boolean for a toggle, which sets aria-pressed; omit it for a one-shot action. */
+export function btn(active, disabled) {
+  const p = { className: "ui-btn ui-btn--outline" };
+  if (typeof active === "boolean") p["aria-pressed"] = active;
+  if (disabled) p.disabled = true;
+  return p;
 }
 
 export function readoutStyle(C) {

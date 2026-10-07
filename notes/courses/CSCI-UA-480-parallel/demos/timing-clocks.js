@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from timing-clocks.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, MONO, buttonStyle, readoutStyle, labelStyle } from "@course";
+import { useColors, Figure, FigureSvg, Sym, MONO, btn, readoutStyle, labelStyle } from "@course";
 import { timingRun } from "@course/logic";
 
 /* Three clocks on one threaded region (note 06; L6 slides 16-20, book §2.6.4).
@@ -42,19 +43,19 @@ export default function TimingClocks() {
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
-  }, "threads"), [1, 2, 4].map(n => /*#__PURE__*/React.createElement("button", {
+  }, "threads"), [1, 2, 4].map(n => /*#__PURE__*/React.createElement("button", _extends({
     key: n,
-    type: "button",
-    style: buttonStyle(C, threads === n),
+    type: "button"
+  }, btn(threads === n), {
     "aria-pressed": threads === n,
     onClick: () => setThreads(n)
-  }, n)), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, waits, threads < 2),
+  }), n)), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(waits, threads < 2), {
     disabled: threads < 2,
     "aria-pressed": waits,
     onClick: () => setWaits(w => !w)
-  }, "thread B waits for a message")), /*#__PURE__*/React.createElement(FigureSvg, {
+  }), "thread B waits for a message")), /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 560,
     align: "left",

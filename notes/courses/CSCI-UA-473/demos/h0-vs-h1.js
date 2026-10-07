@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from h0-vs-h1.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, buttonStyle, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, linesExperiment, SINPI } from "@course/logic";
 
 /* The lecture's worked example (note 06, L6 slides 29-34), with the one control the
@@ -159,19 +160,19 @@ export default function App() {
       margin: 0,
       minWidth: "3.5em"
     }
-  }, "N = ", N), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, N === 2),
+  }, "N = ", N), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(N === 2), {
     onClick: () => setN(2)
-  }, "N = 2 (slide)"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C, N === 4),
+  }), "N = 2 (slide)"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(N === 4), {
     onClick: () => setN(4)
-  }, "N = 4"), /*#__PURE__*/React.createElement("button", {
-    type: "button",
-    style: buttonStyle(C),
+  }), "N = 4"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }, "New datasets")), /*#__PURE__*/React.createElement("div", {
+  }), "New datasets")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
