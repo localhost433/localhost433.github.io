@@ -703,6 +703,7 @@ Questions keyed to the places the deck is easiest to misread.
 ---
 
 > Next up: the syllabus puts error metrics (from probabilities to classes, the confusion
-> matrix, ROC and AUC) on 10/01 and the probabilistic interpretation on 10/06, so the
-> second half of this note is probably what the next two lectures cover. Lab 3 on 10/02
-> codes logistic regression and softmax, and PA 1 is due that day.
+> matrix, ROC and AUC) on 10/01. Lecture 9's deck reopens with slides 36-40 and goes on to
+> MAP and Bayesian linear regression:
+> [note 9](note.html?course=CSCI-UA-473&note=09-probabilistic-interpretation). Lab 3 on
+> 10/02 codes logistic regression and softmax, and PA 1 is due that day.

@@ -35,6 +35,11 @@
         "title": "7 - Linear Models for Classification: Logistic Regression",
         "date": "2026-09-29"
     },
+    {
+        "slug": "09-probabilistic-interpretation",
+        "title": "9 - Probabilistic Interpretation 1: MAP & Bayesian Linear Regression",
+        "date": "2026-10-06"
+    },
     { "group": "Supplements" },
     {
         "slug": "00",

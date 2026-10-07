@@ -899,3 +899,44 @@ export function aucFromScores(pos, neg) {
   for (const a of pos) for (const b of neg) s += a > b ? 1 : a === b ? 0.5 : 0;
   return s / (pos.length * neg.length);
 }
+
+// ---- note 09: Beta prior, Bernoulli likelihood (L9 slide 13) ----
+
+// Lanczos log-gamma (g = 7, nine coefficients), good to about 1e-15 for x > 0.
+const LANCZOS = [0.99999999999980993, 676.5203681218851, -1259.1392167224028,
+  771.32342877765313, -176.61502916214059, 12.507343278686905,
+  -0.13857109526572012, 9.9843695780195716e-6, 1.5056327351493116e-7];
+export function lgamma(x) {
+  if (x < 0.5) return Math.log(Math.PI / Math.sin(Math.PI * x)) - lgamma(1 - x);
+  x -= 1;
+  let s = LANCZOS[0];
+  for (let i = 1; i < 9; i++) s += LANCZOS[i] / (x + i);
+  const t = x + 7.5;
+  return 0.5 * Math.log(2 * Math.PI) + (x + 0.5) * Math.log(t) - t + Math.log(s);
+}
+
+// (k - 1) log t with the 0 * log 0 = 0 convention, so Beta(1, b) is finite at t = 0.
+const xlogy = (k, t) => (k === 0 ? 0 : k * Math.log(t));
+
+export const betaLogPdf = (t, a, b) =>
+  xlogy(a - 1, t) + xlogy(b - 1, 1 - t) - (lgamma(a) + lgamma(b) - lgamma(a + b));
+
+// Mode of Beta(a, b) for a, b >= 1; NaN for the flat Beta(1, 1), which has none.
+export const betaMode = (a, b) => (a + b > 2 ? (a - 1) / (a + b - 2) : NaN);
+
+// t^(a-1) (1-t)^(b-1), scaled so its maximum is 1. The figure draws prior, likelihood
+// and posterior on one axis, and only their shapes are comparable: the likelihood is
+// not a density in theta at all.
+export function betaShape(a, b) {
+  const m = betaMode(a, b);
+  const peak = Number.isNaN(m) ? 0 : xlogy(a - 1, m) + xlogy(b - 1, 1 - m);
+  return (t) => Math.exp(xlogy(a - 1, t) + xlogy(b - 1, 1 - t) - peak);
+}
+
+// Slide 13 carried through: posterior Beta(NH + a, NT + b), and the three numbers
+// one could report from it. The posterior mean is also the posterior predictive
+// P(next flip is heads | D), slide 15's integral done in closed form.
+export function betaCoin({ a, b, NH, NT }) {
+  const pa = NH + a, pb = NT + b, N = NH + NT;
+  return { pa, pb, mle: N > 0 ? NH / N : NaN, map: betaMode(pa, pb), mean: pa / (pa + pb) };
+}

@@ -618,3 +618,34 @@ test("biasVariance: the generalization gap E_out - E_in is positive for M >= 1",
     assert.ok(r.eout > r.ein, `M = ${M}: E_out ${r.eout} <= E_in ${r.ein}`);
   }
 });
+
+test("lgamma matches log((n-1)!) and log Gamma(1/2) = log sqrt(pi)", () => {
+  for (const [x, v] of [[1, 0], [2, 0], [5, Math.log(24)], [11, Math.log(3628800)], [0.5, 0.5 * Math.log(Math.PI)]])
+    assert.ok(Math.abs(L.lgamma(x) - v) < 1e-12, `lgamma(${x})`);
+});
+
+test("betaLogPdf integrates to 1, including the flat and boundary-heavy cases", () => {
+  for (const [a, b] of [[1, 1], [1, 5], [2, 2], [56, 46]]) {
+    let s = 0; const n = 20000;
+    for (let i = 0; i < n; i++) s += Math.exp(L.betaLogPdf((i + 0.5) / n, a, b)) / n;
+    assert.ok(Math.abs(s - 1) < 1e-4, `Beta(${a},${b}) integrates to ${s}`);
+  }
+});
+
+test("betaShape peaks at exactly 1 at the mode", () => {
+  const f = L.betaShape(56, 46), m = L.betaMode(56, 46);
+  assert.ok(Math.abs(f(m) - 1) < 1e-12);
+  assert.ok(f(m + 0.01) < 1 && f(m - 0.01) < 1);
+  assert.strictEqual(L.betaShape(1, 1)(0.3), 1);
+});
+
+test("betaCoin: slide 13's 55/45 under a uniform prior, and three heads under Beta(2,2)", () => {
+  const u = L.betaCoin({ a: 1, b: 1, NH: 55, NT: 45 });
+  assert.strictEqual(u.pa, 56); assert.strictEqual(u.pb, 46);
+  assert.ok(Math.abs(u.map - 0.55) < 1e-12 && Math.abs(u.mle - 0.55) < 1e-12);
+  assert.ok(Math.abs(u.mean - 56 / 102) < 1e-12);
+  const h = L.betaCoin({ a: 2, b: 2, NH: 3, NT: 0 });
+  assert.strictEqual(h.mle, 1);
+  assert.ok(Math.abs(h.map - 0.8) < 1e-12 && Math.abs(h.mean - 5 / 7) < 1e-12);
+  assert.ok(Number.isNaN(L.betaCoin({ a: 1, b: 1, NH: 0, NT: 0 }).mle));
+});
