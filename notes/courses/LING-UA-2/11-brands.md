@@ -65,11 +65,11 @@ The main idea: brand naming is not random. Sound patterns, word structure, and m
 **Question**
 
 - Can a single vowel change affect how people experience a **real product** (ice cream)?
-- Example contrast: **Frish** [i] vs. **Frosh** [ɑ].
+- Example contrast: **Frish** [ɪ] vs. **Frosh** [ɑ].
 
 **Idea**
 
-- [i] has associations like “small, light, crisp, cold”.
+- [ɪ] has associations like “small, light, crisp, cold”.
 - [ɑ] has associations like “large, heavy, warm, rich”.
 - They tested whether people perceive the ice cream differently (e.g. lighter vs. richer) depending on whether it’s called *Frish* vs. *Frosh*.
 

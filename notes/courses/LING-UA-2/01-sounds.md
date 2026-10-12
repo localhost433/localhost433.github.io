@@ -15,10 +15,10 @@ Consonants are described by **place of articulation** (where in the vocal tract 
 - **Coronal**
   - **Interdental**: [θ] *breath*, [ð] *breathe*
   - **Alveolar**: [t] *tip*, [d] *dip*, [s] *sip*, [z] *zip*, [n] *nip*, [l] *lip*, [ɹ] *rip*
-  - **Alveo-palatal**: [ʃ] *Asher*, [ʒ] *azure*, [tʃ] *chip/search*, [dʒ] *judge*
+  - **Alveo-palatal**: [ʃ] *Asher*, [ʒ] *azure*, [t͡ʃ] *chip/search*, [d͡ʒ] *judge*
   - **Palatal**: [j] *yacht*
 - **Dorsal**
-  - **Velar**: [k] *pick*, [g] *pig*, [ŋ] *ping*
+  - **Velar**: [k] *pick*, [ɡ] *pig*, [ŋ] *ping*
   - **Labiovelar**: [w] *wig*
 - **Glottal**: [h] *head*.
 
@@ -26,9 +26,9 @@ Consonants are described by **place of articulation** (where in the vocal tract 
 Some pairs differ **only** in voicing while oral articulation is the same (e.g., [s] vs. [z]). A quick test is whether you feel vocal-fold “buzz.”
 
 #### Manners of articulation
-- **Stops**: complete oral closure → [p b t d k g]
+- **Stops**: complete oral closure → [p b t d k ɡ]
 - **Fricatives**: narrow constriction with turbulent airflow → [f v θ ð s z ʃ ʒ h]
-- **Affricates**: stop + fricative release → [tʃ dʒ]  
+- **Affricates**: stop + fricative release → [t͡ʃ d͡ʒ]  
   The set **stops+fricatives+affricates** are **obstruents**.
 
 - **Nasals**: oral closure, airflow through nose → [m n ŋ]
@@ -71,7 +71,7 @@ A **syllable** minimally contains a vowel; many English syllable shapes combine 
 
 #### Syllable-building heuristics (English)
 1. **Nucleus Rule:** create a syllable for every vowel/diphthong.
-2. **Onset Rule:** maximize onset consonants—but only sequences that can begin a word may be onsets (*e.g.*, [ŋ], /ktr/ cannot start English words).
+2. **Onset Rule:** maximize onset consonants—but only sequences that can begin a word may be onsets (*e.g.*, /ŋ/, /ktɹ/ cannot start English words).
 3. **Coda Rule:** leftover consonants fill the coda.  
 Try parsing **conflict** and **manuscript** using these rules.
 
@@ -79,7 +79,7 @@ Try parsing **conflict** and **manuscript** using these rules.
 - English allows clusters but not all combinations: *[ktɑm]* is ill-formed in English (though cf. Polish [kto] *‘who’*); *strict* [stɹɪkt] is fine, but *[stlɪtk]* is not.
 - **Nasal place assimilation** before oral stops: *romp* [ɹɑmp], *lent* [lɛnt], *skunk* [skʌŋk].
 - Some segments occur only in onsets or only in codas: [tʌŋ] ‘tongue’ vs. *[ŋʌt]*; [hɪm] ‘him’ vs. *[mɪh]*.
-- Some vowels require codas; **lax** vowels [ɪ ɛ æ ʊ] cannot appear word-finally without a following consonant (e.g., [pɛg] but not *[pɛ]).
+- Some vowels require codas; **lax** vowels [ɪ ɛ æ ʊ] cannot appear word-finally without a following consonant (e.g., [pɛɡ] but not *[pɛ]).
 
 ### Lexical stress
 English contrasts stress positions: **OBject** (noun) vs. **obJECT** (verb); **CONflict** (n) vs. **conFLICT** (v). Prominence typically involves higher pitch, longer duration, and greater intensity on the stressed vowel.

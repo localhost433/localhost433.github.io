@@ -89,7 +89,7 @@ Overt prestige
 ---
 
 ##### Standard is arbitrary
-- Standard British English, SBE (aka. Received pronounciation, RP) omits /ɹ/ when not followed by a vowel, and RP is considered "standard".
+- Standard British English, SBE (aka Received Pronunciation, RP) omits /ɹ/ when not followed by a vowel, and RP is considered "standard".
 - But in US, dialects that does this is considered "non-standard" (e.g., Boston English)
 - What considered a "standard" dialect has a social basis, not a linguistic one.
   - AAE has *aks* for *ask*
@@ -123,12 +123,12 @@ Overt prestige
 
 ##### Example: Phonological Variation
 - Standard American English (SAE) vs. some varieties of Southern English
-  - /ɑ͡ɪ/ monophthongization
-    - Variable: Vowel /ɑ͡ɪ/
-    - Variants: [ɑ͡ɪ] and [a]
+  - /aɪ/ monophthongization
+    - Variable: Vowel /aɪ/
+    - Variants: [aɪ] and [aː]
     - Envelope of variation: Stressed Syllables
   - Rhoticity
-    - Variable: The phone /ɹ/
+    - Variable: The phoneme /ɹ/
     - Variants: [ɹ] and null [∅]
     - Envelope of variation: Coda position (and not pre-vocalic (?))
 
@@ -217,7 +217,7 @@ Most linguists today adopt a creolist hypothesis.
 ---
 
 ###### Phonological Features
-- “Th”-stopping: in certain environments where SAE uses /ð/, AAE uses /d/
+- “Th”-stopping: in certain environments where SAE uses [ð], AAE uses [d]
 - Consonant Cluster Simplification/Reduction
 
 ---
@@ -360,9 +360,9 @@ Some Methodologies:
 William Labov - University of Pennsylvania
 
 Some Key Results:
-- Higher rates of ‘r’ word-finally than pre-consonantally
-- Rhoticity shows class stratification (higher SES, more ‘r’)
-- Higher rates of ‘r’ in emphatic vs. casual speech
+- Higher rates of [ɹ] word-finally than pre-consonantally
+- Rhoticity shows class stratification (higher SES, more [ɹ])
+- Higher rates of [ɹ] in emphatic vs. casual speech
 
 ---
 

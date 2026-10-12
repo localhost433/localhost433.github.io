@@ -164,19 +164,19 @@ A Java-style pseudocode for the process (this is added at Jun 14, after I felt t
 
 ##### Flapping rule
 ```text
-/t/ -> [ɾ] | 'V_V
-/t/ -> [t] | *elsewhere
+/t/ -> [ɾ] | ˈV_V
+/t/ -> [t] | elsewhere
 ```
 
 ---
 
 ##### Aspiration
 ```text
-/t/ -> [tʰ] | _.'
-/t/ -> [t] | elsewhere*
+/t/ -> [tʰ] | ˈ_V
+/t/ -> [t] | elsewhere
 ```
 
-`/p/`, `/t/`, `/d/` follows this pattern with aspiration in English.
+`/p/`, `/t/`, `/k/` follow this pattern with aspiration in English.
 
 ---
 

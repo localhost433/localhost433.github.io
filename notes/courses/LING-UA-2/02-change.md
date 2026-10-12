@@ -28,7 +28,7 @@ date: 2025-09-16/18/23
 
 **Mini-project**
 - UK: Are girls’ **A-initial** names more/less common in 2014 vs. 1904?
-- US: Build a grouped flag for names ending with the **[o]** sound (various spellings) → pivot by **Year** to see trend.
+- US: Build a grouped flag for names ending with the **[oʊ]** sound (various spellings) → pivot by **Year** to see trend.
 
 ---
 

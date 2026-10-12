@@ -12,7 +12,7 @@ Write IPA in [square brackets] for phonetic transcription.
 
 | Manner \ Place      | Bilabial    | Labiodental | Dental      | Alveolar     | Postalveolar | Retroflex | Palatal | Velar       | Uvular | Pharyngeal | Glottal |
 | ------------------- | ----------- | ----------- | ----------- | ------------ | ------------ | --------- | ------- | ----------- | ------ | ---------- | ------- |
-| Plosive             | **p** **b** |             |             | **t** **d**  |              | ʈ ɖ       | c ɟ     | **k** **g** | q ɢ    |            | **ʔ**   |
+| Plosive             | **p** **b** |             |             | **t** **d**  |              | ʈ ɖ       | c ɟ     | **k** **ɡ** | q ɢ    |            | **ʔ**   |
 | Nasal               | **m**       | ɱ           |             | **n**        |              | ɳ         | ɲ       | **ŋ**       | ɴ      |            |         |
 | Trill               | ʙ           |             |             | r            |              |           |         |             | ʀ      |            |         |
 | Tap / Flap          |             |             |             | **ɾ**        |              | ɽ         |         |             |        |            |         |
@@ -63,7 +63,7 @@ Three key features:
   - Palatal
     - [j]
   - Velar
-    - Oral: [k] [g]
+    - Oral: [k] [ɡ]
     - Nasal: [ŋ]
   - Glottal
       - [h] [ʔ]
@@ -95,7 +95,7 @@ Three key features:
 | :------: | :---------: | :-----: | :---------: |
 | **High** | **i** / *ɪ* |         | *ʊ* / **u** |
 | **Mid**  | **e** / *ɛ* |   *ə*   | *ɔ* / **o** |
-| **Low**  |     *æ*     |   *ʌ*   |    **a**    |
+| **Low**  |     *æ*     |   *ʌ*   |    **ɑ**    |
 
 ---
 

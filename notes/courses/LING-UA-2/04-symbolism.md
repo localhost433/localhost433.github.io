@@ -21,7 +21,7 @@ High/front vowels and palatal/voiceless segments often feel “smaller,” while
 Illustrations in multiple languages (English, Spanish, French, Greek, Ewe).
 
 **Proximity**  
-Pairs like “this” vs. “that” often show vowel contrasts that pattern with near vs. far across languages (English, French, German, Malay).
+Pairs like “this” [ðɪs] vs. “that” [ðæt] often show vowel contrasts that pattern with near vs. far across languages (English, French, German, Malay).
 
 **Emotion and connotation**  
 Clusters with [ʌ] in English (e.g., *mud, grumble, ugh*) skew toward “heavy/dull/negative” meanings.

@@ -32,7 +32,7 @@ This single-syllable output is the **truncatum**.
 **Notes and common exceptions**
 - **Monosyllables** typically don’t truncate alone: *John, George* → (no truncation-only form).
 - **Non-initial stress** often correlates with non-initial truncata:  
-  Eugene [juˈdʒin] → **Gene**; Augustus [ɔˈɡʌ.stʌs] → **Gus**; Patricia [pæˈtɹɪ.ʃə] → **Trish**/**Pat**.
+  Eugene [juˈd͡ʒin] → **Gene**; Augustus [ɔˈɡʌ.stəs] → **Gus**; Patricia [pəˈtɹɪ.ʃə] → **Trish**/**Pat**.
 - **Vowel-initial bases** may yield truncata that drop the initial vowel and start on the next consonant: Albert → **Bert**; Andrew → **Drew**.
 - Some truncata are **two syllables** when the base’s first syllable is unstressed: Rebecca → **Becca**; Alexander → **Alex**.
 - Some truncata are **shorter** than maximal: Christopher → **Chris** (*≠* [kɹɪst]); Susan → **Sue**.
@@ -41,9 +41,9 @@ This single-syllable output is the **truncatum**.
 
 ### Affixation (assembly-line style)
 - After truncation, English frequently **adds a suffix**, commonly **[i]** spelled *-y/-ie/-i*:  
-  Jessica [ˈdʒɛ.sɪ.kə] → [dʒɛs] → **Jessie**;  
+  Jessica [ˈd͡ʒɛ.sɪ.kə] → [d͡ʒɛs] → **Jessie**;  
   Oliver [ˈɑ.lɪ.vɚ] → [ɑl] → **Ollie**;  
-  Virginia [vɚˈdʒɪn.jə] → [dʒɪn] → **Ginnie**.
+  Virginia [vɚˈd͡ʒɪn.jə] → [d͡ʒɪn] → **Ginnie**.
 - Other suffixes show dialectal flavor:  
   Beckham → **Becks**; Julie → **Jules**; Laura → **Lozza** (British).
 
@@ -75,9 +75,9 @@ French uses **truncation** and, in many cases, **reduplication**, governed by ro
 
 1. **Disyllabic pressure**: nicknames should be **two syllables**.
    - Three-syllable bases satisfied by truncating **from the left**:  
-     Dorothée [do.ʀo.te] → **Doro [do.ʀo]**; Caroline [ka.ʀo.lin] → **Caro [ka.ʀo]**; Dominique [do.mi.nik] → **Domi [do.mi]**.
+     Dorothée [do.ʁo.te] → **Doro [do.ʁo]**; Caroline [ka.ʁo.lin] → **Caro [ka.ʁo]**; Dominique [do.mi.nik] → **Domi [do.mi]**.
    - Or by truncating **from the right**:  
-     Ernestine [eʀ.nɛs.tin] → **Nestine**; Élodie [e.lo.di] → **Lodie**; Élisabeth [e.li.za.bɛt] → **Zabeth**.
+     Ernestine [ɛʁ.nɛs.tin] → **Nestine**; Élodie [e.lo.di] → **Lodie**; Élisabeth [e.li.za.bɛt] → **Zabeth**.
 
 2. **Consonant-initial**: nicknames prefer to start with a **consonant**.
 3. **Non-identity**: the nickname should **not be identical** to the base.
@@ -85,9 +85,9 @@ French uses **truncation** and, in many cases, **reduplication**, governed by ro
    - If needed, reduplicate a **portion** to keep it open:  
      Lise [liz] → [li] → **Lili**; Emile [e.mil] → [mil] → **Mimile**; Hélène [e.lɛn] → [lɛn] → **Lélène**.
 5. **Avoid clusters**: simplify or choose material that **avoids consonant clusters**.
-   - Brigitte [bʀi.ʒit] → [bi] → **Bibi**; Claude [klod] → [ko] → **Coco**.
+   - Brigitte [bʁi.ʒit] → [bi] → **Bibi**; Claude [klod] → [ko] → **Coco**.
 6. **Right-edge starts / reversal** where needed:
-   - Otto [o.to] → [to] → **Toto** (*≠* *o.o*); Annie [a.ni] → [ni] → **Nini** (*≠* *a.a*).
+   - Otto [ɔ.to] → [to] → **Toto** (*≠* *o.o*); Annie [a.ni] → [ni] → **Nini** (*≠* *a.a*).
    - One-syllable bases may **reverse** then reduplicate to satisfy onset/open-syllable pressures:  
      An [an] → [na] → **Nana**; Yves [iv] → [vi] → **Vivi**; Hugues [yɡ] → [ɡy] → **Gugu**.
 
