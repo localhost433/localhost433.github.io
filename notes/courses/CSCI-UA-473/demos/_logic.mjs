@@ -940,3 +940,173 @@ export function betaCoin({ a, b, NH, NT }) {
   const pa = NH + a, pb = NT + b, N = NH + NT;
   return { pa, pb, mle: N > 0 ? NH / N : NaN, map: betaMode(pa, pb), mean: pa / (pa + pb) };
 }
+
+/* ---- Generative classifiers: the prior moves the boundary (note 10) ---- */
+
+export const normalPdf = (x, m, s) => Math.exp(-0.5 * ((x - m) / s) ** 2) / (s * Math.sqrt(2 * Math.PI));
+
+// comps is [[weight, mean, sd], ...] with weights summing to 1.
+export const mixturePdf = (comps) => (x) => comps.reduce((t, [w, m, s]) => t + w * normalPdf(x, m, s), 0);
+
+// Sign changes of f on [lo, hi], each refined by bisection. A grid of n cells finds
+// every root at least (hi - lo) / n apart, which is plenty for these curves.
+export function crossings(f, lo, hi, n = 2000) {
+  const out = [];
+  let a = lo, fa = f(a);
+  for (let i = 1; i <= n; i++) {
+    const b = lo + ((hi - lo) * i) / n, fb = f(b);
+    if (fa === 0) out.push(a);
+    else if (fa * fb < 0) {
+      let l = a, r = b, fl = fa;
+      for (let k = 0; k < 50; k++) {
+        const m = (l + r) / 2, fm = f(m);
+        if (fl * fm <= 0) r = m; else { l = m; fl = fm; }
+      }
+      out.push((l + r) / 2);
+    }
+    a = b; fa = fb;
+  }
+  return out;
+}
+
+/* Slide 20 under a prior pi1 = P(y = 1). The Bayes rule labels x class 1 where
+   pi1 p1(x) > (1 - pi1) p0(x); the slide's boundary is where the bare p1 and p0
+   cross, which is the same rule only at pi1 = 1/2. Both error rates are integrals
+   over [lo, hi] (midpoint rule): the Bayes error is the area under the lower of the
+   two weighted curves, and no rule does better. */
+export function priorBoundary(p0, p1, pi1, lo, hi, n = 4000) {
+  const pi0 = 1 - pi1, dx = (hi - lo) / n;
+  let errBayes = 0, errBare = 0;
+  for (let i = 0; i < n; i++) {
+    const x = lo + (i + 0.5) * dx, a = pi0 * p0(x), b = pi1 * p1(x);
+    errBayes += Math.min(a, b);
+    errBare += p1(x) > p0(x) ? a : b;
+  }
+  return {
+    bayes: crossings((x) => pi1 * p1(x) - pi0 * p0(x), lo, hi),
+    bare: crossings((x) => p1(x) - p0(x), lo, hi),
+    errBayes: errBayes * dx,
+    errBare: errBare * dx,
+  };
+}
+
+/* ---- Gaussian naive Bayes in two dimensions (note 10, slide 24) ---- */
+
+// n draws from N(mean, cov) for a 2x2 covariance [[s11, s12], [s12, s22]], by Cholesky.
+export function sampleGauss2(mean, cov, n, rand) {
+  const a = Math.sqrt(cov[0][0]), b = cov[0][1] / a, c = Math.sqrt(cov[1][1] - b * b);
+  return Array.from({ length: n }, () => {
+    const z1 = gauss(rand), z2 = gauss(rand);
+    return [mean[0] + a * z1, mean[1] + b * z1 + c * z2];
+  });
+}
+
+export function gauss2Pdf(mean, cov) {
+  const [[s11, s12], [, s22]] = cov, det = s11 * s22 - s12 * s12;
+  const k = 1 / (2 * Math.PI * Math.sqrt(det));
+  return (x1, x2) => {
+    const d1 = x1 - mean[0], d2 = x2 - mean[1];
+    return k * Math.exp(-0.5 * (s22 * d1 * d1 - 2 * s12 * d1 * d2 + s11 * d2 * d2) / det);
+  };
+}
+
+/* Maximum-likelihood Gaussian naive Bayes: per class, a prior from the label counts and
+   one mean and one variance per feature, fitted to that class's points alone. No
+   covariance is estimated at all; that omission is the naive assumption. pts is
+   [{ x: [x1, x2], y: 0 | 1 }]. */
+export function gaussNBFit(pts) {
+  const fit = (c) => {
+    const xs = pts.filter((p) => p.y === c).map((p) => p.x), n = xs.length;
+    const mu = [0, 1].map((i) => xs.reduce((t, x) => t + x[i], 0) / n);
+    const v = [0, 1].map((i) => Math.max(1e-6, xs.reduce((t, x) => t + (x[i] - mu[i]) ** 2, 0) / n));
+    return { n, mu, v };
+  };
+  const c0 = fit(0), c1 = fit(1), N = c0.n + c1.n;
+  return { prior: [c0.n / N, c1.n / N], mu: [c0.mu, c1.mu], v: [c0.v, c1.v] };
+}
+
+// log P(y=1 | x) / P(y=0 | x) under the fitted model: a sum of one term per feature
+// plus the prior's, which is the naive Bayes classifier of slide 26 in log-odds form.
+export function gaussNBLogOdds(m, x1, x2) {
+  let s = Math.log(m.prior[1] / m.prior[0]);
+  [x1, x2].forEach((x, i) => {
+    for (const [c, sign] of [[1, 1], [0, -1]]) {
+      const v = m.v[c][i];
+      s += sign * (-0.5 * Math.log(2 * Math.PI * v) - ((x - m.mu[c][i]) ** 2) / (2 * v));
+    }
+  });
+  return s;
+}
+
+/* The zero level set of f on an n x n grid over the box, by marching squares with
+   linear interpolation along cell edges. Returns segments [x1, y1, x2, y2]. The
+   saddle cases (diagonal corners agree) are split by the cell-centre value. */
+export function zeroContour(f, [x0, x1], [y0, y1], n = 120) {
+  const hx = (x1 - x0) / n, hy = (y1 - y0) / n, v = [];
+  for (let j = 0; j <= n; j++) { const row = []; for (let i = 0; i <= n; i++) row.push(f(x0 + i * hx, y0 + j * hy)); v.push(row); }
+  const segs = [];
+  const lerp = (a, b, fa, fb) => a + (b - a) * (fa / (fa - fb));
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const xa = x0 + i * hx, xb = xa + hx, ya = y0 + j * hy, yb = ya + hy;
+    const a = v[j][i], b = v[j][i + 1], c = v[j + 1][i + 1], d = v[j + 1][i];
+    const pts = [];
+    if ((a > 0) !== (b > 0)) pts.push([lerp(xa, xb, a, b), ya]);
+    if ((b > 0) !== (c > 0)) pts.push([xb, lerp(ya, yb, b, c)]);
+    if ((c > 0) !== (d > 0)) pts.push([lerp(xb, xa, c, d), yb]);
+    if ((d > 0) !== (a > 0)) pts.push([xa, lerp(yb, ya, d, a)]);
+    // A zero on (or within rounding of) a grid corner puts both ends of a piece at that
+    // corner; drop those, or they split the curve when the pieces are chained.
+    const add = (p, q) => { if (Math.hypot(p[0] - q[0], p[1] - q[1]) > 1e-9 * (hx + hy)) segs.push([...p, ...q]); };
+    if (pts.length === 2) add(pts[0], pts[1]);
+    else if (pts.length === 4) {
+      const ctr = f(xa + hx / 2, ya + hy / 2) > 0;
+      const pair = ctr === (a > 0) ? [[0, 3], [1, 2]] : [[0, 1], [2, 3]];
+      for (const [p, q] of pair) add(pts[p], pts[q]);
+    }
+  }
+  return segs;
+}
+
+/* Error of the rule "class 1 where score > 0" on the true distribution
+   pi0 p0 + pi1 p1, by a midpoint sum over the box. The box must hold nearly all of
+   both densities' mass. */
+export function ruleError(score, p0, p1, pi1, [x0, x1], [y0, y1], n = 200) {
+  const hx = (x1 - x0) / n, hy = (y1 - y0) / n;
+  let e = 0;
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const a = x0 + (i + 0.5) * hx, b = y0 + (j + 0.5) * hy;
+    e += score(a, b) > 0 ? (1 - pi1) * p0(a, b) : pi1 * p1(a, b);
+  }
+  return e * hx * hy;
+}
+
+/* Joins zeroContour's per-cell segments into polylines, so a dash pattern runs along
+   the whole curve instead of restarting in every cell (which draws a dashed line
+   solid). Shared endpoints come from the same edge interpolated from either side, so
+   they agree to rounding; keys are rounded to 1e-7. */
+export function chainSegments(segs) {
+  const key = (x, y) => `${Math.round(x * 1e7)},${Math.round(y * 1e7)}`;
+  const ends = new Map(), used = new Array(segs.length).fill(false);
+  segs.forEach(([a, b, c, d], i) => {
+    for (const k of [key(a, b), key(c, d)]) { if (!ends.has(k)) ends.set(k, []); ends.get(k).push(i); }
+  });
+  const next = (x, y) => (ends.get(key(x, y)) || []).find((i) => !used[i]);
+  const extend = (line) => {
+    for (;;) {
+      const [x, y] = line[line.length - 1], i = next(x, y);
+      if (i === undefined) return line;
+      used[i] = true;
+      const [a, b, c, d] = segs[i];
+      line.push(key(a, b) === key(x, y) ? [c, d] : [a, b]);
+    }
+  };
+  const lines = [];
+  segs.forEach(([a, b, c, d], i) => {
+    if (used[i]) return;
+    used[i] = true;
+    const fwd = extend([[a, b], [c, d]]);
+    const back = extend([[a, b]]).slice(1).reverse();
+    lines.push([...back, ...fwd]);
+  });
+  return lines;
+}

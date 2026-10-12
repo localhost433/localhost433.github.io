@@ -40,6 +40,11 @@
         "title": "9 - Probabilistic Interpretation 1: MAP & Bayesian Linear Regression",
         "date": "2026-10-06"
     },
+    {
+        "slug": "10-generative-naive-bayes",
+        "title": "10 - Probabilistic Interpretation 2: Generative Models & Naive Bayes",
+        "date": "2026-10-08"
+    },
     { "group": "Supplements" },
     {
         "slug": "00",

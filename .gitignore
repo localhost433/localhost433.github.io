@@ -68,6 +68,9 @@ Thumbs.db
 # ============================================================
 #  Tooling
 # ============================================================
+# Claude Code local config (preview launch.json, settings).
+.claude/
+
 # design-sync: staged scripts, generated bundle, machine state and inputs.
 # All of it is local tooling, not site source.
 .ds-sync/

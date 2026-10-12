@@ -649,3 +649,63 @@ test("betaCoin: slide 13's 55/45 under a uniform prior, and three heads under Be
   assert.ok(Math.abs(h.map - 0.8) < 1e-12 && Math.abs(h.mean - 5 / 7) < 1e-12);
   assert.ok(Number.isNaN(L.betaCoin({ a: 1, b: 1, NH: 0, NT: 0 }).mle));
 });
+
+test("priorBoundary: equal-spread Gaussians put the boundary at (1/2) log(pi0 / pi1)", () => {
+  const p0 = (x) => L.normalPdf(x, -1, 1), p1 = (x) => L.normalPdf(x, 1, 1);
+  for (const pi1 of [0.1, 0.5, 0.75]) {
+    const r = L.priorBoundary(p0, p1, pi1, -6, 6);
+    assert.strictEqual(r.bayes.length, 1);
+    assert.ok(Math.abs(r.bayes[0] - 0.5 * Math.log((1 - pi1) / pi1)) < 1e-9);
+    assert.ok(Math.abs(r.bare[0]) < 1e-9);
+  }
+});
+
+test("priorBoundary: the Bayes rule never loses to the bare crossing, and ties it at pi1 = 1/2", () => {
+  const p0 = L.mixturePdf([[0.7, -2, 0.9], [0.3, 0.9, 0.55]]);
+  const p1 = L.mixturePdf([[0.12, -0.9, 0.45], [0.88, 2.3, 0.85]]);
+  for (let k = 5; k <= 95; k += 5) {
+    const r = L.priorBoundary(p0, p1, k / 100, -5, 5.5);
+    assert.ok(r.errBayes <= r.errBare + 1e-12, `pi1 = ${k / 100}`);
+  }
+  const h = L.priorBoundary(p0, p1, 0.5, -5, 5.5);
+  assert.ok(Math.abs(h.errBayes - h.errBare) < 1e-12);
+  assert.strictEqual(h.bayes.length, 1);
+  assert.strictEqual(L.priorBoundary(p0, p1, 0.7, -5, 5.5).bayes.length, 3);
+});
+
+test("gaussNBFit: per-class means and MLE variances, and no covariance", () => {
+  const pts = [[0, 0], [2, 4]].map((x) => ({ x, y: 0 })).concat([[1, 1], [1, 3], [3, 1], [3, 3]].map((x) => ({ x, y: 1 })));
+  const m = L.gaussNBFit(pts);
+  assert.deepStrictEqual(m.prior, [2 / 6, 4 / 6]);
+  assert.deepStrictEqual(m.mu, [[1, 2], [2, 2]]);
+  assert.deepStrictEqual(m.v, [[1, 4], [1, 1]]);
+});
+
+test("naive Bayes: optimal when features are independent, a coin flip when only the correlation differs", () => {
+  const box = [-7, 7];
+  const nbErr = (m0, c0, m1, c1) => {
+    const p0 = L.gauss2Pdf(m0, c0), p1 = L.gauss2Pdf(m1, c1);
+    const m = { prior: [0.5, 0.5], mu: [m0, m1], v: [[c0[0][0], c0[1][1]], [c1[0][0], c1[1][1]]] };
+    const best = L.ruleError((a, b) => Math.log(p1(a, b)) - Math.log(p0(a, b)), p0, p1, 0.5, box, box);
+    return { nb: L.ruleError((a, b) => L.gaussNBLogOdds(m, a, b), p0, p1, 0.5, box, box), best };
+  };
+  const ind = nbErr([-1.2, -0.8], [[0.64, 0], [0, 1]], [1.2, 0.9], [[1, 0], [0, 0.49]]);
+  assert.ok(Math.abs(ind.nb - ind.best) < 1e-9);
+  const tilt = nbErr([0, 0], [[1, 0.8], [0.8, 1]], [0, 0], [[1, -0.8], [-0.8, 1]]);
+  assert.ok(Math.abs(tilt.best - (0.5 - Math.asin(0.8) / Math.PI)) < 2e-3);
+});
+
+test("zeroContour traces the unit circle", () => {
+  const segs = L.zeroContour((x, y) => x * x + y * y - 1, [-2, 2], [-2, 2], 80);
+  assert.ok(segs.length > 40);
+  for (const [a, b, c, d] of segs) for (const r of [Math.hypot(a, b), Math.hypot(c, d)]) assert.ok(Math.abs(r - 1) < 0.01);
+});
+
+test("chainSegments: a circle's marching-squares pieces join into one closed polyline", () => {
+  const segs = L.zeroContour((x, y) => x * x + y * y - 1, [-2, 2], [-2, 2], 80);
+  const lines = L.chainSegments(segs);
+  assert.strictEqual(lines.length, 1);
+  assert.strictEqual(lines[0].length, segs.length + 1);
+  const [f, l] = [lines[0][0], lines[0][lines[0].length - 1]];
+  assert.ok(Math.hypot(f[0] - l[0], f[1] - l[1]) < 1e-6);
+});

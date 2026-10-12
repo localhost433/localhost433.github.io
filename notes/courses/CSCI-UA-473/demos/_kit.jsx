@@ -360,6 +360,25 @@ export function useVisible(ref, { once = false } = {}) {
   return visible;
 }
 
+/* The width in CSS px of the element `ref` points at, tracked with ResizeObserver.
+   A static SVG figure scales its whole viewBox down to fit, so a 760-unit-wide
+   layout on a 340px phone renders 11px labels at about 5px. Figures use this to
+   switch to a narrow layout (a taller viewBox with the panels stacked) below a
+   breakpoint, instead of shrinking: `const narrow = useWidth(ref) < 560`. Starts at
+   `initial` so the first paint is the wide layout, and stays there without
+   ResizeObserver (old engine, or the node kit harness). */
+export function useWidth(ref, initial = 760) {
+  const [w, setW] = React.useState(initial);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setW(Math.floor(el.clientWidth)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return w;
+}
+
 /* Returns the index of the currently revealed step, 0 .. steps-1. Under reduced
    motion it returns the final step immediately: the figure is complete, just not
    animated, which is the correct fallback for a diagram (unlike a carousel,
