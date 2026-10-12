@@ -243,8 +243,36 @@ fetch(`/notes/courses/${course}/${noteSlug}.md`)
             }
         }
 
+        /* MathJax 3 never line-breaks inline math, so a long inline formula pushed
+           #note-content wider than the phone and the whole article scrolled
+           sideways. Only the formulas wider than the column get a class that makes
+           them scroll on their own; giving every inline formula overflow would move
+           its baseline (an inline-block with overflow sets its baseline at the bottom
+           edge) and misalign all the ordinary ones. Re-run on resize and rotation. */
+        // The width a formula can actually use: the content box of its nearest
+        // block ancestor, which inside a list item or blockquote is narrower than
+        // the article.
+        function blockWidth(el) {
+            let a = el.parentElement;
+            while (a && a !== container && getComputedStyle(a).display.startsWith('inline')) a = a.parentElement;
+            const cs = getComputedStyle(a);
+            return a.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+        }
+        function markWideInlineMath() {
+            container.querySelectorAll('mjx-container:not([display="true"])').forEach(m => {
+                m.classList.remove('mjx-wide-inline');
+                if (m.getBoundingClientRect().width > blockWidth(m) + 0.5) m.classList.add('mjx-wide-inline');
+            });
+        }
+        let wideTimer = null;
+        window.addEventListener('resize', () => {
+            clearTimeout(wideTimer);
+            wideTimer = setTimeout(markWideInlineMath, 150);
+        });
+
         if (window.MathJax && MathJax.typesetPromise) {
             MathJax.typesetPromise([container])
+                .then(markWideInlineMath)
                 .then(applyHighlight)
                 .catch(err => {
                     console.error('MathJax typeset failed:', err);

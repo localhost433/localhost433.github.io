@@ -161,6 +161,45 @@ nav.table-of-contents a:hover,
   font-family: "Charis SIL", "Doulos SIL", "Noto Sans IPA", sans-serif;
 }
 
+/* A display equation wider than the column scrolls on its own, instead of
+   widening #note-content (overflow-x: auto) so that the whole article scrolls
+   sideways on a phone. The vertical padding keeps tall limits, fractions and
+   descenders inside the box, since overflow-x: auto also clips vertically. */
+#note-content mjx-container[display="true"] {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.2em 0;
+}
+
+/* An inline formula wider than the column (marked by note.js after typesetting,
+   since MathJax 3 cannot line-break inline math) scrolls on its own. Such a
+   formula fills its line anyway, so the middle alignment it gets in place of the
+   baseline is not visible. */
+#note-content mjx-container.mjx-wide-inline {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  vertical-align: middle;
+  padding: 0.2em 0;
+}
+
+/* MathJax's hidden copy of each formula for screen readers is clipped to nothing
+   but keeps its full width, so near the right edge it still widened the article's
+   scroll area by a few pixels. Screen readers read its content, not its box. */
+#note-content mjx-container mjx-assistive-mml {
+  width: 1px !important;
+}
+
+/* Long unbroken tokens in inline code (URLs, snake_case identifiers) may break
+   anywhere rather than push the article wider than a phone. Code blocks keep
+   their own horizontal scroll. */
+#note-content :not(pre) > code {
+  overflow-wrap: anywhere;
+}
+
 /* ==========================================================================
   TABLE STYLING IN NOTES
   ========================================================================== */
