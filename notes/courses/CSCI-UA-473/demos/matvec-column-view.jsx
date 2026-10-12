@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset } from "@course";
+import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset, useWidth } from "@course";
 
 /* Ax as a linear combination of the columns of A (note 02, L2 slides 12 and 14).
 
@@ -24,7 +24,8 @@ export default function MatvecColumnView() {
   const C = useClassColors();
   const box = React.useRef(null);
   const step = useReveal(box, 6, { ms: 950 });
-  useTypeset([C, step]);
+  const narrow = useWidth(box) < 560;
+  useTypeset([C, step, narrow]);
 
   const cell = (t, tone) => ({ t: String(t), tone, alpha: tone ? 0.16 : 0 });
   const col = (j) => A.map((r) => [cell(r[j], j === 0 ? "acc" : "pos")]);
@@ -48,7 +49,40 @@ export default function MatvecColumnView() {
       caption="One row of `A` is one company, one column is one kind of equipment. Reading across rows gives each company's bill; **reading down columns gives the same answer as a combination of two vectors**. Note 05 needs that second reading when `Xw` has to land in the column space of `X`."
     >
       <div ref={box}>
-        <FigureSvg viewBox="0 0 740 386" maxWidth={740}
+        {narrow ? (
+        <FigureSvg viewBox="0 0 360 524" maxWidth={400}
+          ariaLabel="A four by two matrix of desktop and laptop counts times the price vector 1000, 3000 equals the total-spending vector; below, the same result written as 1000 times the first column plus 3000 times the second.">
+          <text x={55} y={22} textAnchor="middle" fontSize="11.5" fill={C.acc}>desk.</text>
+          <text x={95} y={22} textAnchor="middle" fontSize="11.5" fill={C.pos}>lap.</text>
+          {grid(28, 32, A.map((r) => [cell(r[0], "acc"), cell(r[1], "pos")]), 40, 0)}
+          {op("·", 130, 90, 0)}
+          <Lines x={146} y={52} size={11} fill={C.muted} lines={["unit prices"]} />
+          {grid(146, 60, [[cell(X[0], "acc")], [cell(X[1], "pos")]], 60, 0)}
+          {op("=", 236, 90, 0)}
+          <Lines x={252} y={24} size={11} fill={C.muted} lines={["total spending"]} />
+          {grid(252, 32, Y.map((v) => [cell(v)]), 76, 0)}
+          <Lines x={14} y={166} size={11} fill={C.muted} lines={["one row = one company"]} />
+          <line x1={14} y1={180} x2={346} y2={180} stroke={C.border} strokeWidth="1" />
+          <Lines x={14} y={200} size={12} fill={C.fg} lines={["Same product, read down the columns:"]} />
+          <TeX x={30} y={290} w={60} anchor="middle" size={15} fill={C.fg} tex="y \;=" step={step} at={1} />
+          <TeX x={136} y={226} w={60} anchor="middle" size={13} fill={C.acc} tex="a_1" step={step} at={1} />
+          <TeX x={266} y={226} w={60} anchor="middle" size={13} fill={C.pos} tex="a_2" step={step} at={2} />
+          {op("1000 ·", 84, 290, 1, 14)}
+          {grid(114, 236, col(0), 46, 1)}
+          {op("+", 184, 290, 2, 15)}
+          {op("3000 ·", 214, 290, 2, 14)}
+          {grid(244, 236, col(1), 46, 2)}
+          {op("=", 20, 424, 3, 15)}
+          {grid(40, 366, scaled(0), 66, 3)}
+          {op("+", 126, 424, 4, 15)}
+          {grid(144, 366, scaled(1), 66, 4)}
+          {op("=", 232, 424, 5, 15)}
+          {grid(250, 366, Y.map((v) => [cell(v)]), 76, 5)}
+          <TeX x={180} y={506} w={340} anchor="middle" size={14} fill={C.muted} step={step} at={5}
+            tex="\text{in general:}\quad y \;=\; \sum_i x_i\, a_i" />
+        </FigureSvg>
+        ) : (
+        <FigureSvg viewBox="0 0 740 398" maxWidth={740}
           ariaLabel="A four by two matrix of desktop and laptop counts times the price vector 1000, 3000 equals the total-spending vector; below, the same result written as 1000 times the first column plus 3000 times the second.">
 
           <text x={111} y={44} textAnchor="middle" fontSize="11.5" fill={C.acc}>desktops</text>
@@ -88,9 +122,10 @@ export default function MatvecColumnView() {
           {grid(496, 232, scaled(1), 74, 4)}
           {op("=", 590, 294, 5, 15)}
           {grid(608, 232, Y.map((v) => [cell(v)]), 76, 5)}
-          <TeX x={370} y={362} w={420} anchor="middle" size={14} fill={C.muted} step={step} at={5}
+          <TeX x={370} y={378} w={420} anchor="middle" size={14} fill={C.muted} step={step} at={5}
             tex="\text{in general:}\quad y \;=\; \sum_i x_i\, a_i" />
         </FigureSvg>
+        )}
       </div>
     </Figure>
   );

@@ -22,7 +22,7 @@ function draw(s, w, C) {
   s.text("x₁", [2.75, 0, 0], { color: C.muted });
   s.text("x₂", [0, 3.4, 0], { dx: 8, dy: -10, color: C.muted });
   s.text("x₀", [0, 0, 1.8], { dx: 4, color: C.muted });
-  s.text("origin", [0, 0, 0], { dx: -14, dy: 20, align: "right", color: C.muted });
+  s.text("origin", [0, 0, 0], { dx: 10, dy: 18, color: C.muted });
 
   const sq = [[-SQ, -SQ, 1], [SQ, -SQ, 1], [SQ, SQ, 1], [-SQ, SQ, 1]];
   const f = (p) => w[0] + w[1] * p[0] + w[2] * p[1];
@@ -32,7 +32,6 @@ function draw(s, w, C) {
     s.poly(clipHalfPlane(sq, (p) => -f(p)), { fill: C.neg, alpha: 0.2 });
   }
   s.poly(sq, { stroke: C.border, width: 0.8 });
-  s.text("shelf x₀ = 1", [SQ, SQ, 1], { dx: 6, color: C.muted });
 
   if (nz) {
     // An orthonormal basis of the plane w·x = 0, so it can be drawn as a quad.
@@ -101,16 +100,20 @@ export default function BiasAbsorption() {
           <div style={{ display: "flex", flexDirection: "column", gap: "6px" }}>
             <button type="button" onClick={() => setView({ yaw: -1.05, pitch: 0.58 })} {...btn()}>↻ Reset view</button>
             <button type="button" onClick={() => setView({ yaw: 0, pitch: Math.PI / 2 })} {...btn()}>View from above</button>
+            <button type="button" onClick={() => setW([0.9, 0.8, -1])} {...btn()}>Set b = 0.9</button>
           </div>
         </div>
         <Canvas3D height={H} interactive view={view} onView={setView}
-          sceneOpts={{ cy: H * 0.54 }}
+          sceneOpts={{ cy: H * 0.54, scale: 48 }}
           ariaLabel="3D lifted data, shelf, and separating plane"
           draw={(s) => draw(s, w, C)} />
         <p style={readoutStyle(C)}>
           3D plane through origin: {w[0].toFixed(1)}·x₀{sg(w[1])}·x₁{sg(w[2])}·x₂ = 0<br />
           trace on the shelf (x₀ = 1): {w[1].toFixed(1)}·x₁{sg(w[2])}·x₂{sg(w[0])} = 0<br />
           misclassified on the shelf: {m} of {LIFT_POINTS.length}{Math.abs(w[0]) < 1e-9 ? " (b = 0: the trace passes through (x₁, x₂) = (0, 0))" : ""}
+        </p>
+        <p style={{ ...readoutStyle(C), fontFamily: "inherit" }}>
+          The tinted square is the shelf x₀ = 1 where the data lives, and the heavy line on it is the 2D boundary; the purple-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.
         </p>
       </div>
     </>

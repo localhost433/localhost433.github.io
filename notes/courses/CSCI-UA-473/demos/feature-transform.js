@@ -112,7 +112,7 @@ export default function FeatureTransform() {
   const C = useClassColors();
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The same labelled points before and after the transform z equals one, x1 squared, x2 squared: a circular boundary in x-space becomes a straight line in z-space.",
-    caption: "Crosses are **+1** (outside the circle), rings are **\u22121**. The classifier is `sign(\u22120.6 + x1\xB2 + x2\xB2)` in both panels. On the left it is a circle; on the right, with the same weights `(\u22120.6, 1, 1)` applied to `z`, it is the line `z1 + z2 = 0.6`. Squaring folds each axis onto `[0, 1]`, so the four quadrants land on top of each other and the inside of the circle collects near the origin."
+    caption: "**Green crosses** are +1 (outside the circle), **orange rings** are \u22121. The weights `(\u22120.6, 1, 1)` are the same in both panels: a circle on the left, the line `z1 + z2 = 0.6` on the right. Squaring folds the four quadrants onto each other, so the inside of the circle collects near the origin."
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",

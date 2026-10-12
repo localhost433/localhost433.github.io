@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from components-diagram.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useReveal, useTypeset } from "@course";
+import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useReveal, useTypeset, useWidth } from "@course";
 
 /* The components-of-a-learning-system diagram (note 03, L3 slides 7-13).
 
@@ -52,11 +52,46 @@ const N = {
     h: 62
   }
 };
+
+// stacked layout for phones: captions shrink to one line under each node
+const NN = {
+  f: {
+    x: 30,
+    y: 8,
+    w: 300,
+    h: 56
+  },
+  D: {
+    x: 14,
+    y: 112,
+    w: 332,
+    h: 56
+  },
+  H: {
+    x: 70,
+    y: 214,
+    w: 260,
+    h: 56
+  },
+  A: {
+    x: 10,
+    y: 314,
+    w: 340,
+    h: 70
+  },
+  g: {
+    x: 190,
+    y: 436,
+    w: 160,
+    h: 56
+  }
+};
 const STEPS = 7;
 export default function ComponentsDiagram() {
   const C = useClassColors();
   const box = React.useRef(null);
   const step = useReveal(box, STEPS);
+  const narrow = useWidth(box) < 560;
   useTypeset([C, step]);
   const cap = {
     size: 11.5,
@@ -105,12 +140,141 @@ export default function ComponentsDiagram() {
       at: at
     }));
   };
+  const ell = (n, x) => {
+    // top and bottom y of the ellipse A at abscissa x
+    const cx = n.x + n.w / 2,
+      cy = n.y + n.h / 2,
+      k = Math.sqrt(Math.max(0, 1 - ((x - cx) / (n.w / 2)) ** 2));
+    return [cy - n.h / 2 * k, cy + n.h / 2 * k];
+  };
+  const narrowSvg = () => {
+    const c = {
+      size: 11.5,
+      fill: C.acc,
+      anchor: "middle"
+    };
+    return /*#__PURE__*/React.createElement(FigureSvg, {
+      viewBox: "0 0 360 522",
+      maxWidth: 420,
+      ariaLabel: "Block diagram, stacked: unknown target function f; training data D drawn from it; hypothesis set H; the learning algorithm A takes D and H and outputs the final hypothesis g, which approximates f. A dashed boundary marks D, H and A as the only things the algorithm can see."
+    }, /*#__PURE__*/React.createElement("g", {
+      style: fade(6)
+    }, /*#__PURE__*/React.createElement("rect", {
+      x: 4,
+      y: 100,
+      width: 352,
+      height: 322,
+      rx: 12,
+      fill: C.acc,
+      fillOpacity: 0.05,
+      stroke: C.acc,
+      strokeWidth: "1.2",
+      strokeDasharray: "7 5"
+    }), /*#__PURE__*/React.createElement(Lines, {
+      x: 14,
+      y: 404,
+      size: 11.5,
+      fill: C.acc,
+      lines: ["everything the algorithm can see", "(the target f is outside it)"]
+    })), /*#__PURE__*/React.createElement(Node, {
+      n: NN.f,
+      at: 0,
+      label: "Unknown Target Function",
+      tex: "f : \\mathcal X \\to \\mathcal Y"
+    }), /*#__PURE__*/React.createElement(Lines, _extends({
+      x: 180,
+      y: 80,
+      step: step,
+      at: 0
+    }, c, {
+      lines: ["the ideal credit approval formula"]
+    })), /*#__PURE__*/React.createElement(Arrow, {
+      from: [180, 86],
+      to: [180, 112],
+      C: C,
+      step: step,
+      at: 1
+    }), /*#__PURE__*/React.createElement(Node, {
+      n: NN.D,
+      at: 1,
+      label: "Training Data",
+      texSize: 12.5,
+      tex: "D = \\{(x^1, y^1),\\, (x^2, y^2),\\, \\dots,\\, (x^N, y^N)\\}"
+    }), /*#__PURE__*/React.createElement(Lines, _extends({
+      x: 180,
+      y: 185,
+      step: step,
+      at: 1
+    }, c, {
+      lines: ["historical records: the only window onto f"]
+    })), /*#__PURE__*/React.createElement(Lines, {
+      x: 180,
+      y: 201,
+      step: step,
+      at: 2,
+      size: 11.5,
+      fill: C.neg,
+      anchor: "middle",
+      lines: ["assumed i.i.d.: independent, identically distributed"]
+    }), /*#__PURE__*/React.createElement(Node, {
+      n: NN.H,
+      at: 3,
+      label: "Hypothesis Set",
+      tex: "\\mathbb H",
+      texSize: 18
+    }), /*#__PURE__*/React.createElement(Lines, _extends({
+      x: 200,
+      y: 287,
+      step: step,
+      at: 3
+    }, c, {
+      lines: ["candidate predictive functions"]
+    })), /*#__PURE__*/React.createElement(Arrow, {
+      from: [30, port(NN.D, "bottom")[1]],
+      to: [30, ell(NN.A, 30)[0]],
+      C: C,
+      step: step,
+      at: 4
+    }), /*#__PURE__*/React.createElement(Arrow, {
+      from: [200, 293],
+      to: [200, ell(NN.A, 200)[0]],
+      C: C,
+      step: step,
+      at: 4
+    }), /*#__PURE__*/React.createElement(Node, {
+      n: NN.A,
+      at: 4,
+      label: "Learning Algorithm",
+      shape: "ellipse",
+      tone: "solid",
+      tex: "\\mathcal A",
+      texSize: 18
+    }), /*#__PURE__*/React.createElement(Arrow, {
+      from: [300, ell(NN.A, 300)[1]],
+      to: [300, NN.g.y],
+      C: C,
+      step: step,
+      at: 5
+    }), /*#__PURE__*/React.createElement(Node, {
+      n: NN.g,
+      at: 5,
+      label: "Final Hypothesis",
+      tex: "g \\approx f"
+    }), /*#__PURE__*/React.createElement(Lines, _extends({
+      x: 270,
+      y: 510,
+      step: step,
+      at: 5
+    }, c, {
+      lines: ["the learned approval function"]
+    })));
+  };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The components of a learning system: the unknown target f, the training data D drawn from it, the hypothesis set H, the learning algorithm A that sees only D and H, and the final hypothesis g that approximates f.",
     caption: "Built in the order the lecture builds it. **The algorithm never sees the target.** Everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption does."
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
-  }, /*#__PURE__*/React.createElement(FigureSvg, {
+  }, narrow ? narrowSvg() : /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 790 476",
     maxWidth: 760,
     ariaLabel: "Block diagram: unknown target function f maps X to Y; training data D is drawn from it; the learning algorithm A takes D and the hypothesis set H and outputs the final hypothesis g, which approximates f. A dashed boundary marks D, H and A as the only things the algorithm can see."
@@ -172,8 +336,8 @@ export default function ComponentsDiagram() {
     fill: C.neg,
     lines: ["Data points are", "typically assumed", "to be Independent", "and Identically", "Distributed (i.i.d.)"]
   }), /*#__PURE__*/React.createElement(Arrow, {
-    from: [80, 84],
-    to: [142, 128],
+    from: [70, 96],
+    to: [118, 120],
     C: C,
     tone: "neg",
     step: step,

@@ -17,25 +17,21 @@ import { useClassColors, Figure, FigureSvg, Lines, TeX, Arrow, useTypeset } from
    foreignObject gives no way to measure one. */
 
 const TERMS = [{
-  ax: 96,
-  lx: 30,
+  ax: 46,
   tone: "mid",
-  label: ["choose the model from", "the hypothesis space,", "not from all functions"]
+  label: ["choose the model from the hypothesis", "space, not from all functions"]
 }, {
-  ax: 300,
-  lx: 214,
+  ax: 207,
   tone: "acc",
-  label: ["the empirical risk: the average", "loss over the N samples you", "actually have"]
+  label: ["empirical risk: the average loss over", "the N samples you actually have"]
 }, {
-  ax: 500,
-  lx: 452,
+  ax: 352,
   tone: "neg",
-  label: ["how much", "you care:", "the only", "free knob"]
+  label: ["λ: how much the penalty counts against", "the fit (the one number you tune)"]
 }, {
-  ax: 560,
-  lx: 546,
+  ax: 410,
   tone: "pos",
-  label: ["a penalty on the model", "itself, not on its fit", "(extra constraints)"]
+  label: ["a penalty on the model itself, not on", "its fit (the extra constraint)"]
 }];
 const TRANSLATE = [["M", "h", "a hypothesis"], ["M^\\star", "f", "the unknown target"], ["\\mathcal H", "\\mathbb H", "the hypothesis space"], ["\\Delta(y, M, x)", "\\ell\\big(h(x), f(x)\\big)", "the point-wise loss"], ["\\tfrac{1}{N}\\sum_n \\Delta", "E_{\\text{in}}(h)", "the in-sample error"]];
 export default function ErmObjectiveAnatomy() {
@@ -49,112 +45,140 @@ export default function ErmObjectiveAnatomy() {
   };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's.",
-    caption: "Everything the lectures do about question 2 (generalization) lives in the last two terms. **`\u03BB` is the only knob here that is purely yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
+    caption: "Term 2 (purple) rewards fitting the N samples, term 4 (green) charges for the model itself, and `\u03BB` (orange) sets the exchange rate between them. At `\u03BB = 0` the penalty vanishes and you are back to plain ERM."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
-    viewBox: "0 0 764 404",
-    maxWidth: 764,
-    ariaLabel: "The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with each term labelled and a table translating the notation."
+    viewBox: "0 0 460 500",
+    maxWidth: 560,
+    ariaLabel: "The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with four numbered terms explained below it and a table translating the notation."
   }, /*#__PURE__*/React.createElement(TeX, {
-    x: 96,
-    y: 64,
-    w: 220,
+    x: 46,
+    y: 40,
+    w: 110,
     anchor: "middle",
-    size: 19,
+    size: 17,
     fill: C.fg,
     tex: "\\arg\\min\\limits_{M\\,\\in\\,\\mathcal H}"
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 300,
-    y: 64,
-    w: 340,
+    x: 207,
+    y: 40,
+    w: 230,
     anchor: "middle",
-    size: 19,
+    size: 17,
     fill: C.fg,
     tex: "\\frac{1}{N}\\sum_{n=1}^{N}\\Delta\\big(y_n,\\,M,\\,x_n\\big)"
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 462,
-    y: 64,
-    w: 40,
+    x: 322,
+    y: 40,
+    w: 30,
     anchor: "middle",
-    size: 19,
+    size: 17,
     fill: C.muted,
     tex: "+"
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 500,
-    y: 64,
-    w: 40,
+    x: 352,
+    y: 40,
+    w: 30,
     anchor: "middle",
-    size: 19,
+    size: 17,
     fill: C.neg,
     tex: "\\lambda"
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 560,
-    y: 64,
-    w: 120,
+    x: 410,
+    y: 40,
+    w: 80,
     anchor: "middle",
-    size: 19,
+    size: 17,
     fill: C.fg,
     tex: "C(M)"
   }), TERMS.map((t, i) => /*#__PURE__*/React.createElement("g", {
     key: i
   }, /*#__PURE__*/React.createElement(Arrow, {
-    from: [t.ax, 96],
-    to: [t.ax, 126],
+    from: [t.ax, 72],
+    to: [t.ax, 92],
     C: C,
     tone: t.tone,
     width: 1.2
-  }), /*#__PURE__*/React.createElement(Lines, {
-    x: t.lx,
-    y: 146,
-    size: 11,
+  }), /*#__PURE__*/React.createElement("circle", {
+    cx: t.ax,
+    cy: 104,
+    r: 9,
+    fill: "none",
+    stroke: tone[t.tone],
+    strokeWidth: "1.4"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: t.ax,
+    y: 108,
+    fontSize: "12",
+    fontWeight: "600",
+    textAnchor: "middle",
+    fill: tone[t.tone]
+  }, i + 1), /*#__PURE__*/React.createElement("circle", {
+    cx: 22,
+    cy: 156 + i * 44,
+    r: 9,
+    fill: "none",
+    stroke: tone[t.tone],
+    strokeWidth: "1.4"
+  }), /*#__PURE__*/React.createElement("text", {
+    x: 22,
+    y: 160 + i * 44,
+    fontSize: "12",
+    fontWeight: "600",
+    textAnchor: "middle",
+    fill: tone[t.tone]
+  }, i + 1), /*#__PURE__*/React.createElement(Lines, {
+    x: 44,
+    y: 152 + i * 44,
+    size: 13,
     fill: tone[t.tone],
     lines: t.label
   }))), /*#__PURE__*/React.createElement("line", {
-    x1: 30,
-    y1: 226,
-    x2: 734,
-    y2: 226,
+    x1: 16,
+    y1: 334,
+    x2: 444,
+    y2: 334,
     stroke: C.border,
     strokeWidth: "1"
   }), /*#__PURE__*/React.createElement("text", {
-    x: 30,
-    y: 250,
-    fontSize: "12",
+    x: 16,
+    y: 360,
+    fontSize: "13",
     fill: C.muted,
     fontStyle: "italic"
   }, "note 00 (Cho)"), /*#__PURE__*/React.createElement("text", {
-    x: 196,
-    y: 250,
-    fontSize: "12",
+    x: 150,
+    y: 360,
+    fontSize: "13",
     fill: C.muted,
     fontStyle: "italic"
-  }, "the lecture decks"), /*#__PURE__*/React.createElement("text", {
-    x: 392,
-    y: 250,
-    fontSize: "12",
+  }, "lecture decks"), /*#__PURE__*/React.createElement("text", {
+    x: 300,
+    y: 360,
+    fontSize: "13",
     fill: C.muted,
     fontStyle: "italic"
   }, "what it is"), TRANSLATE.map(([a, b, c], i) => {
-    const y = 280 + i * 24;
+    const y = 392 + i * 24;
     return /*#__PURE__*/React.createElement("g", {
       key: i
     }, /*#__PURE__*/React.createElement(TeX, {
-      x: 30,
+      x: 16,
       y: y,
-      w: 160,
-      size: 13,
+      w: 125,
+      size: 14,
       fill: C.fg,
       tex: a
     }), /*#__PURE__*/React.createElement(TeX, {
-      x: 196,
+      x: 150,
       y: y,
-      w: 190,
-      size: 13,
+      w: 140,
+      size: 14,
       fill: C.acc,
       tex: b
     }), /*#__PURE__*/React.createElement("text", {
-      x: 392,
-      y: y,
-      fontSize: "12",
+      x: 300,
+      y: y + 1,
+      fontSize: "13",
       fill: C.muted
     }, c));
   })));

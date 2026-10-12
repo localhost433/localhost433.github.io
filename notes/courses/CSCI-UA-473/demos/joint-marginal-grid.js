@@ -85,8 +85,8 @@ export default function JointMarginalGrid() {
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {
-    viewBox: "0 0 764 262",
-    maxWidth: 764,
+    viewBox: "0 0 440 450",
+    maxWidth: 470,
     ariaLabel: "A three by four joint probability table with a margin column of row sums 0.30, 0.40, 0.30 and a margin row of column sums 0.14, 0.40, 0.32, 0.14 totalling 1.00; beside it the middle row divided by 0.40 to give a conditional distribution summing to 1."
   }, /*#__PURE__*/React.createElement("rect", {
     x: X0,
@@ -111,7 +111,7 @@ export default function JointMarginalGrid() {
     colHead: ["y_1", "y_2", "y_3", "y_4", "p_X(x)"],
     rowHead: ["x_1", "x_2", "x_3", "p_Y(y)"]
   }), /*#__PURE__*/React.createElement(Lines, {
-    x: 412,
+    x: 354,
     y: 26,
     size: 11.5,
     fill: C.mid,
@@ -121,33 +121,33 @@ export default function JointMarginalGrid() {
     lines: ["sum a row → the marginal of X"]
   }), /*#__PURE__*/React.createElement(Lines, {
     x: 64,
-    y: 236,
+    y: 228,
     size: 11.5,
     fill: C.mid,
     step: step,
     at: S_COL,
     lines: ["sum a column → the marginal of Y"]
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 470,
-    y: 62,
-    w: 260,
+    x: 64,
+    y: 262,
+    w: 300,
     size: 12.5,
     fill: C.acc,
     step: step,
     at: S_COND,
     tex: "\\text{condition on } X = x_2:"
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 470,
-    y: 84,
-    w: 300,
+    x: 64,
+    y: 284,
+    w: 340,
     size: 11.5,
     fill: C.muted,
     step: step,
     at: S_COND,
     tex: "\\text{divide the row by its own margin, } 0.40"
   }), /*#__PURE__*/React.createElement(TableGrid, {
-    x: 470,
-    y: 100,
+    x: 64,
+    y: 304,
     cw: CW,
     ch: CH,
     cells: cond,
@@ -158,17 +158,17 @@ export default function JointMarginalGrid() {
     step: step,
     at: S_COND
   }), /*#__PURE__*/React.createElement(TeX, {
-    x: 470,
-    y: 186,
-    w: 300,
+    x: 64,
+    y: 390,
+    w: 340,
     size: 12.5,
     fill: C.fg,
     step: step,
     at: S_COND,
     tex: "p_{Y\\mid X}(y \\mid x_2), \\;\\text{ and it sums to } 1"
   }), /*#__PURE__*/React.createElement(Lines, {
-    x: 470,
-    y: 212,
+    x: 64,
+    y: 418,
     size: 11.5,
     fill: C.muted,
     italic: true,

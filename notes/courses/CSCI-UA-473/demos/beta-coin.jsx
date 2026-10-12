@@ -182,10 +182,10 @@ export default function App() {
         <span>P(next heads) = {f(r.mean)}</span>
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Each curve is scaled to height 1, because only their shapes compare: the likelihood
-        is not a density over θ. The posterior mean is the probability that the next flip
-        lands heads. Start at three heads and no tails, then drag heads and tails up together
-        and watch the prior stop mattering.
+        Curves are scaled to height 1; only their shapes compare. Orange dashed is the MLE,
+        the purple dot the MAP, green the posterior mean (the chance the next flip is heads).
+        Start at 3 H, 0 T, then raise heads and tails together and watch the prior stop
+        mattering.
       </p>
     </div>
   );

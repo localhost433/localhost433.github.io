@@ -5,24 +5,15 @@ date: "2026-09-29"
 
 ## Roadmap
 
-*Slide 2.* The outline names four items:
+*Slide 2.* Four parts: logistic regression, gradient descent (batch, stochastic, mini-batch),
+non-linear transformations, and error measures. The deck runs past its outline with slides
+34-40 on the **probabilistic interpretation** (Bayes' theorem, Bayesian decision theory).
+The syllabus splits it over 09/29 (logistic regression, optimization), 10/01 (error metrics)
+and 10/06 (probabilistic interpretation). It also lists **multi-class** losses under 09/29,
+which the deck never covers; softmax first appears in Lab 3 (10/02).
 
-1. Linear models for classification: logistic regression
-2. Iterative optimization: gradient descent (a.k.a. batch gradient descent), stochastic
-   gradient descent, mini-batch gradient descent
-3. Non-linear transformations
-4. Error measures
-
-The deck runs past its own outline. Slides 34-40 add a fifth part, the **probabilistic
-interpretation**: Bayes' theorem and Bayesian decision theory. The syllabus gives this
-deck's material three dates: 09/29 for logistic regression and iterative optimization,
-10/01 for error metrics, 10/06 for the probabilistic interpretation. So the deck probably
-continues into the next two lectures. The syllabus also lists loss functions for
-**multi-class** classification under 09/29, and the deck has none. Softmax shows up
-first in Lab 3 (10/02).
-
-The slides on gradient descent and non-linear transforms are adapted from *Learning from
-Data* (LFD), as in L6. So is the derivation of the logistic loss, from LFD section 3.3.
+The gradient descent and non-linear transform slides, and the logistic loss derivation, are
+adapted from *Learning from Data* (LFD), as in L6.
 
 ## One applicant, three questions
 
@@ -44,13 +35,11 @@ The bank can ask three questions of that one signal, and the deck gives one lect
 | How much credit? | real number | $h(x) = s$ | squared | closed form, L5 |
 | **Probability of default?** | in $[0, 1]$ | $h(x) = \sigma(s)$ | cross-entropy | gradient descent, **this lecture** |
 
-The third row is the "something in the middle" of slide 5. Its output is a real number, like
-regression's, but bounded like a probability. Slide 5's last two builds explain why it is
-**not a regression problem**. Regression needs the target value at each training point,
-and the bank never observes a probability of default. It only observes whether each past
-customer defaulted, a $\pm 1$ label. (Regressing on those labels with squared loss, which the
-deck does not try, fails in a second way: a line is unbounded, so its outputs leave
-$[0, 1]$.)
+The third row is the "something in the middle" of slide 5: a real number, like regression's,
+but bounded like a probability. It is **not a regression problem**, because regression needs
+the target value at each training point and the bank never observes a probability of default.
+It only sees whether each past customer defaulted, a $\pm 1$ label. (Regressing on those
+labels fails in a second way: a line is unbounded, so its outputs leave $[0, 1]$.)
 
 ## The model
 
@@ -70,8 +59,8 @@ f(x) & y = +1,\\
 \end{cases}
 $$
 
-That is L5's noisy target again, with a coin flip where L5 had additive Gaussian noise.
-Two customers with the same $x$ can have different labels, and neither label is wrong.
+This is L5's noisy target with a coin flip in place of Gaussian noise. Two customers with the
+same $x$ can have different labels, and neither label is wrong.
 
 *Slide 7.* To turn the unbounded signal $s$ into something positive, continuous and
 bounded between 0 and 1, pass it through the **logistic function**
@@ -80,12 +69,11 @@ $$
 \sigma(s) = \frac{e^{s}}{1 + e^{s}} = \frac{1}{1 + e^{-s}},
 $$
 
-and model $f$ with the hypotheses $h_w(x) = \sigma(w^{\mathsf T}x)$. The deck calls
-$\sigma$ a **soft threshold**. Compare it with PLA's hard threshold:
-$\sigma(s) \to 1$ as $s \to \infty$ and $\to 0$ as $s \to -\infty$, just like
-$\operatorname{sign}$, but near $s = 0$ it moves smoothly through $\tfrac12$. Far from the
-boundary the model is confident, and near it the model hedges. The deck uses "logistic" and
-"sigmoid" interchangeably for the same function.
+and model $f$ with $h_w(x) = \sigma(w^{\mathsf T}x)$. The deck calls $\sigma$ a **soft
+threshold**: like $\operatorname{sign}$ it tends to 1 as $s \to \infty$ and to 0 as
+$s \to -\infty$, but near $s = 0$ it passes smoothly through $\tfrac12$. Far from the
+boundary the model is confident; near it, it hedges. "Logistic" and "sigmoid" are the same
+function here.
 
 ## Likelihood
 
@@ -103,12 +91,11 @@ $$
 P(y \mid x) = \sigma(y \cdot w^{\mathsf T}x).
 $$
 
-This compact form is why the deck labels classes $\pm 1$ and not $0/1$: multiplying
-by $y$ flips the sign of the signal exactly when the label is negative. The product
-$y\,w^{\mathsf T}x$ is the **margin**, the quantity
-[L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s loss figure put on its
-horizontal axis. It is positive when $h$ classifies the example correctly and grows with
-confidence.
+This is why the deck labels classes $\pm 1$: multiplying by $y$ flips the sign of the signal
+exactly when the label is negative. The product $y\,w^{\mathsf T}x$ is the **margin**, the
+horizontal axis of
+[L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s loss figure. It is
+positive when $h$ classifies the example correctly and grows with confidence.
 
 *Slide 9.* The training points are drawn i.i.d., so the likelihood of the whole training set
 factors:
@@ -118,17 +105,18 @@ P(Y \mid X) = \prod_{i=1}^{N} P(y_i \mid x_i) = \prod_{i=1}^{N} \sigma(y_i\, w^{
 $$
 
 Learning means choosing $w$ to make this as large as possible: **maximum likelihood
-estimation**. In practice you minimize $-\frac1N \log P(Y \mid X)$, the negative log
-likelihood. The deck says this is "for computational stability" and that the two problems
-are equivalent because $-\log$ is monotonically decreasing. Both claims hold. For the first, take
-$N = 1100$ examples each predicted at probability $\tfrac12$: the product is
-$2^{-1100}$, and the smallest positive double is about $2^{-1074}$, so it rounds to
-0 and every $w$ ties. The log turns the product into a sum of moderate numbers. The
-$\frac1N$ is a positive constant and does not move the minimizer.
+estimation**. In practice you minimize the negative log likelihood $-\frac1N \log P(Y \mid X)$.
+The deck says this is "for computational stability" and equivalent because $-\log$ is
+decreasing. Both hold. For stability, take $N = 1100$ examples each predicted at probability
+$\tfrac12$: the product is $2^{-1100}$, below the smallest positive double (about
+$2^{-1074}$), so it rounds to 0 and every $w$ ties. The log turns the product into a sum of
+moderate numbers. The $\frac1N$ is a positive constant and does not move the minimizer.
 
 ## The loss: cross-entropy
 
-*Slide 10.* Carry out the log:
+*Slide 10.* In plain words: the loss charges $-\log$ of the probability the model gave to
+the label that actually occurred, so a confident wrong answer is expensive and a confident
+right one nearly free. Carrying out the log:
 
 $$
 E_{\text{in}}(w) = -\frac1N \log \prod_{i=1}^{N} \sigma(y_i\, w^{\mathsf T}x_i)
@@ -137,12 +125,12 @@ E_{\text{in}}(w) = -\frac1N \log \prod_{i=1}^{N} \sigma(y_i\, w^{\mathsf T}x_i)
 $$
 
 The last step uses $1/\sigma(t) = (1 + e^{t})/e^{t} = 1 + e^{-t}$. Each term is a
-function of the margin alone. It is near 0 when $y_i\,w^{\mathsf T}x_i$ is large and
-positive (correct and confident), $\log 2$ at the boundary, and it grows roughly linearly
-in the margin when the example is misclassified. So minimizing it pushes $w$ to classify
-each $x_i$ correctly, with a penalty proportional to how badly each point is missed.
-L4's [loss-shapes figure](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)
-drew exactly this curve next to the 0-1 step.
+function of the margin $m = y_i\,w^{\mathsf T}x_i$ alone. At $m = 3$ (correct, confident) it is
+$0.049$; at $m = 0$ (on the boundary) it is $\log 2 = 0.693$; at $m = -3$ (wrong, confident)
+it is $3.049$, and it keeps growing roughly linearly in $-m$. So minimizing it pushes every
+point to the correct side, with a penalty proportional to how badly it is missed. L4's
+[loss-shapes figure](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) drew this
+curve next to the 0-1 step.
 
 The same slide also writes the loss in its better-known form, **binary cross-entropy**:
 
@@ -150,7 +138,7 @@ $$
 E_{\text{in}}(w) = -\sum_{i=1}^{N} \Big[y_i \log \sigma(w^{\mathsf T}x_i) + (1 - y_i)\log\big(1 - \sigma(w^{\mathsf T}x_i)\big)\Big].
 $$
 
-Taken literally, the slide's two formulas disagree in two ways:
+The slide's two formulas disagree in two ways:
 
 1. **The labels change.** This form only makes sense for $y_i \in \{0, 1\}$: with
    $y_i = -1$, the factor $(1 - y_i) = 2$ doubles the second term, and the first term
@@ -165,34 +153,31 @@ Taken literally, the slide's two formulas disagree in two ways:
 ## Why there is no closed form
 
 *Slide 11.* Linear regression set the gradient to zero and solved: $\hat w =
-(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$. PLA had its own update rule,
-$w(t+1) \leftarrow w(t) + y(t)\,x(t)$. Neither applies here. The gradient of the logistic
-loss is
+(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$. PLA had its own update rule. Neither applies here. The gradient of the logistic loss is
 
 $$
 \nabla E_{\text{in}}(w) = -\frac1N \sum_{i=1}^{N} \frac{y_i\, x_i}{1 + e^{\,y_i\, w^{\mathsf T}x_i}}
 = -\frac1N \sum_{i=1}^{N} y_i\, x_i\ \sigma(-y_i\, w^{\mathsf T}x_i),
 $$
 
-and $w$ sits inside the $\sigma$'s. Setting this to zero gives $d + 1$ equations that are
-transcendental in $w$, with no formula for the solution. PLA does not apply either, because
-it is built for the hard threshold. That leaves gradient descent.
+and $w$ sits inside the $\sigma$'s. Setting it to zero gives $d + 1$ transcendental equations
+in $w$ with no formula for the solution, and PLA is built for the hard threshold. That leaves
+gradient descent.
 
-Two facts the deck does not state, both of which decide what gradient descent can do here:
+Two facts the deck does not state decide what gradient descent can do here:
 
 - **$E_{\text{in}}$ is convex.** Differentiating once more gives the Hessian
   $\frac1N \sum_i \sigma(s_i)\big(1 - \sigma(s_i)\big)\, x_i x_i^{\mathsf T}$, with
   $s_i = w^{\mathsf T}x_i$. Every term is a non-negative number times $x_i x_i^{\mathsf T}$,
   which is positive semi-definite. So there are no spurious local minima: wherever the
-  descent starts, if it converges it converges to a global minimum. The deck's step-size
-  slides talk about "local minima". For this loss the local minimum is also the global one.
+  descent starts, if it converges it converges to a global minimum. The deck's talk of "local
+  minima" is moot for this loss.
 - **On linearly separable data there is no minimizer at all.** Take $w^\ast$ with
   $y_i\,w^{\ast\mathsf T}x_i > 0$ for every $i$. Scaling $w^\ast$ by a growing $c$ sends every
   margin to $+\infty$ and $E_{\text{in}}(c\,w^\ast)$ to 0, but no finite $w$ reaches 0. Gradient
   descent then runs $\|w\|$ off to infinity, and $\sigma$ hardens toward PLA's step. This is
-  one reason to regularize logistic regression, since the $\lambda\|w\|^2$ of L5 and L6 restores a
-  minimizer. It also affects slide 21's example below, which *is* separable after
-  the transform.
+  one reason to regularize: the $\lambda\|w\|^2$ of L5 and L6 restores a minimizer. It also
+  affects slide 21's example below, which *is* separable after the transform.
 
 ## Gradient descent
 
@@ -203,8 +188,8 @@ $$
 w(1) = w(0) + \eta\,\hat v .
 $$
 
-$\eta$ is the **learning rate**. On the slide's picture, $E_{\text{in}}$ is a bowl over the
-weights and each step rolls the point downhill.
+$\eta$ is the **learning rate**. Picture $E_{\text{in}}$ as a bowl over the weights; each step
+rolls the point downhill.
 
 *Slide 13.* Which direction? Take a first-order Taylor expansion of the change in loss for a
 unit vector $\hat v$:
@@ -229,9 +214,8 @@ $$
 \qquad\text{(direction of steepest descent).}
 $$
 
-Keep the $O(\eta^2)$ in mind. The whole argument is first-order, so it holds only for
-steps small enough that the linear approximation is good. The next slide is about what
-happens when it isn't.
+The argument is first-order, so it holds only for steps small enough that the linear
+approximation is good. The next slide is about what happens when they are not.
 
 ### Choosing $\eta$
 
@@ -243,21 +227,21 @@ happens when it isn't.
 | too large | the step overshoots the bottom, lands on the far wall, and bounces; it can diverge |
 | variable | large steps far from the minimum, small steps near it |
 
-The heuristic that gives the third panel is to make the step length proportional to the
-slope, $\eta_t = \eta\,\|\nabla E_{\text{in}}(w(t))\|$. Substituting into the update with
-the unit direction $\hat v$ above:
+The third panel comes from making the step length proportional to the slope,
+$\eta_t = \eta\,\|\nabla E_{\text{in}}(w(t))\|$. Substituting into the update with the unit
+direction $\hat v$:
 
 $$
 w(t+1) = w(t) + \eta\,\|\nabla E_{\text{in}}\|\cdot\left(-\frac{\nabla E_{\text{in}}}{\|\nabla E_{\text{in}}\|}\right)
 = w(t) - \eta\,\nabla E_{\text{in}}\big(w(t)\big).
 $$
 
-The norms cancel, which is why the deck calls the result a **fixed learning rate**
-algorithm. The rate on the *gradient* is fixed, but the *step length*
-$\eta\|\nabla E_{\text{in}}\|$ still shrinks automatically as the slope flattens near the
-minimum. The slide writes $\Delta w = \eta\,\nabla E_{\text{in}}$ and drops the minus
-sign, which would step uphill. The correct update is
-$\Delta w = -\eta\,\nabla E_{\text{in}}$, and slide 16 uses it.
+The norms cancel, so the deck calls this a **fixed learning rate** algorithm. Only the rate
+on the *gradient* is fixed: the step length $\eta\|\nabla E_{\text{in}}\|$ still shrinks as
+the slope flattens near the minimum, which is the "variable" behaviour of panel three. The
+slide writes $\Delta w = \eta\,\nabla E_{\text{in}}$, dropping the minus sign, which would
+step uphill. The correct update is $\Delta w = -\eta\,\nabla E_{\text{in}}$, and slide 16
+uses it.
 
 ### The algorithm
 
@@ -271,10 +255,10 @@ $\Delta w = -\eta\,\nabla E_{\text{in}}$, and slide 16 uses it.
    3. Update $w(t+1) = w(t) + \eta\, v_t$.
 3. Return the final $w$.
 
-Step 2 has no stopping rule on the slide. LFD's are: stop when the gradient is small, or
-when a maximum number of iterations is reached, or both. The first alone is unreliable on
-flat regions, and the second alone ignores convergence. On separable data (above), the
-gradient only approaches zero as $\|w\| \to \infty$, so only the iteration cap stops it.
+The slide gives no stopping rule. LFD's: stop when the gradient is small, when a maximum
+number of iterations is reached, or both. The first alone is unreliable on flat regions, and
+the second ignores convergence. On separable data the gradient only approaches zero as
+$\|w\| \to \infty$, so only the iteration cap stops it.
 
 You can read $g_t$ as a weighted PLA. Each example contributes $-y_i x_i$, which is
 PLA's update direction with the sign flipped for descent, weighted by
@@ -302,12 +286,12 @@ $$
 \mathbb E_i\big[\nabla e_i(w)\big] = \frac1N \sum_{i=1}^{N} \nabla e_i(w) = \nabla E_{\text{in}}(w).
 $$
 
-Each SGD step is an **unbiased** but noisy estimate of the batch step. That is L6's
-validation argument ($\mathbb E[E_{\text{val}}] = E_{\text{out}}$) applied to gradients. A
-mini-batch averages $M$ such terms, so it has the same mean and a smaller variance.
-For independent draws the variance falls like $1/M$, just as $E_{\text{val}}$'s did with $K$.
+Each SGD step is an **unbiased** but noisy estimate of the batch step, L6's validation
+argument ($\mathbb E[E_{\text{val}}] = E_{\text{out}}$) applied to gradients. A mini-batch
+averages $M$ such terms: same mean, variance falling like $1/M$, as $E_{\text{val}}$'s did
+with $K$.
 
-Two consequences, both visible in slide 20's picture:
+Two consequences, both visible in slide 20 and the figure below:
 
 - **The zigzag.** Batch descent follows the true gradient and heads straight downhill.
   SGD follows a noisy estimate and zigzags, and mini-batch zigzags less.
@@ -316,50 +300,44 @@ Two consequences, both visible in slide 20's picture:
   cloud around $w^\ast$ whose size scales with $\eta$. The fix is to decay $\eta$ over
   time, which the deck does not cover.
 
-What SGD buys is cheapness. One SGD update costs one gradient evaluation instead of $N$,
-so in the time batch descent takes one careful step, SGD takes $N$ rough ones, and early
-in training rough is good enough.
+What SGD buys is cheapness: in the time batch descent takes one careful step, SGD takes $N$
+rough ones, and early in training rough is good enough.
 
 Two notation slips on slide 19. The gradient's sum runs over "$(x_j, y_i) \in B$", which
-should be $(x_j, y_j)$. The batch is written
-$B = (x_i, y_i), \dots, (x_{i+M}, y_{i+M})$, which lists $M + 1$ examples; the intent is
-$M$. A symbol warning as well: this $M$ is a **batch size**. L4's $M$ counted hypotheses and
-L6's counted models.
+should be $(x_j, y_j)$. The batch $B = (x_i, y_i), \dots, (x_{i+M}, y_{i+M})$ lists $M + 1$
+examples; the intent is $M$. Also, this $M$ is a **batch size**; L4's $M$ counted hypotheses
+and L6's counted models.
 
-The three variants on the same data, with $\eta$ on a slider. The horizontal axis on the
-right is **epochs** (gradient evaluations divided by $N$), the fair comparison, because
-one batch step costs as much as $N$ SGD steps.
+Try this: run all three at the default $\eta$, then raise $\eta$. The right panel's
+horizontal axis is **epochs** (gradient evaluations divided by $N$), the fair comparison,
+because one batch step costs as much as $N$ SGD steps.
 
 ```artifact src=demos/logistic-gd.jsx
 ```
 
 What the figure shows, starting at $E_{\text{in}} = 1.48$ with a minimum of $0.50$:
 
-- **Early, the cheap steps win.** At the default $\eta = 0.5$, one epoch brings batch
-  descent to 1.28, while mini-batch and SGD usually land between 0.5 and 0.9 (0.75 and
-  0.69 on the first draw). Forty rough steps beat one careful one.
-- **Late, the noise costs.** At $\eta = 2$, batch descent reaches the minimum within the
-  twelve epochs. SGD at the same $\eta$ stalls above it, usually somewhere between 0.6 and
-  1.1 depending on the draw, because a step sized for the average gradient is too big for
-  a single example's.
-- **Too large.** At $\eta = 8$ batch descent still converges. From $\eta = 12$ up, its path
-  bounces from wall to wall across the valley, which is slide 14's middle panel.
-- **Separable data.** The toggle swaps in data that a threshold on $x$ separates. There is
-  no $w^\ast$ any more; $E_{\text{in}}$ keeps falling and $\|w\|$ keeps growing, faster the
-  larger $\eta$ (batch reaches $\|w\| \approx 6$ after twelve epochs at $\eta = 8$, SGD
-  several times that).
+- **Early, the cheap steps win.** At the default $\eta = 0.5$, one epoch brings batch descent
+  to 1.28, while mini-batch and SGD usually land between 0.5 and 0.9. Forty rough steps beat
+  one careful one.
+- **Late, the noise costs.** At $\eta = 2$, batch descent reaches the minimum within twelve
+  epochs, while SGD stalls above it (usually 0.6 to 1.1), because a step sized for the average
+  gradient is too big for a single example's.
+- **Too large.** Batch descent still converges at $\eta = 8$. From $\eta = 12$ up, its path
+  bounces from wall to wall across the valley, slide 14's middle panel (the "Overshoot" button).
+- **Separable data.** No $w^\ast$ exists: $E_{\text{in}}$ keeps falling and $\|w\|$ keeps
+  growing, faster for larger $\eta$.
 
 ## Non-linear transformations
 
-*Slides 21-22.* A dataset that no line separates: one class inside a circle, the other
-outside. LFD's example uses the circle $x_1^2 + x_2^2 = 0.6$, and the hypothesis
+*Slides 21-22.* A dataset that no line separates: one class inside a circle, the other outside. LFD's example
+uses $x_1^2 + x_2^2 = 0.6$ and the hypothesis
 
 $$
 h(x) = \operatorname{sign}\big(-0.6 + x_1^2 + x_2^2\big)
 $$
 
-separates it perfectly, giving $+1$ outside the circle and $-1$ inside. The hypothesis is
-not linear in $x$, but it *is* linear in new features. Define
+separates it perfectly, giving $+1$ outside the circle and $-1$ inside. It is not linear in $x$, but it *is* linear in new features. Define
 
 $$
 z = \Phi(x) = [1,\ x_1^2,\ x_2^2],
@@ -368,23 +346,24 @@ z = \Phi(x) = [1,\ x_1^2,\ x_2^2],
 $$
 
 and $h(x) = \operatorname{sign}(\tilde w^{\mathsf T}z)$. In $z$-space the circle becomes the
-line $z_1 + z_2 = 0.6$, and every tool in this lecture applies unchanged: PLA,
-logistic regression, gradient descent. This is
-[L5](note.html?course=CSCI-UA-473&note=05-linear-regression)'s basis expansion, now for
-classification. The model stays linear in the weights, which is the only linearity the
-algorithms need.
+line $z_1 + z_2 = 0.6$, and every tool applies unchanged: PLA, logistic regression, gradient descent. This is
+[L5](note.html?course=CSCI-UA-473&note=05-linear-regression)'s basis expansion for
+classification. The model stays linear in the weights, the only linearity the algorithms need.
+
+Look at the pair: in the right panel one straight line separates the classes, and that line
+is the circle on the left.
 
 ```artifact src=demos/feature-transform.jsx static
 ```
 
 Slide 22 carries two warnings in red:
 
-- **Choose the transformation before looking at the data.** If you look at the scatter,
-  notice a circle, and pick $\Phi$ to match, the three-parameter model you end up with
-  does not have a three-parameter generalization bound. The hypothesis set you actually
-  searched includes every transform you considered while looking. That is
-  [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s $M$ growing without
-  anyone writing it down, and LFD calls it **data snooping**.
+- **Choose the transformation before looking at the data.** If you see a circle in the
+  scatter and pick $\Phi$ to match, your three-parameter model does not have a
+  three-parameter generalization bound: the hypothesis set you actually searched includes
+  every transform you considered while looking. That is
+  [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s $M$ growing unwritten,
+  and LFD calls it **data snooping**.
 - **Domain knowledge is allowed.** Knowledge that does not come from *this* $D$ does not
   enlarge the search, so it costs nothing in the bound.
 
@@ -399,32 +378,25 @@ $$
 15 features in all ($1 + 2 + 3 + 4 + 5$). It reaches $E_{\text{in}} = 0$ with a boundary
 that wraps islands around individual points. The slide's list prints $x_1^3x_2$ twice
 and omits $x_1x_2^3$; the version above is corrected. The slide's conclusion is
-[L6](note.html?course=CSCI-UA-473&note=06-overfitting-validation)'s: balance the complexity
-of the hypothesis set against the data, rather than reaching for whatever transform
-separates the sample. Going from 3 weights to 15 is the same kind of jump as L6's move from
-$\mathbb H_2$ to $\mathbb H_{10}$ (3 weights to 11, in one variable).
+[L6](note.html?course=CSCI-UA-473&note=06-overfitting-validation)'s: balance hypothesis-set
+complexity against the data rather than taking whatever transform separates the sample. Going
+from 3 weights to 15 is the kind of jump L6 made from $\mathbb H_2$ to $\mathbb H_{10}$.
 
 ## From probabilities to classes
 
 *Slide 24.* Once trained, logistic regression outputs a probability for a new input $x'$,
 $P(y \mid x') = \sigma(w^{\mathsf T}x')$. To make a decision, pick a **threshold**
-$\theta$: predict one class above it and the other below. The deck calls $0.5$ a natural
-choice, "not necessarily optimal", and "sometimes not even the correct one". Slide 40, at the
-end of this note, derives which threshold *is* correct for given error costs.
+$\theta$: predict one class above it and the other below. The deck calls $0.5$ natural but
+"not necessarily optimal". Slide 40, at the end of this note, derives the correct threshold
+for given error costs.
 
 *Slide 25.* The figure behind every metric that follows. It shows two distributions of the
 model's output, one for the truly negative examples and one for the truly positive ones,
 overlapping in the middle. A vertical threshold cuts both, and the four pieces are the four
-outcomes:
-
-| | truly positive | truly negative |
-|---|---|---|
-| **above threshold** | true positive (TP) | false positive (FP) |
-| **below threshold** | false negative (FN) | true negative (TN) |
-
-Sliding the threshold trades one kind of error for the other. Moving it right shrinks FP and
-grows FN. The only way to shrink both at once is to pull the two distributions apart, which
-means a better model.
+outcomes: positives above it are true positives (TP), negatives above it false positives (FP),
+positives below it false negatives (FN), negatives below it true negatives (TN). Moving the
+threshold right shrinks FP and grows FN, and left does the reverse. Shrinking both at once
+takes a better model, one that pulls the distributions apart.
 
 ## The confusion matrix
 
@@ -437,11 +409,10 @@ were $h$ and columns $f$.
 | **predicted present** | TP | FP: **Type 1 error**, false alarm, overestimation |
 | **predicted absent** | FN: **Type 2 error**, missed, underestimation | TN |
 
-L4's fingerprint example used the same matrix under other names. A **false accept** is a
-false positive (the verifier says "it's you" and it isn't), and a **false reject** is a false
-negative. The supermarket feared FN and the CIA feared FP. The slide's closing line, "set
-the threshold that will best serve your purpose", is the same point as L4's "the error measure
-is defined by the user".
+L4's fingerprint example used the same matrix under other names: a **false accept** is a
+false positive and a **false reject** a false negative. The supermarket feared FN and the CIA
+feared FP. The slide's "set the threshold that will best serve your purpose" is L4's "the
+error measure is defined by the user".
 
 ## Metrics from the confusion matrix
 
@@ -455,33 +426,34 @@ is defined by the user".
 | **F1** | $\dfrac{2\,TP}{2\,TP + FP + FN}$ | harmonic mean of precision and recall |
 | **MCC** | $\dfrac{TP\cdot TN - FP\cdot FN}{\sqrt{(TP+FP)(TP+FN)(TN+FP)(TN+FN)}}$ | a correlation between prediction and truth, in $[-1, 1]$ |
 
-Recall and sensitivity are the same number under two names. The deck prints the formula
-twice on slide 28, once under each.
-
 Where F1 comes from: with $P = TP/(TP+FP)$ and $R = TP/(TP+FN)$,
 
 $$
 \frac{2}{1/P + 1/R} = \frac{2}{\frac{TP + FP}{TP} + \frac{TP + FN}{TP}} = \frac{2\,TP}{2\,TP + FP + FN}.
 $$
 
-The harmonic mean is dragged toward the smaller of the two, so a classifier cannot get a high
-F1 by maxing one and ignoring the other. F1 never looks at TN. MCC is the one metric on the
-list that uses all four cells symmetrically: swap which class you call positive and MCC is
-unchanged, while precision, recall and F1 are not.
+A worked case: 100 patients, of whom 12 are sick; the detector gives TP $= 8$, FP $= 2$,
+FN $= 4$, TN $= 86$. Precision is $8/10 = 0.80$, recall $8/12 = 0.67$, specificity
+$86/88 = 0.98$, F1 $= 16/22 = 0.73$, MCC $= 0.70$, accuracy $0.94$. Accuracy looks best
+because the 88 healthy people dominate it.
 
-A structural point that explains slides 30-31: **the metrics divide along different
-directions of the table.** Sensitivity and specificity each stay inside one *column* (one
-true class). Precision stays inside one *row* (one prediction), so it mixes the two classes,
-and it depends on how common each class is.
+The harmonic mean is dragged toward the smaller of the two, so maxing one and ignoring the
+other does not give a high F1. F1 never looks at TN. MCC uses all four cells symmetrically:
+swap which class is called positive and MCC is unchanged, while precision, recall and F1 are
+not.
+
+The point that explains slides 30-31: **the metrics divide along different directions of the
+table.** Sensitivity and specificity each stay inside one *column* (one true class).
+Precision stays inside one *row* (one prediction), so it mixes the two classes and depends on
+how common each is.
 
 ## Why accuracy is not enough
 
-*Slide 30.* Accuracy is the fraction of test examples classified correctly, and it can
-mislead. The deck's example is a pneumothorax detector advertised as 99.9% accurate, for a
-condition with prevalence 0.1%. The classifier that answers "no pneumothorax" for everyone
-scores exactly $1 - 0.001 = 99.9\%$ without looking at a single X-ray. Its recall is 0,
-its precision is $0/0$ (it never predicts positive), and its MCC is undefined. The
-utility of a model depends on the prevalence, and accuracy hides the prevalence.
+*Slide 30.* Accuracy can mislead. The deck's example is a pneumothorax detector advertised as 99.9%
+accurate, for a condition with prevalence 0.1%. The classifier that answers "no
+pneumothorax" for everyone scores exactly $1 - 0.001 = 99.9\%$ without looking at an X-ray.
+Its recall is 0, its precision is $0/0$ (it never predicts positive), and its MCC is
+undefined. Accuracy hides the prevalence.
 
 ## ROC and AUC
 
@@ -495,14 +467,14 @@ $$
 $$
 
 as the threshold sweeps from one end to the other. A strict threshold sits at $(0, 0)$ and
-flags nobody. A lenient one sits at $(1, 1)$ and flags everybody. Every classifier's curve
-joins those two corners, and a random classifier lies on the diagonal between them.
+flags nobody; a lenient one sits at $(1, 1)$ and flags everybody. Every curve joins those
+corners, and a random classifier lies on the diagonal.
 
-"The shape of the curve is independent of the class distribution." This follows from the
-structural point above. TPR is computed from the positive column alone and FPR from the
-negative column alone. Changing the prevalence rescales each column but leaves each
-within-column fraction unchanged. Precision, a row fraction, does change. So the ROC curve
-describes the model, and precision describes the model *deployed at a given prevalence*.
+"The shape of the curve is independent of the class distribution." TPR comes from the
+positive column alone and FPR from the negative column alone, so changing the prevalence
+rescales each column but leaves each within-column fraction unchanged. Precision, a row
+fraction, does change. The ROC curve describes the model; precision describes the model
+*deployed at a given prevalence*.
 
 *Slide 32.* **Choosing a threshold from the ROC.** Fix the requirement first, for example
 "sensitivity 0.95: I can afford to miss only 5% of sick patients." Then move along the
@@ -510,10 +482,10 @@ curve to the point with TPR 0.95 and the lowest FPR. That point is the **operati
 and the threshold that produces it is your threshold.
 
 *Slide 33.* The **area under the curve** summarizes all thresholds in one number, and it has
-a direct reading. AUC is the probability that the model scores a randomly chosen positive
-above a randomly chosen negative. So it depends only on how the model *ranks* examples. It is
-**scale-invariant**: apply any increasing function to the scores and the AUC does not change.
-It is also **threshold-invariant**, because it never picks one threshold.
+a direct reading: AUC is the probability that the model scores a randomly chosen positive
+above a randomly chosen negative. It depends only on how the model *ranks* examples, so it is
+**scale-invariant** (any increasing function of the scores leaves it unchanged) and
+**threshold-invariant** (it never picks a threshold).
 
 | AUC | Meaning |
 |---|---|
@@ -521,25 +493,24 @@ It is also **threshold-invariant**, because it never picks one threshold.
 | 0.5 | ranking no better than a coin flip |
 | 0 | every positive ranked *below* every negative |
 
-The last row needs a comment the slide doesn't give. A model with AUC 0 has perfect
-ranking information, reversed: flip its output and the AUC becomes 1. In general, an AUC
-below 0.5 means the model has learned the signal backwards, which is more useful than
-having learned nothing.
+The last row needs a comment the slide omits. AUC 0 is perfect ranking, reversed: flip the
+output and the AUC becomes 1. In general, an AUC below 0.5 means the signal was learned
+backwards, which is more useful than learning nothing.
 
-The figure below brings slides 25 and 30-33 together. The two humps are the model's
-scores for each class, and the threshold slider is slide 25's dashed line. The confusion
-matrix is slide 26, counted over 10,000 people. The ROC curve with its operating point is
-slides 31-32. Move prevalence to slide 30's 0.1% and watch which numbers change.
+The figure below brings slides 25 and 30-33 together: the humps and threshold of slide 25,
+the confusion matrix of slide 26 counted over 10,000 people, and the ROC curve and operating
+point of slides 31-32. Move prevalence to slide 30's 0.1% and watch which numbers change.
+The "flag no one" preset approximates slide 30's classifier with $\theta = 0.99$, so its
+counts are fractions of a person and its precision is a ratio of two tiny numbers.
 
 ```artifact src=demos/roc-threshold.jsx
 ```
 
-What to look for: the ROC curve and AUC do not move when prevalence changes, and
-sensitivity and specificity do not move either. Precision collapses. Accuracy is
+What to look for: the ROC curve, AUC, sensitivity and specificity do not move when
+prevalence changes. Precision collapses. Accuracy is
 $\pi\cdot\text{sensitivity} + (1 - \pi)\cdot\text{specificity}$, a prevalence-weighted
-average of the two column rates, so as positives get rarer it slides toward specificity
-and says less and less about the positives. (At a threshold where sensitivity equals
-specificity it does not move at all, which is why the figure opens at $\theta = 0.6$.)
+average of the two column rates, so as positives get rarer it slides toward specificity and
+says less about the positives. (Where sensitivity equals specificity it does not move at all.)
 
 ## Probabilistic interpretation
 
@@ -560,26 +531,23 @@ $$
 P(B \mid A) = \frac{0.9 \times 0.01}{0.9 \times 0.01 + 0.1 \times 0.99} = \frac{0.009}{0.108} = \frac{1}{12} \approx 0.083 .
 $$
 
-A positive result means about an 8% chance of having COVID. This example is the
-precision calculation from the previous section. The test has sensitivity 0.9 and
-specificity 0.9, and at prevalence 1% its precision is $1/12$. In general,
+A positive result means about an 8% chance of having COVID. This is the precision
+calculation from the previous section: sensitivity 0.9, specificity 0.9, prevalence 1%. In
+general,
 
 $$
 \text{precision} = \frac{\pi\cdot\text{TPR}}{\pi\cdot\text{TPR} + (1 - \pi)\cdot\text{FPR}},
 $$
 
-with $\pi$ the prevalence: Bayes' theorem with the ROC coordinates plugged in. That is
-why precision moved in the figure and the ROC did not. The figure's "COVID test" button
-builds this test: it sets the separation so that sensitivity and specificity are both 0.90
-at $\theta = 0.5$, and the prevalence to 1%. Precision reads 0.083.
+with $\pi$ the prevalence: Bayes' theorem with the ROC coordinates plugged in. That is why
+precision moved in the figure and the ROC did not. The figure's "COVID test" button builds
+this test (both rates 0.90 at $\theta = 0.5$, prevalence 1%), and precision reads 0.083.
 
 ### Bayesian decision theory
 
-*Slide 36.* A robot sorts apples from oranges on a conveyor belt. The obvious approach, with
-what this lecture has built so far: collect 100,000 images of each, train logistic
-regression by minimizing $\frac1N\sum_i \log\big(1 + e^{-y_i w^{\mathsf T}x_i}\big)$, and run the
-trained model on each new image. The deck then asks whether the *decision* itself can be
-formalized probabilistically.
+*Slide 36.* A robot sorts apples from oranges on a conveyor belt. The approach so far: collect 100,000
+images of each, train logistic regression, and run the model on each new image. The deck then
+asks whether the *decision* itself can be formalized probabilistically.
 
 *Slide 37.* The vocabulary:
 
@@ -598,9 +566,9 @@ P(c_j \mid \hat x) = \frac{P(\hat x \mid c_j)\,P(c_j)}{P(\hat x)},
 P(\hat x) = \sum_{i=1}^{2} P(\hat x \mid c_i)\,P(c_i),
 $$
 
-read as posterior = likelihood × prior / evidence. Where the probabilities come from depends
-on your school of thought. A **frequentist** takes them only from actual experiments. A
-**Bayesian** reads them as degrees of belief, which can rest on opinion.
+read as posterior = likelihood × prior / evidence. A **frequentist** takes the probabilities
+only from actual experiments; a **Bayesian** reads them as degrees of belief, which can rest on
+opinion.
 
 *Slide 39.* **The decision rule.** Assigning $\hat x$ to $c_2$ is an error with probability
 $P(c_1 \mid \hat x)$, and vice versa, so
@@ -619,29 +587,27 @@ The evidence $P(\hat x)$ cancels, since it is the same on both sides. The rule m
 error at every $\hat x$ separately, so it also minimizes the overall error rate
 $\int P(\text{error} \mid x)\,P(x)\,dx$.
 
-The slide's two plots are the classic Duda-Hart pair. On the left are the class-conditional
-densities, and on the right the posteriors, which sum to 1 at every $x$. The
-curve tags read "$P(c_1)$" and "$P(c_2)$" in both plots. They only mark which class each
-curve belongs to; they are not the priors. The axis labels, $P(\hat x \mid c_j)$ on
-the left and $P(c_j \mid \hat x)$ on the right, say what is actually plotted. Comparing
-the two plots shows the priors at work. Near $x \approx 10.5$, the left plot favours
-$c_1$ (red is higher), but the right plot favours $c_2$. A larger prior on $c_2$ outweighed
-a likelihood ratio that pointed the other way.
+The slide's two plots are the classic Duda-Hart pair: class-conditional densities on the
+left, posteriors (summing to 1 at every $x$) on the right. The curve tags read "$P(c_1)$" and
+"$P(c_2)$" in both plots, but they only name the class; the axis labels
+$P(\hat x \mid c_j)$ and $P(c_j \mid \hat x)$ say what is plotted. Comparing the plots shows
+the priors at work: near $x \approx 10.5$ the left plot favours $c_1$ (red is higher) but the
+right plot favours $c_2$, because a larger prior on $c_2$ outweighed a likelihood ratio that
+pointed the other way.
 
-The link to logistic regression. Logistic regression is **discriminative**: it models
-the posterior $P(y \mid x)$ directly and never touches the priors or the class-conditionals.
-Bayesian decision theory as presented here is **generative**: it builds the posterior from
-those pieces. They can describe the same thing. With Gaussian class-conditionals that share a
-covariance matrix, $\log\frac{P(c_1 \mid x)}{P(c_2 \mid x)}$ works out linear in $x$, so the
-posterior is *exactly* $\sigma(w^{\mathsf T}x)$ for some $w$ (a standard result, not in the
-deck). Thresholding logistic regression at 0.5 is then the rule on slide 39.
+The link to logistic regression: it is **discriminative**, modelling the posterior
+$P(y \mid x)$ directly without priors or class-conditionals, while Bayesian decision theory
+here is **generative**, building the posterior from those pieces. They can describe the same
+thing. With Gaussian class-conditionals sharing a covariance matrix,
+$\log\frac{P(c_1 \mid x)}{P(c_2 \mid x)}$ is linear in $x$, so the posterior is *exactly*
+$\sigma(w^{\mathsf T}x)$ for some $w$ (a standard result, not in the deck). Thresholding
+logistic regression at 0.5 is then the rule on slide 39.
 
-One practical catch in slide 36's own setup, also not in the deck. The training set is
-balanced, 100,000 of each class, so the model learns posteriors under priors of
-$\tfrac12$. If apples are actually rarer on the belt, the learned probabilities are wrong
-by exactly the prior ratio. Posterior odds are likelihood ratio times prior odds, so the
-correction is to add $\log\frac{P(c_1)}{P(c_2)}$ to $w^{\mathsf T}x$. This assumes each
-class looks the same in the training images as on the belt.
+One catch in slide 36's setup, not in the deck. The training set is balanced, so the model
+learns posteriors under priors of $\tfrac12$. If apples are rarer on the belt, the learned
+probabilities are off by exactly the prior ratio. Posterior odds are likelihood ratio times
+prior odds, so the correction is to add $\log\frac{P(c_1)}{P(c_2)}$ to $w^{\mathsf T}x$,
+assuming each class looks the same in training as on the belt.
 
 ### Risk: the threshold, derived
 
@@ -656,8 +622,7 @@ $$
 R(\alpha_i \mid x) = \sum_{j=1}^{k} \lambda(\alpha_i \mid c_j)\,P(c_j \mid x).
 $$
 
-(The slide's wording, "when the true state of nature is $c_j$", fits a single $\lambda_{ij}$.
-The sum averages over the true state, weighted by the posterior.) For a decision rule
+The sum averages $\lambda_{ij}$ over the true state, weighted by the posterior. For a rule
 $\alpha(x)$, the **overall risk** is $R = \int R(\alpha(x) \mid x)\,P(x)\,dx$. The **Bayes
 decision rule** computes $R(\alpha_i \mid x)$ for every action and takes the smallest,
 pointwise, which minimizes $R$. No rule does better.
@@ -688,14 +653,12 @@ $c_1$ = "it's you":
 | Supermarket | 1 | 10 | $\tfrac{1}{11} \approx 0.09$ |
 | CIA | 1000 | 10 | $\tfrac{1000}{1010} \approx 0.99$ |
 
-L4 described the two operating points as opposite. This formula puts numbers on them:
-same model, same probabilities, thresholds at 0.09 and 0.99. It also holds only if
-$\sigma(w^{\mathsf T}x)$ is a well-calibrated probability. When it isn't, slide 32's
-method of reading the operating point off a validation ROC is the practical substitute.
+Same model, same probabilities, thresholds at 0.09 and 0.99: L4's "opposite" operating
+points with numbers on them. The formula holds only if $\sigma(w^{\mathsf T}x)$ is a
+well-calibrated probability; when it is not, slide 32's method of reading the operating point
+off a validation ROC is the practical substitute.
 
 ## Practice
-
-Questions keyed to the places the deck is easiest to misread.
 
 ```artifact src=demos/practice-07.jsx math
 ```

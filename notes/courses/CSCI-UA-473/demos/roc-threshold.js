@@ -185,7 +185,7 @@ class RocPlot extends Plot {
       align: "right",
       color: C.fg
     });
-    this.labelAt("random", 0.62, 0.55, {
+    this.labelAt("random", 0.5, 0.36, {
       color: C.muted,
       size: 10
     });
@@ -356,7 +356,7 @@ export default function App() {
       setPi(0);
       setTheta(0.99);
     }
-  }), "Slide 30: 0.1% prevalence"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "Slide 30: 0.1%, flag no one"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(), {
     onClick: () => {
@@ -434,5 +434,13 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Left: the model's scores for each class, each hump scaled to area 1; the dashed line is the threshold, at s = log(\u03B8 / (1 \u2212 \u03B8)). Heavy shading, here and in the matrix, is the two kinds of error. Right: the ROC curve, traced by sliding \u03B8 from 1 down to 0, with the current operating point ringed. Change the prevalence: the curve, the AUC, sensitivity and specificity do not move; precision does, and so does accuracy, which is prevalence \xD7 sensitivity + (1 \u2212 prevalence) \xD7 specificity. Separation is the only control that changes the ROC, because only a better model pulls the humps apart."));
+  }, "Left: scores for each class, each hump of area 1; the dashed line is the threshold at s = log(\u03B8 / (1 \u2212 \u03B8)). The darker ", /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: C.neg
+    }
+  }, "orange"), " (FP) and ", /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: C.pos
+    }
+  }, "green"), " (FN) areas are the two errors, here and in the matrix. Right: the ROC curve, operating point ringed. Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and accuracy move. Only separation changes the ROC."));
 }

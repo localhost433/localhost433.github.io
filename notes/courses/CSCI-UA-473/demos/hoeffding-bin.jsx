@@ -73,14 +73,12 @@ export default function App() {
       <canvas ref={ref} style={{ width: "100%", maxWidth: W, aspectRatio: `${W} / ${H}`, alignSelf: "center" }}
         aria-label={`Histogram of nu over ${TRIALS} samples; ${(miss * 100).toFixed(1)} percent missed by more than epsilon, against a bound of ${(bound * 100).toFixed(1)} percent`} />
       <p style={{ ...readoutStyle(C), margin: 0 }}>
-        bound 2e^(−2ε²N) = {bound.toFixed(4)}    observed miss rate = {miss.toFixed(4)}
+        bound 2e^(−2ε²N) = {bound < 1e-4 ? bound.toExponential(1) : bound.toFixed(4)}  |  observed miss rate = {miss.toFixed(4)}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Each bar counts samples landing at that ν; shaded bars are within ε of
-        μ, orange bars missed. Two things to try. Drag μ: the histogram slides along
-        but the bound does not change at all, because the bound never mentions μ.
-        Then press the two presets in turn: halving ε while quadrupling N leaves the
-        bound where it was, which is the ε²N exponent showing up as a price.
+        Purple bars are samples within ε of μ (the shaded band); orange bars missed it.
+        Drag μ: the histogram slides but the bound stays put. Then try the two presets in
+        turn: halving ε and quadrupling N gives the same bound.
       </p>
     </div>
   );

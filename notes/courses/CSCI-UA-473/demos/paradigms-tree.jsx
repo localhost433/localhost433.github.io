@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, Figure, FigureSvg, Box, Lines } from "@course";
+import { useClassColors, Figure, FigureSvg, Box, Lines, useWidth } from "@course";
 
 /* The six learning paradigms, sorted by where the supervision comes from
    (note 03, L3 slides 55-67).
@@ -58,29 +58,39 @@ const W = 238, H = 126, GX = 250, GY = 144;
 
 export default function ParadigmsTree() {
   const C = useClassColors();
+  const box = React.useRef(null);
+  const narrow = useWidth(box) < 560;
+  // wide: 3x2 grid in one wide viewBox; narrow: one column at near-nominal text size
+  const NH = 120, NG = 130;
+  const vb = narrow ? `0 0 360 ${60 + 6 * NG}` : "0 0 764 326";
+  const pos = (i) => narrow ? [10, 54 + i * NG] : [12 + (i % 3) * GX, 44 + Math.floor(i / 3) * GY];
+  const sz = narrow ? { t: 13.5, s: 11.5, e: 11.5 } : { t: 13, s: 11, e: 10.5 };
   return (
     <Figure
       title="The six learning paradigms as cards, each naming where its supervision signal comes from, what its training data looks like and the lecture's example."
       caption="Sorted by **where the signal comes from**, which is the axis that actually separates them, rather than how much data each one needs. A described scenario can always be placed by asking who or what is doing the supervising."
     >
-      <FigureSvg viewBox="0 0 764 326" maxWidth={764}
+      <div ref={box}>
+      <FigureSvg viewBox={vb} maxWidth={narrow ? 420 : 764}
         ariaLabel="Six cards: supervised, unsupervised, semi-supervised, self-supervised, transfer and reinforcement learning, each with the source of its supervision signal, the shape of its training data and an example from the lecture.">
-        <Lines x={12} y={22} size={12.5} fill={C.fg}
-          lines={["The question that sorts them: where does the supervision signal come from?"]} />
+        <Lines x={narrow ? 10 : 12} y={22} size={12.5} fill={C.fg}
+          lines={narrow ? ["The question that sorts them:", "where does the supervision signal come from?"]
+            : ["The question that sorts them: where does the supervision signal come from?"]} />
         {CARDS.map((c, i) => {
-          const x = 12 + (i % 3) * GX, y = 44 + Math.floor(i / 3) * GY;
+          const [x, y] = pos(i);
           return (
             <g key={c.t}>
-              <Box x={x} y={y} w={W} h={H} C={C} align="left" tone="plain" lines={[
-                { t: c.t, size: 13, weight: 600 },
-                { t: "signal: " + c.from, size: 11, fill: C.acc },
-                ...c.data.map((d) => ({ t: d, size: 10.5, fill: C.muted })),
-                ...c.eg.map((e) => ({ t: e, size: 10.5, fill: C.muted, italic: true })),
+              <Box x={x} y={y} w={narrow ? 340 : W} h={narrow ? NH : H} C={C} align="left" tone="plain" lines={[
+                { t: c.t, size: sz.t, weight: 600 },
+                { t: "signal: " + c.from, size: sz.s, fill: C.acc },
+                ...c.data.map((d) => ({ t: d, size: sz.e, fill: C.muted })),
+                ...c.eg.map((e) => ({ t: e, size: sz.e, fill: C.muted, italic: true })),
               ]} />
             </g>
           );
         })}
       </FigureSvg>
+      </div>
     </Figure>
   );
 }

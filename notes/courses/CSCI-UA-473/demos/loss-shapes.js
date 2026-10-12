@@ -74,7 +74,7 @@ function classification(p, C) {
     color: C.acc,
     width: 2.5
   });
-  p.labelAt("cross-entropy", -2.85, 2.35, {
+  p.labelAt("cross-entropy", 0.3, 1.75, {
     color: C.acc,
     size: 11.5
   });
@@ -138,14 +138,14 @@ export default function LossShapes() {
       padRight: 16
     },
     labels: [{
-      at: [0.42, 2.92],
+      at: [0.15, 3.7],
       tex: "\\big(h(x) - f(x)\\big)^2",
-      size: 12,
+      size: 11,
       color: C.acc
     }, {
-      at: [-1.95, 0.2],
+      at: [-2.0, 0.1],
       tex: "|h(x) - f(x)|",
-      size: 11.5,
+      size: 10.5,
       color: C.muted
     }, {
       at: [0, 0],

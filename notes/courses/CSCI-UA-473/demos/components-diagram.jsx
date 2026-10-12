@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useReveal, useTypeset } from "@course";
+import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useReveal, useTypeset, useWidth } from "@course";
 
 /* The components-of-a-learning-system diagram (note 03, L3 slides 7-13).
 
@@ -26,12 +26,22 @@ const N = {
   g: { x: 530, y: 248, w: 176, h: 62 },
 };
 
+// stacked layout for phones: captions shrink to one line under each node
+const NN = {
+  f: { x: 30, y: 8, w: 300, h: 56 },
+  D: { x: 14, y: 112, w: 332, h: 56 },
+  H: { x: 70, y: 214, w: 260, h: 56 },
+  A: { x: 10, y: 314, w: 340, h: 70 },
+  g: { x: 190, y: 436, w: 160, h: 56 },
+};
+
 const STEPS = 7;
 
 export default function ComponentsDiagram() {
   const C = useClassColors();
   const box = React.useRef(null);
   const step = useReveal(box, STEPS);
+  const narrow = useWidth(box) < 560;
   useTypeset([C, step]);
   const cap = { size: 11.5, fill: C.acc };
   const fade = (at) => ({ transition: "opacity .45s ease", opacity: step >= at ? 1 : 0 });
@@ -49,13 +59,48 @@ export default function ComponentsDiagram() {
     );
   };
 
+  const ell = (n, x) => { // top and bottom y of the ellipse A at abscissa x
+    const cx = n.x + n.w / 2, cy = n.y + n.h / 2, k = Math.sqrt(Math.max(0, 1 - ((x - cx) / (n.w / 2)) ** 2));
+    return [cy - (n.h / 2) * k, cy + (n.h / 2) * k];
+  };
+  const narrowSvg = () => {
+    const c = { size: 11.5, fill: C.acc, anchor: "middle" };
+    return (
+      <FigureSvg viewBox="0 0 360 522" maxWidth={420}
+        ariaLabel="Block diagram, stacked: unknown target function f; training data D drawn from it; hypothesis set H; the learning algorithm A takes D and H and outputs the final hypothesis g, which approximates f. A dashed boundary marks D, H and A as the only things the algorithm can see.">
+        <g style={fade(6)}>
+          <rect x={4} y={100} width={352} height={322} rx={12} fill={C.acc} fillOpacity={0.05}
+            stroke={C.acc} strokeWidth="1.2" strokeDasharray="7 5" />
+          <Lines x={14} y={404} size={11.5} fill={C.acc}
+            lines={["everything the algorithm can see", "(the target f is outside it)"]} />
+        </g>
+        <Node n={NN.f} at={0} label="Unknown Target Function" tex="f : \mathcal X \to \mathcal Y" />
+        <Lines x={180} y={80} step={step} at={0} {...c} lines={["the ideal credit approval formula"]} />
+        <Arrow from={[180, 86]} to={[180, 112]} C={C} step={step} at={1} />
+        <Node n={NN.D} at={1} label="Training Data" texSize={12.5}
+          tex="D = \{(x^1, y^1),\, (x^2, y^2),\, \dots,\, (x^N, y^N)\}" />
+        <Lines x={180} y={185} step={step} at={1} {...c} lines={["historical records: the only window onto f"]} />
+        <Lines x={180} y={201} step={step} at={2} size={11.5} fill={C.neg} anchor="middle"
+          lines={["assumed i.i.d.: independent, identically distributed"]} />
+        <Node n={NN.H} at={3} label="Hypothesis Set" tex="\mathbb H" texSize={18} />
+        <Lines x={200} y={287} step={step} at={3} {...c} lines={["candidate predictive functions"]} />
+        <Arrow from={[30, port(NN.D, "bottom")[1]]} to={[30, ell(NN.A, 30)[0]]} C={C} step={step} at={4} />
+        <Arrow from={[200, 293]} to={[200, ell(NN.A, 200)[0]]} C={C} step={step} at={4} />
+        <Node n={NN.A} at={4} label="Learning Algorithm" shape="ellipse" tone="solid" tex="\mathcal A" texSize={18} />
+        <Arrow from={[300, ell(NN.A, 300)[1]]} to={[300, NN.g.y]} C={C} step={step} at={5} />
+        <Node n={NN.g} at={5} label="Final Hypothesis" tex="g \approx f" />
+        <Lines x={270} y={510} step={step} at={5} {...c} lines={["the learned approval function"]} />
+      </FigureSvg>
+    );
+  };
+
   return (
     <Figure
       title="The components of a learning system: the unknown target f, the training data D drawn from it, the hypothesis set H, the learning algorithm A that sees only D and H, and the final hypothesis g that approximates f."
       caption="Built in the order the lecture builds it. **The algorithm never sees the target.** Everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption does."
     >
       <div ref={box}>
-        <FigureSvg viewBox="0 0 790 476" maxWidth={760}
+        {narrow ? narrowSvg() : <FigureSvg viewBox="0 0 790 476" maxWidth={760}
           ariaLabel="Block diagram: unknown target function f maps X to Y; training data D is drawn from it; the learning algorithm A takes D and the hypothesis set H and outputs the final hypothesis g, which approximates f. A dashed boundary marks D, H and A as the only things the algorithm can see.">
 
           <g style={fade(6)}>
@@ -76,7 +121,7 @@ export default function ComponentsDiagram() {
 
           <Lines x={6} y={24} step={step} at={2} size={11} fill={C.neg}
             lines={["Data points are", "typically assumed", "to be Independent", "and Identically", "Distributed (i.i.d.)"]} />
-          <Arrow from={[80, 84]} to={[142, 128]} C={C} tone="neg" step={step} at={2} width={1.3} />
+          <Arrow from={[70, 96]} to={[118, 120]} C={C} tone="neg" step={step} at={2} width={1.3} />
 
           <Node n={N.H} at={3} label="Hypothesis Set" tex="\mathbb H" texSize={18} />
           <Lines x={500} y={386} step={step} at={3} {...cap}
@@ -90,7 +135,7 @@ export default function ComponentsDiagram() {
           <Node n={N.g} at={5} label="Final Hypothesis" tex="g \approx f" />
           <Lines x={618} y={330} step={step} at={5} {...cap} anchor="middle"
             lines={["(the learned credit", "approval function)"]} />
-        </FigureSvg>
+        </FigureSvg>}
       </div>
     </Figure>
   );

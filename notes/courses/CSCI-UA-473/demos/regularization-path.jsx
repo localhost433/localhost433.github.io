@@ -138,17 +138,11 @@ export default function App() {
         <Panel title="Lasso: RSS + λ‖w‖₁" path={lasso} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Same sixty rows and six standardized features in both panels; the outlines are the
-        unregularized least-squares coefficients, the bars are the fit at this λ, and the
-        lower plots trace every coefficient as λ grows. The truth is w = [4, 0, −3, 0, 2, 0],
-        with x₂ a near-copy of x₁ (correlation 0.9) that carries no signal of its own.
-        Read left to right: ridge shrinks everything smoothly and never produces a zero,
-        and on the correlated pair it splits the shared weight between x₁ and x₂ as λ
-        grows. The lasso drops coefficients one at a time, in the order of how little
-        they earn, and on the pair it keeps one and zeroes the other. Drag λ up until the
-        lasso is left with three coefficients: these are usually the real signals, though
-        x₂ may stand in for x₁. Push it further and it drops those too, since the penalty
-        does not know which coefficients are true.
+        Bars: the fit at this λ (outline: unregularized). Lower plots: every coefficient
+        against λ. Green are the true signals x₁, x₃, x₅; grey are true zeros; the dashed
+        grey path is x₂, a near-copy of x₁ (correlation 0.9). Drag λ up to 100: ridge keeps
+        all six nonzero and shares weight between x₁ and x₂, while the lasso has dropped
+        everything but three coefficients.
       </p>
     </div>
   );

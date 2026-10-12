@@ -76,7 +76,7 @@ export default function JointMarginalGrid() {
       caption="Marginalizing is **summing along a direction**; conditioning is **taking one line and rescaling it to sum to 1**. The sum in the definition of a marginal is just the right-hand column of this table."
     >
       <div ref={box}>
-        <FigureSvg viewBox="0 0 764 262" maxWidth={764}
+        <FigureSvg viewBox="0 0 440 450" maxWidth={470}
           ariaLabel="A three by four joint probability table with a margin column of row sums 0.30, 0.40, 0.30 and a margin row of column sums 0.14, 0.40, 0.32, 0.14 totalling 1.00; beside it the middle row divided by 0.40 to give a conditional distribution summing to 1.">
 
           <rect x={X0} y={bandY} width={CW * 5} height={CH} fill={C.acc} fillOpacity={active < 0 ? 0 : 0.1}
@@ -88,21 +88,21 @@ export default function JointMarginalGrid() {
 
           {/* The labels sit against the margin they describe. An arrow drawn through the
               table would have to cross the numbers it is talking about. */}
-          <Lines x={412} y={26} size={11.5} fill={C.mid} anchor="end" step={step} at={S_ROW}
+          <Lines x={354} y={26} size={11.5} fill={C.mid} anchor="end" step={step} at={S_ROW}
             lines={["sum a row → the marginal of X"]} />
-          <Lines x={64} y={236} size={11.5} fill={C.mid} step={step} at={S_COL}
+          <Lines x={64} y={228} size={11.5} fill={C.mid} step={step} at={S_COL}
             lines={["sum a column → the marginal of Y"]} />
 
           {/* the conditional */}
-          <TeX x={470} y={62} w={260} size={12.5} fill={C.acc} step={step} at={S_COND}
+          <TeX x={64} y={262} w={300} size={12.5} fill={C.acc} step={step} at={S_COND}
             tex="\text{condition on } X = x_2:" />
-          <TeX x={470} y={84} w={300} size={11.5} fill={C.muted} step={step} at={S_COND}
+          <TeX x={64} y={284} w={340} size={11.5} fill={C.muted} step={step} at={S_COND}
             tex="\text{divide the row by its own margin, } 0.40" />
-          <TableGrid x={470} y={100} cw={CW} ch={CH} cells={cond} C={C} size={11.5} texHead
+          <TableGrid x={64} y={304} cw={CW} ch={CH} cells={cond} C={C} size={11.5} texHead
             colHead={["y_1", "y_2", "y_3", "y_4"]} step={step} at={S_COND} />
-          <TeX x={470} y={186} w={300} size={12.5} fill={C.fg} step={step} at={S_COND}
+          <TeX x={64} y={390} w={340} size={12.5} fill={C.fg} step={step} at={S_COND}
             tex="p_{Y\mid X}(y \mid x_2), \;\text{ and it sums to } 1" />
-          <Lines x={470} y={212} size={11.5} fill={C.muted} italic step={step} at={S_COND} lines={[
+          <Lines x={64} y={418} size={11.5} fill={C.muted} italic step={step} at={S_COND} lines={[
             "The row was 0.40 of the table; rescaling",
             "is what makes it a distribution again.",
           ]} />

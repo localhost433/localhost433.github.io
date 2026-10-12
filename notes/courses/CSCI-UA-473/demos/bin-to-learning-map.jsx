@@ -1,5 +1,5 @@
-import React from "react";
-import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, useTypeset } from "@course";
+import React, { useRef } from "react";
+import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, useTypeset, useWidth } from "@course";
 
 /* The bin-to-learning dictionary (note 04, L4 slides 16-20).
 
@@ -32,6 +32,8 @@ const ROWS_MAP = [
 export default function BinToLearningMap() {
   const C = useClassColors();
   useTypeset([C]);
+  const ref = useRef(null);
+  const narrow = useWidth(ref) < 560;
   const marble = (cx, cy, red, key) => (
     <circle key={key} cx={cx} cy={cy} r={R} fill={red ? C.neg : C.acc} />
   );
@@ -49,7 +51,8 @@ export default function BinToLearningMap() {
       title="The ball-and-bin experiment relabelled as learning: a marble is an input point, a red marble means the hypothesis disagrees with the target, the bin's red fraction is the out-of-sample error and the sample's red fraction is the in-sample error."
       caption="Same picture, two vocabularies. Everything Hoeffding says about the bin it says about the errors, **for one hypothesis fixed before the data is drawn**, which is the clause the next section spends itself on."
     >
-      <FigureSvg viewBox="0 0 764 436" maxWidth={764}
+      <div ref={ref}>
+      <FigureSvg viewBox={narrow ? "0 0 360 850" : "0 0 764 436"} maxWidth={narrow ? 420 : 764}
         ariaLabel="Left: a bin of 54 marbles, 7 red, above a drawn sample of 10 marbles of which 2 are red. Right: a table mapping each part of the bin experiment onto its counterpart in learning.">
 
         <text x={20} y={30} fontSize="12.5" fill={C.muted}>the bin</text>
@@ -72,6 +75,28 @@ export default function BinToLearningMap() {
         <TeX x={16} y={322} w={360} size={11.5} fill={C.muted}
           tex="\nu \text{ is observed and random;} \quad \mu \text{ is fixed and unknown}" />
 
+        {narrow ? (
+          <g>
+            <text x={16} y={354} fontSize="12" fill={C.muted} fontStyle="italic">ball and bin  →  learning</text>
+            <line x1={16} y1={362} x2={344} y2={362} stroke={C.border} strokeWidth="1" />
+            {ROWS_MAP.map(([a, b], i) => {
+              const y = 386 + i * 50;
+              return (
+                <g key={i}>
+                  <TeX x={16} y={y} w={328} size={12} fill={C.muted} tex={a} />
+                  <Arrow from={[22, y + 12]} to={[38, y + 12]} C={C} width={1.2} />
+                  <TeX x={46} y={y + 22} w={300} size={12} fill={C.fg} tex={b} />
+                </g>
+              );
+            })}
+            <Box x={12} y={742} w={336} h={98} tone="acc" C={C} />
+            <TeX x={180} y={770} anchor="middle" w={320} size={13} fill={C.fg}
+              tex="\mathbb P\big[\,|\nu - \mu| > \epsilon\,\big] \le 2e^{-2\epsilon^2 N}" />
+            <text x={180} y={792} textAnchor="middle" fontSize="12" fill={C.muted}>becomes, for one fixed h,</text>
+            <TeX x={180} y={818} anchor="middle" w={330} size={12.5} fill={C.fg}
+              tex="\mathbb P\big[\,|E_{\text{in}}(h) - E_{\text{out}}(h)| > \epsilon\,\big] \le 2e^{-2\epsilon^2 N}" />
+          </g>
+        ) : (<g>
         <text x={520} y={28} textAnchor="end" fontSize="12" fill={C.muted} fontStyle="italic">ball and bin</text>
         <text x={560} y={28} fontSize="12" fill={C.muted} fontStyle="italic">learning</text>
         <line x1={300} y1={36} x2={756} y2={36} stroke={C.border} strokeWidth="1" />
@@ -92,7 +117,9 @@ export default function BinToLearningMap() {
         <text x={382} y={406} textAnchor="middle" fontSize="11.5" fill={C.muted} fontStyle="italic">
           for a single h fixed before the data is drawn
         </text>
+        </g>)}
       </FigureSvg>
+      </div>
     </Figure>
   );
 }

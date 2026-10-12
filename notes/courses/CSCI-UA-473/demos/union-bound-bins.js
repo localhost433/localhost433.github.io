@@ -9,14 +9,15 @@ import { rng, sampleNus, hoeffding, unionBound, vacuousAt } from "@course/logic"
    that looks best after seeing the data and you are no longer estimating anything,
    because the selection used the sample. The bound pays for that by a factor of M. */
 
-const W = 620,
+const WMAX = 620,
+  WMIN = 290,
   H = 170,
   MU = 0.5,
   N = 40;
 class BinsPlot extends Plot {
-  constructor(canvas, colors, M) {
+  constructor(canvas, colors, M, width) {
     super(canvas, {
-      width: W,
+      width,
       height: H,
       pad: 26,
       padTop: 16,
@@ -53,8 +54,10 @@ class BinsPlot extends Plot {
       g.lineTo(cx, this.y(v));
       g.stroke();
       g.fillStyle = i === best ? C.acc : off ? C.neg : C.pos;
+      // dots shrink with the slot so 40 bins still separate on a phone-width canvas
+      const r = Math.min(4.5, slot * 0.36);
       g.beginPath();
-      g.arc(cx, this.y(v), i === best ? 6.5 : 4.5, 0, 2 * Math.PI);
+      g.arc(cx, this.y(v), i === best ? r + 2 : r, 0, 2 * Math.PI);
       g.fill();
       g.strokeStyle = C.bg;
       g.lineWidth = 1.5;
@@ -78,10 +81,14 @@ class BinsPlot extends Plot {
     g.lineTo(this.right, this.y(MU));
     g.stroke();
     g.setLineDash([]);
-    this.label("μ = " + MU, this.left + 4, this.y(MU) - 6, {
-      color: C.fg
+    this.label("μ", this.left - 6, this.y(MU) + 4, {
+      color: C.fg,
+      align: "right"
     });
-    this.label("best-looking bin", this.left + (best + 0.5) * slot, this.y(nus[best]) - 12, {
+    // The best bin has the lowest nu, so the space under its dot is always free; above it
+    // the label ran into the neighbouring stems. Clamped so it never runs off either edge.
+    const lx = Math.min(this.right - 46, Math.max(this.left + 46, this.left + (best + 0.5) * slot));
+    this.label("best-looking bin", lx, Math.min(this.h - 3, this.y(nus[best]) + 21), {
       color: C.acc,
       align: "center"
     });
@@ -91,19 +98,35 @@ class BinsPlot extends Plot {
     return this;
   }
 }
+
+/* Drawn at the displayed width, not scaled down from a fixed 620, so the labels stay
+   11px on a phone instead of shrinking to about 6. */
+function useWidth(ref) {
+  const [w, setW] = React.useState(WMAX);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setW(Math.max(WMIN, Math.min(WMAX, Math.floor(el.clientWidth)))));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  return w;
+}
 export default function App() {
   const C = useClassColors();
   const [M, setM] = React.useState(8);
   const [eps, setEps] = React.useState(0.15);
   const [seed, setSeed] = React.useState(9);
-  const ref = React.useRef(null);
+  const ref = React.useRef(null),
+    wrap = React.useRef(null);
+  const width = useWidth(wrap);
   const nus = React.useMemo(() => sampleNus(MU, N, M, rng(seed)), [M, seed]);
   const single = hoeffding(eps, N);
   const many = unionBound(eps, N, M);
   const dead = vacuousAt(eps, N);
   const best = Math.min(...nus);
   React.useEffect(() => {
-    if (ref.current) new BinsPlot(ref.current, C, M).render({
+    if (ref.current) new BinsPlot(ref.current, C, M, width).render({
       nus,
       eps
     });
@@ -149,16 +172,23 @@ export default function App() {
     type: "button"
   }, btn(), {
     onClick: () => setSeed(s => s + 1)
-  }), "Resample")), /*#__PURE__*/React.createElement("canvas", {
-    ref: ref,
+  }), "Resample")), /*#__PURE__*/React.createElement("div", {
+    ref: wrap,
     style: {
       width: "100%",
-      maxWidth: W,
-      aspectRatio: `${W} / ${H}`,
+      maxWidth: WMAX,
       alignSelf: "center"
+    }
+  }, /*#__PURE__*/React.createElement("canvas", {
+    ref: ref,
+    style: {
+      display: "block",
+      width: `${width}px`,
+      height: `${H}px`,
+      maxWidth: "100%"
     },
     "aria-label": `${M} bins each with true fraction ${MU}; the best-looking bin reports ${best.toFixed(3)}`
-  }), /*#__PURE__*/React.createElement("p", {
+  })), /*#__PURE__*/React.createElement("p", {
     style: {
       ...readoutStyle(C),
       margin: 0,
@@ -170,5 +200,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Every bin here has the same \u03BC, so every difference you see is sampling noise. Drag M up and watch the best-looking bin drift further below \u03BC: with more hypotheses to choose from, some bin looks good by luck alone, and picking it is what breaks the single-hypothesis guarantee. That is the difference between verification and learning. The bound pays the price as a factor of M, and at M = ", dead, " it reaches 1 and stops saying anything at all."));
+  }, "Every bin has the same \u03BC (dashed line), so all spread is luck. Green dots are within \u03B5 of \u03BC, orange outside it, and the purple ringed dot is the bin that looks best. Raise M: the best bin drifts further below \u03BC, and the bound pays for it as a factor of M, reaching 1 at M = ", dead, "."));
 }

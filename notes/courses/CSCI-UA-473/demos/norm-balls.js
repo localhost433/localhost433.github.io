@@ -108,6 +108,15 @@ class BallPlot extends Plot {
       width: 2.5,
       fill: 0.16
     });
+    // tag the two reference outlines where they are easiest to tell apart (the diagonal)
+    this.label("p = 1", this.x(0.5) + 6, this.y(0.5) - 4, {
+      color: C.muted,
+      size: 11
+    });
+    this.label("p = 2", this.x(0.707) + 6, this.y(0.707) - 4, {
+      color: C.muted,
+      size: 11
+    });
     this.label("w₁", this.right - 4, this.y(0) - 7, {
       align: "right"
     });
@@ -115,7 +124,7 @@ class BallPlot extends Plot {
     return this;
   }
 }
-const NAME = p => p === Infinity ? "L∞: the square; every point of the boundary has a coordinate at its maximum" : Math.abs(p - 1) < 0.02 ? "L₁: the lasso's diamond" : Math.abs(p - 2) < 0.02 ? "L₂: ridge's circle" : p < 1 ? "p < 1: non-convex, corners sharper still" : p > 2 ? "p > 2: rounder, the corners sliding off the axes towards the square" : "between the two taught cases";
+const NAME = p => p === Infinity ? "L∞: the square, max(|w₁|, |w₂|) = 1" : Math.abs(p - 1) < 0.02 ? "L₁: the lasso's diamond" : Math.abs(p - 2) < 0.02 ? "L₂: ridge's circle" : p < 1 ? "p < 1: non-convex, corners sharper still" : p > 2 ? "p > 2: rounder, the corners sliding off the axes towards the square" : "between the two taught cases";
 const SHOW = p => p === Infinity ? "∞" : p.toFixed(2);
 export default function App() {
   const C = useClassColors();
@@ -191,11 +200,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Every point on the coloured curve is exactly one unit from the origin under that norm; the two grey outlines are p = 1 and p = 2, held for reference. The feature worth carrying into L5 is the corner. At p = 1 the ball touches each axis at a sharp point, and a point on an axis is a coefficient that is exactly zero. At p = 2 the boundary is smooth everywhere, so there is no reason for a solution to land on an axis rather than beside it. At p = \u221E the corners are back, but at the diagonals, where both coefficients are equal and neither is zero. That is why sparsity comes from p = 1 and not simply from \"a pointy ball\"."), /*#__PURE__*/React.createElement("p", {
-    style: {
-      ...labelStyle(C),
-      margin: 0,
-      lineHeight: 1.5
-    }
-  }, "\u2016w\u2016", /*#__PURE__*/React.createElement("sub", null, "\u221E"), " = max", /*#__PURE__*/React.createElement("sub", null, "i"), " |w", /*#__PURE__*/React.createElement("sub", null, "i"), "|, the largest coordinate. This is a norm on a ", /*#__PURE__*/React.createElement("em", null, "vector"), "; the largest singular value is the operator norm of a", /*#__PURE__*/React.createElement("em", null, " matrix"), ", a different object that shares the \"sup over something\" definition."));
+  }, "Purple is the unit ball for the current p; the grey outlines are p = 1 and p = 2. At p = 1 the corners sit on the axes, where one coefficient is exactly zero. At p = 2 there are no corners. At p = \u221E the corners are back, but on the diagonals, where neither coefficient is zero."));
 }

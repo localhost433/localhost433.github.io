@@ -86,7 +86,7 @@ class RocPlot extends Plot {
     const r = binormalRates(d, t);
     this.dot(r.fpr, r.tpr, { color: C.fg, r: 4.5, ring: C.fg, ringWidth: 1.5 });
     this.labelAt(`AUC = ${auc.toFixed(3)}`, 0.95, 0.08, { align: "right", color: C.fg });
-    this.labelAt("random", 0.62, 0.55, { color: C.muted, size: 10 });
+    this.labelAt("random", 0.5, 0.36, { color: C.muted, size: 10 });
     this.label("FPR = 1 − specificity", this.right, this.bottom + 24, { align: "right" });
     this.label("TPR", this.left + 6, this.y(0.4));  // below the knee, where the ringed point rarely goes
     for (const v of [0, 0.5, 1]) {
@@ -148,7 +148,7 @@ export default function App() {
         <span style={{ ...readoutStyle(C), margin: 0 }}>{(prev * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%</span>
       </div>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-        <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>Slide 30: 0.1% prevalence</button>
+        <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>Slide 30: 0.1%, flag no one</button>
         <button type="button" {...btn()} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>Slide 35: the COVID test</button>
         <button type="button" {...btn()} onClick={() => {
           // Slide 32: the most specific threshold that still has sensitivity 0.95.
@@ -177,13 +177,11 @@ export default function App() {
         </p>
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Left: the model's scores for each class, each hump scaled to area 1; the dashed line
-        is the threshold, at s = log(θ / (1 − θ)). Heavy shading, here and in the matrix, is the two kinds of error.
-        Right: the ROC curve, traced by sliding θ from 1 down to 0, with the current operating
-        point ringed. Change the prevalence: the curve, the AUC, sensitivity and specificity
-        do not move; precision does, and so does accuracy, which is prevalence × sensitivity +
-        (1 − prevalence) × specificity. Separation is the only control that changes
-        the ROC, because only a better model pulls the humps apart.
+        Left: scores for each class, each hump of area 1; the dashed line is the threshold at
+        s = log(θ / (1 − θ)). The darker <b style={{ color: C.neg }}>orange</b> (FP) and <b style={{ color: C.pos }}>green</b> (FN)
+        areas are the two errors, here and in the matrix. Right: the ROC curve, operating point ringed.
+        Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and
+        accuracy move. Only separation changes the ROC.
       </p>
     </div>
   );

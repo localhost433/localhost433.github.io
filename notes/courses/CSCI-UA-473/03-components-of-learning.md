@@ -13,9 +13,7 @@ date: "2026-09-10"
 
 *Slides 3-4.* A bank receives thousands of applications daily and wants two answers per
 application: whether to extend a card, and if so what the limit should be. It already has a
-large customer base with age, gender, income, debt, credit scores, what cars they drive,
-where they shop for clothes and groceries, what television they watch. It also knows
-whether the bank made money from each customer's card use, and how much.
+large customer base with age, gender, income, debt, credit scores, and many lifestyle attributes, and it knows whether and how much the bank made from each customer's card use.
 
 The data table fixes the notation for the rest of the course:
 
@@ -29,10 +27,7 @@ The data table fixes the notation for the rest of the course:
   *data points* or *examples*. The part of $D$ used to fit the model is the
   *training data*.
 
-The bank's two questions are of different kinds: approve-or-not is classification, and the
-credit line is regression. The features and customers are the same but the output space
-differs, which is the first hint that $\mathcal Y$ is a modeling choice and not a property
-of the world.
+The bank's two questions differ in kind: approve-or-not is classification, the credit line is regression. Same customers, same features, different output space, so $\mathcal Y$ is a modeling choice and not a property of the world.
 
 ## Formalizing it
 
@@ -54,72 +49,42 @@ the universe of functions within which we believe $g$ (and hence $f$) lies, the
 *hypothesis set*. The learning algorithm chooses $g$ from $\mathbb H$, and the decision
 for a new customer is $g$'s output.
 
-The deck's closing caveat on slide 6 is that this makes sense *so long as the learned $g$ is
-faithful to $f$ on the training data*. That condition is the whole generalization problem,
-and slides 44-54 come back to it.
+Slide 6 caveats that this works *so long as the learned $g$ is faithful to $f$ on the training data*. That condition is the whole generalization problem; slides 44-54 return to it.
 
 ## Components of a learning system
 
 *Slides 7-17,* built up incrementally. The same figure (adapted from *Learning from Data:
-A Short Course*) is redrawn with one more box each pass. The figure below replays that
-build and adds one thing the deck does not draw, the boundary around what the algorithm
-can actually see. The i.i.d. annotation arrives with the training data on slide 10
-and stays.
+A Short Course*) is redrawn with one more box each pass. The figure replays that build and adds one thing the deck does not draw: a dashed boundary around what the algorithm can actually see.
 
 ```artifact src=demos/components-diagram.jsx static math
 ```
 
-What matters structurally is what $\mathcal A$ sees: $D$ and $\mathbb H$, and never $f$.
-Everything it can know about $f$ arrives through $N$ samples. That makes the i.i.d.
-assumption load-bearing rather than bookkeeping, since it lets a finite $D$ say anything
-about unseen $\mathcal X$.
+$\mathcal A$ sees $D$ and $\mathbb H$, never $f$. Everything it can know about $f$ arrives through $N$ samples, which makes the i.i.d. assumption load-bearing: it is what lets a finite $D$ say anything about unseen $\mathcal X$.
 
-Every box in that chart is a name. It calls $\mathbb H$ the hypothesis set without saying
-what kind of object a hypothesis is, and the answer is two different pictures that the
-course switches between without announcing it. The figure below draws one example in both.
+The chart never says what kind of object a hypothesis is. The course uses two pictures and switches between them without announcing it. The figure draws one example in both.
 
 ```artifact src=demos/hypothesis-space-two-views.jsx static math
 ```
 
-Read left to right, a hypothesis is a boundary drawn on the input space and
-$\mathbb H$ is a family of such boundaries. That is the reading behind every sentence of
-the form "we use a linear model", and it is the one the perceptron section below needs,
-because the update moves a line.
+Left: a hypothesis is a boundary on the input space and $\mathbb H$ is a family of boundaries. This is what "we use a linear model" means, and the perceptron update moves such a line.
 
-Read right to left, a hypothesis is a single point, $\mathbb H$ is the region those
-points fill, and choosing $g$ means choosing a coordinate. Every later optimization
-argument silently assumes this reading, because "search $\mathbb H$ for the $h$ minimizing
-$E_{\text{in}}$" means nothing until $\mathbb H$ has a geometry to search. The parametric/non-parametric split in the next section is a statement about that
-geometry: parametric means the region has a fixed, finite number of coordinates.
+Right: a hypothesis is a single point, $\mathbb H$ is the region those points fill, and choosing $g$ means choosing a coordinate. Every optimization argument assumes this reading, since "search $\mathbb H$ for the $h$ minimizing $E_{\text{in}}$" needs $\mathbb H$ to have a geometry. Parametric means the region has a fixed, finite number of coordinates.
 
-Both pictures place $f$ *outside* $\mathbb H$ on purpose. Nothing in the setup promises
-$f \in \mathbb H$, and when it fails there is a floor on $E_{\text{out}}$ that no amount
-of data lowers. Slides 44-54 come at that floor from the
-No Free Lunch side; the next lecture's bias-variance decomposition measures it.
+Both pictures place $f$ *outside* $\mathbb H$ on purpose. Nothing promises $f \in \mathbb H$, and when it fails there is a floor on $E_{\text{out}}$ that no amount of data lowers. Slides 44-54 reach that floor from the No Free Lunch side; the next lecture's bias-variance decomposition measures it.
 
 ## Hypothesis space
 
-*Slide 13.* The examples of $\mathbb H$, split on whether the parameter count depends on
-$N$:
+*Slide 13.* The deck sorts hypothesis sets by whether the number of parameters of $h \in \mathbb H$ depends on the training set size $N$:
 
-Parametric: the number of parameters of $h \in \mathbb H$ is fixed and does not depend
-on the training set size $N$.
+| Family | Parameter count | Examples |
+|---|---|---|
+| Parametric, linear | fixed, independent of $N$; output linear in the parameters | linear regression, linear classification, SVMs |
+| Parametric, non-linear | fixed, independent of $N$; output non-linear in the parameters | neural networks, CNNs, random forests |
+| Non-parametric | grows with $N$ | nearest neighbors, Parzen window classifiers |
 
-- *Linear models*, where the output is a linear function of the parameters: linear
-  regression, linear classification, support vector machines.
-- *Non-linear models*, where the output is a non-linear function of the parameters: neural
-  networks, convolutional neural networks, random forests.
+The intuitive reading of "non-parametric" is wrong. It does not mean "no parameters"; it means the parameter count grows with the data. Nearest neighbors stores the training set, so its description length is $O(N)$. A true/false question is easy to build from this inversion.
 
-Non-parametric: the number of parameters is not fixed and depends on $N$: nearest
-neighbors, Parzen window classifiers.
-
-The intuitive reading of "non-parametric" is wrong. It does not mean "no parameters"; it
-means the parameter count grows with the data. Nearest neighbors stores the training set,
-so its description length is $O(N)$. A true/false question is easy to build from this
-inversion.
-
-Also, "linear model" means linear *in the parameters*, not in the inputs. That is what
-makes basis expansion legal later without leaving the linear family.
+Also, "linear model" means linear *in the parameters*, not in the inputs. That is what makes basis expansion legal later without leaving the linear family.
 
 ## Representing data
 
@@ -160,24 +125,10 @@ hypothesis are the same object, so "searching $\mathbb H$" and "optimizing over 
 the same thing. The weighted attributes combine into a **score** for a data
 point.
 
-The decision rule, with threshold $\mathrm{th}$:
-
-$$
-\sum_{i=1}^{d} w_i x_i > \mathrm{th} \;\Rightarrow\; \text{approve},
-\qquad
-\sum_{i=1}^{d} w_i x_i < \mathrm{th} \;\Rightarrow\; \text{reject}.
-$$
-
-Move the threshold across:
-$$
-\sum_i w_i x_i - \mathrm{th} > 0 \;\Rightarrow\; \text{approve},
-\qquad
-h(x) = \operatorname{sign}\!\left(\sum_{i=1}^d w_i x_i - \mathrm{th}\right),
-$$
-where $\operatorname{sign}(s) = +1$ if $s > 0$ and $-1$ if $s < 0$. Denote
-$b = -\mathrm{th}$, the **bias**:
+The decision rule, with a threshold $\mathrm{th}$: approve when the score $\sum_i w_i x_i$ exceeds it, reject when it falls below. Moving the threshold across the inequality and writing $b = -\mathrm{th}$ (the **bias**) gives
 $$
 h(x) = \operatorname{sign}\!\left(\sum_{i=1}^{d} w_i x_i + b\right),
+\qquad \operatorname{sign}(s) = +1 \text{ if } s > 0,\ -1 \text{ if } s < 0,
 $$
 with $h(x) = +1 \Rightarrow$ approve credit and $h(x) = -1 \Rightarrow$ reject.
 
@@ -198,12 +149,12 @@ x = [1, x_1, x_2, \dots, x_d].
 $$
 
 This is legitimate because $w^{\mathsf T}x = b \cdot 1 + \sum_i w_i x_i$ reproduces the
-previous expression exactly. The payoff is that the update rule below has no special case
+previous expression exactly. From here on $w_0 = b$, $x_0 = 1$, and $d$ counts the original features, so the vectors have $d+1$ entries. The payoff is that the update rule below has no special case
 for $b$: the bias is learned by the same line of code as every weight. The cost is that
 the input space is now $d+1$ dimensional, and the separating surface in that space passes
 through the origin.
 
-The figure shows what bias absorption does geometrically.
+In the figure, start at $b = 0$: the plane is forced through the origin, so its trace on the shelf passes through $(0,0)$ and misclassifies three points. Press *Set b = 0.9* and the trace shifts off the origin to separate all 12.
 
 ```artifact src=demos/bias-absorption-3d.jsx
 ```
@@ -236,21 +187,15 @@ The controls support three experiments, each a quiz question in disguise:
   tells them apart. Equal performance on $D$ does not mean equal performance off it.
 - *Inputs ×2*, with *Lowest index* picking so the run is deterministic. Compare the update
   count against the unscaled run from the same start. For a perceptron through the origin
-  that starts at $w = 0$, the count is identical: $w$ after $t$ updates is exactly
+  starting at $w = 0$, the count is identical: $w$ after $t$ updates is exactly
   doubled, so every $\operatorname{sign}(w^{\mathsf T}x)$ is unchanged and the same
   mistakes occur in the same order. With the bias absorbed as an unscaled $x_0 = 1$ that
-  argument breaks and the count usually shifts. The geometry is the same but the
-  arithmetic is not.
+  argument breaks and the count usually shifts.
 - *Non-separable*, then run. The misclassified count never reaches zero and the curve
   shows no trend. A run that never stops is the only symptom PLA gives of
   non-separability.
 
-The deck calls the final hypothesis $h$ at convergence "the $g$ that best approximates
-$f$". Read that as "the $g$ this run returns". PLA stops at the *first* separator it
-reaches and never compares separators, so "best" only means "consistent with every
-training point" (the gap max-margin methods close; see below). Slide 43 states the
-guarantee: so long as the data is linearly separable, the algorithm will find a separating
-hyperplane.
+The deck calls the final hypothesis at convergence "the $g$ that best approximates $f$". Read it as "the $g$ this run returns": PLA stops at the *first* separator it reaches and never compares separators, so "best" only means "consistent with every training point". Slide 43 states the guarantee: if the data is linearly separable, the algorithm finds a separating hyperplane.
 
 ### Why the update helps
 
@@ -275,6 +220,8 @@ $$
 The quantity $y\,w^{\mathsf T}x$ is positive exactly when the example is classified
 correctly, so one update strictly increases the margin *on the example it was applied to*.
 
+Worked check. Take $w = [0,-1,0]$ and the example $x = [1,2,1]$, $y = +1$. The score is $w^{\mathsf T}x = -2 < 0$, so it is misclassified. The update gives $w = w + x = [1,1,1]$, and the new score is $4 = -2 + \lVert x\rVert^2$ with $\lVert x\rVert^2 = 6$. One step flipped the sign.
+
 The argument does not establish two things, and both are quiz-shaped:
 
 1. It says nothing about the other examples. An update that fixes $x(t)$ can break
@@ -289,7 +236,7 @@ The argument does not establish two things, and both are quiz-shaped:
 If the data is not linearly separable, the stopping condition is never met and the loop
 does not terminate.
 
-## Will this work on unseen data?
+## Generalization needs assumptions: inductive bias and No Free Lunch
 
 *Slides 44-54.* The chain of reasoning, in the order the deck builds it:
 
@@ -306,11 +253,7 @@ does not terminate.
    works well, it will work badly on the complement of that set.
 8. There is no machine learning without assumptions.
 
-Hold onto the step from 5 to 7. Choosing $\mathbb H$ looked at first like a practical
-convenience (linear models are easy to fit). No Free Lunch shows that restricting
-$\mathbb H$ is what lets finite data say anything about unseen inputs, and that no
-restriction is universally correct. The hypothesis set is therefore the assumption itself,
-and every later method in the course is a different bet about what structure the world has.
+The step from 5 to 7 is the point. Restricting $\mathbb H$ looks like a convenience (linear models are easy to fit), but No Free Lunch shows it is what lets finite data say anything about unseen inputs, and that no restriction is universally correct. The hypothesis set is the assumption itself, and every later method is a different bet about the world's structure.
 
 The figure makes this concrete on the smallest interesting input space, $\{0,1\}^3$. It
 has eight possible inputs and so $2^8 = 256$ possible targets, and a training set is the
@@ -322,20 +265,12 @@ against $0.50$ for a coin.
 Two switches are worth throwing, in this order:
 
 1. *Hypothesis set → All 256 functions.* Every unseen corner drops to a vote of exactly
-   $0.50$ and the off-training error becomes exactly $0.50$. This is not a quirk of the
-   sample: for every surviving hypothesis that says $+1$ at an unlabelled corner there is
-   another, fitting the labelled corners equally well, that says $-1$. Labelling more
-   corners does not help, because it only ever removes hypotheses in matched pairs. An
-   unrestricted $\mathbb H$ has nothing to say about anything it was not shown.
+   $0.50$ and the off-training error becomes exactly $0.50$. This holds for any sample: for every surviving hypothesis that says $+1$ at an unlabelled corner there is another, equally consistent, that says $-1$. More labels only remove hypotheses in matched pairs. An unrestricted $\mathbb H$ says nothing about what it was not shown.
 2. *Target → Parity of bits*, with linear thresholds still selected. Now the bias is
    decisive and *wrong*: all four unseen corners are predicted, and all four are wrong,
    an off-training error of $1.00$, worse than the coin.
 
-Together, those two states are the theorem. A hypothesis set has to be restricted before
-it can generalize at all, and any restriction that beats chance on one set of targets
-loses to chance on the complement. The training data cannot tell you which situation you
-are in, so "there is no machine learning without assumptions" is a claim about your
-assumptions and not about your data.
+Together, those two states are the theorem. A hypothesis set must be restricted before it can generalize at all, and any restriction that beats chance on one set of targets loses to chance on the complement. The training data cannot tell you which case you are in.
 
 ```artifact src=demos/nfl-boolean-cube.jsx
 ```
@@ -347,8 +282,7 @@ assumptions and not about your data.
 ```artifact src=demos/paradigms-tree.jsx static
 ```
 
-The six cards cover the section. The figure cannot carry the following, which is what the
-deck spends its thirteen slides on:
+Details the figure leaves out:
 
 - Supervised learning has two named variants (slides 56-57), and they differ in *when*
   the labels arrive rather than where they come from. In online learning, examples arrive
@@ -372,8 +306,7 @@ deck spends its thirteen slides on:
   example a toddler touches a hot cup: touching is a large negative reward, not touching a
   small one, and a few trials settle it.
 
-The standard MCQ sorts a described scenario by who or what is doing the supervising, and
-that is the only question you need to ask.
+The standard MCQ sorts a scenario by who or what is doing the supervising.
 
 ## Important questions in machine learning
 
@@ -392,27 +325,14 @@ answers all of these:
 
 ## Practice
 
-The questions cover the figures above, the two gaps the note flags as quiz-shaped, and the model and learning types.
-
 ```artifact src=demos/practice-03.jsx math
 ```
 
-Then two things to try in the figures themselves, each under a minute:
+Two experiments worth running in the figures:
 
 - Perceptron, "Empty · click to add points". Place four points, two per class, and step
-  until it converges. Watch $y\,w^{\mathsf T}x$ climb by $\|x\|^2$ on each update, and
-  watch the misclassified count go *up* on some steps. That is convergence failing to be
-  monotone, which the four-line argument does not promise.
-- Cube, target "None". Clear the seeded sample and label corners yourself, one at a time,
-  under All 256 functions. Watch "consistent with D" halve on every label while "unseen
-  vertices decided" stays at zero: the sample narrows $\mathbb H$ and does nothing for
-  generalization. Now switch to Linear threshold (104) with the same labels, and the votes
-  at the unseen corners move off $0.50$. (With *no* labels
-  they stay at $0.50$ even here: flipping every sign of a threshold function gives another
-  threshold function, so the 104 split 52/52 at every corner.) One label under all 256
-  functions leaves every other corner at $0.50$; the same label under the 104 moves its
-  three neighbours to $0.63$. The data did not change; $\mathbb H$ did. It takes the restricted $\mathbb H$ and the
-  labels together to move a vote.
+  until it converges. $y\,w^{\mathsf T}x$ climbs by $\|x\|^2$ on each update, yet the misclassified count sometimes goes *up*: convergence is not monotone.
+- Cube, target "None". Clear the seeded sample and label corners one at a time under All 256 functions. "Consistent with D" halves on every label while "unseen vertices decided" stays at zero: the sample narrows $\mathbb H$ and does nothing for generalization. Switch to Linear threshold (104) with the same labels and the votes at unseen corners move off $0.50$. One label under all 256 functions leaves every other corner at $0.50$; the same label under the 104 moves its three neighbours to $0.63$. The data did not change; $\mathbb H$ did. (With *no* labels the 104 split 52/52 at every corner, since flipping every sign of a threshold function gives another threshold function.)
 
 ---
 

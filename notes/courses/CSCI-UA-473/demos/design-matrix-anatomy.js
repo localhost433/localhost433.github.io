@@ -1,6 +1,6 @@
 /* AUTO-GENERATED from design-matrix-anatomy.jsx by `npm run build:artifacts`. Do not edit. */
 import React from "react";
-import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset } from "@course";
+import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset, useWidth } from "@course";
 
 /* The shapes in linear regression, once, before the algebra moves them (note 05,
    L5 slides 8-14).
@@ -41,7 +41,8 @@ export default function DesignMatrixAnatomy() {
   const step = useReveal(box, STEPS, {
     ms: 1000
   });
-  useTypeset([C, step]);
+  const narrow = useWidth(box) < 560;
+  useTypeset([C, step, narrow]);
   const f1 = v => v.toFixed(1);
   // the leading column of ones is the only part of X that is not data
   const xCells = ROWS.map(r => [{
@@ -85,9 +86,219 @@ export default function DesignMatrixAnatomy() {
       opacity: step >= at ? 1 : 0
     }
   }, t);
+  const fade = at => ({
+    transition: "opacity .45s ease",
+    opacity: step >= at ? 1 : 0
+  });
+  const cap = "Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model. That is what bias absorption means. Transpose it and `XᵀX` comes out the wrong size.";
+  const ttl = "The shapes of linear regression on four examples and two features: the design matrix with its leading column of ones, the weight vector, and the target vector, each with its dimensions named.";
+  if (narrow) {
+    const nCW = 52,
+      nXX = 24,
+      nXY = 34;
+    const nCells = nXY + HY,
+      nXc = nXX + HX;
+    const wX = 62,
+      yX = 196,
+      rowY = 296,
+      ycw = 64;
+    return /*#__PURE__*/React.createElement(Figure, {
+      title: ttl,
+      caption: cap
+    }, /*#__PURE__*/React.createElement("div", {
+      ref: box
+    }, /*#__PURE__*/React.createElement(FigureSvg, {
+      viewBox: "0 0 360 690",
+      maxWidth: 400,
+      ariaLabel: "A four by three design matrix whose first column is all ones; times a three by one weight vector; approximately equal to a four by one vector of credit lines."
+    }, /*#__PURE__*/React.createElement(TableGrid, {
+      x: nXX,
+      y: nXY,
+      cw: nCW,
+      ch: CH,
+      cells: xCells,
+      C: C,
+      size: 12.5,
+      texHead: true,
+      colHead: ["1", "\\text{income}", "\\text{years}"],
+      rowHead: ["x^1", "x^2", "x^3", "x^4"]
+    }), bracket(nXc, nCells, 4 * CH, 3, nCW, 0), /*#__PURE__*/React.createElement(Lines, {
+      x: nXc + 3 * nCW / 2,
+      y: nXY - 14,
+      size: 12,
+      fill: C.fg,
+      anchor: "middle",
+      lines: ["X: the design matrix"]
+    }), /*#__PURE__*/React.createElement(Lines, {
+      x: 304,
+      y: nCells + 2 * CH - 8,
+      size: 11,
+      fill: C.muted,
+      anchor: "middle",
+      lines: ["one row", "= one", "example"]
+    }), /*#__PURE__*/React.createElement(TeX, {
+      x: nXc + nCW / 2,
+      y: nCells + 4 * CH + 20,
+      w: 200,
+      anchor: "middle",
+      size: 11.5,
+      fill: C.acc,
+      tex: "\\text{the absorbed bias}"
+    }), /*#__PURE__*/React.createElement("g", {
+      style: fade(S_NOTE)
+    }, /*#__PURE__*/React.createElement(TeX, {
+      x: nXc + 3 * nCW / 2,
+      y: nCells + 4 * CH + 44,
+      w: 200,
+      anchor: "middle",
+      size: 13,
+      fill: C.fg,
+      tex: "X:\\; N \\times (d{+}1)"
+    })), /*#__PURE__*/React.createElement("text", {
+      x: wX - 22,
+      y: rowY + 2 * CH + 4,
+      textAnchor: "middle",
+      fontSize: 20,
+      fill: C.muted,
+      style: fade(S_W)
+    }, "\u00b7"), /*#__PURE__*/React.createElement("g", {
+      style: fade(S_W)
+    }, ["w_0", "w_1", "w_2"].map((t, i) => /*#__PURE__*/React.createElement("g", {
+      key: t
+    }, /*#__PURE__*/React.createElement("rect", {
+      x: wX,
+      y: rowY + i * CH,
+      width: CW,
+      height: CH,
+      fill: i === 0 ? C.acc : C.bg,
+      fillOpacity: i === 0 ? 0.22 : 1,
+      stroke: C.border,
+      strokeWidth: "1"
+    }), /*#__PURE__*/React.createElement(TeX, {
+      x: wX + CW / 2,
+      y: rowY + i * CH + CH / 2 + 4,
+      w: CW * 2,
+      anchor: "middle",
+      size: 13.5,
+      fill: i === 0 ? C.acc : C.fg,
+      tex: t
+    })))), bracket(wX, rowY, 3 * CH, 1, CW, S_W), /*#__PURE__*/React.createElement(Lines, {
+      x: wX + CW / 2,
+      y: rowY - 16,
+      size: 12,
+      fill: C.fg,
+      anchor: "middle",
+      step: step,
+      at: S_W,
+      lines: ["w: what is learned"]
+    }), /*#__PURE__*/React.createElement("g", {
+      style: fade(S_NOTE)
+    }, /*#__PURE__*/React.createElement(TeX, {
+      x: wX + CW / 2,
+      y: rowY + 3 * CH + 26,
+      w: 150,
+      anchor: "middle",
+      size: 13,
+      fill: C.fg,
+      tex: "w:\\; (d{+}1) \\times 1"
+    })), /*#__PURE__*/React.createElement("text", {
+      x: 148,
+      y: rowY + 2 * CH + 4,
+      textAnchor: "middle",
+      fontSize: 20,
+      fill: C.muted,
+      style: fade(S_Y)
+    }, "\u2248"), /*#__PURE__*/React.createElement(TableGrid, {
+      x: yX,
+      y: rowY,
+      cw: ycw,
+      ch: CH,
+      cells: yCells,
+      C: C,
+      size: 12.5,
+      step: step,
+      at: S_Y
+    }), bracket(yX, rowY, 4 * CH, 1, ycw, S_Y), /*#__PURE__*/React.createElement(Lines, {
+      x: yX + ycw / 2,
+      y: rowY - 16,
+      size: 12,
+      fill: C.pos,
+      anchor: "middle",
+      step: step,
+      at: S_Y,
+      lines: ["y: credit line"]
+    }), /*#__PURE__*/React.createElement("g", {
+      style: fade(S_NOTE)
+    }, /*#__PURE__*/React.createElement(TeX, {
+      x: yX + ycw / 2,
+      y: rowY + 4 * CH + 28,
+      w: 150,
+      anchor: "middle",
+      size: 13,
+      fill: C.fg,
+      tex: "y:\\; N \\times 1"
+    }), /*#__PURE__*/React.createElement(Lines, {
+      x: yX + ycw / 2,
+      y: rowY + 4 * CH + 72,
+      size: 11,
+      fill: C.muted,
+      anchor: "middle",
+      lines: ["here N = 4, d = 2"]
+    })), /*#__PURE__*/React.createElement("line", {
+      x1: 20,
+      y1: 508,
+      x2: 340,
+      y2: 508,
+      stroke: C.border,
+      strokeWidth: "1",
+      style: fade(S_NOTE)
+    }), /*#__PURE__*/React.createElement("g", {
+      style: fade(S_NOTE)
+    }, /*#__PURE__*/React.createElement(TeX, {
+      x: 20,
+      y: 528,
+      w: 330,
+      size: 13,
+      fill: C.acc,
+      tex: "w_0 \\;\\text{is the intercept: how far the}"
+    }), /*#__PURE__*/React.createElement(Lines, {
+      x: 20,
+      y: 550,
+      size: 12.5,
+      fill: C.acc,
+      lines: ["hyperplane sits from the origin"]
+    }), /*#__PURE__*/React.createElement(TeX, {
+      x: 20,
+      y: 584,
+      w: 330,
+      size: 13,
+      fill: C.fg,
+      tex: "[w_1,\\dots,w_d] \\;\\text{set its orientation}"
+    }), /*#__PURE__*/React.createElement(Lines, {
+      x: 20,
+      y: 606,
+      size: 12.5,
+      fill: C.fg,
+      lines: ["in d dimensions"]
+    }), /*#__PURE__*/React.createElement(TeX, {
+      x: 20,
+      y: 640,
+      w: 330,
+      size: 13,
+      fill: C.muted,
+      tex: "\\text{training: } \\hat w = \\arg\\min_w (y - Xw)^{\\mathsf T}(y - Xw)"
+    }), /*#__PURE__*/React.createElement(TeX, {
+      x: 20,
+      y: 666,
+      w: 330,
+      size: 13,
+      fill: C.muted,
+      tex: "= (X^{\\mathsf T}X)^{-1}X^{\\mathsf T}y ."
+    })))));
+  }
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The shapes of linear regression on four examples and two features: the design matrix with its leading column of ones, the weight vector, and the target vector, each with its dimensions named.",
-    caption: "Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model. That is what bias absorption means. Getting this orientation wrong makes `X\u1D40X` the wrong size and every formula after slide 12 unreadable."
+    caption: "Rows of `X` are **examples**, columns are **features**, and the leading column of ones is part of `X` rather than part of the model. That is what bias absorption means. Transpose it and `X\u1D40X` comes out the wrong size."
   }, /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {

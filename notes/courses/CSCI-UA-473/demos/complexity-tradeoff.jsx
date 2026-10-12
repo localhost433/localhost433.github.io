@@ -140,15 +140,11 @@ export default function App() {
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>{VERDICT(c, star, base)}</p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        {c !== C_BASE && "Faint dashed curves are where things sat at the baseline. "}A more complex target is
-        harder to fit, so in-sample error stays higher at every complexity of H, which is
-        question 2 getting harder. The model-complexity penalty does not budge, because it
-        comes from the bound and the bound depends on |H| and N, never on f. Their sum
-        therefore bottoms out further right: <strong>you have to spend more capacity</strong>.
-        It also bottoms out higher, which is the part that is easy to miss. The extra
-        capacity does not buy back what the harder target cost you; it only stops you paying
-        twice. No axis has numbers on it: this is the shape of the relationship, and the
-        measured version is the figure below.
+        {c !== C_BASE && "Faint dashed curves are the baseline. "}A harder f keeps the green in-sample
+        curve higher (question 2 gets harder). The purple model-complexity curve does not move: it
+        comes from the bound, which depends on |H| and N, never on f. So the orange sum bottoms out
+        further right (more capacity needed) and higher (the extra capacity does not buy back the
+        cost). No numbers on the axes: this is a shape, and the measured version is the figure below.
       </p>
     </div>
   );

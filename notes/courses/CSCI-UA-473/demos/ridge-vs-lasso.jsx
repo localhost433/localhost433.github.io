@@ -105,7 +105,7 @@ function Panel({ kind, title, t, C }) {
 
 export default function App() {
   const C = useClassColors();
-  const [t, setT] = React.useState(1.0);
+  const [t, setT] = React.useState(0.45);
   const preset = (v) => () => setT(v);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px", color: C.fg }}>
@@ -125,12 +125,10 @@ export default function App() {
         <Panel kind="l2" title="Ridge, L₂: ‖w‖₂ ≤ t" t={t} C={C} />
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Both panels share the same error contours and the same OLS solution; only the
-        shape of the shaded feasible set differs. Drag t down and watch where each
-        solution ends up: the diamond has corners on the axes and the contour reaches one
-        first, so the lasso sits at w₁ = 0 across a whole range of budgets. The circle
-        has no corners, so the ridge solution slides around it and approaches the origin
-        without ever landing on an axis.
+        Purple is the feasible set, orange are the error contours (dashed: the lowest one that
+        still reaches the set), green is the constrained solution, ringed when a coefficient
+        is exactly 0. Start at tight, then raise t: the lasso stays at w₁ = 0 until t passes
+        about 0.5, while the ridge point never touches an axis.
       </p>
     </div>
   );

@@ -20,9 +20,9 @@ const W = 330, H = 270, EPOCHS = 12, BATCH = 8;
 const DOM = { x: [-2, 3], y: [-1.5, 4] };
 const START = [-1.5, -1];
 const METHODS = [
-  { key: "batch", label: "batch", dash: null },
-  { key: "mini", label: "mini-batch (M = 8)", dash: [6, 3] },
-  { key: "sgd", label: "SGD", dash: null },
+  { key: "batch", label: "batch", short: "batch", dash: null },
+  { key: "mini", label: "mini-batch (M = 8)", short: "mini", dash: [6, 3] },
+  { key: "sgd", label: "SGD", short: "SGD", dash: null },
 ];
 
 function separableSet() {
@@ -35,7 +35,7 @@ function separableSet() {
 
 class ContourPlot extends Plot {
   constructor(canvas, colors) {
-    super(canvas, { width: W, height: H, pad: 30, padTop: 12, padRight: 10,
+    super(canvas, { width: W, height: H, pad: 34, padTop: 12, padRight: 10,
       xDomain: DOM.x, yDomain: DOM.y, colors });
   }
 
@@ -111,7 +111,7 @@ class ContourPlot extends Plot {
 
 class TracePlot extends Plot {
   constructor(canvas, colors, yMax) {
-    super(canvas, { width: W, height: H, pad: 30, padTop: 12, padRight: 10,
+    super(canvas, { width: W, height: H, pad: 34, padTop: 12, padRight: 10,
       xDomain: [0, EPOCHS], yDomain: [0, yMax], colors });
   }
 
@@ -132,14 +132,15 @@ class TracePlot extends Plot {
       g.globalAlpha = 1;
     });
     g.restore();
-    this.label("epochs (gradient evaluations / N)", this.right, this.bottom + 22, { align: "right" });
-    this.label("E_in", this.left + 4, this.top + 10);
+    this.label("epochs (gradient evaluations / N)", this.right, this.bottom + 28, { align: "right" });
+    this.label("E_in", this.left + 8, this.top + 10);
     for (let e = 0; e <= EPOCHS; e += 3) this.labelAt(String(e), e, 0, { dy: 13, align: "center", size: 10 });
     for (let v = 0.5; v < this.yDomain[1]; v += 0.5) this.labelAt(v.toFixed(1), 0, v, { dx: -5, dy: 4, align: "right", size: 10 });
     return this;
   }
 }
 
+const cellS = { padding: "2px 5px", whiteSpace: "nowrap" };
 const ETAS = [0.1, 0.2, 0.5, 1, 2, 4, 8, 12, 16];
 
 export default function App() {
@@ -168,10 +169,6 @@ export default function App() {
 
   const fmt = (v) => (Number.isFinite(v) ? v.toFixed(3) : "diverged");
   const norm = (w) => Math.hypot(w[0], w[1]);
-  const line = (k) => {
-    const r = runs[k], w = r.w;
-    return `${METHODS[k].label.padEnd(18)} E_in = ${fmt(logisticEin(w, pts))}   w = (${fmt(w[0])}, ${fmt(w[1])})   |w| = ${fmt(norm(w))}`;
-  };
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
@@ -181,6 +178,7 @@ export default function App() {
         <input type="range" min="0" max={ETAS.length - 1} step="1" value={ei} onChange={(e) => setEi(+e.target.value)}
           aria-label="Learning rate eta" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "4.5em" }}>η = {eta}</span>
+        <button type="button" {...btn(!sep && ei === 7)} onClick={() => { setSep(false); setEi(7); }}>Overshoot (η = 12)</button>
         <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Redraw SGD samples</button>
         <button type="button" {...btn(sep)} onClick={() => setSep((s) => !s)}>Separable data</button>
       </div>
@@ -201,18 +199,45 @@ export default function App() {
         <canvas ref={rt} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}
           aria-label={`E_in against epochs for the three methods at eta ${eta}`} />
       </div>
-      <p style={{ ...readoutStyle(C), margin: 0, whiteSpace: "pre-wrap" }}>
-        after {EPOCHS} epochs:{"\n"}{METHODS.map((_, k) => line(k)).join("\n")}{"\n"}
-        {wstar ? `minimizer w* = (${wstar[0].toFixed(3)}, ${wstar[1].toFixed(3)}), E_in(w*) = ${emin.toFixed(3)}`
-          : "separable data: no minimizer exists, so E_in only approaches 0 as |w| grows"}
-      </p>
+      <table style={{ ...readoutStyle(C), margin: 0, borderCollapse: "collapse", fontSize: "12px" }}
+        aria-label={`State after ${EPOCHS} epochs`}>
+        <thead>
+          <tr style={{ color: C.muted, textAlign: "right" }}>
+            <th style={{ ...cellS, textAlign: "left", fontWeight: 400 }}>{EPOCHS} epochs</th>
+            <th style={{ ...cellS, fontWeight: 400 }}>E_in</th>
+            <th style={{ ...cellS, fontWeight: 400 }}>w0</th>
+            <th style={{ ...cellS, fontWeight: 400 }}>w1</th>
+            <th style={{ ...cellS, fontWeight: 400 }}>|w|</th>
+          </tr>
+        </thead>
+        <tbody>
+          {METHODS.map((m, k) => {
+            const w = runs[k].w;
+            return (
+              <tr key={m.key} style={{ textAlign: "right" }}>
+                <td style={{ ...cellS, textAlign: "left", color: colors[k] }}>{m.short}</td>
+                <td style={cellS}>{fmt(logisticEin(w, pts))}</td>
+                <td style={cellS}>{fmt(w[0])}</td>
+                <td style={cellS}>{fmt(w[1])}</td>
+                <td style={cellS}>{fmt(norm(w))}</td>
+              </tr>
+            );
+          })}
+          {wstar && (
+            <tr style={{ textAlign: "right", color: C.muted }}>
+              <td style={{ ...cellS, textAlign: "left" }}>w*</td>
+              {[emin, wstar[0], wstar[1], norm(wstar)].map((v, i) => <td key={i} style={cellS}>{v.toFixed(3)}</td>)}
+            </tr>
+          )}
+        </tbody>
+      </table>
+      {!wstar && <p style={{ ...readoutStyle(C), margin: 0, fontSize: "12px" }}>no minimizer: E_in only approaches 0 as |w| grows</p>}
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Each method takes w ← w − η g; they differ only in how many examples g averages
-        over: all 40 (batch), 8 (mini-batch), or 1 (SGD). One epoch is 1 batch step, 5
-        mini-batch steps or 40 SGD steps.{" "}
+        <b style={{ color: C.acc }}>Purple</b> is batch, <b style={{ color: C.pos }}>green dashed</b> mini-batch,{" "}
+        <b style={{ color: C.neg }}>orange</b> SGD. One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.{" "}
         {wstar
-          ? "Raise η until the batch path bounces across the valley (slide 14's middle panel). At any fixed η, SGD keeps wandering near w* instead of stopping on it, because single-example gradients are not zero there."
-          : "On separable data there is no valley floor to stop at: every path heads off toward larger |w|, and a larger η only gets there sooner."}
+          ? "Raise η until the purple path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it."
+          : "Separable data: no valley floor, every path heads toward larger |w|, and a larger η only gets there sooner."}
       </p>
     </div>
   );

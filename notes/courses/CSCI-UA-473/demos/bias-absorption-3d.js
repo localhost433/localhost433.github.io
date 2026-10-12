@@ -43,9 +43,8 @@ function draw(s, w, C) {
     color: C.muted
   });
   s.text("origin", [0, 0, 0], {
-    dx: -14,
-    dy: 20,
-    align: "right",
+    dx: 10,
+    dy: 18,
     color: C.muted
   });
   const sq = [[-SQ, -SQ, 1], [SQ, -SQ, 1], [SQ, SQ, 1], [-SQ, SQ, 1]];
@@ -64,10 +63,6 @@ function draw(s, w, C) {
   s.poly(sq, {
     stroke: C.border,
     width: 0.8
-  });
-  s.text("shelf x₀ = 1", [SQ, SQ, 1], {
-    dx: 6,
-    color: C.muted
   });
   if (nz) {
     // An orthonormal basis of the plane w·x = 0, so it can be drawn as a quad.
@@ -206,17 +201,26 @@ export default function BiasAbsorption() {
       yaw: 0,
       pitch: Math.PI / 2
     })
-  }, btn()), "View from above"))), /*#__PURE__*/React.createElement(Canvas3D, {
+  }, btn()), "View from above"), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
+    onClick: () => setW([0.9, 0.8, -1])
+  }, btn()), "Set b = 0.9"))), /*#__PURE__*/React.createElement(Canvas3D, {
     height: H,
     interactive: true,
     view: view,
     onView: setView,
     sceneOpts: {
-      cy: H * 0.54
+      cy: H * 0.54,
+      scale: 48
     },
     ariaLabel: "3D lifted data, shelf, and separating plane",
     draw: s => draw(s, w, C)
   }), /*#__PURE__*/React.createElement("p", {
     style: readoutStyle(C)
-  }, "3D plane through origin: ", w[0].toFixed(1), "\xB7x\u2080", sg(w[1]), "\xB7x\u2081", sg(w[2]), "\xB7x\u2082 = 0", /*#__PURE__*/React.createElement("br", null), "trace on the shelf (x\u2080 = 1): ", w[1].toFixed(1), "\xB7x\u2081", sg(w[2]), "\xB7x\u2082", sg(w[0]), " = 0", /*#__PURE__*/React.createElement("br", null), "misclassified on the shelf: ", m, " of ", LIFT_POINTS.length, Math.abs(w[0]) < 1e-9 ? " (b = 0: the trace passes through (x₁, x₂) = (0, 0))" : "")));
+  }, "3D plane through origin: ", w[0].toFixed(1), "\xB7x\u2080", sg(w[1]), "\xB7x\u2081", sg(w[2]), "\xB7x\u2082 = 0", /*#__PURE__*/React.createElement("br", null), "trace on the shelf (x\u2080 = 1): ", w[1].toFixed(1), "\xB7x\u2081", sg(w[2]), "\xB7x\u2082", sg(w[0]), " = 0", /*#__PURE__*/React.createElement("br", null), "misclassified on the shelf: ", m, " of ", LIFT_POINTS.length, Math.abs(w[0]) < 1e-9 ? " (b = 0: the trace passes through (x₁, x₂) = (0, 0))" : ""), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...readoutStyle(C),
+      fontFamily: "inherit"
+    }
+  }, "The tinted square is the shelf x\u2080 = 1 where the data lives, and the heavy line on it is the 2D boundary; the purple-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.")));
 }

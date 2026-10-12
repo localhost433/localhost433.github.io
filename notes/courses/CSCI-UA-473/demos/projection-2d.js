@@ -1,6 +1,7 @@
 /* AUTO-GENERATED from projection-2d.jsx by `npm run build:artifacts`. Do not edit. */
+function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
 /* L2 derives proj_a(x) from the fact that the residual is orthogonal to a, and says
    outright that it will be back. It comes back in L5 as least squares: the fitted
@@ -172,6 +173,7 @@ export default function App() {
     const py = (e.clientY - r.top) / r.height * H;
     return [px / W * 2 * R - R, R - py / H * 2 * R];
   };
+  const PRESETS = [["Reset", [1.5, 3.6], [4, 1.0]], ["x ⟂ a", [-0.75, 3], [4, 1.0]], ["x along a", [3, 0.75], [4, 1.0]]];
   const near = (v, q) => Math.hypot(v[0] - q[0], v[1] - q[1]) < 0.9;
   const down = e => {
     const q = toData(e);
@@ -209,17 +211,31 @@ export default function App() {
       borderRadius: "8px"
     },
     "aria-label": `x is [${x[0].toFixed(1)}, ${x[1].toFixed(1)}], a is [${a[0].toFixed(1)}, ${a[1].toFixed(1)}], projection coefficient ${k.toFixed(3)}`
-  }), /*#__PURE__*/React.createElement("p", {
+  }), /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      gap: "8px",
+      flexWrap: "wrap"
+    }
+  }, PRESETS.map(([name, px, pa]) => /*#__PURE__*/React.createElement("button", _extends({
+    type: "button",
+    key: name
+  }, btn(), {
+    onClick: () => {
+      setX(px);
+      setA(pa);
+    }
+  }), name))), /*#__PURE__*/React.createElement("p", {
     style: {
       ...readoutStyle(C),
       margin: 0,
       lineHeight: 1.7
     }
-  }, "a\u1D40x / a\u1D40a = ", k.toFixed(3), /*#__PURE__*/React.createElement("br", null), "proj = [", p[0].toFixed(2), ", ", p[1].toFixed(2), "]   residual = [", res[0].toFixed(2), ", ", res[1].toFixed(2), "]", /*#__PURE__*/React.createElement("br", null), "a\u1D40(x \u2212 proj) = ", Math.abs(dotRes) < 5e-4 ? "0" : dotRes.toFixed(6)), /*#__PURE__*/React.createElement("p", {
+  }, "\u03B1 = a\u1D40x / a\u1D40a = ", k.toFixed(3), /*#__PURE__*/React.createElement("br", null), "proj = [", p[0].toFixed(2), ", ", p[1].toFixed(2), "]", /*#__PURE__*/React.createElement("br", null), "residual = [", res[0].toFixed(2), ", ", res[1].toFixed(2), "]", /*#__PURE__*/React.createElement("br", null), "a\u1D40(x \u2212 proj) = ", Math.abs(dotRes) < 5e-4 ? "0" : dotRes.toFixed(6)), /*#__PURE__*/React.createElement("p", {
     style: {
       ...labelStyle(C),
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Drag either arrow head. The dashed line is the subspace spanned by a, and the dashed segment from x to its projection is the residual x \u2212 proj. However you move the two vectors, the last readout stays zero: the residual is orthogonal to a, and that single fact is what defines the projection. L5 uses it in exactly this form, with the column space of X in place of the line through a, which is why the normal equations read X\u1D40(y \u2212 \u0177) = 0."));
+  }, "Drag the green x or the purple a. The dashed purple line is the span of a, the dashed orange segment is the residual, and the heavy arrow from the origin is the projection. The last readout stays 0 wherever you drag. In \"x along a\" the residual is zero."));
 }

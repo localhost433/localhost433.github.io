@@ -84,12 +84,13 @@ function Slider({
       display: "flex",
       alignItems: "center",
       gap: "8px",
-      flex: "1 1 220px"
+      flex: "1 1 220px",
+      minWidth: 0
     }
   }, /*#__PURE__*/React.createElement("span", {
     style: {
       ...labelStyle(C),
-      minWidth: "8.5em"
+      minWidth: "9em"
     }
   }, label), /*#__PURE__*/React.createElement("input", {
     type: "range",
@@ -168,9 +169,9 @@ export default function App() {
     className: "sr-only"
   }, "Degree-2 and degree-10 polynomial fits to a small noisy sample from a random target, with sliders for the number of points, the noise level and the complexity of the target, and how often the degree-10 fit generalizes worse."), /*#__PURE__*/React.createElement("div", {
     style: {
-      display: "flex",
-      flexWrap: "wrap",
-      gap: "6px 18px"
+      display: "grid",
+      gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))",
+      gap: "6px 24px"
     }
   }, /*#__PURE__*/React.createElement(Slider, {
     C: C,
@@ -319,5 +320,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "The dashed curve is a random target of degree Q_f, the dots are N noisy samples of it, and the two fits are least squares at degree 2 (green) and 10 (orange). The buttons set up slide 6's two experiments with fifteen points each (the noise level on the left is this figure's choice; the slide does not state it). Then move one slider at a time against slide 5's table. More points shrinks the orange bar; by N = 80 the degree-10 fit usually wins. More noise grows it. For target degree, compare a setting below 10 with one above it, with the noise at zero."));
+  }, "Dashed grey: the random target. Dots: the sample. Green: degree-2 fit. Orange: degree-10 fit. The buttons load slide 6's two experiments at N = 15 (the left noise level is this figure's choice; the slide does not state it). Then move one slider at a time: more points shrinks the orange bar (by N = 80 degree 10 usually wins), more noise grows it. For target degree, compare a setting below 10 with one above it, noise at zero."));
 }

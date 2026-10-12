@@ -35,7 +35,7 @@ function classification(p, C) {
   p.polyline([[0, 0], [0, 1]], { color: C.fg, width: 1.2, dash: [3, 3] });
   p.dot(0, 0, { color: C.fg, r: 3.5 });
   p.curve(xent, { color: C.acc, width: 2.5 });
-  p.labelAt("cross-entropy", -2.85, 2.35, { color: C.acc, size: 11.5 });
+  p.labelAt("cross-entropy", 0.3, 1.75, { color: C.acc, size: 11.5 });
   p.labelAt("0-1 loss", -2.85, 1.28, { color: C.fg, size: 11.5 });
   p.labelAt("flat: zero gradient", 2.92, 0.72, { color: C.muted, size: 11, align: "right" });
   p.labelAt("flat: zero gradient", -2.4, 0.62, { color: C.muted, size: 11 });
@@ -57,8 +57,8 @@ export default function LossShapes() {
           <PlotFigure width={W} height={H} draw={(p) => regression(p, C)}
             plotOpts={{ xDomain: [-2, 2], yDomain: [0, 4], pad: 30, padTop: 14, padRight: 16 }}
             labels={[
-              { at: [0.42, 2.92], tex: "\\big(h(x) - f(x)\\big)^2", size: 12, color: C.acc },
-              { at: [-1.95, 0.2], tex: "|h(x) - f(x)|", size: 11.5, color: C.muted },
+              { at: [0.15, 3.7], tex: "\\big(h(x) - f(x)\\big)^2", size: 11, color: C.acc },
+              { at: [-2.0, 0.1], tex: "|h(x) - f(x)|", size: 10.5, color: C.muted },
               { at: [0, 0], dy: 38, anchor: "middle", tex: "h(x) - f(x)", size: 11.5, color: C.muted },
             ]}
             ariaLabel="Squared loss, a parabola with its minimum at zero residual, above the V-shaped absolute loss." />

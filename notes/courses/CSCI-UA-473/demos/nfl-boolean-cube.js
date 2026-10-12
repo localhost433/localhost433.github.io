@@ -199,9 +199,9 @@ export default function NflCube() {
       alignItems: "flex-start"
     }
   }, /*#__PURE__*/React.createElement("svg", {
-    width: "360",
+    width: "380",
     height: "300",
-    viewBox: "0 0 360 300",
+    viewBox: "0 0 380 300",
     role: "img",
     "aria-label": "Boolean cube with labels and hypothesis votes",
     style: {
@@ -251,8 +251,8 @@ export default function NflCube() {
     fontSize: "12",
     fill: i in D || vote[i] !== null ? "#fff" : C.muted
   }, text), /*#__PURE__*/React.createElement("text", {
-    x: x + (VERTICES[i][0] ? 26 : -26),
-    y: y - 18,
+    x: x + (VERTICES[i][0] ? 38 : -38),
+    y: y - 26,
     textAnchor: "middle",
     fontSize: "11",
     fill: C.muted

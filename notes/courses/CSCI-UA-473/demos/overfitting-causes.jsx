@@ -40,8 +40,8 @@ const fmt = (v) => (Math.abs(v) < 10 ? v.toFixed(3) : Math.abs(v) < 1e4 ? v.toFi
 
 function Slider({ C, label, value, set, min, max, step, show }) {
   return (
-    <label style={{ display: "flex", alignItems: "center", gap: "8px", flex: "1 1 220px" }}>
-      <span style={{ ...labelStyle(C), minWidth: "8.5em" }}>{label}</span>
+    <label style={{ display: "flex", alignItems: "center", gap: "8px", flex: "1 1 220px", minWidth: 0 }}>
+      <span style={{ ...labelStyle(C), minWidth: "9em" }}>{label}</span>
       <input type="range" min={min} max={max} step={step} value={value} onChange={(e) => set(+e.target.value)}
         aria-label={label} style={{ flex: "1 1 100px", minWidth: "90px", accentColor: C.acc }} />
       <span style={{ ...readoutStyle(C), margin: 0, minWidth: "3em" }}>{show(value)}</span>
@@ -83,7 +83,7 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Degree-2 and degree-10 polynomial fits to a small noisy sample from a random target, with sliders for the number of points, the noise level and the complexity of the target, and how often the degree-10 fit generalizes worse.</h2>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px 18px" }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "6px 24px" }}>
         <Slider C={C} label="data points N" value={N} set={setN} min={12} max={120} step={1} show={(v) => v} />
         <Slider C={C} label="noise σ" value={sigma} set={setSigma} min={0} max={1.5} step={0.05} show={(v) => v.toFixed(2)} />
         <Slider C={C} label="target degree Q_f" value={Q} set={setQ} min={1} max={50} step={1} show={(v) => v} />
@@ -119,13 +119,11 @@ export default function App() {
         </div>
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        The dashed curve is a random target of degree Q_f, the dots are N noisy samples of
-        it, and the two fits are least squares at degree 2 (green) and 10 (orange). The
-        buttons set up slide 6's two experiments with fifteen points each (the noise level on
-        the left is this figure's choice; the slide does not state it). Then move one slider
-        at a time against slide 5's table. More points shrinks the orange bar; by N = 80 the
-        degree-10 fit usually wins. More noise grows it. For target degree, compare a
-        setting below 10 with one above it, with the noise at zero.
+        Dashed grey: the random target. Dots: the sample. Green: degree-2 fit. Orange:
+        degree-10 fit. The buttons load slide 6's two experiments at N = 15 (the left noise
+        level is this figure's choice; the slide does not state it). Then move one slider at
+        a time: more points shrinks the orange bar (by N = 80 degree 10 usually wins), more
+        noise grows it. For target degree, compare a setting below 10 with one above it, noise at zero.
       </p>
     </div>
   );

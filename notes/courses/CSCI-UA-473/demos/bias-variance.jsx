@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, useWidth } from "@course";
 import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
 
 /* High bias against high variance, on the complexity curve (note 06, L6 slides 25-28).
@@ -42,8 +42,8 @@ class FitsPlot extends Plot {
     // one dataset and its own fit, so "E_in" is something on the screen
     this.curve((x) => bvEval(fits[0], x), { color: C.fg, width: 1.4 });
     samples[0].xs.forEach((x, i) => this.dot(x, samples[0].ys[i], { color: C.fg, r: 3.2 }));
-    this.label("ḡ = average of the " + K + " fits (thick);  one fit and its 10 points (solid)", this.left + 4, this.top - 6, { color: C.fg, size: 10.5 });
-    this.label("f", this.x(0.75), this.y(TARGET(0.75)) + 18, { align: "center" });
+    this.label("thick: ḡ, mean of " + K + " fits;  thin: one fit + its points", this.left + 4, this.top - 6, { color: C.fg, size: 11 });
+    this.label("f", this.x(0.75), this.y(TARGET(0.75)) + 18, { align: "center", size: 12 });
     this.label("x", this.right, this.bottom + 14, { align: "right" });
     return this;
   }
@@ -79,7 +79,7 @@ class ErrorPlot extends Plot {
     const clipped = all.map((r, m) => [m, r.eout]).filter(([, v]) => v > YHI);
     if (clipped.length) {
       const txt = "↑ " + clipped.map(([, v]) => (v < 10 ? v.toFixed(1) : Math.round(v))).join(", ");
-      this.labelAt(txt, clipped[0][0], YHI, { dy: 10, dx: -8, align: "right", color: C.neg, size: 10 });
+      this.labelAt(txt, clipped[0][0], YHI, { dy: 10, dx: -8, align: "right", color: C.neg, size: 11 });
     }
     S("ein").forEach(([m, v]) => this.dot(m, v, { color: C.fg, r: 2.8 }));
     this.vline(M, { color: C.fg, width: 1.25, dash: [3, 3] });
@@ -89,15 +89,15 @@ class ErrorPlot extends Plot {
     for (let m = 1; m <= regimes.length; m++) {
       if (m === regimes.length || regimes[m] !== regimes[start]) {
         const mid = (start + m - 1) / 2, lab = REGIME[regimes[start]].label;
-        if (m - start >= 2 || lab !== "balanced") this.label(lab, this.x(mid), this.top - 7, { align: "center", color: C.fg, size: 10.5 });
+        if (m - start >= 2 || lab !== "balanced") this.label(lab, this.x(mid), this.top - 7, { align: "center", color: C.fg, size: 11 });
         start = m;
       }
     }
     this.labelAt("E_out", 5, all[5].eout, { dy: -9, align: "center", color: C.neg });
     this.labelAt("E_in", 8.3, all[8].ein, { dy: -8, align: "center", color: C.fg });
-    this.labelAt("bias²", 1.5, (all[1].bias2 + all[2].bias2) / 2, { dy: 14, align: "center", color: C.pos, size: 10.5 });
-    this.labelAt("variance", 6.9, Math.min(all[7].variance, YHI), { dx: -4, dy: -2, align: "right", color: C.acc, size: 10.5 });
-    this.labelAt("σ² (noise floor)", 1.2, SIGMA * SIGMA, { dy: -4, align: "center", size: 10 });
+    this.labelAt("bias²", 1.5, (all[1].bias2 + all[2].bias2) / 2, { dy: 14, align: "center", color: C.pos, size: 11 });
+    this.labelAt("variance", 6.9, Math.min(all[7].variance, YHI), { dx: -4, dy: -2, align: "right", color: C.acc, size: 11 });
+    this.labelAt("σ² (noise floor)", 1.2, SIGMA * SIGMA, { dy: -4, align: "center", size: 11 });
     for (let m = 0; m <= MAXM; m += 3) this.labelAt(String(m), m, 0, { dy: 14, align: "center" });
     this.label("model complexity: degree M", (this.left + this.right) / 2, this.bottom + 28, { align: "center" });
     for (let k = 1; k <= 3; k++) {
@@ -118,7 +118,8 @@ export default function App() {
   const C = useClassColors();
   const [M, setM] = React.useState(1);
   const [seed, setSeed] = React.useState(5);
-  const ref = React.useRef(null), sref = React.useRef(null);
+  const ref = React.useRef(null), sref = React.useRef(null), wrap = React.useRef(null);
+  const narrow = useWidth(wrap, 760) < 560;
 
   const all = React.useMemo(
     () => Array.from({ length: MAXM + 1 }, (_, m) => biasVariance(m, { K, N, sigma: SIGMA }, rng(seed + 31 * m))),
@@ -136,7 +137,7 @@ export default function App() {
   const th = { ...td, color: C.muted, fontWeight: 400, textAlign: "left", borderTop: "none" };
 
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
+    <div ref={wrap} style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">High bias against high variance: forty polynomial fits of degree M with their average, next to training and test error against model complexity, with the bias-squared and variance curves and the regions where each dominates.</h2>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>degree M</span>
@@ -158,6 +159,23 @@ export default function App() {
         at M = {M} ({REGIME[reg].label}):  E_in = {cur.ein.toFixed(3)}   E_out = {cur.eout.toFixed(3)}   gap = {(cur.eout - cur.ein).toFixed(3)}
         <br />bias² = {cur.bias2.toFixed(3)}   variance = {cur.variance.toFixed(3)}   σ² = {(SIGMA * SIGMA).toFixed(3)}
       </p>
+      {narrow ? (
+        <div style={{ display: "flex", flexDirection: "column", gap: "6px", fontSize: "13px", lineHeight: 1.4 }}>
+          {ROWS.map((r) => {
+            const on = r.key === reg;
+            const tone = C[REGIME[r.key].tone];
+            return (
+              <div key={r.key} style={{ padding: "6px 10px", borderLeft: `3px solid ${on ? tone : C.border}`,
+                background: on ? tone + "22" : "transparent", color: on ? C.fg : C.muted }}>
+                <div style={{ fontWeight: 600 }}>{REGIME[r.key].label}</div>
+                <div>E_in {r.E}; gap {r.gap}</div>
+                <div>fits: {r.fits}</div>
+                <div>helps: {r.fix}</div>
+              </div>
+            );
+          })}
+        </div>
+      ) : (
       <div style={{ overflowX: "auto" }}>
         <table style={{ borderCollapse: "collapse", fontSize: "12.5px", lineHeight: 1.4, width: "100%", minWidth: 540 }}>
           <thead>
@@ -177,15 +195,14 @@ export default function App() {
           </tbody>
         </table>
       </div>
+      )}
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Right: training error E_in falls with every degree; test error E_out = bias² + variance + σ²
-        falls, flattens, then climbs. The shading marks where bias² outweighs variance (left) and
-        where E_out has climbed well above its best and the excess is mostly variance (right).
-        Left: the forty fits at the current degree. M = 1 and M = 7 both miss the best E_out by a wide
-        margin (about 0.25 and 0.19, against 0.06) and fail for opposite reasons, and the table is how to tell them apart from the
-        numbers alone: a high-bias model is bad on its own training data too, a high-variance
-        model is good there and bad everywhere else. More data shrinks variance and does
-        nothing for bias.
+        Right: E_in (plain line) falls with every degree; E_out (orange) = bias² + variance + σ²
+        falls, flattens, then climbs. Shading: green where bias² outweighs variance, orange where
+        E_out is well above its best and the excess is mostly variance. Left: the forty fits at
+        the current degree. M = 1 and M = 7 both miss the best E_out by a wide margin (about
+        0.25 and 0.19, against 0.06) for opposite reasons; the table tells them apart from
+        numbers alone. More data shrinks variance and does nothing for bias.
       </p>
     </div>
   );

@@ -209,5 +209,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Each panel: sixty datasets' fits (faint), their average \u1E21 (bold), the band \u1E21 \xB1 one standard deviation, and the dashed target. The numbers are over ", T.toLocaleString("en-US"), " datasets (the slide's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68). Walk N up: bias hardly changes for either set, variance falls for both, and the lines overtake the constants at N = 4 without anything about f changing."));
+  }, "Each panel: sixty fits (faint), their average \u1E21 (bold), the band \u1E21 \xB1 one standard deviation, and the dashed target. Numbers come from ", T.toLocaleString("en-US"), " datasets (the slide's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68). Walk N up: bias barely moves, variance falls for both, and the line overtakes the constant at N = 4 with f unchanged."));
 }

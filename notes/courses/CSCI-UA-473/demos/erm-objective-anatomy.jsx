@@ -16,14 +16,14 @@ import { useClassColors, Figure, FigureSvg, Lines, TeX, Arrow, useTypeset } from
    foreignObject gives no way to measure one. */
 
 const TERMS = [
-  { ax: 96, lx: 30, tone: "mid",
-    label: ["choose the model from", "the hypothesis space,", "not from all functions"] },
-  { ax: 300, lx: 214, tone: "acc",
-    label: ["the empirical risk: the average", "loss over the N samples you", "actually have"] },
-  { ax: 500, lx: 452, tone: "neg",
-    label: ["how much", "you care:", "the only", "free knob"] },
-  { ax: 560, lx: 546, tone: "pos",
-    label: ["a penalty on the model", "itself, not on its fit", "(extra constraints)"] },
+  { ax: 46, tone: "mid",
+    label: ["choose the model from the hypothesis", "space, not from all functions"] },
+  { ax: 207, tone: "acc",
+    label: ["empirical risk: the average loss over", "the N samples you actually have"] },
+  { ax: 352, tone: "neg",
+    label: ["λ: how much the penalty counts against", "the fit (the one number you tune)"] },
+  { ax: 410, tone: "pos",
+    label: ["a penalty on the model itself, not on", "its fit (the extra constraint)"] },
 ];
 
 const TRANSLATE = [
@@ -42,38 +42,42 @@ export default function ErmObjectiveAnatomy() {
   return (
     <Figure
       title="The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's."
-      caption="Everything the lectures do about question 2 (generalization) lives in the last two terms. **`λ` is the only knob here that is purely yours**: the loss comes from the task, the hypothesis space from modelling, and the penalty from what you believe a good model looks like."
+      caption="Term 2 (purple) rewards fitting the N samples, term 4 (green) charges for the model itself, and `λ` (orange) sets the exchange rate between them. At `λ = 0` the penalty vanishes and you are back to plain ERM."
     >
-      <FigureSvg viewBox="0 0 764 404" maxWidth={764}
-        ariaLabel="The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with each term labelled and a table translating the notation.">
+      <FigureSvg viewBox="0 0 460 500" maxWidth={560}
+        ariaLabel="The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with four numbered terms explained below it and a table translating the notation.">
 
-        <TeX x={96} y={64} w={220} anchor="middle" size={19} fill={C.fg}
+        <TeX x={46} y={40} w={110} anchor="middle" size={17} fill={C.fg}
           tex="\arg\min\limits_{M\,\in\,\mathcal H}" />
-        <TeX x={300} y={64} w={340} anchor="middle" size={19} fill={C.fg}
+        <TeX x={207} y={40} w={230} anchor="middle" size={17} fill={C.fg}
           tex="\frac{1}{N}\sum_{n=1}^{N}\Delta\big(y_n,\,M,\,x_n\big)" />
-        <TeX x={462} y={64} w={40} anchor="middle" size={19} fill={C.muted} tex="+" />
-        <TeX x={500} y={64} w={40} anchor="middle" size={19} fill={C.neg} tex="\lambda" />
-        <TeX x={560} y={64} w={120} anchor="middle" size={19} fill={C.fg} tex="C(M)" />
+        <TeX x={322} y={40} w={30} anchor="middle" size={17} fill={C.muted} tex="+" />
+        <TeX x={352} y={40} w={30} anchor="middle" size={17} fill={C.neg} tex="\lambda" />
+        <TeX x={410} y={40} w={80} anchor="middle" size={17} fill={C.fg} tex="C(M)" />
 
         {TERMS.map((t, i) => (
           <g key={i}>
-            <Arrow from={[t.ax, 96]} to={[t.ax, 126]} C={C} tone={t.tone} width={1.2} />
-            <Lines x={t.lx} y={146} size={11} fill={tone[t.tone]} lines={t.label} />
+            <Arrow from={[t.ax, 72]} to={[t.ax, 92]} C={C} tone={t.tone} width={1.2} />
+            <circle cx={t.ax} cy={104} r={9} fill="none" stroke={tone[t.tone]} strokeWidth="1.4" />
+            <text x={t.ax} y={108} fontSize="12" fontWeight="600" textAnchor="middle" fill={tone[t.tone]}>{i + 1}</text>
+            <circle cx={22} cy={156 + i * 44} r={9} fill="none" stroke={tone[t.tone]} strokeWidth="1.4" />
+            <text x={22} y={160 + i * 44} fontSize="12" fontWeight="600" textAnchor="middle" fill={tone[t.tone]}>{i + 1}</text>
+            <Lines x={44} y={152 + i * 44} size={13} fill={tone[t.tone]} lines={t.label} />
           </g>
         ))}
 
-        <line x1={30} y1={226} x2={734} y2={226} stroke={C.border} strokeWidth="1" />
+        <line x1={16} y1={334} x2={444} y2={334} stroke={C.border} strokeWidth="1" />
 
-        <text x={30} y={250} fontSize="12" fill={C.muted} fontStyle="italic">note 00 (Cho)</text>
-        <text x={196} y={250} fontSize="12" fill={C.muted} fontStyle="italic">the lecture decks</text>
-        <text x={392} y={250} fontSize="12" fill={C.muted} fontStyle="italic">what it is</text>
+        <text x={16} y={360} fontSize="13" fill={C.muted} fontStyle="italic">note 00 (Cho)</text>
+        <text x={150} y={360} fontSize="13" fill={C.muted} fontStyle="italic">lecture decks</text>
+        <text x={300} y={360} fontSize="13" fill={C.muted} fontStyle="italic">what it is</text>
         {TRANSLATE.map(([a, b, c], i) => {
-          const y = 280 + i * 24;
+          const y = 392 + i * 24;
           return (
             <g key={i}>
-              <TeX x={30} y={y} w={160} size={13} fill={C.fg} tex={a} />
-              <TeX x={196} y={y} w={190} size={13} fill={C.acc} tex={b} />
-              <text x={392} y={y} fontSize="12" fill={C.muted}>{c}</text>
+              <TeX x={16} y={y} w={125} size={14} fill={C.fg} tex={a} />
+              <TeX x={150} y={y} w={140} size={14} fill={C.acc} tex={b} />
+              <text x={300} y={y + 1} fontSize="13" fill={C.muted}>{c}</text>
             </g>
           );
         })}

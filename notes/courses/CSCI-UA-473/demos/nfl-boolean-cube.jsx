@@ -153,7 +153,7 @@ export default function NflCube() {
           <button type="button" onClick={() => setD(seedFor(target))} {...btn(false)}>↻ Reset sample</button>
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
-          <svg width="360" height="300" viewBox="0 0 360 300" role="img" aria-label="Boolean cube with labels and hypothesis votes"
+          <svg width="380" height="300" viewBox="0 0 380 300" role="img" aria-label="Boolean cube with labels and hypothesis votes"
             style={{ maxWidth: "100%" }}>
             {edges.map(([i, j]) => <line key={`e-${i}-${j}`} x1={SX(VERTICES[i])} y1={SY(VERTICES[i])}
               x2={SX(VERTICES[j])} y2={SY(VERTICES[j])} stroke={C.muted} strokeWidth="1.25" strokeOpacity="0.55" />)}
@@ -163,7 +163,7 @@ export default function NflCube() {
                 <circle cx={x} cy={y} r="20" fill={fill} stroke={C.border} strokeWidth="0.5" />
                 <text x={x} y={y + 4} textAnchor="middle" fontSize="12"
                   fill={(i in D) || vote[i] !== null ? "#fff" : C.muted}>{text}</text>
-                <text x={x + (VERTICES[i][0] ? 26 : -26)} y={y - 18} textAnchor="middle"
+                <text x={x + (VERTICES[i][0] ? 38 : -38)} y={y - 26} textAnchor="middle"
                   fontSize="11" fill={C.muted}>{code}</text>
               </g>
             ))}

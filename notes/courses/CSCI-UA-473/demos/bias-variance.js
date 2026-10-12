@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from bias-variance.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, useWidth } from "@course";
 import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
 
 /* High bias against high variance, on the complexity curve (note 06, L6 slides 25-28).
@@ -85,12 +85,13 @@ class FitsPlot extends Plot {
       color: C.fg,
       r: 3.2
     }));
-    this.label("ḡ = average of the " + K + " fits (thick);  one fit and its 10 points (solid)", this.left + 4, this.top - 6, {
+    this.label("thick: ḡ, mean of " + K + " fits;  thin: one fit + its points", this.left + 4, this.top - 6, {
       color: C.fg,
-      size: 10.5
+      size: 11
     });
     this.label("f", this.x(0.75), this.y(TARGET(0.75)) + 18, {
-      align: "center"
+      align: "center",
+      size: 12
     });
     this.label("x", this.right, this.bottom + 14, {
       align: "right"
@@ -182,7 +183,7 @@ class ErrorPlot extends Plot {
         dx: -8,
         align: "right",
         color: C.neg,
-        size: 10
+        size: 11
       });
     }
     S("ein").forEach(([m, v]) => this.dot(m, v, {
@@ -204,7 +205,7 @@ class ErrorPlot extends Plot {
         if (m - start >= 2 || lab !== "balanced") this.label(lab, this.x(mid), this.top - 7, {
           align: "center",
           color: C.fg,
-          size: 10.5
+          size: 11
         });
         start = m;
       }
@@ -223,19 +224,19 @@ class ErrorPlot extends Plot {
       dy: 14,
       align: "center",
       color: C.pos,
-      size: 10.5
+      size: 11
     });
     this.labelAt("variance", 6.9, Math.min(all[7].variance, YHI), {
       dx: -4,
       dy: -2,
       align: "right",
       color: C.acc,
-      size: 10.5
+      size: 11
     });
     this.labelAt("σ² (noise floor)", 1.2, SIGMA * SIGMA, {
       dy: -4,
       align: "center",
-      size: 10
+      size: 11
     });
     for (let m = 0; m <= MAXM; m += 3) this.labelAt(String(m), m, 0, {
       dy: 14,
@@ -277,7 +278,9 @@ export default function App() {
   const [M, setM] = React.useState(1);
   const [seed, setSeed] = React.useState(5);
   const ref = React.useRef(null),
-    sref = React.useRef(null);
+    sref = React.useRef(null),
+    wrap = React.useRef(null);
+  const narrow = useWidth(wrap, 760) < 560;
   const all = React.useMemo(() => Array.from({
     length: MAXM + 1
   }, (_, m) => biasVariance(m, {
@@ -310,6 +313,7 @@ export default function App() {
     borderTop: "none"
   };
   return /*#__PURE__*/React.createElement("div", {
+    ref: wrap,
     style: {
       display: "flex",
       flexDirection: "column",
@@ -393,7 +397,31 @@ export default function App() {
       ...readoutStyle(C),
       margin: 0
     }
-  }, "at M = ", M, " (", REGIME[reg].label, "):  E_in = ", cur.ein.toFixed(3), "   E_out = ", cur.eout.toFixed(3), "   gap = ", (cur.eout - cur.ein).toFixed(3), /*#__PURE__*/React.createElement("br", null), "bias\xB2 = ", cur.bias2.toFixed(3), "   variance = ", cur.variance.toFixed(3), "   \u03C3\xB2 = ", (SIGMA * SIGMA).toFixed(3)), /*#__PURE__*/React.createElement("div", {
+  }, "at M = ", M, " (", REGIME[reg].label, "):  E_in = ", cur.ein.toFixed(3), "   E_out = ", cur.eout.toFixed(3), "   gap = ", (cur.eout - cur.ein).toFixed(3), /*#__PURE__*/React.createElement("br", null), "bias\xB2 = ", cur.bias2.toFixed(3), "   variance = ", cur.variance.toFixed(3), "   \u03C3\xB2 = ", (SIGMA * SIGMA).toFixed(3)), narrow ? /*#__PURE__*/React.createElement("div", {
+    style: {
+      display: "flex",
+      flexDirection: "column",
+      gap: "6px",
+      fontSize: "13px",
+      lineHeight: 1.4
+    }
+  }, ROWS.map(r => {
+    const on = r.key === reg;
+    const tone = C[REGIME[r.key].tone];
+    return /*#__PURE__*/React.createElement("div", {
+      key: r.key,
+      style: {
+        padding: "6px 10px",
+        borderLeft: `3px solid ${on ? tone : C.border}`,
+        background: on ? tone + "22" : "transparent",
+        color: on ? C.fg : C.muted
+      }
+    }, /*#__PURE__*/React.createElement("div", {
+      style: {
+        fontWeight: 600
+      }
+    }, REGIME[r.key].label), /*#__PURE__*/React.createElement("div", null, "E_in ", r.E, "; gap ", r.gap), /*#__PURE__*/React.createElement("div", null, "fits: ", r.fits), /*#__PURE__*/React.createElement("div", null, "helps: ", r.fix));
+  })) : /*#__PURE__*/React.createElement("div", {
     style: {
       overflowX: "auto"
     }
@@ -446,5 +474,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Right: training error E_in falls with every degree; test error E_out = bias\xB2 + variance + \u03C3\xB2 falls, flattens, then climbs. The shading marks where bias\xB2 outweighs variance (left) and where E_out has climbed well above its best and the excess is mostly variance (right). Left: the forty fits at the current degree. M = 1 and M = 7 both miss the best E_out by a wide margin (about 0.25 and 0.19, against 0.06) and fail for opposite reasons, and the table is how to tell them apart from the numbers alone: a high-bias model is bad on its own training data too, a high-variance model is good there and bad everywhere else. More data shrinks variance and does nothing for bias."));
+  }, "Right: E_in (plain line) falls with every degree; E_out (orange) = bias\xB2 + variance + \u03C3\xB2 falls, flattens, then climbs. Shading: green where bias\xB2 outweighs variance, orange where E_out is well above its best and the excess is mostly variance. Left: the forty fits at the current degree. M = 1 and M = 7 both miss the best E_out by a wide margin (about 0.25 and 0.19, against 0.06) for opposite reasons; the table tells them apart from numbers alone. More data shrinks variance and does nothing for bias."));
 }

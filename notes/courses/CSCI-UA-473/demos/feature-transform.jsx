@@ -70,7 +70,7 @@ export default function FeatureTransform() {
   return (
     <Figure
       title="The same labelled points before and after the transform z equals one, x1 squared, x2 squared: a circular boundary in x-space becomes a straight line in z-space."
-      caption="Crosses are **+1** (outside the circle), rings are **−1**. The classifier is `sign(−0.6 + x1² + x2²)` in both panels. On the left it is a circle; on the right, with the same weights `(−0.6, 1, 1)` applied to `z`, it is the line `z1 + z2 = 0.6`. Squaring folds each axis onto `[0, 1]`, so the four quadrants land on top of each other and the inside of the circle collects near the origin."
+      caption="**Green crosses** are +1 (outside the circle), **orange rings** are −1. The weights `(−0.6, 1, 1)` are the same in both panels: a circle on the left, the line `z1 + z2 = 0.6` on the right. Squaring folds the four quadrants onto each other, so the inside of the circle collects near the origin."
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "18px", justifyContent: "center" }}>
         <div>

@@ -177,11 +177,11 @@ export default function App() {
       ...readoutStyle(C),
       margin: 0
     }
-  }, "bound 2e^(\u22122\u03B5\xB2N) = ", bound.toFixed(4), "    observed miss rate = ", miss.toFixed(4)), /*#__PURE__*/React.createElement("p", {
+  }, "bound 2e^(\u22122\u03B5\xB2N) = ", bound < 1e-4 ? bound.toExponential(1) : bound.toFixed(4), "  |  observed miss rate = ", miss.toFixed(4)), /*#__PURE__*/React.createElement("p", {
     style: {
       ...labelStyle(C),
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Each bar counts samples landing at that \u03BD; shaded bars are within \u03B5 of \u03BC, orange bars missed. Two things to try. Drag \u03BC: the histogram slides along but the bound does not change at all, because the bound never mentions \u03BC. Then press the two presets in turn: halving \u03B5 while quadrupling N leaves the bound where it was, which is the \u03B5\xB2N exponent showing up as a price."));
+  }, "Purple bars are samples within \u03B5 of \u03BC (the shaded band); orange bars missed it. Drag \u03BC: the histogram slides but the bound stays put. Then try the two presets in turn: halving \u03B5 and quadrupling N gives the same bound."));
 }

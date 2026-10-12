@@ -57,7 +57,7 @@ class UCurvePlot extends Plot {
     }
     this.vline(M, { color: C.acc, width: 2 });
 
-    this.label("E_in", this.right - 4, this.y(ein[MAXM]) - 8, { align: "right", color: C.pos });
+    this.label("E_in", this.right - 4, this.y(ein[MAXM]) - 12, { align: "right", color: C.pos });
     this.label("E_out", this.right - 4, this.y(eout[MAXM]) - 8, { align: "right", color: C.neg });
     this.label("E_val", this.right - 4, this.y(eval_[MAXM]) + 14, { align: "right", color: C.acc });
 
@@ -150,18 +150,11 @@ export default function App() {
         {etest[picked] > eval_[picked] ? "   (the validation number is optimistic)" : ""}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        The lower solid curve is E_in, the upper one is E_out, and the shaded area between
-        them is the generalization gap, the only quantity Hoeffding bounds. Read the two
-        primary questions off the picture: E_in falling is question two getting easier,
-        the shaded area widening is question one getting harder, and neither curve alone
-        tells you where to stand. The grey dashed line marks the degree that actually
-        minimizes E_out; nothing you can compute from the training set alone points at it.
-        The dashed curve is what you <em>can</em> compute: the error on ten held-out
-        validation points, drawn hollow in the right panel. Press the button to let it
-        choose M, then read its error at that degree against the fresh test sample. The
-        validation error is usually the smaller of the two, because you chose the degree
-        that made it small: that is selection bias, the M-bins argument one level up, and
-        it is why the test set has to stay untouched until the choice is made.
+        Green is E_in, orange is E_out, and the shaded gap is what Hoeffding bounds. The grey
+        dashed line is the M that truly minimizes E_out. The purple dashed curve is E_val, on
+        the ten purple held-out points in the fit panel: the only error you can compute
+        without the target. Let validation pick M, then compare E_val with E_test: E_val is
+        usually lower, because M was chosen to make it low.
       </p>
     </div>
   );

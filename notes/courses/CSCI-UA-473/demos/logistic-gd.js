@@ -30,14 +30,17 @@ const START = [-1.5, -1];
 const METHODS = [{
   key: "batch",
   label: "batch",
+  short: "batch",
   dash: null
 }, {
   key: "mini",
   label: "mini-batch (M = 8)",
+  short: "mini",
   dash: [6, 3]
 }, {
   key: "sgd",
   label: "SGD",
+  short: "SGD",
   dash: null
 }];
 function separableSet() {
@@ -57,7 +60,7 @@ class ContourPlot extends Plot {
     super(canvas, {
       width: W,
       height: H,
-      pad: 30,
+      pad: 34,
       padTop: 12,
       padRight: 10,
       xDomain: DOM.x,
@@ -201,7 +204,7 @@ class TracePlot extends Plot {
     super(canvas, {
       width: W,
       height: H,
-      pad: 30,
+      pad: 34,
       padTop: 12,
       padRight: 10,
       xDomain: [0, EPOCHS],
@@ -248,10 +251,10 @@ class TracePlot extends Plot {
       g.globalAlpha = 1;
     });
     g.restore();
-    this.label("epochs (gradient evaluations / N)", this.right, this.bottom + 22, {
+    this.label("epochs (gradient evaluations / N)", this.right, this.bottom + 28, {
       align: "right"
     });
-    this.label("E_in", this.left + 4, this.top + 10);
+    this.label("E_in", this.left + 8, this.top + 10);
     for (let e = 0; e <= EPOCHS; e += 3) this.labelAt(String(e), e, 0, {
       dy: 13,
       align: "center",
@@ -266,6 +269,10 @@ class TracePlot extends Plot {
     return this;
   }
 }
+const cellS = {
+  padding: "2px 5px",
+  whiteSpace: "nowrap"
+};
 const ETAS = [0.1, 0.2, 0.5, 1, 2, 4, 8, 12, 16];
 export default function App() {
   const C = useClassColors();
@@ -304,11 +311,6 @@ export default function App() {
   });
   const fmt = v => Number.isFinite(v) ? v.toFixed(3) : "diverged";
   const norm = w => Math.hypot(w[0], w[1]);
-  const line = k => {
-    const r = runs[k],
-      w = r.w;
-    return `${METHODS[k].label.padEnd(18)} E_in = ${fmt(logisticEin(w, pts))}   w = (${fmt(w[0])}, ${fmt(w[1])})   |w| = ${fmt(norm(w))}`;
-  };
   return /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -347,6 +349,13 @@ export default function App() {
       minWidth: "4.5em"
     }
   }, "\u03B7 = ", eta), /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(!sep && ei === 7), {
+    onClick: () => {
+      setSep(false);
+      setEi(7);
+    }
+  }), "Overshoot (\u03B7 = 12)"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(), {
     onClick: () => setSeed(s => s + 1)
@@ -415,17 +424,103 @@ export default function App() {
       aspectRatio: `${W} / ${H}`
     },
     "aria-label": `E_in against epochs for the three methods at eta ${eta}`
-  })), /*#__PURE__*/React.createElement("p", {
+  })), /*#__PURE__*/React.createElement("table", {
     style: {
       ...readoutStyle(C),
       margin: 0,
-      whiteSpace: "pre-wrap"
+      borderCollapse: "collapse",
+      fontSize: "12px"
+    },
+    "aria-label": `State after ${EPOCHS} epochs`
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
+    style: {
+      color: C.muted,
+      textAlign: "right"
     }
-  }, "after ", EPOCHS, " epochs:", "\n", METHODS.map((_, k) => line(k)).join("\n"), "\n", wstar ? `minimizer w* = (${wstar[0].toFixed(3)}, ${wstar[1].toFixed(3)}), E_in(w*) = ${emin.toFixed(3)}` : "separable data: no minimizer exists, so E_in only approaches 0 as |w| grows"), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("th", {
+    style: {
+      ...cellS,
+      textAlign: "left",
+      fontWeight: 400
+    }
+  }, EPOCHS, " epochs"), /*#__PURE__*/React.createElement("th", {
+    style: {
+      ...cellS,
+      fontWeight: 400
+    }
+  }, "E_in"), /*#__PURE__*/React.createElement("th", {
+    style: {
+      ...cellS,
+      fontWeight: 400
+    }
+  }, "w0"), /*#__PURE__*/React.createElement("th", {
+    style: {
+      ...cellS,
+      fontWeight: 400
+    }
+  }, "w1"), /*#__PURE__*/React.createElement("th", {
+    style: {
+      ...cellS,
+      fontWeight: 400
+    }
+  }, "|w|"))), /*#__PURE__*/React.createElement("tbody", null, METHODS.map((m, k) => {
+    const w = runs[k].w;
+    return /*#__PURE__*/React.createElement("tr", {
+      key: m.key,
+      style: {
+        textAlign: "right"
+      }
+    }, /*#__PURE__*/React.createElement("td", {
+      style: {
+        ...cellS,
+        textAlign: "left",
+        color: colors[k]
+      }
+    }, m.short), /*#__PURE__*/React.createElement("td", {
+      style: cellS
+    }, fmt(logisticEin(w, pts))), /*#__PURE__*/React.createElement("td", {
+      style: cellS
+    }, fmt(w[0])), /*#__PURE__*/React.createElement("td", {
+      style: cellS
+    }, fmt(w[1])), /*#__PURE__*/React.createElement("td", {
+      style: cellS
+    }, fmt(norm(w))));
+  }), wstar && /*#__PURE__*/React.createElement("tr", {
+    style: {
+      textAlign: "right",
+      color: C.muted
+    }
+  }, /*#__PURE__*/React.createElement("td", {
+    style: {
+      ...cellS,
+      textAlign: "left"
+    }
+  }, "w*"), [emin, wstar[0], wstar[1], norm(wstar)].map((v, i) => /*#__PURE__*/React.createElement("td", {
+    key: i,
+    style: cellS
+  }, v.toFixed(3)))))), !wstar && /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...readoutStyle(C),
+      margin: 0,
+      fontSize: "12px"
+    }
+  }, "no minimizer: E_in only approaches 0 as |w| grows"), /*#__PURE__*/React.createElement("p", {
     style: {
       ...labelStyle(C),
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Each method takes w \u2190 w \u2212 \u03B7 g; they differ only in how many examples g averages over: all 40 (batch), 8 (mini-batch), or 1 (SGD). One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.", " ", wstar ? "Raise η until the batch path bounces across the valley (slide 14's middle panel). At any fixed η, SGD keeps wandering near w* instead of stopping on it, because single-example gradients are not zero there." : "On separable data there is no valley floor to stop at: every path heads off toward larger |w|, and a larger η only gets there sooner."));
+  }, /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: C.acc
+    }
+  }, "Purple"), " is batch, ", /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: C.pos
+    }
+  }, "green dashed"), " mini-batch,", " ", /*#__PURE__*/React.createElement("b", {
+    style: {
+      color: C.neg
+    }
+  }, "orange"), " SGD. One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.", " ", wstar ? "Raise η until the purple path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it." : "Separable data: no valley floor, every path heads toward larger |w|, and a larger η only gets there sooner."));
 }

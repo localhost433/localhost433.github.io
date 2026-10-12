@@ -201,7 +201,7 @@ export default function PerceptronDemo() {
     setHist([]); setLast(null); setCapHit(false); setT(0);
   };
 
-  let note = "Circles are y = +1, squares are y = −1. Ringed points satisfy y wᵀx ≤ 0 (counted as misclassified). Small hollow markers are the held-out set, labelled by the same hidden rule and never shown to the algorithm; a cross marks one the current line gets wrong. Click an existing point to delete it.";
+  let note = "Green circles are y = +1, orange squares are y = −1. Grey rings mark misclassified points (y wᵀx ≤ 0); the purple ring is the point just used. Small hollow markers are the held-out set, never shown to the algorithm; a cross is one the line gets wrong. Click a point to delete it.";
   if (pts.length && !M.length) note = "Converged: every training point has y wᵀx > 0. " + note;
   else if (pts.length && !Math.abs(w[1]) && !Math.abs(w[2]) && !Math.abs(w[0])) note = "w = 0, so y wᵀx = 0 for every point: all count as misclassified under the ≤ 0 convention. " + note;
   if (capHit) note = "Stopped at " + CAP + " updates without converging. " + note;
@@ -253,7 +253,7 @@ export default function PerceptronDemo() {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
           <canvas ref={cv} onClick={onCanvasClick} aria-label="Perceptron data and separating line"
-            style={{ width: S, height: S, border: `0.5px solid ${C.border}`, borderRadius: "6px", cursor: "crosshair" }} />
+            style={{ width: "100%", maxWidth: S, aspectRatio: "1 / 1", border: `0.5px solid ${C.border}`, borderRadius: "6px", cursor: "crosshair" }} />
           <div style={{ flex: "1 1 250px", minWidth: "250px" }}>
             <p style={readoutStyle(C)}>w = [b, w₁, w₂] = <b>{fmtW(w)}</b>{scale === 2 ? "   (inputs ×2)" : ""}</p>
             <p style={readoutStyle(C)}>updates t = <b>{t}</b>, misclassified = <b>{M.length}</b> / {pts.length}

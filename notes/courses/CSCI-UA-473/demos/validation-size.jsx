@@ -49,9 +49,15 @@ class CurvePlot extends Plot {
     this.polyline(rows.filter((r) => r.meanVal <= YHI).map((r) => [r.K, r.meanVal]), { color: C.acc, width: 2.5 });
     this.vline(K, { color: C.fg, width: 1.25, dash: [3, 3] });
 
-    this.label("E_val(g⁻): mean, middle 68%", this.left + 6, this.top + 12, { color: C.acc });
-    this.label("mean E_out(g⁻)", this.left + 6, this.top + 26, { color: C.neg });
-    this.label("E_out(g), all N points", this.left + 6, this.y(eoutFull) + 15, { color: C.pos });
+    const tag = (t, x, y, color) => {
+      g.save(); g.font = "11px sans-serif";
+      const w = g.measureText(t).width;
+      g.fillStyle = C.bg; g.fillRect(x - 3, y - 10, w + 6, 14); g.restore();
+      this.label(t, x, y, { color });
+    };
+    tag("E_val(g-): mean and middle 68%", this.left + 6, this.top + 12, C.acc);
+    tag("mean E_out(g-)", this.left + 6, this.top + 28, C.neg);
+    tag("E_out(g), all N points", this.left + 6, this.y(eoutFull) + 15, C.pos);
     for (let k = 0; k <= KMAX; k += 10) this.label(String(k), this.x(k), this.bottom + 15, { align: "center" });
     this.label("validation set size K", (this.left + this.right) / 2, this.bottom + 30, { align: "center" });
     for (let k = 1; k <= 4; k++) {
@@ -74,7 +80,7 @@ class SplitPlot extends Plot {
     this.curve(TARGET, { color: C.muted, width: 1.5, dash: [5, 4] });
     this.curve((x) => polyEval(w, x), { color: C.acc, width: 2.25 });
     xs.forEach((x, i) => this.dot(x, ys[i], i < n ? { color: C.pos, r: 3.25 } : { color: C.acc, r: 4 }));
-    this.label(`g⁻ from ${n} training points`, this.left + 4, this.top + 12, { color: C.acc });
+    this.label(`g- from ${n} training points`, this.left + 4, this.top + 12, { color: C.acc });
     this.label(`${N - n} validation points`, this.left + 4, this.top + 26, { color: C.acc });
     return this;
   }
@@ -122,17 +128,17 @@ export default function App() {
           aria-label={`One dataset of ${N} points split into ${n} training and ${K} validation points, with the degree ${M} fit to the training part`} />
       </div>
       <p style={{ ...readoutStyle(C), margin: 0 }}>
-        over {TRIALS} datasets at K = {K}:  E_val(g⁻) = {f3(row.meanVal)} ± {f3(row.sdVal)}   mean E_out(g⁻) = {f3(row.meanOut)}   E_out(g) = {f3(eoutFull)}<br />
-        this dataset:  E_val(g⁻) = {f3(evalHere)}   E_out(g⁻) = {f3(eoutHere)}
+        over {TRIALS} datasets at K = {K}:<br />
+        E_val(g-) = {f3(row.meanVal)} ± {f3(row.sdVal)}, mean E_out(g-) = {f3(row.meanOut)}, E_out(g) = {f3(eoutFull)}<br />
+        this dataset: E_val(g-) = {f3(evalHere)}, E_out(g-) = {f3(eoutHere)}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Left: for each K, a thousand datasets of {N} points from the dashed sine with noise
-        σ = {SIGMA}, degree {M} trained on the first N − K points (green on the right) and
-        validated on the last K (purple). The purple curve is the average validation error and
-        the band holds the middle 68% of datasets; the orange dotted curve is the average true error of the same
-        g⁻, and the two lie on top of each other because E_val is unbiased for g⁻. The green
-        dashed line is g, retrained on all {N} points. Walk K from 1 to 30 and watch the
-        width of the band, then the right panel, where the training part shrinks.
+        Left: for each K, a thousand datasets of {N} noisy sine points. Purple line: mean
+        E_val(g-); purple band: middle 68% of datasets. Orange dotted: mean true error of the
+        same g-, which sits on the purple line because E_val is unbiased. Green dashed: g
+        retrained on all {N} points. Right: one dataset, trained on the green points,
+        validated on the purple ones. Walk K from 1 to 30: the band narrows, then the training
+        part shrinks and the whole curve climbs.
       </p>
     </div>
   );
