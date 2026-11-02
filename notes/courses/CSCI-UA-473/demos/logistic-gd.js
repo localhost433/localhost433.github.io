@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from logistic-gd.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D } from "@course/logic";
 
 /* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07,
@@ -16,7 +16,11 @@ import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D 
    minimizer at w* = (0.45, 1.21), near the target that generated them. "Separable
    data" swaps in a set with no minimizer, where every path heads off the panel and
    the readout's |w| keeps growing: the note's point that separable data need a
-   regularizer, made visible. */
+   regularizer, made visible.
+
+   The figure opens on a question: each method gets one epoch, which ends lower? The
+   paths stay hidden (only w(0) is drawn) until the reader commits a guess or skips;
+   then they run to one epoch, and a button runs them on to all twelve. */
 
 const W = 330,
   H = 270,
@@ -273,6 +277,19 @@ const cellS = {
   padding: "2px 5px",
   whiteSpace: "nowrap"
 };
+
+// A run cut off after `upto` epochs. path[i] and trace[i] are the same step, so both
+// are cut at the last step whose epoch count is within the limit.
+function upTo(r, upto) {
+  let n = 0;
+  while (n + 1 < r.trace.length && r.trace[n + 1][0] <= upto + 1e-9) n += 1;
+  return {
+    ...r,
+    path: r.path.slice(0, n + 1),
+    trace: r.trace.slice(0, n + 1),
+    w: r.path[n]
+  };
+}
 const ETAS = [0.1, 0.2, 0.5, 1, 2, 4, 8, 12, 16];
 export default function App() {
   const C = useClassColors();
@@ -280,6 +297,7 @@ export default function App() {
   const [sep, setSep] = React.useState(false);
   const [seed, setSeed] = React.useState(1);
   const [show, setShow] = React.useState([true, true, true]);
+  const [upto, setUpto] = React.useState(0);
   const rc = React.useRef(null),
     rt = React.useRef(null);
   const eta = ETAS[ei];
@@ -294,7 +312,8 @@ export default function App() {
     batch: BATCH,
     w0: START
   }, rng(seed * 31 + k))), [pts, eta, seed]);
-  const shown = runs.map((r, k) => show[k] ? r : null);
+  const cut = runs.map(r => upTo(r, upto));
+  const shown = cut.map((r, k) => show[k] ? r : null);
   const e0 = logisticEin(START, pts);
   React.useEffect(() => {
     if (rc.current) new ContourPlot(rc.current, C).render({
@@ -320,7 +339,19 @@ export default function App() {
     }
   }, /*#__PURE__*/React.createElement("h2", {
     className: "sr-only"
-  }, "Batch, mini-batch and stochastic gradient descent on the logistic regression loss for one input and a bias: their paths over the loss contours, and the loss against epochs, with the learning rate on a slider."), /*#__PURE__*/React.createElement("div", {
+  }, "Batch, mini-batch and stochastic gradient descent on the logistic regression loss for one input and a bias: their paths over the loss contours, and the loss against epochs, with the learning rate on a slider."), /*#__PURE__*/React.createElement(Predict, {
+    stem: "Each method gets one epoch at \u03B7 = 0.5: forty gradient evaluations. Batch spends them on one exact step, mini-batch on five steps of eight examples, SGD on forty one-example steps. Starting from a loss of 1.48, which ends lower?",
+    choices: [{
+      text: "Batch, because its one step uses the exact gradient"
+    }, {
+      text: "SGD and mini-batch, because they take more steps",
+      correct: true
+    }, {
+      text: "All about the same, because the work is the same"
+    }],
+    why: "The noisy methods, by a wide margin. Batch's single step only reaches 1.28. Mini-batch and SGD land between 0.5 and 0.85 depending on which examples they draw (press Redraw SGD samples to see the spread). Early in training a rough direction is good enough, and forty rough steps cover more ground than one careful one. Run all twelve epochs to see the other half: raise \u03B7 and SGD stalls above the minimum while batch settles on it.",
+    onReveal: () => setUpto(1)
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -363,7 +394,11 @@ export default function App() {
     type: "button"
   }, btn(sep), {
     onClick: () => setSep(s => !s)
-  }), "Separable data")), /*#__PURE__*/React.createElement("div", {
+  }), "Separable data"), upto > 0 && upto < EPOCHS ? /*#__PURE__*/React.createElement("button", _extends({
+    type: "button"
+  }, btn(), {
+    onClick: () => setUpto(EPOCHS)
+  }), "Run all ", EPOCHS, " epochs") : null), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -431,7 +466,7 @@ export default function App() {
       borderCollapse: "collapse",
       fontSize: "12px"
     },
-    "aria-label": `State after ${EPOCHS} epochs`
+    "aria-label": `State after ${upto} epochs`
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
     style: {
       color: C.muted,
@@ -443,7 +478,7 @@ export default function App() {
       textAlign: "left",
       fontWeight: 400
     }
-  }, EPOCHS, " epochs"), /*#__PURE__*/React.createElement("th", {
+  }, upto, " ", upto === 1 ? "epoch" : "epochs"), /*#__PURE__*/React.createElement("th", {
     style: {
       ...cellS,
       fontWeight: 400
@@ -464,7 +499,7 @@ export default function App() {
       fontWeight: 400
     }
   }, "|w|"))), /*#__PURE__*/React.createElement("tbody", null, METHODS.map((m, k) => {
-    const w = runs[k].w;
+    const w = cut[k].w;
     return /*#__PURE__*/React.createElement("tr", {
       key: m.key,
       style: {

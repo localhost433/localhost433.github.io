@@ -94,6 +94,6 @@ s = ShapeFactory.getRandomShape();`,
         className: "ui-ic"
       }, "Shape"), " cannot break when a subclass is added.")
     }],
-    punch: "The deck also crosses out the bare hierarchy on its own: Shape / Circle / Rect / Triangle without a factory is not the pattern. The hierarchy makes the objects interchangeable; the factory is what keeps the client from having to choose between them by name."
+    punch: "The lecture also crosses out the bare hierarchy on its own: Shape / Circle / Rect / Triangle without a factory is not the pattern. The hierarchy makes the objects interchangeable; the factory is what keeps the client from having to choose between them by name."
   }
 });

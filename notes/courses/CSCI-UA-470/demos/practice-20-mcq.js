@@ -46,7 +46,7 @@ export default mcq({
     }, {
       text: "The vehicle classes were changed instead"
     }],
-    why: "The deck reuses the same loop deliberately. `getVehicle` gained a `repo` and a lookup; `vehicle`, `CAR`, `Bike`, and every caller are untouched. That is what makes Flyweight retrofittable — and also what makes it invisible in a code review that only reads call sites."
+    why: "The lecture reuses the same loop deliberately. `getVehicle` gained a `repo` and a lookup; `vehicle`, `CAR`, `Bike`, and every caller are untouched. That is what makes Flyweight retrofittable — and also what makes it invisible in a code review that only reads call sites."
   }, {
     stem: "Flyweight shares one `Car` object between many on-screen cars. Where must each car's **position** live?",
     choices: [{
@@ -59,7 +59,7 @@ export default mcq({
     }, {
       text: "In a subclass of `Car` created per position"
     }],
-    why: "If position were a field on the shared object, every car would be at the same place — and the last writer would win. Sharing is only safe for the state that **identifies** the object (type and colour here); anything that varies per occurrence has to be held by the caller and handed in. The deck's example never mentions position, which is exactly where the pattern's limit hides."
+    why: "If position were a field on the shared object, every car would be at the same place — and the last writer would win. Sharing is only safe for the state that **identifies** the object (type and colour here); anything that varies per occurrence has to be held by the caller and handed in. The lecture's example never mentions position, which is exactly where the pattern's limit hides."
   }, {
     stem: "What distinguishes Composition from an ordinary has-a relationship?",
     choices: [{
@@ -72,7 +72,7 @@ export default mcq({
     }, {
       text: "The children all override the same method as the parent"
     }],
-    why: "`Folder` is an `item` **and** holds `List<item>` — that self-reference is what lets folders nest and what makes `browse()` recurse. (\"The parts are destroyed the moment the whole is destroyed\" is the *UML* composition edge from note 14, the filled diamond's lifetime rule — a genuinely different idea that unfortunately shares the deck's name for this pattern.)"
+    why: "`Folder` is an `item` **and** holds `List<item>` — that self-reference is what lets folders nest and what makes `browse()` recurse. (\"The parts are destroyed the moment the whole is destroyed\" is the *UML* composition edge from note 14, the filled diamond's lifetime rule — a genuinely different idea that unfortunately shares the lecture's name for this pattern.)"
   }, {
     stem: "You have three device types and four operating systems. Which fact most strongly indicates Bridge rather than Decorator?",
     choices: [{
@@ -111,6 +111,6 @@ export default mcq({
     }, {
       text: "No — but only because the subsystem is small"
     }],
-    why: "The deck draws the three classes unchanged on purpose. A facade offers a simpler path for the common case; direct access stays available for the caller with an unusual need, which is precisely why adding one is cheap and safe. Sealing the subsystem is a separate decision (and a different mechanism — packages, modules, visibility)."
+    why: "The lecture draws the three classes unchanged on purpose. A facade offers a simpler path for the common case; direct access stays available for the caller with an unusual need, which is precisely why adding one is cheap and safe. Sealing the subsystem is a separate decision (and a different mechanism — packages, modules, visibility)."
   }]
 });

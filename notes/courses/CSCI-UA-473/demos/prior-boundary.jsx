@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { mixturePdf, priorBoundary, sigmoid } from "@course/logic";
 
 /* Slide 20, with the prior it leaves out (note 10).
@@ -21,7 +21,7 @@ const WMAX = 560, WMIN = 290, LO = -5, HI = 5;
 
 const SHAPES = {
   slide: {
-    label: "slide 20's curves",
+    label: "the lecture's curves",
     p0: mixturePdf([[0.7, -2, 0.9], [0.3, 0.9, 0.55]]),
     p1: mixturePdf([[0.12, -0.9, 0.45], [0.88, 2.3, 0.85]]),
     ymax: 0.42,
@@ -187,6 +187,17 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Two class-conditional densities weighted by their priors, with the Bayes decision boundary where the weighted curves cross, the crossing of the unweighted densities for comparison, and the posterior probability of class 1 below.</h2>
+      <Predict
+        stem="Take the lecture's curves and make class 1 three times as common, P(y = 1) = 0.75. How many boundary points does the Bayes rule have?"
+        choices={[
+          { text: "One boundary point" },
+          { text: "Two boundary points" },
+          { text: "Three boundary points", correct: true },
+          { text: "No boundary point" },
+        ]}
+        why="Three, at x = −1.28, −0.04 and 0.69. Class 1 wins between the first two, because its small left bump times 0.75 beats class 0's tail there, and wins again to the right of 0.69. The dashed line is the one crossing of the unweighted curves, at x = 1.22, and keeping it costs 17.8% error against 12.4% for the Bayes rule. The controls have moved to 3 : 1."
+        onReveal={() => { setShape("slide"); setPi1(0.75); }}
+      />
       <div style={row}>
         <span style={{ ...labelStyle(C), minWidth: "4.2em" }}>densities</span>
         {Object.entries(SHAPES).map(([k, s]) => (
@@ -209,7 +220,7 @@ export default function App() {
       </div>
       <div style={{ ...readoutStyle(C), margin: 0, display: "flex", flexWrap: "wrap", columnGap: "18px", rowGap: "2px" }}>
         <span>{cutText}</span>
-        <span>error {pct(r.errBayes)}{showBare ? ` (${pct(r.errBare)} with the slide's boundary)` : ""}</span>
+        <span>error {pct(r.errBayes)}{showBare ? ` (${pct(r.errBare)} with the no-prior boundary)` : ""}</span>
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Heavy shading is probability mass labelled as the wrong class; the two heavy areas add

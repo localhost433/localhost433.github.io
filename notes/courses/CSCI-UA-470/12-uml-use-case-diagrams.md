@@ -152,7 +152,7 @@ Extend uses a dashed arrow from each optional extension back to the base it may 
 
 Include versus extend in one line: `include` is mandatory, factored-out common behavior that always runs as part of the base, while `extend` is optional behavior that runs only under certain conditions, on a base that is already complete on its own.
 
-Examples from the slides:
+Examples from the lecture:
 
 - Generalization: `Phone Order` and `Internet Order` both generalize to `Place Order`.
 - Include: `updating grades` and `output generating` each `<<include>>` `verifying student id`, the shared step both need.

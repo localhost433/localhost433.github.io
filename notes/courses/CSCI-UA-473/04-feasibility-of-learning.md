@@ -3,34 +3,27 @@ title: "4 - Feasibility of Learning: Hoeffding & Error Measures"
 date: "2026-09-15"
 ---
 
-## Roadmap
+## Does fitting the training data tell us anything about new data?
 
-*Slide 2.* Six items, in causal order: each exists because the previous one left a hole.
+The lecture opens by recapping [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning)
+and adding an **unseen data point** next to the learned PLA boundary, under the question *what
+are the guarantees that the learned decision boundary will generalize to new unseen data?*
+The rest of the lecture answers it.
 
-1. Why is the feasibility of learning questionable?
-2. The bin experiment
-3. The Hoeffding inequality
-4. Two primary questions in learning
-5. How to answer these questions in practice
-6. Error measures (loss functions)
-
-Slides 3-4 recap [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) and add
-an **unseen data point** next to the learned PLA boundary, under the question *what are the
-guarantees that the learned decision boundary will generalize to new unseen data?* That
-question is the lecture.
-
-## Without assumptions, training data says nothing off the training set
-
-*Slides 5-7.* Let $f : \mathcal X \to \mathcal Y$ be a Boolean
-target function on three Boolean variables, so $\mathcal X = \{0,1\}^3$, $\mathcal Y =
-\{0,1\}$, so $\mathcal X$ has exactly 8 points. The training set is 5 of them:
+Start with the worst case. Let $f : \mathcal X \to \mathcal Y$ be a Boolean
+target function on three Boolean variables, so $\mathcal X = \{0,1\}^3$ has exactly 8 points
+and $\mathcal Y = \{0,1\}$. The training set is 5 of them:
 
 $$
 D_{\text{Tr}} = \{([000],0),\; ([001],1),\; ([010],1),\; ([011],0),\; ([100],1)\}.
 $$
 
 The remaining three inputs ($101$, $110$, $111$) are unseen. Take $\mathbb H$ to be
-**all** Boolean functions on three Boolean variables. The counting:
+**all** Boolean functions on three Boolean variables. How many hypotheses are there, how many
+of them agree with $D_{\text{Tr}}$, and what do they say about the three unseen inputs?
+
+<details>
+<summary><b>Answer</b></summary>
 
 | Quantity | Value | Why |
 |---|---|---|
@@ -38,34 +31,37 @@ The remaining three inputs ($101$, $110$, $111$) are unseen. Take $\mathbb H$ to
 | Consistent with $D_{\text{Tr}}$ | $2^3 = 8$ | the 5 seen outputs are pinned; the 3 unseen ones are free |
 
 The eight survivors agree perfectly on everything seen and **completely disagree with each
-other** on everything unseen. The slide's consequence:
+other** on everything unseen.
+
+</details>
+
+The consequence, as the lecture states it:
 
 > No matter what hypothesis space or the function within it you choose based on its
 > performance on $D_{\text{Tr}}$, it makes no difference whatsoever as far as the
 > performance outside of $D_{\text{Tr}}$ is concerned. Yet, all we care about is the
 > performance of the chosen hypothesis outside of $D_{\text{Tr}}$!
 
-This is the No Free Lunch argument from
+This proves something narrower than "learning is impossible": **with no assumptions,
+the training data constrains nothing off the training set.** Every fix in the rest of the
+lecture is an assumption added back. The argument is the No Free Lunch argument from
 [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) with concrete numbers; its
 `nfl-boolean-cube` figure draws exactly this 256-function grid.
 
-This is not "learning is impossible." It proves something narrower: **with no assumptions,
-the training data constrains nothing off the training set.** Every fix in the rest of the
-lecture is an assumption added back.
+## Is learning impossible, then?
 
-## Learning is feasible, but only probabilistically
-
-*Slides 8-9.* "The answer is No!", but only because assumptions get made. The slide lists four:
+The lecture asks whether this means learning is doomed and answers "No!", provided we make
+assumptions. It lists four:
 
 - How are the data samples drawn?
 - What hypothesis set to choose from?
 - What can the chosen hypothesis accomplish?
 - How to find the best hypothesis?
 
-And the pivot: **probability is the savior here.**
+The lecture's way out: **probability is the savior here.** What a sample can say about the
+rest of a population, with no knowledge of the population, is the subject of the next section.
 
-Slide 9 states the price of that pivot. Memorize it, because the true/false questions are
-built from it:
+The price of that move, in the lecture's words (the true/false questions are built from it):
 
 > No matter what we do, we cannot claim that we have found a function $g$ which
 > **deterministically** replicates the performance of $f$. We can only give probability
@@ -77,9 +73,9 @@ Two hedges: *with a certain probability*, and *so long as drawn the same way*. D
 first and you claim a guarantee that does not exist; drop the second and the bound below is
 false.
 
-## The ball and bin experiment
+## Hoeffding's inequality: what a sample says about the bin
 
-*Slides 10-15.* A bin holds red and blue balls, in proportions
+A bin holds red and blue balls, in proportions
 
 $$
 \mathbb P(\text{red}) = \mu, \qquad \mathbb P(\text{blue}) = 1 - \mu,
@@ -89,7 +85,7 @@ with $\mu$ **fixed but unknown**. Draw a ball at random, record its color, repla
 repeat $N$ times. Let $\nu$ be the fraction of red balls in the sample. We know $\nu$; we
 want $\mu$.
 
-Three scenarios (slides 12-14):
+Three scenarios:
 
 | Sample | Possible? | Likely? |
 |---|---|---|
@@ -97,35 +93,40 @@ Three scenarios (slides 12-14):
 | all blue, $\nu = 0$ | yes | highly unlikely |
 | sample proportions resemble bin proportions | yes | highly likely |
 
-Formally (slide 15), the **Hoeffding inequality**:
+How unlikely is "unlikely"? The figure below draws 500 samples of 100 balls each from a single bin;
+before it shows them, guess how many land more than 0.10 away from the bin's true fraction.
+
+```artifact src=demos/hoeffding-bin.jsx
+```
+
+Formally, the **Hoeffding inequality**:
 
 $$
 \boxed{\;\mathbb P\big[\,\lvert \nu - \mu \rvert > \epsilon\,\big] \le 2e^{-2\epsilon^2 N}\;}
 $$
 
-The three readings the slide attaches:
+Three readings of it:
 
 - For large $N$, the probability that $\mu$ and $\nu$ are close is high.
 - Sample size and closeness trade off through the exponent $\epsilon^2 N$: halving $\epsilon$
   costs four times the data.
 - **The bound does not depend on $\mu$**, whose value we still do not know.
 
-That last bullet is the whole trick, and the one most often mis-stated. The bound is free of
-the unknown: it says "$\nu$ is close to $\mu$" without needing $\mu$, which is exactly
-learning's situation.
+That last bullet is the whole trick, and the one most often mis-stated. The bound says "$\nu$
+is close to $\mu$" without needing $\mu$, which is exactly learning's situation. Whether it
+carries over to a learned hypothesis depends on one condition, that the hypothesis is fixed
+before looking at the data. The section on verification below returns to it.
 
 The randomness is in the **sample**, not in $\mu$. $\mu$ is a fixed number; $\nu$ is the
 random variable. "$\mu$ has a 95% chance of lying near $\nu$" is a Bayesian reading, not
 what this says.
 
-Drag $\mu$ and the bound sits still; the two presets show what the $\epsilon^2 N$ exponent costs.
+In the figure above, drag $\mu$ and the bound sits still; the two presets show what the
+$\epsilon^2 N$ exponent costs.
 
-```artifact src=demos/hoeffding-bin.jsx
-```
+## How does the bin become learning?
 
-## Connecting the bin to learning
-
-*Slides 16-20.* The translation table, element by element:
+The translation table, element by element:
 
 | Bin experiment | Learning |
 |---|---|
@@ -134,7 +135,7 @@ Drag $\mu$ and the bound sits still; the two presets show what the $\epsilon^2 N
 | the bin | the entire input space $\mathcal X$ |
 | ball is **red** | $h(x) \ne f(x)$ |
 | ball is **blue** | $h(x) = f(x)$ |
-| the drawn sample | the training set, drawn independently under some $P$ |
+| the drawn sample | the training set, drawn independently from some distribution $P$ on $\mathcal X$ |
 | $\nu$ | fraction of training points where $h$ differs from $f$ |
 
 which renames the two quantities:
@@ -148,14 +149,14 @@ $$
 \qquad \text{(in-sample error)}.
 $$
 
-Substituting into Hoeffding (slide 20):
+Substituting into Hoeffding:
 
 $$
 \mathbb P\big[\,\lvert E_{\text{in}}(h) - E_{\text{out}}(h) \rvert > \epsilon\,\big]
 \le 2e^{-2\epsilon^2 N},
 $$
 
-stated on the slide with its two conditions spelled out: **for a hypothesis $h$ fixed
+which holds under two conditions: **for a hypothesis $h$ fixed
 before looking at the data**, and **so long as the data points are drawn independently
 using some probability distribution $P$**.
 
@@ -168,23 +169,30 @@ The correspondence, picture included:
 ```artifact src=demos/bin-to-learning-map.jsx static math
 ```
 
-## One bin is verification, not learning
+## Is checking one hypothesis learning?
 
-*Slide 21.* The bound above is for a **single, fixed** $h$. But we have a hypothesis *set*
+The bound above is for a **single, fixed** $h$. But we have a hypothesis *set*
 $\mathbb H$, and the learning algorithm *chooses* from it after seeing the data. The
-slide's phrasing:
+lecture's phrasing:
 
 > With a single given hypothesis, it's more like "verification" than "learning".
 
-This is the conceptual hinge of the lecture. Fixing $h$ in advance and checking it on data
+This is the hinge of the lecture. Fixing $h$ in advance and checking it on data
 is verification. Learning *selects* $g$ using $D$, so $g$ is not fixed before the data and
 the theorem's condition fails. Worse, the selection searches for a hypothesis that looks
 good in-sample, which is a search for a bin that came up unusually blue.
 
-## Generalizing to multiple hypotheses
+## What if there are $M$ hypotheses?
 
-*Slides 22-24.* One bin per hypothesis: $M$ bins, each with its own $E_{\text{in}}(h_m)$
-and $E_{\text{out}}(h_m)$. We want the guarantee to cover whichever $g \in \{h_1, \dots,
+One bin per hypothesis: $M$ bins, each with its own $E_{\text{in}}(h_m)$
+and $E_{\text{out}}(h_m)$. In the figure below every bin has the same $\mu$, so every
+difference between bins is luck. Before raising $M$, guess how low the best-looking bin's
+$\nu$ (its $E_{\text{in}}$) gets among 40 of them.
+
+```artifact src=demos/union-bound-bins.jsx
+```
+
+We want the guarantee to cover whichever $g \in \{h_1, \dots,
 h_M\} = \mathbb H$ the algorithm lands on, so the bound is paid $M$ times over (a union
 bound):
 
@@ -193,8 +201,8 @@ $$
 \le 2M e^{-2\epsilon^2 N}\;}
 $$
 
-The slide states the factor of $M$ without deriving it. The derivation is four lines, and
-each line is a place the argument is loose. That slack is why VC dimension exists.
+The lecture states the factor of $M$ without deriving it. The derivation is four lines, and
+two of its steps are loose. That slack is why VC dimension exists.
 
 > Write $B_m$ for the event that hypothesis $h_m$ is *bad on this sample*:
 >
@@ -219,14 +227,14 @@ each line is a place the argument is loose. That slack is why VC dimension exist
 > \end{aligned}
 > $$
 >
-> Two places this is loose, and both are the point. The union bound assumes nothing about
+> The two loose steps are the point. The union bound assumes nothing about
 > how the $B_m$ overlap, and in a real $\mathbb H$ they overlap enormously: two nearly
 > identical hypotheses are bad on nearly the same samples, so the sum double-counts almost
 > everything. And the containment in the first line is generous: it charges you for every
 > hypothesis that *could* have been chosen, not the one that was. VC dimension is the repair
 > for the first; nothing in this course repairs the second.
 
-The slide's annotations:
+The lecture's annotations on this bound:
 
 - **The bound gets loose by $M$ times.**
 - $M$ can be seen as the **complexity of the hypothesis space**.
@@ -234,21 +242,22 @@ The slide's annotations:
 - For infinite $\mathbb H$ (usually the case) complexity is measured by the **VC
   dimension**, a generalization of this idea.
 
-**Worked numbers.** Take $N = 1000$, $\epsilon = 0.05$, so $2e^{-2\epsilon^2 N} = 2e^{-5}
-\approx 0.013$. One fixed $h$: a 1.3% chance the gap exceeds 0.05. With $M = 100$ hypotheses
-the bound is $100 \times 0.01348 \approx 1.35$, above 1, so it says nothing. The perceptron
+Take $N = 1000$ and $\epsilon = 0.05$, so $2e^{-2\epsilon^2 N} = 2e^{-5}
+\approx 0.013$. For one fixed $h$ that is a 1.3% chance the gap exceeds 0.05. What does the
+bound say once the algorithm chooses among $M = 100$ hypotheses?
+
+<details>
+<summary><b>Answer</b></summary>
+
+The bound becomes $100 \times 0.01348 \approx 1.35$, above 1, so it says nothing. The perceptron
 has $w \in \mathbb R^d$, hence $M = \infty$ and the same vacuity; perceptrons can still
-generalize, this bounding technique just ran out, which VC dimension fixes.
+generalize; this bounding technique just ran out, and VC dimension fixes that.
 
-Every bin below has the same $\mu$, so every difference is luck. More bins means a luckier
-best bin, which is what the factor of $M$ pays for.
+</details>
 
-```artifact src=demos/union-bound-bins.jsx
-```
+## What the chain of assumptions guarantees
 
-## To summarize
-
-*Slide 25,* the deck's recap, as a chain of assumptions:
+The lecture's recap is a chain of assumptions:
 
 1. The goal of learning is to approximate the behavior of the unknown $f$.
 2. We are given a finite set of examples respecting $f$, the training set.
@@ -265,9 +274,9 @@ Step 7 needs two things: *if* $E_{\text{in}}$ is small **and** the gap is small,
 $E_{\text{out}}$ is small. Hoeffding delivers only the gap. Nothing here makes $E_{\text{in}}$
 small, which the next section separates out.
 
-## Two primary questions about learning
+## Does a small gap mean a small error?
 
-*Slides 26-27.* The split that organizes the rest of the course:
+The lecture splits the problem into two questions, and the rest of the course is organized by them:
 
 > 1. Can we make sure that $E_{\text{in}}(g)$ is close to $E_{\text{out}}(g)$?
 > 2. Can we make $E_{\text{in}}(g)$ small enough?
@@ -282,61 +291,58 @@ And the two questions pull $\mathbb H$ in opposite directions:
 | Question 2 | a complex $\mathbb H$ lets you pick a complex $g$, raising the chance of $E_{\text{in}}(g) \approx 0$, **helps** |
 | Question 1 | a complex $\mathbb H$ raises $M$, making $2Me^{-2\epsilon^2 N}$ loose, so the $E_{\text{in}}$-$E_{\text{out}}$ gap can be large, **hurts** |
 
-Slide 27 draws this as the standard U: complexity of $\mathbb H$ on the $x$-axis, error on
+The lecture draws this as the standard U: complexity of $\mathbb H$ on the $x$-axis, error on
 the $y$-axis, $E_{\text{in}}$ falling monotonically, $E_{\text{out}}$ falling then rising,
-and an optimum $d^\star$ where the two effects balance. Alongside it, a second axis the
-slide is careful to keep separate: the **complexity of $f$**. A more complex $f$ is harder
+and an optimum complexity $d^\star$ where the two effects balance. Alongside it, a second axis the
+lecture is careful to keep separate: the **complexity of $f$**. A more complex $f$ is harder
 to learn, needs a more complex $g$, and hence a more complex $\mathbb H$; it acts on
 question 2, not on the bound.
 
 Keep the two complexities apart. $M$ belongs to the *hypothesis set you chose*; the
 complexity of $f$ belongs to the *world*, which you cannot control or observe. The curve is
-drawn over the first. Slide 27's picture, with the second as a slider:
+drawn over the first. In the figure below the second is a slider; before reading on, drag it
+right and watch which curves move and where the minimum of the orange sum goes.
 
 ```artifact src=demos/complexity-tradeoff.jsx
 ```
 
-What to try: drag the slider right and watch three things. In-sample error rises at every
+Three things happen as the slider moves right. In-sample error rises at every
 complexity of $\mathbb H$, since a harder target is harder to fit (question 2 worse). The
 model-complexity curve stays put, because $2Me^{-2\epsilon^2 N}$ contains $M$ and $N$ and
-nothing about $f$. Their sum bottoms out further right, the slide's conclusion: **a more
+nothing about $f$. Their sum bottoms out further right, the lecture's conclusion: **a more
 complex $f$ forces a more complex $\mathbb H$.** Two further points:
 
 - The optimum also moves **up**. Extra capacity does not recover what the harder target
   cost you; it only stops you being underpowered as well. No choice of $\mathbb H$ gets under
   this floor, and the next lecture's bias-variance decomposition names it.
 - The move is forced, not chosen. You cannot observe the complexity of $f$, so you cannot
-  read $d^\star$ off the picture in practice. Slide 31's remedy is to hold out data and
+  read $d^\star$ off the picture in practice. The remedy (see the validation split below) is to hold out data and
   find the minimum empirically.
 
-The same shape, measured: real fits to ten points. The green curve is question two, the
-shaded gap is question one. What to try: walk $M$ from 0 to 9; $E_{\text{in}}$ keeps
-improving while the fitted polynomial stops describing the data around $M = 5$.
+The same shape, measured: polynomials of degree $M$ fitted to ten points (the polynomial
+example below). The green curve is question two, the shaded gap is question one. Walk $M$
+from 0 to 9: $E_{\text{in}}$ keeps improving while the fitted polynomial stops describing
+the data around $M = 5$.
 
 ```artifact src=demos/complexity-ucurve.jsx
 ```
 
 ## Measuring the complexity of $\mathbb H$
 
-*Slide 28.* Two named tools, with their status in this course stated explicitly:
+The lecture names two tools. **VC dimension** is not covered in this course; the lecture
+recommends reading on your own, so it is examinable only as "the generalization of $M$ to
+infinite hypothesis sets." **Bias-variance** is covered in the next lecture and gets the real
+treatment.
 
-- **VC dimension**: *not covered in this course.* The slide recommends reading on your own.
-- **Bias-variance**: *covered in the next lecture.*
+## Too much complexity: polynomial regression
 
-So VC dimension is examinable only as "the generalization of $M$ to infinite hypothesis
-sets." Bias-variance gets the real treatment.
-
-## The polynomial regression example
-
-*Slides 29-32.* A concrete case, borrowed from Bishop. Dataset: 10 $(x,y)$ points
-generated from a sine function with noise added to the $y_i$, and the slide flags that *of
+A concrete case, borrowed from Bishop. Dataset: 10 $(x,y)$ points
+generated from a sine function with noise added to the $y_i$, and the lecture flags that *of
 course we do not know the data came from a sine.* Both $x_i$ and $y_i$ are real, so
 $\mathcal X = \mathcal Y = \mathbb R$ and the task is regression.
 
 Let $\mathbb H$ be all polynomials of degree $M$, for some fixed $M$. Then **the complexity
-of $\mathbb H$ is defined by $M$**, the same letter as the hypothesis count above, reused,
-which is the deck's one genuinely confusing notational choice. The four panels shown are
-$M = 0, 1, 3, 9$:
+of $\mathbb H$ is defined by $M$**. The four panels shown are $M = 0, 1, 3, 9$:
 
 | $M$ | Fit |
 |---|---|
@@ -345,25 +351,28 @@ $M = 0, 1, 3, 9$:
 | 3 | tracks the underlying sine closely |
 | 9 | passes through **all 10 points** exactly, wild between them |
 
-$M = 9$ is the deck's labeled **example of overfitting**: with 10 free coefficients and 10
+$M = 9$ is the lecture's labeled **example of overfitting**: with 10 free coefficients and 10
 points, $E_{\text{in}} = 0$ exactly, and $E_{\text{out}}$ is terrible. The accompanying
-learning curve plots $E_{\text{RMS}}$ against $M$ with two traces: training falling
+learning curve plots the root-mean-square error $E_{\text{RMS}}$ against $M$ with two traces: training falling
 monotonically to zero, validation/test falling then turning sharply up, which is the same
-U as slide 27, now measured rather than asserted.
+U as above, now measured rather than asserted.
 
 At $M=9$ question 2 is answered perfectly and question 1 fails completely. Zero training
 error is evidence about $E_{\text{in}}$ alone, not evidence of learning.
 
-The U-curve figure above is the deck's four panels made continuous in $M$: push its slider
-to 9 and compare the two error numbers. It also carries a third curve the deck does not
+The U-curve figure above is the four panels made continuous in $M$: push its slider
+to 9 and compare the two error numbers. It also carries a third curve the lecture does not
 draw, the error on ten held-out **validation** points, the only one you can compute without
 the target. The button lets it pick $M$; compare its error there with a fresh test sample.
 The validation number is usually smaller, because you chose the degree that made it small.
 That is the next section's reason for three splits rather than two.
 
-## How to accomplish this in practice
+Here $M$ is the polynomial degree, not the hypothesis count of the earlier sections; the
+lecture reuses the letter, so read it from context.
 
-*Slide 31.* Split the available dataset $D$ into three parts:
+## Checking it in practice
+
+Split the available dataset $D$ into three parts:
 
 | Split | Symbol | Role |
 |---|---|---|
@@ -371,7 +380,7 @@ That is the next section's reason for three splits rather than two.
 | Validation data | $D_{\text{Vl}}$ | test the goodness of the *running* hypothesis during training |
 | Test data | $D_{\text{Te}}$ | measure final performance, **once** |
 
-The slide's own qualifications, each of which is a quiz sentence:
+The lecture's own qualifications, each of which is a quiz sentence:
 
 - Validation performance is a **surrogate** for performance on unseen examples, *so long
   as the validation set is drawn from the same distribution as the test set.*
@@ -389,7 +398,7 @@ is the $M$-bins problem one level up.
 
 ## Loss functions
 
-*Slide 33.* $h$ only approximates $f$; the goodness of the approximation during training is
+$h$ only approximates $f$; the goodness of the approximation during training is
 measured by a **loss function** $L(h,f)$, whose optimization guides training. Even when the
 sample space is continuous, in almost every practical case the loss is defined
 **point-wise** and summed:
@@ -398,25 +407,24 @@ $$
 L(h,f) = \sum_{i=1}^{N} \ell\big(h(x_i),\, f(x_i)\big).
 $$
 
-The three the slide names:
+The three the lecture names:
 
 | Loss | Form | Used for |
 |---|---|---|
 | Binary classification (0-1) | $\ell(h,f) = [\,h(x) \ne f(x)\,]$ | classification; this is the $E_{\text{in}}$ of the bin experiment |
 | Squared | $\ell(h,f) = (h(x) - f(x))^2$ | regression; the choice in the polynomial example |
-| Cross-entropy | $-\big[y \log p_\theta(x) + (1-y)\log(1 - p_\theta(x))\big]$ | classification with $p_\theta(x)$ the predicted probability of the positive class |
+| Cross-entropy | $-\big[y \log p_\theta(x) + (1-y)\log(1 - p_\theta(x))\big]$ | classification with label $y = f(x) \in \{0,1\}$ and $p_\theta(x)$ the predicted probability of the positive class |
 
 The Hoeffding story is written in 0-1 loss: $E_{\text{in}}$ as the fraction misclassified
 *is* the average 0-1 loss. Squared and cross-entropy are what you actually optimize, because
-0-1 loss has zero gradient almost everywhere (the deck does not say this, but it is why the
-list has three entries).
+0-1 loss has zero gradient almost everywhere (the lecture does not say this, but it is the usual reason for preferring them).
 
 ```artifact src=demos/loss-shapes.jsx static math
 ```
 
 ## Error measures: what a mistake costs
 
-*Slide 34.* Distinct from the loss, and the distinction is the point:
+The error measure differs from the loss:
 
 - The **error measure** evaluates model performance, often in a **human-interpretable** way.
 - It is **defined by the user**, and is **problem-dependent**: a numerical penalty for
@@ -449,6 +457,16 @@ Questions on the counterexample, Hoeffding in both forms, the two primary questi
 
 ---
 
-> Next up: bias-variance (slide 28 defers it), then linear models for regression. Note 00's
+> **About this note.** The lecture has six items, in causal order, each existing because the
+> previous one left a hole:
+>
+> 1. Why is the feasibility of learning questionable?
+> 2. The bin experiment
+> 3. The Hoeffding inequality
+> 4. Two primary questions in learning
+> 5. How to answer these questions in practice
+> 6. Error measures (loss functions)
+>
+> Next up: bias-variance (deferred to the next lecture), then linear models for regression. Note 00's
 > [ERM and regularization](note.html?course=CSCI-UA-473&note=00) generalizes this lecture's
 > $E_{\text{in}}$; ERM is entirely an attack on question 2.

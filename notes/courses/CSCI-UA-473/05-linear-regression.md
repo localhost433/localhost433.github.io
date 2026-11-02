@@ -3,20 +3,16 @@ title: "5 - Linear Models for Regression"
 date: "2026-09-17"
 ---
 
-## Roadmap
+## Is the target really a function of $x$?
 
-*Slide 2.* Noisy targets (not about regression at all), loss function, linear parametric
-models, polynomial regression, subset selection, coefficient shrinkage. Figures throughout
-are from *Elements of Statistical Learning*.
+Two customers apply for credit with *identical* features. One repays and the other does not.
+Nothing is wrong with the model, and no hypothesis could have predicted both.
 
-## Noise in the targets
-
-*Slides 3-4.* Every lecture so far assumed a deterministic target. [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) posited an unknown $f$ with $y = f(x)$ and
-[L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) built Hoeffding on it.
-
-In reality the mapping $x \to y$ rarely is deterministic. The deck's example is two
-customers with *identical* features who behave differently on repayment. Nothing is wrong
-with the model; the uncertainty is structural:
+Every lecture so far assumed a deterministic target.
+[L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) posited an unknown $f$ with
+$y = f(x)$ and [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) built
+Hoeffding on it. In reality the mapping $x \to y$ is rarely deterministic, and the lecture gives the
+reason:
 
 > This uncertainty stems from the fact that $x$ may not capture the entirety of the
 > variables.
@@ -42,15 +38,13 @@ $$
 
 This reconciles with the old picture: a noisy target is a deterministic
 $f(x) = \mathbb E[y \mid x]$ **plus** noise $\varepsilon = y - f(x)$, so
-$y = f(x) + \varepsilon$. The $f$ of L3 was the conditional mean all along; L5 adds the part
-it leaves out.
+$y = f(x) + \varepsilon$. The noise lives in $P(y\mid x)$, not in the hypothesis set, so no
+capacity removes it, and that is why $E_{\text{out}}$ stays bounded away from zero however good
+the hypothesis set $\mathbb H$ is. The $f$ of L3 was the conditional mean all along; L5 adds the part it leaves out.
 
-This is why $E_{\text{out}}$ stays bounded away from zero however good $\mathbb H$ is. The
-noise is in $P(y\mid x)$, not in the hypothesis set, so no capacity removes it.
+## How much credit should we lend?
 
-## The credit line problem
-
-*Slide 5.* Eight features on a customer:
+The lecture's running problem is a customer with eight features:
 
 $$
 x = [x_1, \dots, x_8]
@@ -59,13 +53,13 @@ $$
 age, gender, education, annual income, FICO score, marital status, home ownership, zip
 code. The goal is to estimate **the amount of credit line to lend**, $y$.
 
-Same scenario as L3, one step over: L3 asked approve/reject ($\mathcal Y = \{+1,-1\}$), L5
-asks *how much* ($\mathcal Y = \mathbb R$). The features mix continuous, binary and
-**categorical** variables, the last taking only finitely many values.
+The features mix continuous, binary and **categorical** variables, the last taking only
+finitely many values. A categorical variable such as education cannot go into a linear
+model as a label, so the next question is how to write it as numbers.
 
-## Representing categorical variables
+## Categorical variables: writing education as numbers
 
-*Slide 6.* One-hot coding, with education as the worked case:
+One-hot coding, with education as the worked case:
 
 $$
 x \in \{\text{Middle School},\ \text{High School},\ \text{Undergraduate},\ \text{Graduate},\ \text{Doctoral},\ \text{Post-doctoral}\}
@@ -82,33 +76,39 @@ becomes six binary columns, each level getting the identity row with a single 1:
 | Doctoral | `0 0 0 0 1 0` |
 | Post-doctoral | `0 0 0 0 0 1` |
 
-One-hot avoids imposing a false ordering and spacing (L3 gave the *why*). Education does
-have an order; what it lacks is any claim that Doctoral minus Graduate equals Graduate
-minus Undergraduate, which a single numeric column would assert.
+One-hot avoids imposing a false ordering and spacing. Education does have an order; what it
+lacks is any claim that Doctoral minus Graduate equals Graduate minus Undergraduate, which a
+single numeric column would assert (L3 gave the *why*).
 
-One trap the slide does not mention. The six columns of every row sum to 1, which is
+Suppose a model also has an intercept. What goes wrong with these six columns?
+
+<details>
+<summary><b>Answer</b></summary>
+
+The lecture does not mention this trap. The six columns of every row sum to 1, which is
 exactly the bias column $x_0 = 1$. With an intercept in the model the design matrix has
 linearly dependent columns and $X^{\mathsf T}X$ is singular, however large $N$ is. The usual
 fix is to drop one level and use $k - 1$ indicator columns, so the dropped level is absorbed
 into $w_0$ and each remaining weight measures a difference from it. Ridge also fixes it,
 since $X^{\mathsf T}X + \lambda I$ is invertible.
 
-## The learning system
+</details>
 
-*Slide 7.* The L3 components diagram, instantiated:
+## The model
+
+The L3 components diagram, instantiated:
 
 - $D = \{(x^1,y^1), \dots, (x^N,y^N)\}$, historical customer data.
 - An unknown target $f : \mathcal X \to \mathcal Y$ with $y^i = f(x^i)$ for all $i$.
 - Search for $g \approx f$, and the first order of business is choosing $\mathbb H$.
 - For linear regression, $\mathbb H$ is **the set of all linear parametric functions**.
 
-Choosing $\mathbb H$ "indicates our belief that the space $\mathbb H$ contains the function
-$g$ that will approximate $f$ **probabilistically**." That adverb is the noise section at
-work.
+Same scenario as L3, one step over: L3 asked approve/reject ($\mathcal Y = \{+1,-1\}$), L5
+asks *how much* ($\mathcal Y = \mathbb R$). Choosing $\mathbb H$ "indicates our belief that the
+space $\mathbb H$ contains the function $g$ that will approximate $f$ **probabilistically**."
+That adverb is the noise section at work.
 
-## The model
-
-*Slides 8-9.* For $x = [x_1, \dots, x_d]$:
+For $x = [x_1, \dots, x_d]$ the hypothesis is
 
 $$
 h(x) = w_0 + \sum_{i=1}^{d} w_i x_i,
@@ -117,8 +117,7 @@ $$
 with $w = [w_0, w_1, \dots, w_d]$ the learnable parameters. The assumption is that $f$ is
 **well approximated by a linear function**.
 
-Then the definitional point, which the deck states twice and which is the single most
-quizzable line in the lecture:
+The lecture states one definitional point twice, and it is the most quizzable line in it:
 
 > When we say that the function $h$ is a linear parametric function, we essentially mean
 > that it is only linear with respect to parameters $w$. Unless explicitly stated, we do
@@ -130,10 +129,10 @@ $$
 h(x) = w_0 + w_1 x_1 + w_2 (x_2)^2 + w_3 (x_3)^3
 $$
 
-**is** a linear model (the same claim as L3). Polynomial regression is this observation
-applied on purpose.
+**is** a linear model (the same claim as L3). Polynomial regression, below, is this
+observation applied on purpose.
 
-**Bias absorption** (slide 9), as in L3: write the input as the $(d+1)$-vector
+**Bias absorption**, as in L3: write the input as the $(d+1)$-vector
 $x = [1, x_1, \dots, x_d]$. The geometry of the split:
 
 - $[w_1, \dots, w_d]$ defines a **hyperplane** in $d$ dimensions.
@@ -146,9 +145,9 @@ the dimensions: $X$ is $N \times (d+1)$, $w$ is $(d+1)\times 1$, so $Xw$ is $N \
 ```artifact src=demos/design-matrix-anatomy.jsx static math
 ```
 
-## Training
+## Training: least squares
 
-*Slides 10-13.* Define an error metric measuring the discrepancy between prediction and
+Define an error metric measuring the discrepancy between prediction and
 actual value on the training set. The reasonable choice is the square of the errors, and
 it has a name:
 
@@ -160,9 +159,9 @@ $$
 
 **Residual Sum of Squares.** It is a bare sum: no $\frac{1}{N}$, no $\frac{1}{2}$. The
 constant would not change $\hat w$, but it changes every formula you copy from elsewhere, so
-use the deck's. The subscript on $h_w$ makes explicit that $h$ is parametric in $w$.
+use the lecture's. The subscript on $h_w$ makes explicit that $h$ is parametric in $w$.
 
-**Matrix form** (slide 12), the orientation [L2](note.html?course=CSCI-UA-473&note=02-math-primer) left open:
+**Matrix form**, the orientation [L2](note.html?course=CSCI-UA-473&note=02-math-primer) left open:
 
 - $X$ is $N \times (d+1)$, **each row is one input example**, with the leading 1 column
   from bias absorption.
@@ -174,7 +173,9 @@ $$
 \operatorname{RSS}(D,w) = (y - Xw)^{\mathsf T}(y - Xw).
 $$
 
-**The closed form** (slide 13). At a minimum the gradient vanishes:
+### The closed form
+
+At a minimum the gradient vanishes:
 
 $$
 \frac{d\operatorname{RSS}(D,w)}{dw} = -2X^{\mathsf T}(y - Xw) = 0
@@ -183,12 +184,13 @@ $$
 $$
 
 available "when one can invert the matrix $X^{\mathsf T}X$." It fails when the columns of
-$X$ are linearly dependent (rank below $d+1$: [L2](note.html?course=CSCI-UA-473&note=02-math-primer)),
-for example with the one-hot trap above or $N < d+1$. The ridge section below repairs it.
+$X$ are linearly dependent (rank below $d+1$:
+[L2](note.html?course=CSCI-UA-473&note=02-math-primer)), for example with the one-hot trap
+above or $N < d+1$. The ridge section below repairs it.
 
-## Prediction
+### Prediction
 
-*Slide 14.* For a new example $x^0$, prepend the 1 and apply the learned weights:
+For a new example $x^0$, prepend the 1 and apply the learned weights:
 
 $$
 \hat y^{\,0} = [1\ \ x^0]\cdot \hat w = [1\ \ x^0]\,(X^{\mathsf T}X)^{-1}X^{\mathsf T}y,
@@ -203,9 +205,16 @@ $$
 The matrix $H = X(X^{\mathsf T}X)^{-1}X^{\mathsf T}$ that turns $y$ into $\hat y$ is the "hat"
 matrix; the next section shows it is a projection.
 
-## Geometric interpretation
+## What is least squares doing geometrically?
 
-*Slide 15.* Take two-dimensional inputs, so $X \in \mathbb R^{N\times 2}$ with columns
+Here are the two columns of a small $X$, the plane they span, a target $y$ standing off it, and
+the fit $\hat y$. Turn the scene until you are looking edge-on along the plane, and judge
+whether $\hat y$ stays in the plane and what angle the dashed residual makes where it meets it.
+
+```artifact src=demos/ls-projection.jsx static math
+```
+
+Take two-dimensional inputs, so $X \in \mathbb R^{N\times 2}$ with columns
 $x_1, x_2$. Those two column vectors **span a subspace of $\mathbb R^N$**, and any
 $\hat y = Xw = w_1x_1 + w_2x_2$ lies in it. So the model can only produce points in
 the column space of $X$; least squares asks which one.
@@ -218,23 +227,19 @@ X^{\mathsf T}(y - X\hat w) = 0
 X^{\mathsf T}(y - \hat y) = 0,
 $$
 
-i.e. the **residual is orthogonal to every column of $X$**. Intuition: if the residual still
-had a component along some column, nudging that weight would shrink it, so $\hat w$ was not
-the minimum. Hence:
+i.e. the **residual is orthogonal to every column of $X$**. If the residual still
+had a component along some column, nudging that weight would shrink it, so $\hat w$ would
+not be the minimum. Hence:
 
 > The resulting estimate $\hat y$ is the orthogonal projection of $y$ onto the subspace
 > spanned by $X$.
 
 This is the payoff L2 promised with $\operatorname{proj}_a(x)$: the normal equations are
-that derivation, one column at a time. In the figure, look for the right angle between the
-residual and the plane.
+that derivation, one column at a time.
 
-```artifact src=demos/ls-projection.jsx static math
-```
+## Which features matter?
 
-## Model interpretation
-
-*Slides 16-17.* Which features are informative matters as well as accuracy. The machinery
+Accuracy is not the only question: which features are informative? The machinery
 assumes the observations $y^i$ are **uncorrelated with constant variance** $\sigma^2$,
 estimated as
 
@@ -267,16 +272,16 @@ It is the drop in RSS per parameter added, scaled by the residual per remaining 
 freedom. The bias is in both models, so it cancels in the numerator. The test applies only
 to **nested** models.
 
-## Basis expansion
+## Does the model have to be linear in $x$?
 
-*Slide 18.* Nothing requires linearity in $x$, only in $w$. Replace the raw inputs with
+Nothing requires linearity in $x$, only in $w$. Replace the raw inputs with
 fixed non-linear functions:
 
 $$
 h_w(x) = w_0 + \sum_{i=1}^{d} w_i\,\phi_i(x),
 $$
 
-where the $\phi$ are the **basis functions**. The deck's three families:
+where the $\phi$ are the **basis functions**. The lecture's three families:
 
 | Kind | Example |
 |---|---|
@@ -286,7 +291,7 @@ where the $\phi$ are the **basis functions**. The deck's three families:
 
 Interaction terms arrive by the same door at no extra cost.
 
-## Polynomial regression
+### Polynomial regression
 
 Multiple regression where every feature is a polynomial in one base feature. With
 $x = [x_1]$:
@@ -299,12 +304,22 @@ $$
 Non-linear in $x$, still linear in $w = [w_0, \dots, w_n]$, so the same
 $(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$ applies, with $X$ now the design matrix of powers.
 
-The section closes (slide 64) on a figure of polynomial fits of increasing degree reported
-by **RMSE**. The slide has no text layer, so the degrees shown are not recoverable here; the
-shape to expect is L4's ten-point sine at $M = 9$. Why the error turns around is
+The lecture fits the same nine points with polynomials of degree 1 through 8, each labeled
+with its training root mean squared error (**RMSE**): 4.685, 0.961, 0.699, 0.326, 0.240, 0.286, 0.001, 0.000. By that
+number alone, which degree is the best fit?
+
+<details>
+<summary><b>Answer</b></summary>
+
+The error falls almost monotonically (degree 6 ticks up slightly), reaching essentially zero
+at degrees 7 and 8, where the curve threads every point but swings wildly between and beyond
+them (the y-axis grows from about 20 at degree 5 to 150 at degree 7). It is L4's ten-point sine
+at $M = 9$ again: zero training error is not a good fit. Why the error turns around is
 [L6](note.html?course=CSCI-UA-473&note=06-overfitting-validation)'s bias-variance split.
 
-## Subset selection
+</details>
+
+## Subset selection: what goes wrong with many variables
 
 Linear models with many variables, fitted by least squares, have **two flaws**:
 
@@ -316,7 +331,7 @@ Linear models with many variables, fitted by least squares, have **two flaws**:
 Subset selection addresses both: keep only the features with strong effects. In L4's terms
 you are **limiting the capacity of your hypothesis space**.
 
-The methods named (slide 22):
+The methods named:
 
 | Method | Note |
 |---|---|
@@ -329,9 +344,10 @@ The $d \approx 30$-$40$ ceiling motivates the rest: exhaustive search over $2^d$
 being feasible, so stepwise methods are greedy approximations and shrinkage is the
 continuous relaxation.
 
-## Shrinkage methods, a.k.a. regularization
+## Shrinkage: ridge and lasso
 
-Another way to reduce capacity, aimed at better out-of-sample error:
+Shrinkage is another way to reduce capacity, aimed at better out-of-sample error, a.k.a.
+regularization:
 
 > They provide us with a lever to control how complex (or constrained) the hypothesis space
 > we want to work with is.
@@ -354,6 +370,17 @@ $$
 \hat w_{\text{ridge}} = (X^{\mathsf T}X + \lambda I)^{-1}X^{\mathsf T}y .
 $$
 
+The lecture also gives the **effective degrees of freedom**,
+
+$$
+d(\lambda) = \sum_{i=1}^{d}\frac{d_i^2}{d_i^2 + \lambda},
+$$
+
+where the $d_i$ are the singular values of the (centered) input matrix $X$. The lecture uses it as the
+$x$-axis when plotting ridge coefficients against shrinkage. At $\lambda = 0$ every term is 1 and
+$d(\lambda) = d$; as $\lambda$ grows each term decays. The model keeps all its parameters but loses
+*effective* ones, which is the "lever on capacity".
+
 $\lambda I$ is also the repair for the invertibility problem in the training section:
 $X^{\mathsf T}X$ is positive semidefinite, so adding $\lambda I$ lifts every eigenvalue by
 $\lambda$ and the matrix is invertible for any $\lambda > 0$, whatever the rank of $X$.
@@ -361,17 +388,6 @@ Ridge has a unique solution even when plain least squares has infinitely many. A
 the penalty also covers $w_0$, since the bias is absorbed into $w$; software usually leaves
 the intercept unpenalized so that shifting all targets by a constant leaves the other
 weights unchanged.
-
-The deck also gives the **effective degrees of freedom**,
-
-$$
-d(\lambda) = \sum_{i=1}^{d}\frac{d_i^2}{d_i^2 + \lambda},
-$$
-
-where the $d_i$ are the singular values of the (centered) input matrix $X$. It is the
-$x$-axis of the coefficient-profile figure. At $\lambda = 0$ every term is 1 and
-$d(\lambda) = d$; as $\lambda$ grows each term decays. The model does not lose parameters,
-it loses *effective* ones: that is the "lever on capacity".
 
 ### Lasso ($L_1$)
 
@@ -382,8 +398,8 @@ $$
 \quad\text{subject to}\quad \sum_{j=1}^{d}\lvert w_j\rvert \le t,
 $$
 
-and equivalently in penalized form with $+\lambda\sum_j \lvert w_j \rvert$. The deck labels
-it directly: it **acts like a sparsity penalty**. The coefficient-profile figure is plotted
+and equivalently in penalized form with $+\lambda\sum_j \lvert w_j \rvert$. The lecture labels
+it directly: it **acts like a sparsity penalty**. The lecture plots the lasso coefficients
 against the shrinkage factor
 
 $$
@@ -395,22 +411,26 @@ shrinkage. There is no closed form.
 
 ### Ridge vs. lasso
 
-The closing slide answers *when to choose which* geometrically: elliptical error contours
-around the unconstrained $\hat w$, and a shaded **feasible region** for the parameters:
+The closing figure draws both penalties geometrically: elliptical error contours
+around the unconstrained $\hat w$, and a shaded **feasible region** for the parameters.
+Both panels share one budget slider, one set of contours and one OLS solution. Start at
+tight, raise the budget slowly, and watch the $w_1$ readout in each panel to see which
+solution ever sits exactly on an axis and for how long.
+
+```artifact src=demos/ridge-vs-lasso.jsx
+```
+
+The shapes of the two regions account for what the sliders showed:
 
 | | Feasible region in 2-D | Consequence |
 |---|---|---|
 | **Lasso** ($L_1$) | a **diamond**, with corners on the axes | the contour typically first touches a corner, where a coefficient is exactly zero, giving sparsity |
 | **Ridge** ($L_2$) | a **circle**, no corners | the contour touches at a generic point; coefficients shrink but none is exactly zero |
 
-Both panels below share one budget slider, one set of contours and one OLS solution. Try
-this: drag the budget down. The lasso solution pins to $w_1 = 0$ over a whole range of $t$;
+The lasso solution pins to $w_1 = 0$ over a whole range of $t$ (up to about $t = 0.5$ here);
 the ridge solution slides along the circle and never lands on an axis.
 
-```artifact src=demos/ridge-vs-lasso.jsx
-```
-
-The slide generalizes both into one penalty with an arbitrary exponent,
+The lecture generalizes both into one penalty with an arbitrary exponent,
 
 $$
 \hat w = \arg\min_{w}\left[\sum_{i=1}^{N}\Big(y^i - w_0 - \sum_{j=1}^{d}x^i_j w_j\Big)^2
@@ -420,18 +440,19 @@ $$
 with $q = 1$ and $q = 2$ the two cases taught. Sparsity comes from the *shape* of the
 constraint set (corners on the axes), not the size of the penalty.
 
-What that does to a real coefficient vector as $\lambda$ grows: six standardized features
-on sixty rows, the same data under both penalties, truth $[4, 0, -3, 0, 2, 0]$, with $x_2$ a
-near-copy of $x_1$:
+The next figure shows what that does to a real coefficient vector as $\lambda$ grows: six
+standardized features on sixty rows, the same data under both penalties, truth
+$[4, 0, -3, 0, 2, 0]$, with $x_2$ a near-copy of $x_1$. Commit to a guess about that correlated
+pair first, because the controls stay locked until you answer.
 
 ```artifact src=demos/regularization-path.jsx
 ```
 
-Try raising $\lambda$ and read off two things. Ridge never lands on zero, so at any $\lambda$ all six
+Two things stand out as $\lambda$ grows. Ridge never lands on zero, so at any $\lambda$ all six
 coefficients are nonzero: "you want a sparse solution, so use $L_2$" is false. And on the
 correlated pair the penalties differ: ridge splits the shared signal between $x_1$ and
 $x_2$, lasso keeps one and zeroes the other. The data cannot tell the pair apart, so the
-penalty decides, not the data.
+penalty, not the data, decides.
 
 ## Practice
 
@@ -440,6 +461,11 @@ penalty decides, not the data.
 
 ---
 
+> **About this note.** The lecture's outline: noisy targets (not about regression at all),
+> loss function, linear parametric models, polynomial regression, subset selection,
+> coefficient shrinkage. Figures throughout the lecture are from *Elements of Statistical
+> Learning*.
+>
 > Next up: [cross-validation](note.html?course=CSCI-UA-473&note=06-overfitting-validation).
 > Nothing here says how to *choose* $\lambda$, $M$ or a subset, only what each does once
 > chosen.

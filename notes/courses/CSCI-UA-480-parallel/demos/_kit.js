@@ -64,6 +64,15 @@ function readToken(name, fallback) {
   const v = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
   return v ? "hsl(" + v + ")" : fallback;
 }
+
+/* Process colour for ranks past the four validated thread colours. T[0..3] cover most
+   figures; a figure that shows 5 or 6 processes (a ring at p = 5, a block split at p = 6)
+   gives ranks 4 and 5 gold and magenta instead of repeating ranks 0 and 1. Both are mid
+   tones that hold up on the light and the dark background; letters on them use `ink`. */
+const EXTRA_THREADS = ["#c9961a", "#c2418f"];
+export function threadColor(C, q) {
+  return q < C.T.length ? C.T[q] : EXTRA_THREADS[(q - C.T.length) % EXTRA_THREADS.length];
+}
 export function useColors() {
   const theme = useTheme();
   const dark = theme === "dark";
@@ -124,11 +133,139 @@ export function useTypeset(deps = []) {
   }, deps);
 }
 
+/* The width in CSS px of the element `ref` points at (473's useWidth, copied). A
+   static SVG scales its whole viewBox down, so a 640-unit layout on a 340px phone
+   draws 12px labels at about 6px; figures switch to a narrow layout instead:
+   `const narrow = useWidth(ref) < 560`. Starts wide, and stays wide without
+   ResizeObserver. */
+export function useWidth(ref, initial = 760) {
+  const [w, setW] = React.useState(initial);
+  React.useEffect(() => {
+    const el = ref.current;
+    if (!el || typeof ResizeObserver === "undefined") return undefined;
+    const ro = new ResizeObserver(() => setW(Math.floor(el.clientWidth)));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, [ref]);
+  return w;
+}
+
 /* ---- motion helpers (only atStep is used so far) ---- */
 export const atStep = (step, at) => at == null || step >= at ? 1 : 0;
 const FADE = {
   transition: "opacity .45s ease"
 };
+
+/* ---- question first ------------------------------------------------------
+   The notes pose a question before they answer it, as the lecture decks do.
+   These two pieces let a figure do the same.
+
+   useSteps + StepNav: a figure built one click at a time. Unlike useReveal, which
+   runs on a timer, the reader decides when the next piece appears, so a step can
+   leave a question open for as long as they like. The forward button's text is
+   exactly "Next" (the screenshot script clicks it by text), and "Show all" jumps
+   to the end: nothing is locked behind the clicking, for a reader who is revising.
+
+   Predict: one question and a few choices, answered before the figure shows the
+   result. One pick commits (no changing it after, as with the 470 builders; copied from the 473 kit);
+   "Skip, show me" reveals without a pick. `onReveal(k)` fires once with the pick's
+   index, or -1 for a skip, so the figure can move itself to the answer. Choices
+   are shown in the given order, so keep the correct one's length in line with
+   the others. */
+export function useSteps(n) {
+  const [i, setI] = React.useState(0);
+  const set = k => setI(Math.max(0, Math.min(n - 1, k)));
+  return {
+    i,
+    n,
+    set,
+    next: () => set(i + 1),
+    back: () => set(i - 1),
+    last: i === n - 1
+  };
+}
+export function StepNav({
+  s,
+  labels
+}) {
+  const sm = "ui-btn ui-btn--outline ui-btn--size-sm";
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ui-quiz__nav"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: sm,
+    disabled: s.i === 0,
+    onClick: s.back
+  }, "Back"), /*#__PURE__*/React.createElement("span", {
+    className: "ui-quiz__pos",
+    "aria-live": "polite"
+  }, labels && labels[s.i] ? labels[s.i] : `Step ${s.i + 1} of ${s.n}`), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "flex",
+      gap: ".4rem",
+      alignItems: "center"
+    }
+  }, !s.last ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "ui-btn ui-btn--link ui-btn--size-sm",
+    onClick: () => s.set(s.n - 1)
+  }, "Show all") : null, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: sm,
+    disabled: s.last,
+    onClick: s.next
+  }, "Next")));
+}
+export function Predict({
+  stem,
+  choices = [],
+  why,
+  onReveal
+}) {
+  const [pick, setPick] = React.useState(null);
+  const done = pick != null;
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && window.typesetMath) window.typesetMath();
+  }, [done]);
+  const choose = k => {
+    if (done) return;
+    setPick(k);
+    if (onReveal) onReveal(k);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ui-mcq"
+  }, /*#__PURE__*/React.createElement("div", {
+    key: done ? "done" : "open"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "ui-mcq__stem"
+  }, renderCaption(stem)), /*#__PURE__*/React.createElement("div", {
+    className: "ui-mcq__choices",
+    role: "group",
+    "aria-label": "Your prediction",
+    style: {
+      marginTop: ".5rem"
+    }
+  }, choices.map((c, k) => {
+    const cls = !done ? "" : c.correct ? " ui-mcq__choice--correct" : k === pick ? " ui-mcq__choice--wrong" : "";
+    return /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      key: k,
+      className: "ui-mcq__choice" + cls,
+      disabled: done,
+      onClick: () => choose(k)
+    }, done && c.correct ? /*#__PURE__*/React.createElement("span", {
+      className: "ui-mcq__mark"
+    }, "\u2713 ") : null, done && k === pick && !c.correct ? /*#__PURE__*/React.createElement("span", {
+      className: "ui-mcq__mark ui-mcq__mark--no"
+    }, "\u2717 ") : null, renderCaption(c.text));
+  })), !done ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "ui-btn ui-btn--link ui-mcq__show",
+    onClick: () => choose(-1)
+  }, "Skip, show me") : /*#__PURE__*/React.createElement("p", {
+    className: "ui-mcq__why"
+  }, renderCaption(why))));
+}
 
 /* ---- the shell every figure shares ------------------------------------------
    The sr-only <h2> is the artifact's accessible title and also what the note reads

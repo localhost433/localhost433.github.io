@@ -8,7 +8,7 @@ import { mcq } from "@course";
 
 export default mcq({
   questions: [{
-    stem: "Which of the deck's four definitions says how you would check that a system has learned?",
+    stem: "Which of the lecture's four definitions says how you would check that a system has learned?",
     choices: [{
       text: "Mitchell: performance on a task improves with data",
       correct: true
@@ -34,7 +34,7 @@ export default mcq({
     }],
     why: "Both are hypotheses and both run on the camera feed. The difference is **who writes the rule**: a person enumerating conditions, or an algorithm selecting from a family the person chose. The learned route still needs human choices (the family, the dataset), which is why the course keeps returning to hypothesis spaces."
   }, {
-    stem: "The stock price slide adds a remark the other example problems lack. What is it?",
+    stem: "The stock price example adds a remark the other example problems lack. What is it?",
     choices: [{
       text: "Which dataset to collect depends on the problem and is the designer's job",
       correct: true
@@ -45,9 +45,9 @@ export default mcq({
     }, {
       text: "Collecting the dataset is the data engineer's job, not the designer's"
     }],
-    why: "Slide 32 says the dataset type depends on the problem and is **part of the ML designer's job**. The slide itself lists other stocks' prices as possible inputs, so the first option fails. Dataset design is a modeling decision made before any fitting."
+    why: "The lecture says the dataset type depends on the problem and is **part of the ML designer's job**. The example itself lists other stocks' prices as possible inputs, so the first option fails. Dataset design is a modeling decision made before any fitting."
   }, {
-    stem: "On the course-map slide, where are nearest neighbors, decision trees and mixture models filed?",
+    stem: "On the lecture's course map, where are nearest neighbors, decision trees and mixture models filed?",
     choices: [{
       text: "Non-parametric models, under supervised learning",
       correct: true
@@ -58,9 +58,9 @@ export default mcq({
     }, {
       text: "Ensemble models, under supervised learning"
     }],
-    why: "Slide 61 lists all three under **non-parametric supervised models**. Mixture models are the surprising one, since you may associate them with clustering, but the deck files them here and puts only dimensionality reduction, clustering models and auto-encoders under unsupervised. Ensembles (random forests, boosting, bagging) are a separate bullet."
+    why: "The course map lists all three under **non-parametric supervised models**. Mixture models are the surprising one, since you may associate them with clustering, but the map files them here and puts only dimensionality reduction, clustering models and auto-encoders under unsupervised. Ensembles (random forests, boosting, bagging) are a separate bullet."
   }, {
-    stem: "What lesson does the deck draw from its slides on ML failures?",
+    stem: "What lesson does the lecture draw from its examples of ML failures?",
     choices: [{
       text: "Powerful models need great care in building and use",
       correct: true
@@ -71,6 +71,6 @@ export default mcq({
     }, {
       text: "Failures vanish once a model matches human experts"
     }],
-    why: "Slide 55 states it directly: one needs to be **very careful when developing and deploying** these powerful models. The skin-cancer case that follows is a dermatologist-level classifier, so the deck is not telling you to avoid the technology, and it makes no claim about dataset size."
+    why: "The lecture states it directly: one needs to be **very careful when developing and deploying** these powerful models. The skin-cancer case that follows is a dermatologist-level classifier, so the lecture is not telling you to avoid the technology, and it makes no claim about dataset size."
   }]
 });

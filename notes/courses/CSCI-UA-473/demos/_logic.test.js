@@ -709,3 +709,112 @@ test("chainSegments: a circle's marching-squares pieces join into one closed pol
   const [f, l] = [lines[0][0], lines[0][lines[0].length - 1]];
   assert.ok(Math.hypot(f[0] - l[0], f[1] - l[1]) < 1e-6);
 });
+
+const SVM_TOY = [[3, 1, 1], [3, -1, 1], [4, 0, 1], [1, 0, -1], [0, 1, -1], [0, -1, -1]].map(([a, b, y]) => ({ x: [a, b], y }));
+
+test("svmFit: the note's six-point example, w = (1, 0), b = -2, alpha = (1/4, 1/4, 0, 1/2, 0, 0)", () => {
+  const f = L.svmFit(SVM_TOY, 1e3, { tol: 1e-10 });
+  assert.ok(Math.abs(f.w[0] - 1) < 1e-6 && Math.abs(f.w[1]) < 1e-6, `w = ${f.w}`);
+  assert.ok(Math.abs(f.b + 2) < 1e-6, `b = ${f.b}`);
+  [0.25, 0.25, 0, 0.5, 0, 0].forEach((a, i) => assert.ok(Math.abs(f.alpha[i] - a) < 1e-6, `alpha_${i} = ${f.alpha[i]}`));
+  const s = L.svmSummary(SVM_TOY, f, 1e3);
+  assert.ok(Math.abs(s.primal - 0.5) < 1e-6 && Math.abs(s.dual - 0.5) < 1e-6);
+  assert.strictEqual(s.nsv, 3);
+});
+
+// Overlapping Gaussian clouds, so some points must pay slack.
+function svmCloud(seed, n = 25) {
+  const r = L.rng(seed);
+  return [-1, 1].flatMap((y) => L.sampleGauss2([y * 0.9, y * 0.6], [[1, 0.3], [0.3, 1]], n, r).map((x) => ({ x, y })));
+}
+
+test("svmFit: KKT conditions, w = sum a y x, sum a y = 0, and no duality gap", () => {
+  for (const C of [0.05, 1, 20]) {
+    const pts = svmCloud(11), f = L.svmFit(pts, C), s = L.svmSummary(pts, f, C);
+    const ay = pts.reduce((t, p, i) => t + f.alpha[i] * p.y, 0);
+    assert.ok(Math.abs(ay) < 1e-8, `sum a y = ${ay}`);
+    for (const k of [0, 1]) {
+      const wk = pts.reduce((t, p, i) => t + f.alpha[i] * p.y * p.x[k], 0);
+      assert.ok(Math.abs(wk - f.w[k]) < 1e-8);
+    }
+    pts.forEach((p, i) => {
+      const a = f.alpha[i], m = s.rows[i].m;
+      assert.ok(a >= -1e-12 && a <= C + 1e-12);
+      if (a < 1e-7) assert.ok(m >= 1 - 1e-3, `C=${C}: a=0 but m=${m}`);
+      else if (a > C - 1e-7) assert.ok(m <= 1 + 1e-3, `C=${C}: a=C but m=${m}`);
+      else assert.ok(Math.abs(m - 1) < 1e-3, `C=${C}: free a but m=${m}`);
+    });
+    assert.ok(Math.abs(s.primal - s.dual) < 1e-3 * Math.max(1, s.primal), `C=${C}: gap ${s.primal - s.dual}`);
+  }
+});
+
+test("svm: as C grows the margin never widens and the total slack never grows", () => {
+  const pts = svmCloud(5);
+  let prev = null;
+  for (const C of [0.01, 0.03, 0.1, 0.3, 1, 3, 10, 30]) {
+    const s = L.svmSummary(pts, L.svmFit(pts, C), C);
+    if (prev) {
+      assert.ok(s.margin <= prev.margin + 1e-4, `margin rose at C=${C}`);
+      assert.ok(s.slack <= prev.slack + 1e-3, `slack rose at C=${C}`);
+    }
+    prev = s;
+  }
+});
+
+test("hinge upper-bounds the 0-1 loss and is zero from margin 1 on", () => {
+  for (const m of [-2, -0.5, 0, 0.3, 0.999, 1, 4]) {
+    assert.ok(L.hinge(m) >= (m <= 0 ? 1 : 0));
+    if (m >= 1) assert.strictEqual(L.hinge(m), 0);
+  }
+});
+
+test("svmFitKernel with the linear kernel reproduces svmFit on the six-point example", () => {
+  const f = L.svmFitKernel(SVM_TOY, 1e3, L.kernels.linear(), { tol: 1e-10 });
+  [0.25, 0.25, 0, 0.5, 0, 0].forEach((a, i) => assert.ok(Math.abs(f.alpha[i] - a) < 1e-6, `alpha_${i} = ${f.alpha[i]}`));
+  assert.ok(Math.abs(f.b + 2) < 1e-6);
+  const g = L.svmDecision(f, SVM_TOY, L.kernels.linear());
+  assert.ok(Math.abs(g([2.5, 3]) - 0.5) < 1e-6);
+});
+
+test("svmFitKernel: KKT holds and matches svmFit's w on overlapping data", () => {
+  const pts = svmCloud(11), C = 1;
+  const f = L.svmFitKernel(pts, C, L.kernels.linear()), lin = L.svmFit(pts, C);
+  const w = [0, 1].map((k) => pts.reduce((t, p, i) => t + f.alpha[i] * p.y * p.x[k], 0));
+  assert.ok(Math.hypot(w[0] - lin.w[0], w[1] - lin.w[1]) < 1e-3, `w ${w} vs ${lin.w}`);
+  const g = L.svmDecision(f, pts, L.kernels.linear());
+  pts.forEach((p, i) => {
+    const a = f.alpha[i], m = p.y * g(p.x);
+    if (a < 1e-7) assert.ok(m >= 1 - 1e-3);
+    else if (a > C - 1e-7) assert.ok(m <= 1 + 1e-3);
+    else assert.ok(Math.abs(m - 1) < 1e-3);
+  });
+});
+
+test("kernels: XOR is not linearly separable but the degree-2 polynomial kernel separates it", () => {
+  const xor = [[1, 1, 1], [-1, -1, 1], [1, -1, -1], [-1, 1, -1]].map(([a, b, y]) => ({ x: [a, b], y }));
+  const err = (k) => { const f = L.svmFitKernel(xor, 100, k); const g = L.svmDecision(f, xor, k); return xor.filter((p) => p.y * g(p.x) <= 0).length; };
+  assert.ok(err(L.kernels.linear()) >= 2);
+  assert.strictEqual(err(L.kernels.poly(2)), 0);
+  assert.strictEqual(err(L.kernels.gauss(1)), 0);
+});
+
+test("the Gaussian kernel's Gram matrix is PSD, |x - z|^2 is not", () => {
+  const pts = L.kernelData("moons", 12, L.rng(4));
+  const quad = (k, c) => pts.reduce((t, p, i) => t + pts.reduce((u, q, j) => u + c[i] * c[j] * k(p.x, q.x), 0), 0);
+  const r = L.rng(9);
+  for (let t = 0; t < 50; t++) {
+    const c = pts.map(() => r() * 2 - 1);
+    assert.ok(quad(L.kernels.gauss(0.7), c) >= -1e-12);
+  }
+  // Two distinct points: K = [[0, d], [d, 0]] has eigenvalue -d, so c = (1, -1) goes negative.
+  const sq = (a, b) => (a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2;
+  const two = [[0, 0], [1, 0]];
+  assert.ok(sq(two[0], two[0]) + sq(two[1], two[1]) - 2 * sq(two[0], two[1]) < 0);
+});
+
+test("a tiny Gaussian width memorizes: zero training error, every point a support vector", () => {
+  const pts = L.kernelData("moons", 40, L.rng(2));
+  const k = L.kernels.gauss(0.05), f = L.svmFitKernel(pts, 100, k), g = L.svmDecision(f, pts, k);
+  assert.strictEqual(pts.filter((p) => p.y * g(p.x) <= 0).length, 0);
+  assert.ok(f.alpha.filter((a) => a > 1e-9).length >= 0.9 * pts.length);
+});

@@ -32,5 +32,37 @@
         "slug": "06-performance-analysis",
         "title": "6 - Performance Analysis",
         "date": "2026-09-29"
+    },
+    { "group": "MPI" },
+    {
+        "slug": "07-mpi-1",
+        "title": "7 - MPI I",
+        "date": "2026-10-08"
+    },
+    {
+        "slug": "08-mpi-2",
+        "title": "8 - MPI II",
+        "date": "2026-10-20"
+    },
+    {
+        "slug": "09-mpi-3",
+        "title": "9 - MPI III",
+        "date": "2026-10-22"
+    },
+    {
+        "slug": "10-mpi-4",
+        "title": "10 - MPI IV",
+        "date": "2026-10-27"
+    },
+    { "group": "OpenMP" },
+    {
+        "slug": "11-openmp-1",
+        "title": "11 - OpenMP I",
+        "date": "2026-10-29"
+    },
+    {
+        "slug": "12-openmp-2",
+        "title": "12 - OpenMP II",
+        "date": "2026-11-03"
     }
 ]

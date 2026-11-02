@@ -85,7 +85,7 @@ export default function HistogramLocalArrays() {
   const bot = (n, dx = 0) => [n.x + n.w / 2 + dx, n.y + n.h];
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Alternative partition of the histogram: each thread increments its own local array of bin counts, and each global bin count receives one addition from each thread.",
-    caption: "Slide 32. Each thread counts its own elements into a private `loc_bin_cts` array, so `data[i-1]` and `data[i]` landing in the same bin is no longer contention: only thread 0 touches that counter. The shared `bin_counts` array is touched only at the end, once per thread per bin. The book gives three ways to organize those additions: one thread does them all (few threads and few bins), the bins are divided among the threads (many more bins than threads), or a tree (many threads), which is slide 33."
+    caption: "Each thread counts its own elements into a private `loc_bin_cts` array, so `data[i-1]` and `data[i]` landing in the same bin is no longer contention: only thread 0 touches that counter. The shared `bin_counts` array is touched only at the end, once per thread per bin. The book gives three ways to organize those additions: one thread does them all (few threads and few bins), the bins are divided among the threads (many more bins than threads), or a tree (many threads)."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "-70 0 770 290",
     maxWidth: 720,

@@ -9,7 +9,7 @@ The catalog's third column, and its largest: ten patterns across two lectures. [
 
 Ten is too many to hold at once, and they do not form one flat list. The first four vary behaviour by **holding an object** and choosing which one; Mediator and Observer coordinate participants through a hub or a registration list. The other four work by **taking something out of the object** altogether — the route, the cursor, the state, the operation. This note is the first six. [Note 22](note.html?course=CSCI-UA-470&note=22-behavioral-patterns-ii) is the other four, and carries the closing exercise over the whole catalog.
 
-| Pattern | The deck's intent |
+| Pattern | Intent |
 |---|---|
 | **Template Method** | *Define a skeleton of an algorithm* |
 | **Strategy** | *Define a family of approaches & make them interchangeable* |
@@ -31,7 +31,7 @@ Start here because it is the odd one out. Every other pattern in this note varie
 
 The protected thing is the *order*. `run()` lives in the parent and is never overridden, so a subclass can fill a hole but cannot reorder, skip, or add a step — which is exactly what you want when the sequence is the part that must not vary.
 
-> **Beyond the slide —** the deck draws the steps as private (`- step_n()`) and gives each approach one override. Taken literally in Java neither part compiles: a subclass cannot override a private method, and an approach that leaves `step_1` and `step_4` abstract is itself abstract, so `new Approach-2()` is rejected. The working version makes the steps **protected** (`# step_n()`), and gives `Sorter` default bodies for the steps an approach may skip, with only the steps every subclass must supply left abstract.
+> **Beyond the lecture —** the lecture draws the steps as private (`- step_n()`) and gives each approach one override. Taken literally in Java neither part compiles: a subclass cannot override a private method, and an approach that leaves `step_1` and `step_4` abstract is itself abstract, so `new Approach-2()` is rejected. The working version makes the steps **protected** (`# step_n()`), and gives `Sorter` default bodies for the steps an approach may skip, with only the steps every subclass must supply left abstract.
 
 ## 2–4 · Strategy, State, and Command
 
@@ -54,7 +54,7 @@ Since structure decides nothing, the questions have to be about intent. Two of t
 
 Two follow-ups settle most disputed cases. *Reassignability proves nothing:* a strategy picked from a dropdown is reassigned too, so the question is whether the change comes from **outside** as a preference or from **inside** as a lifecycle event. Strategy and State usually hold one active behavior object at a time. Command is the better diagnosis when the **request itself** has become an object that can be handed to an invoker, stored, queued, or replayed; a collection alone is not sufficient. [Note 22](note.html?course=CSCI-UA-470&note=22-behavioral-patterns-ii) supplies the close cousin: Memento stores *state* rather than requests.
 
-> **Beyond the slide —** the shared `run()` is the lecture's own choice, not the catalog's. GoF names them for what they do: `Strategy.execute()` (or `doAlgorithm`), `Command.execute()` (usually paired with `undo()`), and a State whose methods are named after the events it handles — `insertCoin()`, `selectItem()` — precisely because a state reacts to events rather than performing one job. Two more provenance notes: the slide's own client sets the state from *outside* (`p.setState(new Vibrate())`) — states that **transition themselves** are the catalog's tell, not the deck's; and the deck never actually *stores* a command — queued, logged, replayed, undone is what the catalog buys with the same shape. The naming difference is a symptom of the intent difference the UML cannot show.
+> **Beyond the lecture —** the shared `run()` is the lecture's own choice, not the catalog's. GoF names them for what they do: `Strategy.execute()` (or `doAlgorithm`), `Command.execute()` (usually paired with `undo()`), and a State whose methods are named after the events it handles — `insertCoin()`, `selectItem()` — precisely because a state reacts to events rather than performing one job. Two more provenance notes: the lecture's own client sets the state from *outside* (`p.setState(new Vibrate())`) — states that **transition themselves** are the catalog's tell, not the lecture's; and the lecture never actually *stores* a command — queued, logged, replayed, undone is what the catalog buys with the same shape. The naming difference is a symptom of the intent difference the UML cannot show.
 
 ## 5 · Mediator
 
@@ -63,7 +63,7 @@ A room full of objects that each need to reach the others. Wire them directly an
 ```artifact src=demos/pattern-mediator.jsx
 ```
 
-The deck draws the rejected half as a scribble of crossing arrows. Written out it is worse than it looks: with every peer holding the membership list, *n* colleagues need *n(n−1)* references, and adding a fifth means editing the four that already exist. Route everything through a hub and it becomes *n* references held by one object whose entire job is knowing who is in the room.
+The rejected half is a scribble of crossing arrows between every pair of peers. Written out it is worse than it looks: with every peer holding the membership list, *n* colleagues need *n(n−1)* references, and adding a fifth means editing the four that already exist. Route everything through a hub and it becomes *n* references held by one object whose entire job is knowing who is in the room.
 
 ## 6 · Observer
 

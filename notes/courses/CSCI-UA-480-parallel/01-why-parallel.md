@@ -7,7 +7,7 @@ date: "2026-09-03"
 
 ## How to study, per the instructor
 
-Slide 15, stated as a ranking rather than advice:
+The instructor states this as a ranking of study methods rather than advice:
 
 1. Slides only: "will most probably get you a bad grade. Because slides do not contain
    everything."
@@ -41,10 +41,10 @@ scaling was the reason those transistors turned into speed. Named for Robert Den
 - reduces operating voltage, and therefore reduces power
 
 The last clause is the one that matters. It stopped holding around 2002, and the
-consequence is the power-density plot (slide 24, credited to Patrick Gelsinger at Intel)
+consequence is the power-density plot (credited to Patrick Gelsinger at Intel)
 that tracks 4004 → 8008 → 8080 → 8086 → 8085 → 286 → 386 → 486 → Pentium → P6 climbing
 toward the reference lines for a hot plate, a nuclear reactor, a rocket nozzle and the
-sun's surface. The slide's summary: **Moore's law is giving us more transistors than
+sun's surface. The plot's summary: **Moore's law is giving us more transistors than
 we can afford**, and scaling clock speed as usual will not work.
 
 ## Why power became the constraint
@@ -56,7 +56,7 @@ per chip (once Dennard scaling stopped paying for them) and higher frequency.
 
 ### The multicore power argument
 
-The derivation on slide 26 is the analytical core of the lecture:
+The derivation below is the analytical core of the lecture:
 
 $$
 \text{Power} = C V^2 F, \qquad \text{Performance} = \text{Cores} \times F.
@@ -94,7 +94,7 @@ use of them. That condition is the rest of the course.
 - simpler cores are easier to design and test, which means higher yield, which means lower
   cost
 
-Multicore comes in homogeneous and heterogeneous forms. Terminology fixed on slide 32: a
+Multicore comes in homogeneous and heterogeneous forms. Terminology used throughout the course: a
 core is a CPU, a chip sits in a socket, and multicore means several cores per chip.
 
 ## Why it is now the programmer's problem
@@ -133,7 +133,7 @@ core holds the total.
 | 8 | 7 + 7 | 3 + 3 |
 | 1000 | 999 + 999 | 10 + 10 |
 
-The deck's own numbers, both ways (switch between them and watch the height):
+The lecture's own numbers, both ways (switch between them and watch the height):
 
 ```artifact src=demos/global-sum-tree.jsx math
 ```

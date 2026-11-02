@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
 
 /* What drives overfitting (note 06, L6 slides 5-6).
@@ -15,7 +15,11 @@ import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
    because one draw can say anything: how often the degree-10 fit ends up with the
    larger E_out, and the median amount by which it loses (negative when it wins).
    A median rather than a mean because at small N the excess is in the hundreds on
-   some draws and a mean just reports those. */
+   some draws and a mean just reports those.
+
+   It opens on a question about the N row: at the left experiment (N = 15, sigma 0.5,
+   Q_f = 10) degree 10 loses in 96% of the 250 draws; at N = 80 it loses in 3%
+   (58% at N = 30, 22% at N = 50). The draws are seeded, so these are fixed numbers. */
 
 const W = 460, H = 280, TRIALS = 250;
 
@@ -57,6 +61,8 @@ export default function App() {
   const [seed, setSeed] = React.useState(4);
   const [summary, setSummary] = React.useState(null);
   const [stale, setStale] = React.useState(true);
+  // which way N moves the bar is the Predict's answer, so the caption waits for the guess
+  const [answered, setAnswered] = React.useState(false);
   const ref = React.useRef(null);
 
   const trial = React.useMemo(() => overfitTrial({ N, sigma, Q }, rng(seed)), [N, sigma, Q, seed]);
@@ -83,14 +89,24 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Degree-2 and degree-10 polynomial fits to a small noisy sample from a random target, with sliders for the number of points, the noise level and the complexity of the target, and how often the degree-10 fit generalizes worse.</h2>
+      <Predict
+        stem="The figure opens on the left experiment (target degree 10, noise 0.5, N = 15), where the degree-10 fit ends up worse than the degree-2 fit in 96% of draws. Raise N to 80 and leave the rest alone. How often does degree 10 still lose?"
+        choices={[
+          { text: "Still almost always, over 90%" },
+          { text: "About half, 40% to 60%" },
+          { text: "Rarely, in under 10%", correct: true },
+        ]}
+        why="Rarely: 3% of the 250 draws. The slider has moved to N = 80, so read the bar. The same setting gives 58% at N = 30 and 22% at N = 50, so the loss rate falls steadily as the sample grows, with the target, the noise and both models unchanged."
+        onReveal={() => { setN(80); setAnswered(true); }}
+      />
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(260px, 1fr))", gap: "6px 24px" }}>
         <Slider C={C} label="data points N" value={N} set={setN} min={12} max={120} step={1} show={(v) => v} />
         <Slider C={C} label="noise σ" value={sigma} set={setSigma} min={0} max={1.5} step={0.05} show={(v) => v.toFixed(2)} />
         <Slider C={C} label="target degree Q_f" value={Q} set={setQ} min={1} max={50} step={1} show={(v) => v} />
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px" }}>
-        <button type="button" {...btn(N === 15 && sigma === 0.5 && Q === 10)} onClick={() => preset(15, 0.5, 10)}>Slide 6 left: degree 10 + noise</button>
-        <button type="button" {...btn(N === 15 && sigma === 0 && Q === 50)} onClick={() => preset(15, 0, 50)}>Slide 6 right: degree 50, no noise</button>
+        <button type="button" {...btn(N === 15 && sigma === 0.5 && Q === 10)} onClick={() => preset(15, 0.5, 10)}>Left experiment: degree 10 + noise</button>
+        <button type="button" {...btn(N === 15 && sigma === 0 && Q === 50)} onClick={() => preset(15, 0, 50)}>Right experiment: degree 50, no noise</button>
         <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New draw</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "center", justifyContent: "center" }}>
@@ -120,10 +136,9 @@ export default function App() {
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Dashed grey: the random target. Dots: the sample. Green: degree-2 fit. Orange:
-        degree-10 fit. The buttons load slide 6's two experiments at N = 15 (the left noise
-        level is this figure's choice; the slide does not state it). Then move one slider at
-        a time: more points shrinks the orange bar (by N = 80 degree 10 usually wins), more
-        noise grows it. For target degree, compare a setting below 10 with one above it, noise at zero.
+        degree-10 fit. The buttons load the lecture's two experiments at N = 15 (the left noise
+        level is this figure's choice; the lecture does not state it). Then move one slider at
+        a time{answered ? ": more points shrinks the orange bar, more noise grows it." : " and watch the orange bar."} For target degree, compare a setting below 10 with one above it, noise at zero.
       </p>
     </div>
   );

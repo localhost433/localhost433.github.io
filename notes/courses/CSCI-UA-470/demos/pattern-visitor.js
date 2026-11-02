@@ -138,7 +138,7 @@ v = new Nurse();
 p.accept(v);           // same patient, a different professional
 
 // hiring a physiotherapist touches no Patient code`,
-    clientNote: "The staff list can grow all week. `Patient` keeps exactly the one method it started with — which is the deck's point in choosing a hospital: the *people who visit* change constantly, the *thing they visit* does not.",
+    clientNote: "The staff list can grow all week. `Patient` keeps exactly the one method it started with — which is the lecture's point in choosing a hospital: the *people who visit* change constantly, the *thing they visit* does not.",
     cols: [{
       tag: "element",
       kind: "cpp",

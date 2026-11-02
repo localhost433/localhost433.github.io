@@ -8,7 +8,7 @@ time to review what you learned about caches in CSO." See
 [CSO 09](note.html?course=CSCI-UA-201&note=09-func-cache) and
 [CSO 10](note.html?course=CSCI-UA-201&note=10-cache-perf).*
 
-*The slides skip most of §2.2, and homework answers may come from the slides or the
+*The lecture skips most of §2.2, and homework answers may come from the lecture or the
 assigned reading. The lecture's own argument comes first; the reading-only material (the
 von Neumann bottleneck, caches, virtual memory, the pipeline arithmetic) is collected in
 [From the reading](#from-the-reading) at the end. Paragraphs that mix the two name their
@@ -151,13 +151,13 @@ Multitasking is a scheduling illusion on one core and real parallelism on severa
 
 ## How advances happen
 
-Slide 26 shows a three-way loop rather than a chain. The software community supplies wishes
+Progress is a three-way loop rather than a chain. The software community supplies wishes
 (performance) and restrictions, computer architecture supplies design, and process
 technology supplies restrictions and capabilities. Each constrains the other two.
 
 ## From the reading
 
-This covers material from §2.1-2.2 that the slides leave out or hand to CSO. It is part of
+This covers material from §2.1-2.2 that the lecture leaves out or hands to CSO. It is part of
 the assigned reading, so it is fair game for homework.
 
 ### The von Neumann bottleneck

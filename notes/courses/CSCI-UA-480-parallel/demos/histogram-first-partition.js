@@ -43,7 +43,7 @@ export default function HistogramFirstPartition() {
   const at = (n, dx) => [n.x + n.w / 2 + dx, n.y];
   return /*#__PURE__*/React.createElement(Figure, {
     title: "First partition of the histogram: Find_bin tasks for data elements i minus 1, i and i plus 1, with the first two both sending an increment to bin counts b minus 1.",
-    caption: "Slide 31. Each `Find_bin` task works on one element and sends one increment to the task that owns its bin. `data[i-1]` and `data[i]` both land in bin `b-1`, so two tasks update one counter: `bin_counts[b-1]++` is a **critical section**, and with many elements per bin the increments serialize. With the deck's own 20 values the output is `bin_counts = [6, 3, 2, 3, 6]`: the counters for bins 0 and 4 each take **6 increments from 6 different tasks**."
+    caption: "Each `Find_bin` task works on one element and sends one increment to the task that owns its bin. `data[i-1]` and `data[i]` both land in bin `b-1`, so two tasks update one counter: `bin_counts[b-1]++` is a **critical section**, and with many elements per bin the increments serialize. With the lecture's own 20 values the output is `bin_counts = [6, 3, 2, 3, 6]`: the counters for bins 0 and 4 each take **6 increments from 6 different tasks**."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 560 200",
     maxWidth: 560,

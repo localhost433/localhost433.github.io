@@ -48,7 +48,7 @@ export default matchBuild({
   }, {
     text: "A text editor draws 40,000 characters. Rather than one object per character, it keeps one object per *distinct* glyph, and each is handed the position to draw at when it is asked to render.",
     answer: "flyweight",
-    why: "The classic case. The state that identifies a glyph is shared; the state that differs per occurrence — the position — is **passed in** rather than stored. That split is what makes sharing safe, and it is the part the deck's vehicle example leaves implicit."
+    why: "The classic case. The state that identifies a glyph is shared; the state that differs per occurrence — the position — is **passed in** rather than stored. That split is what makes sharing safe, and it is the part the lecture's vehicle example leaves implicit."
   }, {
     text: "`AuditedAccount` implements the same `Account` interface as `RealAccount`, holds one, and writes a log line before forwarding every call. Existing code keeps calling `account.withdraw(x)` and compiles unchanged.",
     answer: "proxy",

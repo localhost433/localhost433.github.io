@@ -280,8 +280,12 @@ export function sampleNus(mu, N, trials, rand) {
 }
 
 // Fraction of samples that missed by more than eps: the quantity the bound bounds.
+// "More than eps away", with a tolerance: in floating point 0.45 - 0.35 is
+// 0.10000000000000003, so a bare `> eps` counted a sample exactly eps away as a miss
+// on one side of mu and not the other.
+export const FAR_TOL = 1e-9;
 export const missRate = (nus, mu, eps) =>
-  nus.reduce((n, v) => n + (Math.abs(v - mu) > eps ? 1 : 0), 0) / nus.length;
+  nus.reduce((n, v) => n + (Math.abs(v - mu) > eps + FAR_TOL ? 1 : 0), 0) / nus.length;
 
 // The union bound over M hypotheses, and the smallest M at which it says nothing.
 export const unionBound = (eps, N, M) => Math.min(1, M * hoeffding(eps, N));
@@ -1109,4 +1113,204 @@ export function chainSegments(segs) {
     lines.push([...back, ...fwd]);
   });
   return lines;
+}
+
+/* ---- Support vector machines (note 11) ---- */
+
+/* Soft-margin linear SVM by Platt's SMO: maximize the dual
+     sum_i a_i - 1/2 sum_ij a_i a_j y_i y_j (x_i . x_j)
+   subject to 0 <= a_i <= C and sum_i a_i y_i = 0, two multipliers at a time.
+   pts is [{ x: [x1, x2], y: -1 | +1 }]. Returns { w, b, alpha, iters } with
+   w = sum_i a_i y_i x_i and the rule sign(w . x + b). Deterministic: the only
+   choices are argmax and fixed-order sweeps. A large C is the hard margin when the
+   data is separable. */
+export function svmFit(pts, C, { tol = 1e-4, eps = 1e-10, maxSweeps = 4000 } = {}) {
+  const n = pts.length, X = pts.map((p) => p.x), Y = pts.map((p) => p.y);
+  const K = (i, j) => X[i][0] * X[j][0] + X[i][1] * X[j][1];
+  const alpha = new Array(n).fill(0), w = [0, 0];
+  let b = 0;
+  const err = (i) => w[0] * X[i][0] + w[1] * X[i][1] + b - Y[i];
+  const free = (a) => a > eps && a < C - eps;
+
+  function step(i1, i2) {
+    if (i1 === i2) return false;
+    const a1 = alpha[i1], a2 = alpha[i2], y1 = Y[i1], y2 = Y[i2], s = y1 * y2;
+    const E1 = err(i1), E2 = err(i2);
+    const L = s < 0 ? Math.max(0, a2 - a1) : Math.max(0, a1 + a2 - C);
+    const H = s < 0 ? Math.min(C, C + a2 - a1) : Math.min(C, a1 + a2);
+    if (H - L < eps) return false;
+    const k11 = K(i1, i1), k22 = K(i2, i2), k12 = K(i1, i2), eta = k11 + k22 - 2 * k12;
+    let n2;
+    if (eta > eps) n2 = Math.min(H, Math.max(L, a2 + (y2 * (E1 - E2)) / eta));
+    else {
+      // Duplicate inputs: the dual is linear along the segment, so take the better end.
+      const f1 = y1 * (E1 + Y[i1] - b) - a1 * k11 - s * a2 * k12;
+      const f2 = y2 * (E2 + Y[i2] - b) - s * a1 * k12 - a2 * k22;
+      const obj = (t) => { const u = a1 + s * (a2 - t); return u + t - 0.5 * (u * u * k11 + t * t * k22 + 2 * s * u * t * k12) - u * f1 - t * f2; };
+      n2 = obj(L) > obj(H) + eps ? L : obj(H) > obj(L) + eps ? H : a2;
+    }
+    if (Math.abs(n2 - a2) < eps * (n2 + a2 + eps)) return false;
+    const n1 = a1 + s * (a2 - n2), d1 = y1 * (n1 - a1), d2 = y2 * (n2 - a2);
+    const b1 = b - E1 - d1 * k11 - d2 * k12, b2 = b - E2 - d1 * k12 - d2 * k22;
+    b = free(n1) ? b1 : free(n2) ? b2 : (b1 + b2) / 2;
+    for (const k of [0, 1]) w[k] += d1 * X[i1][k] + d2 * X[i2][k];
+    alpha[i1] = n1; alpha[i2] = n2;
+    return true;
+  }
+
+  // KKT for the dual: a = 0 needs y f >= 1, 0 < a < C needs y f = 1, a = C needs y f <= 1.
+  function examine(i2) {
+    const r2 = err(i2) * Y[i2], a2 = alpha[i2];
+    if (!((r2 < -tol && a2 < C - eps) || (r2 > tol && a2 > eps))) return false;
+    const E2 = err(i2), cand = [];
+    for (let i = 0; i < n; i++) if (free(alpha[i])) cand.push(i);
+    if (cand.length > 1) {
+      let best = -1, gap = -1;
+      for (const i of cand) { const g = Math.abs(err(i) - E2); if (g > gap) { gap = g; best = i; } }
+      if (step(best, i2)) return true;
+    }
+    for (const i of cand) if (step(i, i2)) return true;
+    for (let k = 0; k < n; k++) if (step((i2 + 1 + k) % n, i2)) return true;
+    return false;
+  }
+
+  let all = true, changed = 0, iters = 0;
+  while ((changed > 0 || all) && iters < maxSweeps) {
+    changed = 0;
+    for (let i = 0; i < n; i++) if (all || free(alpha[i])) changed += examine(i) ? 1 : 0;
+    if (all) all = false; else if (changed === 0) all = true;
+    iters++;
+  }
+  // b from the free multipliers (each one sits exactly on the margin), which is the
+  // stable estimate; SMO's running b is only as good as the last pair it touched.
+  const fr = alpha.map((a, i) => i).filter((i) => free(alpha[i]));
+  if (fr.length) b = fr.reduce((t, i) => t + Y[i] - (w[0] * X[i][0] + w[1] * X[i][1]), 0) / fr.length;
+  return { w, b, alpha, iters };
+}
+
+// The hinge loss of slide 19 as a function of the margin m = y (w . x + b).
+export const hinge = (m) => Math.max(0, 1 - m);
+
+/* What the fit means for each point: its margin m = y (w . x + b), its slack
+   xi = max(0, 1 - m), and whether it is a support vector (a > 0). Plus the primal
+   objective 1/2 |w|^2 + C sum xi and the dual objective, equal at the optimum. */
+export function svmSummary(pts, fit, C, eps = 1e-7) {
+  const { w, b, alpha } = fit;
+  const rows = pts.map((p, i) => {
+    const m = p.y * (w[0] * p.x[0] + w[1] * p.x[1] + b);
+    return { m, xi: hinge(m), sv: alpha[i] > eps, atC: alpha[i] > C - eps };
+  });
+  const ww = w[0] * w[0] + w[1] * w[1], slack = rows.reduce((t, r) => t + r.xi, 0);
+  let quad = 0;
+  pts.forEach((p, i) => pts.forEach((q, j) => { quad += alpha[i] * alpha[j] * p.y * q.y * (p.x[0] * q.x[0] + p.x[1] * q.x[1]); }));
+  return {
+    rows, norm: Math.sqrt(ww), margin: 1 / Math.sqrt(ww), slack,
+    errors: rows.filter((r) => r.m <= 0).length,
+    nsv: rows.filter((r) => r.sv).length,
+    primal: 0.5 * ww + C * slack,
+    dual: alpha.reduce((t, a) => t + a, 0) - 0.5 * quad,
+  };
+}
+
+/* ---- Kernel SVM (note 12) ---- */
+
+// Kernels on 2D points. Gaussian uses the deck's exp(-|x - z|^2 / (2 sigma^2)).
+export const kernels = {
+  linear: () => (a, b) => a[0] * b[0] + a[1] * b[1],
+  poly: (d, c = 1) => (a, b) => Math.pow(a[0] * b[0] + a[1] * b[1] + c, d),
+  gauss: (sigma) => (a, b) => Math.exp(-((a[0] - b[0]) ** 2 + (a[1] - b[1]) ** 2) / (2 * sigma * sigma)),
+};
+
+/* The soft-margin dual of note 11 with x_i . x_j replaced by K(x_i, x_j): Platt's SMO
+   over a precomputed Gram matrix, with an error cache E_i = f(x_i) - y_i. Same contract
+   as svmFit, but returns { alpha, b, iters } and no w: with a kernel, w lives in the
+   feature space and is never formed. Predict with svmDecision. */
+export function svmFitKernel(pts, C, kernel, { tol = 1e-4, eps = 1e-10, maxSweeps = 3000 } = {}) {
+  const n = pts.length, Y = pts.map((p) => p.y);
+  const K = pts.map((p) => pts.map((q) => kernel(p.x, q.x)));
+  const alpha = new Array(n).fill(0), E = Y.map((y) => -y);
+  let b = 0;
+  const free = (a) => a > eps && a < C - eps;
+
+  function step(i1, i2) {
+    if (i1 === i2) return false;
+    const a1 = alpha[i1], a2 = alpha[i2], y1 = Y[i1], y2 = Y[i2], s = y1 * y2, E1 = E[i1], E2 = E[i2];
+    const L = s < 0 ? Math.max(0, a2 - a1) : Math.max(0, a1 + a2 - C);
+    const H = s < 0 ? Math.min(C, C + a2 - a1) : Math.min(C, a1 + a2);
+    if (H - L < eps) return false;
+    const k11 = K[i1][i1], k22 = K[i2][i2], k12 = K[i1][i2], eta = k11 + k22 - 2 * k12;
+    let n2;
+    if (eta > eps) n2 = Math.min(H, Math.max(L, a2 + (y2 * (E1 - E2)) / eta));
+    else {
+      // The dual is linear along the segment: evaluate it at both ends.
+      const f1 = y1 * (E1 + y1 - b) - a1 * k11 - s * a2 * k12, f2 = y2 * (E2 + y2 - b) - s * a1 * k12 - a2 * k22;
+      const obj = (t) => { const u = a1 + s * (a2 - t); return u + t - 0.5 * (u * u * k11 + t * t * k22 + 2 * s * u * t * k12) - u * f1 - t * f2; };
+      n2 = obj(L) > obj(H) + eps ? L : obj(H) > obj(L) + eps ? H : a2;
+    }
+    if (Math.abs(n2 - a2) < eps * (n2 + a2 + eps)) return false;
+    const n1 = a1 + s * (a2 - n2), d1 = y1 * (n1 - a1), d2 = y2 * (n2 - a2);
+    const b1 = b - E1 - d1 * k11 - d2 * k12, b2 = b - E2 - d1 * k12 - d2 * k22;
+    const nb = free(n1) ? b1 : free(n2) ? b2 : (b1 + b2) / 2;
+    for (let k = 0; k < n; k++) E[k] += d1 * K[i1][k] + d2 * K[i2][k] + (nb - b);
+    b = nb; alpha[i1] = n1; alpha[i2] = n2;
+    return true;
+  }
+
+  function examine(i2) {
+    const r2 = E[i2] * Y[i2], a2 = alpha[i2];
+    if (!((r2 < -tol && a2 < C - eps) || (r2 > tol && a2 > eps))) return false;
+    const cand = [];
+    for (let i = 0; i < n; i++) if (free(alpha[i])) cand.push(i);
+    if (cand.length > 1) {
+      let best = -1, gap = -1;
+      for (const i of cand) { const g = Math.abs(E[i] - E[i2]); if (g > gap) { gap = g; best = i; } }
+      if (step(best, i2)) return true;
+    }
+    for (const i of cand) if (step(i, i2)) return true;
+    for (let k = 0; k < n; k++) if (step((i2 + 1 + k) % n, i2)) return true;
+    return false;
+  }
+
+  let all = true, changed = 0, iters = 0;
+  while ((changed > 0 || all) && iters < maxSweeps) {
+    changed = 0;
+    for (let i = 0; i < n; i++) if (all || free(alpha[i])) changed += examine(i) ? 1 : 0;
+    if (all) all = false; else if (changed === 0) all = true;
+    iters++;
+  }
+  // b from the margin support vectors, as in svmFit: b = y_s - sum_i a_i y_i K(x_i, x_s).
+  const fr = alpha.map((a, i) => i).filter((i) => free(alpha[i]));
+  if (fr.length) {
+    b = fr.reduce((t, s) => t + Y[s] - alpha.reduce((u, a, i) => u + a * Y[i] * K[i][s], 0), 0) / fr.length;
+  }
+  return { alpha, b, iters };
+}
+
+// g(x) = sum_i a_i y_i K(x_i, x) + b, summed over the support vectors only.
+export function svmDecision(fit, pts, kernel) {
+  const sv = pts.map((p, i) => [p, fit.alpha[i]]).filter(([, a]) => a > 1e-9);
+  return (x) => sv.reduce((t, [p, a]) => t + a * p.y * kernel(p.x, x), fit.b);
+}
+
+/* Toy 2D data sets for the kernel demo, labels +1 / -1, from an injected generator.
+   rings: a disc of +1 inside a ring of -1 (slide 12's picture); xor: four blobs labelled
+   by the sign of x1 x2; moons: two interleaved half circles. */
+export function kernelData(kind, n, rand) {
+  const pts = [];
+  const g = () => gauss(rand);
+  for (let i = 0; i < n; i++) {
+    const y = i % 2 ? 1 : -1;
+    if (kind === "rings") {
+      const r = y > 0 ? Math.abs(0.9 * rand()) + 0.15 * g() : 2.1 + 0.3 * g(), t = 2 * Math.PI * rand();
+      pts.push({ x: [r * Math.cos(t), r * Math.sin(t)], y });
+    } else if (kind === "xor") {
+      const sx = rand() < 0.5 ? -1 : 1, sy = y * sx;
+      pts.push({ x: [1.5 * sx + 0.6 * g(), 1.5 * sy + 0.6 * g()], y });
+    } else {
+      const t = Math.PI * rand();
+      const x = y > 0 ? [1.6 * Math.cos(t) - 0.8, 1.6 * Math.sin(t) - 0.4] : [1.6 - 1.6 * Math.cos(t) - 0.8, 0.4 - 1.6 * Math.sin(t)];
+      pts.push({ x: [x[0] + 0.25 * g(), x[1] + 0.25 * g()], y });
+    }
+  }
+  return pts;
 }

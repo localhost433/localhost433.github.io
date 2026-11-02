@@ -7,7 +7,7 @@ date: "2026-07-22"
 
 [Note 16](note.html?course=CSCI-UA-470&note=16-solid) ended on a question it deliberately left open: of all the designs the notation *can* express, which ones survive their next requirement? SOLID answers with five rules. L18 answers with something more concrete — a **catalog**. A design pattern is a named, reusable solution to a problem that keeps recurring: not code you copy, but a shape you recognise, with a name both people in the conversation already know.
 
-The deck's own roadmap puts it third in a sequence: **OOP → SOLID → Design patterns**. The pillars gave you the machinery, SOLID gave you the judgment, and the catalog gives you the vocabulary. It splits three ways:
+The lecture's own roadmap puts it third in a sequence: **OOP → SOLID → Design patterns**. The pillars gave you the machinery, SOLID gave you the judgment, and the catalog gives you the vocabulary. It splits three ways:
 
 ```artifact src=demos/pattern-taxonomy.jsx static
 ```
@@ -37,9 +37,9 @@ The problem is a decision the source code cannot make. The user picks a shape, t
 ```artifact src=demos/pattern-factory.jsx
 ```
 
-The deck crosses out **two** designs, and the second is the interesting one: a bare `Shape` / `Circle` / `Rect` / `Triangle` hierarchy, handed to the client with no creation abstraction, is *also* rejected. The hierarchy is what makes the products interchangeable once you hold one; it does nothing about the moment you have to choose. Both halves are needed, and the factory is the half [note 09](note.html?course=CSCI-UA-470&note=09-polymorphism-design-java) never supplied.
+The lecture rejects **two** designs, and the second is the interesting one: a bare `Shape` / `Circle` / `Rect` / `Triangle` hierarchy, handed to the client with no creation abstraction, is *also* rejected. The hierarchy is what makes the products interchangeable once you hold one; it does nothing about the moment you have to choose. Both halves are needed, and the factory is the half [note 09](note.html?course=CSCI-UA-470&note=09-polymorphism-design-java) never supplied.
 
-> **Beyond the slide —** what the deck calls Factory is what the catalog calls **Simple Factory** (or a *static factory method*): one class with a static method that switches on a parameter. The Gang of Four's **Factory Method** is a different shape — an abstract `Creator` class declares `createProduct()`, and each concrete creator subclass overrides it, so the choice is made by *which creator you are holding* rather than by an argument. Use the lecture's version on the exam; recognise the other one when you meet it in a codebase.
+> **Beyond the lecture —** what the lecture calls Factory is what the catalog calls **Simple Factory** (or a *static factory method*): one class with a static method that switches on a parameter. The Gang of Four's **Factory Method** is a different shape — an abstract `Creator` class declares `createProduct()`, and each concrete creator subclass overrides it, so the choice is made by *which creator you are holding* rather than by an argument. Use the lecture's version on the exam; recognise the other one when you meet it in a codebase.
 
 ## 3 · Abstract Factory
 
@@ -50,7 +50,7 @@ One factory serves one hierarchy. When a program needs *several* hierarchies tha
 
 The exam-usable difference is a count. **One** product hierarchy behind the door is Factory. **Several related** hierarchies, each behind its own matching door, is Abstract Factory — and the word doing the work is *related*: the point is not that there are more products, it is that choosing the factory commits you to a matched set. A `MedievalFactory` guarantees the sword never turns up beside a laser rifle; two independent factories could not promise that.
 
-> **Beyond the slide —** the deck draws three *unrelated* factory classes side by side. The catalog's Abstract Factory adds the piece that makes the name make sense: an abstract factory **interface** (`GUIFactory` with `makeButton()`, `makeMenu()`), realised by one concrete factory per family (`WinFactory`, `MacFactory`). The client then holds a `GUIFactory` and never names a concrete factory either — the abstraction goes one level higher than the slide shows.
+> **Beyond the lecture —** the lecture draws three *unrelated* factory classes side by side. The catalog's Abstract Factory adds the piece that makes the name make sense: an abstract factory **interface** (`GUIFactory` with `makeButton()`, `makeMenu()`), realised by one concrete factory per family (`WinFactory`, `MacFactory`). The client then holds a `GUIFactory` and never names a concrete factory either — the abstraction goes one level higher than the lecture shows.
 
 ## What to retain from L18
 
@@ -60,7 +60,7 @@ The exam-usable difference is a count. **One** product hierarchy behind the door
 | The three categories | Creational (how objects get **made**), Structural (how they are **composed**), Behavioral (how they **talk**) |
 | Singleton intent | *only one instance of a class* — and one global point of access to it |
 | Singleton mechanism | **private** constructor + **private static** field + **public static** `getInstance()` with lazy init |
-| Singleton gotcha | `new Singleton()` from outside is the slide's red **KO** — a *compile* error, not a runtime one |
+| Singleton gotcha | `new Singleton()` from outside is the red **KO** case in the lecture — a *compile* error, not a runtime one |
 | Static in UML | a static member is **underlined** in the class box; `getInstance()` must be static because there is no object to call it on yet |
 | Singleton in memory | the field is class-level storage; the object is on the heap; every client holds a copy of one address, so `==` is `true` |
 | Factory intent | *generate an object chosen at runtime* — the concrete class is not known when the source is written |

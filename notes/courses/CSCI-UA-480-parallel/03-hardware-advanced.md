@@ -4,8 +4,8 @@ date: "2026-09-15"
 ---
 
 *Reading: Pacheco & Malensek §2.3. The schedule note for this lecture: "You can neglect the
-discussion about bisection width in section 2.3." Some slides are adapted from the Barlas
-and Pacheco books. Where the reading goes past the slides, the paragraph names its
+discussion about bisection width in section 2.3." Parts of the lecture are adapted from the Barlas
+and Pacheco books. Where the reading goes past the lecture, the paragraph names its
 section.*
 
 ## Where L2 left off
@@ -34,7 +34,7 @@ Historic growth rates do not match:
 big problem on parallel machines, and cache coherence (below) has its own large negative
 effect on performance.
 
-This is the thesis of the whole lecture, and the last line of the deck restates it:
+This is the thesis of the whole lecture, and the last line of the lecture restates it:
 communication and memory access are the expensive operations, not computation.
 
 ## Flynn's taxonomy
@@ -126,9 +126,9 @@ different statements at any given instant.)
 interconnection network. Each can access every memory location, and they usually
 communicate **implicitly**, by accessing shared data.
 
-> The slide poses a question and leaves it: if one CPU accesses `addr1` and another accesses
-> `addr2`, do they see the same delay? Hint: banks. The answer is worth getting from the
-> recording, since it seeds NUMA at the end of the deck.
+> The lecture poses a question and leaves it: if one CPU accesses `addr1` and another accesses
+> `addr2`, do they see the same delay? Think about memory banks. The answer is worth getting from the
+> recording, since it seeds NUMA at the end of this note.
 
 §2.3.3 gives the two names. If the interconnect connects every processor directly to all
 of main memory, every location takes the same time to reach: **UMA**, uniform memory access.
@@ -162,11 +162,11 @@ communication is very expensive. They fall into two categories.
 **Distributed memory interconnects**
 
 - In a **direct** interconnect, each switch is directly connected to a node, and the
-  switches connect to each other. Examples: ring, toroidal mesh.
-- In an **indirect** interconnect, switches may not be directly connected to a node.
-  Example: crossbar.
+  switches connect to each other, as in a ring or a toroidal mesh.
+- In an **indirect** interconnect, switches may not be directly connected to a node, as in a
+  crossbar.
 
-§2.3.4 goes further than the slides. Bisection width is left out here, as the schedule
+§2.3.4 goes further than the lecture. Bisection width is left out here, as the schedule
 allows; the rest of the section:
 
 | Network | Kind | Cost in the reading | What it buys |
@@ -210,8 +210,16 @@ Between the cores and the memory modules sit one or more levels of cache, and th
 the difficulty comes from. Programmers have no control over the caches or when they are
 updated, but they can write cache-friendly code.
 
-The problem, from slide 34: `x = 2` is shared, `y0` is privately owned by core 0, and `y1`
-and `z1` by core 1. `y0` eventually ends up 2 and `y1` eventually ends up 6, but `z1` is
+The problem: `x = 2` is shared, `y0` is privately owned by core 0, and `y1`
+and `z1` by core 1. The two cores run these statements:
+
+| Time | Core 0 | Core 1 |
+|---|---|---|
+| 0 | `y0 = x;` | `y1 = 3*x;` |
+| 1 | `x = 7;` | (statements not involving `x`) |
+| 2 | (statements not involving `x`) | `z1 = 4*x;` |
+
+`y0` eventually ends up 2 and `y1` eventually ends up 6, but `z1` is
 indeterminate. "Such a situation is a big mess and must not happen as it leads to buggy
 code."
 
@@ -253,6 +261,81 @@ to contact the cores that hold the variable.
 Snooping requires a broadcast every core must observe, which is $O(p)$ traffic per update,
 while a directory notifies only the sharers.
 
+### MESI
+
+The lecture gives one named protocol as a state diagram. Each cache's copy of a line is in one
+of four states:
+
+| State | Meaning |
+|---|---|
+| **M**odified | the only cached copy, and it is dirty: memory is stale |
+| **E**xclusive | the only cached copy, and it is clean: it matches memory |
+| **S**hared | a clean copy that other caches may also hold |
+| **I**nvalid | no usable copy |
+
+The edges are labelled with what causes them. PR and PW are the core's own read and write;
+BR and BW are a read or write by another core, observed on the bus (so this is a snooping
+protocol). In the diagram, S/~S marks whether some other cache holds the line:
+
+| From | Event | To | What happens |
+|---|---|---|---|
+| I | PR, another cache has it (S) | S | read miss; the copies elsewhere become or stay S |
+| I | PR, nobody else has it (~S) | E | read miss; this cache now holds the only copy |
+| I | PW | E | write miss; every other copy is invalidated |
+| S | PR or BR | S | reads change nothing |
+| S | PW | E | the other copies are invalidated |
+| S | BW | I | another core wrote the line |
+| E | PR | E | read hit |
+| E | PW | M | write hit, **with no bus traffic** |
+| E | BR | S | another core read the line |
+| E | BW | I | another core wrote the line |
+| M | PR or PW | M | hits |
+| M | BR | S | supply the dirty line; memory is updated |
+| M | BW | I | write the line back, then drop it |
+
+The E state is what MESI adds to the simpler MSI protocol. A core that holds a line in E
+knows nobody else has a copy, so it can write without telling anyone. Under MSI the first
+write to a line read earlier always needs a bus transaction, in case another cache has a
+copy.
+
+> **Beyond the lecture.** The lecture's diagram has two write edges that end in E: PW from I
+> (drawn in red) and PW from S. Most textbook statements of MESI send a write
+> from I or S straight to M. The lecture's version is consistent if the first write to a line
+> also goes through to memory, which leaves the line clean, so E; a second write (E to M)
+> then makes it dirty. The figure lets you switch between the two readings. Every other edge
+> is the same in both.
+
+```artifact src=demos/mesi-states.jsx
+```
+
+### False sharing
+
+L5 lists false sharing as one of the three ways coherence costs performance; §2.3.5 explains
+it. Caches are hardware, so they work on whole cache lines, not on variables. Two cores
+writing two *different* variables that happen to sit in the same line still trigger
+coherence on every write. Each write takes the line into one core's cache and invalidates
+the other core's copy, and the other core's next write misses and pulls it back.
+
+The book's example adds `f(i, j)` into a vector `y` of 8 doubles, splitting the outer loop
+between two cores, so core 0 updates `y[0..3]` and core 1 updates `y[4..7]`. With 64-byte
+lines and `y[0]` at the start of a line, all of `y` is one line. Each core touches only its
+own elements, yet a large share of the updates `y[i] += f(i, j)` end up going to memory.
+The system behaves as if the elements were shared, hence the name.
+
+Whether two variables share a line depends only on their addresses and the block size:
+address $a$ is in line $\lfloor a / B \rfloor$ for $B$-byte lines. The total size and the
+associativity of the cache decide *where* a line can be stored, not which bytes form a line.
+The figure places two 8-byte variables, writes them alternately from two cores, and counts
+what each write costs.
+
+```artifact src=demos/false-sharing.jsx
+```
+
+False sharing never makes the results wrong; it only costs time, sometimes a great deal of
+it. The book's remedy is to accumulate into temporary storage local to each thread or
+process and copy into the shared array at the end. Another is to place each core's data in
+a line of its own.
+
 ## Why not make everything shared memory?
 
 *§2.3.6.* Most programmers find shared data structures easier than explicit messages, so
@@ -264,18 +347,19 @@ thousands of processors have been built on them.
 
 ## A machine at the top
 
-The deck's closing example, from the November 2025 Top500 list: 11,340,000 cores (AMD 4th
+The lecture's closing example, from the November 2025 Top500 list: 11,340,000 cores (AMD 4th
 Gen EPYC 24C at 1.8 GHz), 43,808 AMD Instinct MI300A GPUs, 128 GB HBM3 per node,
 $R_{\max}$ 1.809 exaFLOP/s, $R_{\text{peak}}$ 2.8211 exaFLOP/s, 29.684 MW.
 
-> Slide inconsistency to check against the recording: the slide is titled Frontier but its
-> source link is `asc.llnl.gov/exascale/el-capitan` and the specs given are El Capitan's.
-> Confirm which machine Zahran named before memorizing the pairing.
+> **Beyond the lecture.** The example is titled Frontier, but its source link is
+> `asc.llnl.gov/exascale/el-capitan` and the specs given are El Capitan's. Treat the figures
+> as El Capitan's, and confirm against the recording which machine Zahran named before
+> memorizing the pairing.
 
 ## Conclusions
 
 The trend is toward more cores per chip, more heterogeneity, non-bus interconnects, and
-NUMA and NUCA (non-uniform memory and cache access). The deck builds to this line:
+NUMA and NUCA (non-uniform memory and cache access). The lecture builds to this line:
 
 > Communication and memory access are the two most expensive operations, **NOT**
 > computations.

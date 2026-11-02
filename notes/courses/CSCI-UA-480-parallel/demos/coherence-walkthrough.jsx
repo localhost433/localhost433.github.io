@@ -136,8 +136,8 @@ export default function CoherenceWalkthrough() {
 
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
-      <span data-artifact-title hidden>Slide 34's coherence example, stepped</span>
-      <h2 className="sr-only">Slide 34's cache coherence example stepped through time on four cores, with no coherence protocol, with snooping, and with a directory.</h2>
+      <span data-artifact-title hidden>The lecture's coherence example, stepped</span>
+      <h2 className="sr-only">The lecture's cache coherence example stepped through time on four cores, with no coherence protocol, with snooping, and with a directory.</h2>
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>protocol</span>
         {COHERENCE_MODES.map((m) => (

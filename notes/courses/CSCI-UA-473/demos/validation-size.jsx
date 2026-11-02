@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "@course/logic";
 
 /* How big should the validation set be? (note 06, L6 slides 11-15.)
@@ -17,7 +17,11 @@ import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "
    Read the band, not the curve. On the left it is wide because E_val averages few
    points; on the right it widens again because g- itself, trained on few points, is
    different every time. The right panel is one of the thousand datasets at the
-   current K. */
+   current K.
+
+   It opens on a question about the left end of the band: at K = 1 the sd of E_val over
+   the thousand datasets (0.153 at the default seed, 0.139 to 0.178 over seeds 1 to 12)
+   exceeds the mean (0.105; 0.098 to 0.114). At K = 8: sd 0.060, mean 0.112. */
 
 const W = 400, H = 270, FW = 280, N = 40, M = 3, SIGMA = 0.3, KMAX = 30, TRIALS = 1000, YHI = 0.4;
 const KS = Array.from({ length: KMAX }, (_, i) => i + 1);
@@ -81,7 +85,7 @@ class SplitPlot extends Plot {
     this.curve((x) => polyEval(w, x), { color: C.acc, width: 2.25 });
     xs.forEach((x, i) => this.dot(x, ys[i], i < n ? { color: C.pos, r: 3.25 } : { color: C.acc, r: 4 }));
     this.label(`g- from ${n} training points`, this.left + 4, this.top + 12, { color: C.acc });
-    this.label(`${N - n} validation points`, this.left + 4, this.top + 26, { color: C.acc });
+    this.label(`${N - n} validation ${N - n === 1 ? "point" : "points"}`, this.left + 4, this.top + 26, { color: C.acc });
     return this;
   }
 }
@@ -111,6 +115,16 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Validation error against validation set size K: its mean and one-standard-deviation band over a thousand datasets, the out-of-sample error it estimates, and one dataset split at the current K.</h2>
+      <Predict
+        stem="With K = 1 the validation error is the squared error on one held-out point, and the figure averages that over a thousand datasets of 40 points. How large is the standard deviation of E_val(g-) across the datasets, compared with its mean?"
+        choices={[
+          { text: "Under half the mean" },
+          { text: "Between half the mean and the mean" },
+          { text: "Larger than the mean itself", correct: true },
+        ]}
+        why="Over the mean: 0.153 against 0.105 at the default datasets, so the typical miss is larger than the quantity being estimated. The slider has moved to K = 1; compare the band on the left with K = 8, where the sd is 0.060 against a mean of 0.112. Across redraws the K = 1 sd stays between 0.14 and 0.18 and the mean near 0.10 to 0.11."
+        onReveal={() => setK(1)}
+      />
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>validation size K</span>
         <input type="range" min="1" max={KMAX} step="1" value={K} onChange={(e) => setK(+e.target.value)}
@@ -125,7 +139,7 @@ export default function App() {
         <canvas ref={ref} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}
           aria-label={`At K = ${K}, the validation error averages ${row.meanVal.toFixed(3)} with standard deviation ${row.sdVal.toFixed(3)} across datasets`} />
         <canvas ref={sref} style={{ flex: `1 1 ${FW}px`, minWidth: 0, maxWidth: FW, aspectRatio: `${FW} / ${H}` }}
-          aria-label={`One dataset of ${N} points split into ${n} training and ${K} validation points, with the degree ${M} fit to the training part`} />
+          aria-label={`One dataset of ${N} points split into ${n} training and ${K} validation ${K === 1 ? "point" : "points"}, with the degree ${M} fit to the training part`} />
       </div>
       <p style={{ ...readoutStyle(C), margin: 0 }}>
         over {TRIALS} datasets at K = {K}:<br />

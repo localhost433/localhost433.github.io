@@ -22,7 +22,7 @@ export default function LocalArrayTree() {
   return /*#__PURE__*/React.createElement(Figure, {
     captionKey: numbers ? "numbers" : "slide",
     title: "Adding the local arrays of eight threads in a binary tree: three rounds of pairwise additions, ending at thread 0.",
-    caption: numbers ? "The same tree on L1's global sum (L1 slide 43): the eight cores hold 8, 19, 7, 15, 7, 13, 12 and 14. Round 1 leaves four partial sums (27, 22, 20, 26), round 2 two (49, 46), round 3 one (95). On slide 33 each circle holds a whole local array instead of a number, and a send adds two arrays element by element; the pattern of sends is identical." : "Slide 33. In round 1, threads 1, 3, 5 and 7 send their local arrays to 0, 2, 4 and 6, which add them in (an arrow is a send, a dashed line a thread keeping its running sum). Round 2 halves the survivors again, and round 3 leaves the total at thread 0: **3 rounds instead of 7 sequential additions**, and $\\lceil \\log_2 p \\rceil$ rounds for $p$ threads."
+    caption: numbers ? "The same tree on L1's global sum: the eight cores hold 8, 19, 7, 15, 7, 13, 12 and 14. Round 1 leaves four partial sums (27, 22, 20, 26), round 2 two (49, 46), round 3 one (95). In the histogram version each circle holds a whole local array instead of a number, and a send adds two arrays element by element; the pattern of sends is identical." : "In round 1, threads 1, 3, 5 and 7 send their local arrays to 0, 2, 4 and 6, which add them in (an arrow is a send, a dashed line a thread keeping its running sum). Round 2 halves the survivors again, and round 3 leaves the total at thread 0: **3 rounds instead of 7 sequential additions**, and $\\lceil \\log_2 p \\rceil$ rounds for $p$ threads."
   }, /*#__PURE__*/React.createElement("span", {
     "data-artifact-title": true,
     hidden: true
@@ -40,7 +40,7 @@ export default function LocalArrayTree() {
   }, btn(!numbers), {
     "aria-pressed": !numbers,
     onClick: () => setNumbers(false)
-  }), "slide 33 (thread numbers)"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "local arrays (thread numbers)"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(numbers), {
     "aria-pressed": numbers,

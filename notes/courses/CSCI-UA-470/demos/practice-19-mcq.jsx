@@ -27,7 +27,7 @@ export default mcq({
         { text: "It compiles and quietly creates a second instance" },
         { text: "It compiles but throws an exception at run time" },
       ],
-      why: "The slide marks this line **KO** in red. Visibility is checked by the **compiler**, so the failure is at compile time, not run time — nothing is created and nothing is thrown. Inside the class the same line is legal, which is exactly how `getInstance()` builds the one object.",
+      why: "The lecture marks this line **KO** in red. Visibility is checked by the **compiler**, so the failure is at compile time, not run time — nothing is created and nothing is thrown. Inside the class the same line is legal, which is exactly how `getInstance()` builds the one object.",
     },
     {
       stem: "`getInstance()` is called for the second time. Which happens?",

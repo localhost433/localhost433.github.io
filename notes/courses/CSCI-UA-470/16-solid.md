@@ -7,7 +7,7 @@ date: "2026-07-15"
 
 Everything so far taught what the language and the notation *can* express: inheritance, interfaces, the six relationship edges, and the Java each one compiles to ([note 15](note.html?course=CSCI-UA-470&note=15-uml-to-code)). L16 is the first lecture about what you *should* draw. SOLID is five design principles — one per letter — and every one of them is a rule about **change**: which classes must be edited, and which merely extended, when a requirement moves.
 
-| | Principle | One-liner from the slide |
+| | Principle | One-liner |
 |---|---|---|
 | S | Single Responsibility | every class must have a single responsibility |
 | O | Open–Closed | open for extension, closed for modification |
@@ -15,7 +15,7 @@ Everything so far taught what the language and the notation *can* express: inher
 | I | Interface Segregation | the client shouldn't be forced to implement useless methods |
 | D | Dependency Inversion | high-level classes should not depend on low-level classes |
 
-Each section below is the slide's own bad→good pair: the crossed-out design, the fix, and the reason the fix is not cosmetic.
+Each section below is the lecture's own bad→good pair: the rejected design, the fix, and the reason the fix is not cosmetic.
 
 ## S — Single Responsibility
 
@@ -24,7 +24,7 @@ An `Invoice` that stores its own number, date, and details *and* adds, deletes, 
 ```artifact src=demos/solid-srp.jsx static
 ```
 
-The instructor's margin note is the exam trap: SRP does **not** mean a class should do a single or *simple* task. `InvoiceRegister` has three operations and is still one responsibility — *keeping the register*. The unit of counting is not methods but **reasons to change**. The slide's second example makes the same cut inside one class: `Car` loses `totalSales` (a fact about the fleet, not about a car) and gains a `static counter` — class-level bookkeeping, not per-object state.
+The instructor's margin note is the exam trap: SRP does **not** mean a class should do a single or *simple* task. `InvoiceRegister` has three operations and is still one responsibility — *keeping the register*. The unit of counting is not methods but **reasons to change**. The lecture's second example makes the same cut inside one class: `Car` loses `totalSales` (a fact about the fleet, not about a car) and gains a `static counter` — class-level bookkeeping, not per-object state.
 
 ## O — Open–Closed
 
@@ -37,7 +37,7 @@ Now `Cylinder` is *pure extension*: a new subclass with one override, and no exi
 
 ## L — Liskov Substitution
 
-Both of the slide's hierarchies **compile**. `Vehicle` promises `turnAcOn()` to every child — then `Bike` arrives. `Bird` promises `fly()` — then `Ostrich` arrives:
+Both of the lecture's hierarchies **compile**. `Vehicle` promises `turnAcOn()` to every child — then `Bike` arrives. `Bird` promises `fly()` — then `Ostrich` arrives:
 
 ```artifact src=demos/solid-lsp.jsx
 ```
@@ -46,7 +46,7 @@ Both of the slide's hierarchies **compile**. `Vehicle` promises `turnAcOn()` to 
 
 ## I — Interface Segregation
 
-A fat `Movable` interface declares `move()` *and* `jump()`, and every implementer signs the whole contract. `Person` and `Bird` can honour it; `Vehicle` is forced into `jump() { }` — the empty stub that the slide points at:
+A fat `Movable` interface declares `move()` *and* `jump()`, and every implementer signs the whole contract. `Person` and `Bird` can honour it; `Vehicle` is forced into `jump() { }` — the empty stub that marks the violation:
 
 ```artifact src=demos/solid-isp.jsx static
 ```
@@ -55,7 +55,7 @@ Split the contract and the stub disappears: `Movable` keeps `move()`, `Jump-able
 
 ## D — Dependency Inversion
 
-The slide gives DIP one line — *high-level classes should not depend on low-level classes* — and stops there, so the example below goes beyond the lecture material. The shape of the problem: a high-level policy class (`NotificationService`) that names a concrete low-level detail (`EmailSender`) must be edited whenever the detail changes. The fix inserts an abstraction and flips the arrows:
+The lecture gives DIP one line — *high-level classes should not depend on low-level classes* — and stops there, so the example below goes beyond the lecture material. The shape of the problem: a high-level policy class (`NotificationService`) that names a concrete low-level detail (`EmailSender`) must be edited whenever the detail changes. The fix inserts an abstraction and flips the arrows:
 
 ```artifact src=demos/solid-dip.jsx static
 ```

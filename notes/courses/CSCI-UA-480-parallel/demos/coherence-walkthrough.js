@@ -328,9 +328,9 @@ export default function CoherenceWalkthrough() {
   }, /*#__PURE__*/React.createElement("span", {
     "data-artifact-title": true,
     hidden: true
-  }, "Slide 34's coherence example, stepped"), /*#__PURE__*/React.createElement("h2", {
+  }, "The lecture's coherence example, stepped"), /*#__PURE__*/React.createElement("h2", {
     className: "sr-only"
-  }, "Slide 34's cache coherence example stepped through time on four cores, with no coherence protocol, with snooping, and with a directory."), /*#__PURE__*/React.createElement("div", {
+  }, "The lecture's cache coherence example stepped through time on four cores, with no coherence protocol, with snooping, and with a directory."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",

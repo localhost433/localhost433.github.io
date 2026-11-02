@@ -4,17 +4,17 @@ date: "2026-09-29"
 ---
 
 *Reading: book §2.6-2.6.4 (speedup and efficiency, Amdahl's law, scalability, taking
-timings). The deck goes further than the reading in one direction, down to the single
+timings). The lecture goes further than the reading in one direction, down to the single
 thread: execution time as instruction count × cycles per instruction × cycle time.*
 
 ## What "performance" means
 
-Slide 2 asks which of four airplanes performs best, and the answer depends on the axis:
+Which of four airplanes performs best? The answer depends on the axis:
 the 747 carries the most passengers, the DC-8 flies furthest, the Concorde is fastest, and
 passengers × mph (throughput) puts the 747 on top again. A single word, several defensible
 rankings. The first thing a performance claim needs is the metric it is ranked on.
 
-The deck's standard definition (slide 3), for a program on machine X:
+The lecture's standard definition, for a program on machine X:
 
 $$\text{Performance}_X = \frac{1}{\text{Execution time}_X}$$
 
@@ -23,16 +23,15 @@ $\text{ET}_Y / \text{ET}_X = n$.
 
 ## Speedup and efficiency
 
-With $p$ cores, a serial run-time $T_{serial}$ and a parallel run-time $T_{parallel}$
-(slide 4):
+With $p$ cores, a serial run-time $T_{serial}$ and a parallel run-time $T_{parallel}$:
 
 $$S(p) = \frac{T_{serial}}{T_{parallel}} \qquad\qquad E = \frac{S}{p} = \frac{T_{serial}}{p \cdot T_{parallel}}$$
 
 The best case is dividing the work equally and adding no work: $T_{parallel} = T_{serial}/p$,
 so $S = p$ and $E = 1$. The book calls that **linear speedup**. $p$ can count threads,
-processes or cores (slide 9).
+processes or cores.
 
-Slides 5-6 draw one 100-unit job on four processors in four ways. The figure puts the
+Take one 100-unit job on four processors, run in four ways. The figure puts the
 four on one scale and splits every column into useful work, overhead, and time spent
 idle waiting for the slowest processor:
 
@@ -46,9 +45,9 @@ idle waiting for the slowest processor:
 | Load imbalance | 30, 20, 40, 10 | 40 | 2.5 | 0.63 |
 | Load imbalance and synchronization cost | 50 | 50 | 2.0 | 0.50 |
 
-(The slide prints 2.85 for $100/35$, which is 2.857.) Slide 6 labels the last case
-"closest to real life parallel programs". The first case is the one the slide asks
-"does it ever occur?" about.
+(The lecture prints 2.85 for $100/35$, which is 2.857.) The lecture calls the last case
+"closest to real life parallel programs", and asks of the first, perfect parallelization,
+"does it ever occur?"
 
 The two middle rows get to a similar place by different routes. With synchronization cost
 every core is busy the whole time but some of that time is not the original problem. With
@@ -75,7 +74,7 @@ and efficiency is exactly the share of $T_{parallel}$ that is not $T_{overhead}$
 
 ### Where the overhead comes from
 
-Slide 8's list:
+The sources of overhead:
 
 - Communication
 - Memory access
@@ -91,7 +90,7 @@ queued at a critical section, and more processes means more data crossing the ne
 
 ### Speedup depends on the problem size too
 
-Slides 11-12 plot the book's matrix-vector multiplication run (Tables 2.4-2.5) at half,
+The lecture plots the book's matrix-vector multiplication run (Tables 2.4-2.5) at half,
 the original and double the problem size:
 
 | $p$ | 1 | 2 | 4 | 8 | 16 |
@@ -109,7 +108,7 @@ So a speedup quoted without its problem size is only half a number.
 
 ### What the fastest machines achieve
 
-Slide 7 lists the top five of the June 2026 Top500. Each row gives Rmax, the rate the
+The lecture lists the top five of the June 2026 Top500. Each row gives Rmax, the rate the
 machine sustained on the list's benchmark (the LINPACK dense solve), and Rpeak, its
 theoretical peak. Their ratio is an efficiency in exactly the sense above: work achieved
 over what the hardware could do if nothing were lost.
@@ -128,7 +127,7 @@ parallelize well; ordinary programs typically do worse.
 
 ### Be careful about T
 
-Both times are wall-clock times. Slide 10 lists what moves them besides the algorithm:
+Both times are wall-clock times. The lecture lists what moves them besides the algorithm:
 the programmer's skill, the compiler (GNU C++ versus Intel C++), its switches (optimization
 on or off), the operating system, the filesystem holding the input, and even the time of
 day, through other workloads and network traffic.
@@ -163,7 +162,7 @@ The reading adds three reasons not to give up that L5 did not cover.
 
 ## Scalability
 
-Slide 13: scalability is the ability of a system to handle a growing amount of work
+Scalability is the ability of a system to handle a growing amount of work
 efficiently; the course means software. Two special cases:
 
 - **Strongly scalable:** $E$ stays fixed as the number of processes or threads grows,
@@ -192,10 +191,10 @@ program is not strongly scalable; moving to a bigger problem as $p$ grows recove
 
 ## Taking timings
 
-"What is time?" (slide 15): start to finish, or a segment of interest; CPU time, or wall
+"What is time?" Start to finish, or a segment of interest; CPU time, or wall
 clock? They are different numbers, and parallel programs make the difference large.
 
-Slides 16-17 split the **elapsed time** (wall-clock time), which counts everything:
+The **elapsed time** (wall-clock time) counts everything, and splits like this:
 
 - **CPU time**, when the processor is running this program. It excludes I/O waits and
   time spent running other programs, and splits into **user CPU time** (the program's own
@@ -203,18 +202,18 @@ Slides 16-17 split the **elapsed time** (wall-clock time), which counts everythi
   behalf).
 - Time outside that: waiting on I/O, on the disk, and time the OS gives to other programs.
 
-Not on the slide: a stall on a cache miss is still CPU time. The core is running your
+Not stated in the lecture: a stall on a cache miss is still CPU time. The core is running your
 instruction, just slowly, so the memory hierarchy shows up inside CPU time. What leaves CPU
 time is the process not running at all: blocked on the disk or the network, or waiting
 for its turn.
 
-Slide 16 says the deck's focus is **user CPU time**. That is the right lens for the next
+The lecture's stated focus is **user CPU time**. That is the right lens for the next
 section, one thread's instructions on one core. For a parallel program's run-time, the
-book (§2.6.4) and the deck's conclusion both use elapsed time.
+book (§2.6.4) and the lecture's conclusion both use elapsed time.
 
 ### Two tools
 
-From the shell, `time prog` reports all three (slides 18-19): `real` is the wall clock,
+From the shell, `time prog` reports all three: `real` is the wall clock,
 `user` and `sys` are the CPU times. Inside a C program, `clock()` from `<time.h>` returns
 CPU time used by the program so far, in units of `CLOCKS_PER_SEC`:
 
@@ -235,15 +234,15 @@ int main() {
 }
 ```
 
-> **Beyond the slide.** The slide declares `total` as a `clock_t` along with `start` and
-> `end`. `clock_t` is an integer type on Linux, so the division's fraction is thrown away
+> **Beyond the lecture.** The lecture declares `clock_t start, end, total;`, so `total` is
+> a `clock_t` along with `start` and `end`. `clock_t` is an integer type on Linux, so the division's fraction is thrown away
 > (anything under a second prints as 0), and passing an integer to `%f` is undefined
 > behavior. It needs to be a `double`, as above. Two more traps in the same example: with
 > optimization on (`-O2`), the compiler deletes the empty loop, and the program times
 > nothing. And `clock()`'s "clock ticks" are ticks of CPU time, not of the wall clock,
-> which is why slide 19 labels it CPU time.
+> which is why the example's output line says CPU time.
 
-Slide 20's warnings, which the next figure acts out:
+The lecture's warnings, which the next figure acts out:
 
 - For a multithreaded program, `clock()` returns the **sum** of the CPU time of every
   thread.
@@ -295,21 +294,21 @@ in OpenMP. The other rules from the same section:
 
 ## Two kinds of problems
 
-Slide 21 separates two goals, and it helps to know which one you are after:
+The lecture separates two goals, and it helps to know which one you are after:
 
 - **Capacity computing:** solve as many small or medium problems as possible at the same
   time.
 - **Capability computing:** solve one highly complex problem as fast as possible, and at
   the lowest cost.
 
-They reward different things, which slide 22 names:
+They reward different things, named by two metrics:
 
 - **Response time** (execution time): from the start of a task to its completion. How long
   did the simulation take?
 - **Throughput:** work done per unit time. How many threads finished in the last two
   minutes?
 
-Slide 22 asks how the two relate. Run one task at a time and they are reciprocals:
+How do the two relate? Run one task at a time and they are reciprocals:
 throughput is $1/\text{response time}$. Once tasks overlap they come apart. Running
 four independent jobs on four cores quadruples throughput and leaves each job's response
 time unchanged; that is capacity computing. Splitting one job across four cores is
@@ -319,15 +318,15 @@ make each job's response time worse while throughput still rises.)
 
 ## Inside one thread: ET = IC × CPI × CT
 
-Slide 23 lists measures for one thread running sequentially on one core: instruction
-count, CPI, IPC, MIPS and execution time. Slide 24 ties them together:
+The measures for one thread running sequentially on one core are instruction
+count, CPI, IPC, MIPS and execution time. They tie together:
 
 $$\text{ET} = \frac{\text{seconds}}{\text{program}} = \frac{\text{instructions}}{\text{program}} \times \frac{\text{cycles}}{\text{instruction}} \times \frac{\text{seconds}}{\text{cycle}} = \text{IC} \times \text{CPI} \times \text{CT}$$
 
-IPC is $1/\text{CPI}$, and CT (cycle time) is $1/\text{clock rate}$. The slides' four
+IPC is $1/\text{CPI}$, and CT (cycle time) is $1/\text{clock rate}$. The lecture's four
 examples, worked:
 
-**Clock rate** (slide 25): a program takes 10 s on machine A at 4 GHz. Machine B should
+**Clock rate:** a program takes 10 s on machine A at 4 GHz. Machine B should
 take 6 s, but its design needs 1.2 times as many cycles. With total cycles $\text{IC}
 \times \text{CPI}$ written as $N$:
 
@@ -335,14 +334,14 @@ $$10 = \frac{N}{4\,\text{GHz}}, \qquad 6 = \frac{1.2N}{f} \quad\Rightarrow\quad 
 
 A 1.67× shorter time needs a 2× faster clock, because every cycle now does less.
 
-**CPI** (slide 26): same ISA, same program, so the same IC. A: 250 ps cycle, CPI 2.0.
+**CPI:** same ISA, same program, so the same IC. A: 250 ps cycle, CPI 2.0.
 B: 500 ps cycle, CPI 1.2.
 
 $$\text{ET}_A = \text{IC} \times 2.0 \times 250 = 500\,\text{IC ps}, \qquad \text{ET}_B = \text{IC} \times 1.2 \times 500 = 600\,\text{IC ps}$$
 
 A is faster, by $600/500 = 1.2\times$, despite the higher CPI.
 
-**Instruction count** (slides 27-28): classes A, B and C take 1, 2 and 3 cycles, on the
+**Instruction count:** classes A, B and C take 1, 2 and 3 cycles, on the
 same machine, so CT is common.
 
 | Sequence | Mix (A, B, C) | IC | Cycles | CPI |
@@ -352,7 +351,7 @@ same machine, so CT is common.
 
 The second sequence is faster ($10/9 = 1.11\times$) with more instructions.
 
-**MIPS** (slides 29-30): two compilers, a 4 GHz machine, the same classes. MIPS is
+**MIPS:** two compilers, a 4 GHz machine, the same classes. MIPS is
 millions of instructions per second.
 
 | Compiler | Mix (millions) | Cycles | ET | MIPS |
@@ -367,7 +366,7 @@ measure that decides.
 
 ## Why multithreaded runs are harder to measure
 
-Slide 31, for multithreaded programs:
+For multithreaded programs:
 
 - **The total number of instructions executed can differ from run to run**, and the
   effect grows with the number of cores. The same program on the same input takes
@@ -379,14 +378,12 @@ Slide 31, for multithreaded programs:
 So IC, one factor of ET, is not even fixed across runs. Measure several runs, and read
 per-thread counts with care.
 
-Slide 32: **your program does not run in a vacuum.** The OS is always there, and multicore
+**Your program does not run in a vacuum.** The OS is always there, and multicore
 machines usually run several programs or many threads at once. Independent programs still
 slow each other down, because they compete for what the cores share: the caches at the
 levels they share, memory bandwidth, and the scheduler's time.
 
 ## Conclusions
-
-Slide 33:
 
 - Performance evaluation assesses the programming, the architecture, and how they
   interact.

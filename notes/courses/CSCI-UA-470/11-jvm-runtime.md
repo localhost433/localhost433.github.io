@@ -189,7 +189,7 @@ The lecture JVM memory diagram includes the following areas:
 | Heap Area | stores object data |
 | Method Area | stores class-level information loaded from `.class` files, including method/class metadata |
 
-The slide marks:
+The diagram labels:
 
 - "stack for every thread" near the Stack Area,
 - "address of current instruction" near the PC Register,

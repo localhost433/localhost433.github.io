@@ -5,9 +5,9 @@ date: "2026-07-27"
 
 ## Composing objects, not creating them
 
-[The creational note (L18)](note.html?course=CSCI-UA-470&note=19-creational-patterns) answered *how does the object get made*. L19 asks the next question: given the objects, **how do you put them together** so the arrangement is easier to live with than the classes alone would be. Seven patterns, and the deck gives each one a single bracketed line:
+[The creational note (L18)](note.html?course=CSCI-UA-470&note=19-creational-patterns) answered *how does the object get made*. L19 asks the next question: given the objects, **how do you put them together** so the arrangement is easier to live with than the classes alone would be. Seven patterns, and the lecture gives each one a single bracketed line of intent:
 
-| Pattern | The deck's intent | In one phrase |
+| Pattern | Intent | In one phrase |
 |---|---|---|
 | **Adapter** | *Extend the ability of existing class* | make an incompatible class fit |
 | **Composition** | *Define a common interface for all granularities and to treat group of objects similarly* | one thing and many things, called the same way |
@@ -28,7 +28,7 @@ You own a hierarchy that works. Then a class arrives that does the same job with
 
 The adapter is the only child in the hierarchy with two loyalties: it **is** a `DBCNN` (so the client can hold it) and it **has** a `SQLite` (so it can actually do the work). Both halves are required, and spotting both is how you recognise one in code you have never seen.
 
-> **Beyond the slide —** the intent line oversells. An adapter adds no ability at all; the wrapped class could always read and write. What changes is the *shape* of the ability, so a class written against one interface becomes usable through another. The catalog also distinguishes an **object adapter** (holds the adaptee, as here) from a **class adapter** (inherits from the adaptee and implements the target interface). Java cannot inherit from two classes, but it can use that class-adapter form when the target is an interface; the object form is the more general choice (the inheritance issue is [the diamond problem](note.html?course=CSCI-UA-470&note=06-polymorphism)).
+> **Beyond the lecture —** the intent line ("extend the ability of existing class") oversells. An adapter adds no ability at all; the wrapped class could always read and write. What changes is the *shape* of the ability, so a class written against one interface becomes usable through another. The catalog also distinguishes an **object adapter** (holds the adaptee, as here) from a **class adapter** (inherits from the adaptee and implements the target interface). Java cannot inherit from two classes, but it can use that class-adapter form when the target is an interface; the object form is the more general choice (the inheritance issue is [the diamond problem](note.html?course=CSCI-UA-470&note=06-polymorphism)).
 
 ## 2 · Composition
 
@@ -39,7 +39,7 @@ A file is one thing; a folder is many things, and some of those things are folde
 
 The move is small and easy to under-rate: `Folder` holds `List<item>`, the **parent** type, not `List<File>`. That single choice is what lets folders nest, what makes `browse()` recurse, and what makes a leaf and a whole subtree callable through the same line.
 
-> **Beyond the slide —** the catalog calls this **Composite**; "composition" in every other context in this course means the filled-diamond UML edge from [note 14](note.html?course=CSCI-UA-470&note=14-uml-class-diagrams), whose test is whether the part dies with the whole. They are unrelated ideas that happen to share a word here, and an exam question about "composition" has to be read for which one it means: an *edge* on a class diagram, or a *pattern* with a self-reference.
+> **Beyond the lecture —** the catalog calls this **Composite**; "composition" in every other context in this course means the filled-diamond UML edge from [note 14](note.html?course=CSCI-UA-470&note=14-uml-class-diagrams), whose test is whether the part dies with the whole. They are unrelated ideas that happen to share a word here, and an exam question about "composition" has to be read for which one it means: an *edge* on a class diagram, or a *pattern* with a self-reference.
 
 ## 3 · Flyweight
 
@@ -48,12 +48,12 @@ A thousand vehicles on screen, drawn from a handful of distinct type-and-colour 
 ```artifact src=demos/pattern-flyweight.jsx
 ```
 
-The client loop is unchanged, character for character — the deck reuses it on purpose. Everything happens inside `getVehicle`, and the consequence is visible only in memory:
+The client loop is unchanged, character for character — the lecture reuses it on purpose. Everything happens inside `getVehicle`, and the consequence is visible only in memory:
 
 ```artifact src=demos/pattern-flyweight-heap.jsx
 ```
 
-The limit the deck leaves implicit: anything that must **differ** per occurrence — a position, a speed, a health bar — cannot live on a shared object. Sharing is safe exactly as far as the shared state is the state that *identifies* the object; everything else has to be held by the caller and handed in per call.
+The lecture leaves one limit implicit: anything that must **differ** per occurrence — a position, a speed, a health bar — cannot live on a shared object. Sharing is safe exactly as far as the shared state is the state that *identifies* the object; everything else has to be held by the caller and handed in per call.
 
 ## 4 · Proxy
 
@@ -98,7 +98,7 @@ The line that gets misread is `b1 = new Flower(b1, …)`. It looks like reassign
 
 Follow the arrows and the two directions separate cleanly — calls run outside-in, answers come back inside-out. Reordering the three wrapping lines reorders the walk without touching a class, and that is the whole reason to prefer this over three more subclasses.
 
-> **Beyond the slide —** the deck's `Decorator` holds a `Booking` but does not *extend* it, which means a decorated booking is not itself a `Booking` and the chain type-checks only by accident. The catalog's Decorator implements the same abstraction it wraps, so a wrapper is substitutable for what it wrapped ([note 16](note.html?course=CSCI-UA-470&note=16-solid)'s Liskov rule) and stacking is guaranteed rather than hoped for. Java's own `InputStream` family is built exactly that way — `new GZIPInputStream(new BufferedInputStream(in))` works because every layer *is* an `InputStream`.
+> **Beyond the lecture —** the lecture's `Decorator` holds a `Booking` but does not *extend* it, which means a decorated booking is not itself a `Booking` and the chain type-checks only by accident. The catalog's Decorator implements the same abstraction it wraps, so a wrapper is substitutable for what it wrapped ([note 16](note.html?course=CSCI-UA-470&note=16-solid)'s Liskov rule) and stacking is guaranteed rather than hoped for. Java's own `InputStream` family is built exactly that way — `new GZIPInputStream(new BufferedInputStream(in))` works because every layer *is* an `InputStream`.
 
 ## Adapter vs. Proxy vs. Decorator vs. Facade
 
@@ -147,7 +147,7 @@ Then the direction question, as a sequence diagram. A booking wrapped three deep
 ```artifact src=demos/practice-20-decorator-order.jsx
 ```
 
-And the graded pass, weighted toward the four wrappers, plus the three limits the deck states quickly: what Flyweight cannot share, what makes a Composite a Composite, and what actually triggers a Bridge.
+And the graded pass, weighted toward the four wrappers, plus the three limits the lecture states quickly: what Flyweight cannot share, what makes a Composite a Composite, and what actually triggers a Bridge.
 
 ```artifact src=demos/practice-20-mcq.jsx
 ```

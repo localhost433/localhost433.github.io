@@ -68,7 +68,7 @@ export default mcq({
       why: "Each function is a choice of $\\pm 1$ at all 8 corners. Fix one corner's value and the other 7 are free, so **128 of the 256** say +1 there, whatever the corner. Bit counts matter only once a target like majority is chosen, and with no labels the 104 linear thresholds also split 52 to 52 at every corner. The votes move off 0.50 only when labels and a restricted hypothesis set act together, which is the No Free Lunch point.",
     },
     {
-      stem: "The deck calls nearest neighbors non-parametric and a neural network parametric. What separates the two?",
+      stem: "The lecture calls nearest neighbors non-parametric and a neural network parametric. What separates the two?",
       choices: [
         { text: "Whether the parameter count grows with $N$", correct: true },
         { text: "Whether the model has any trainable parameters at all" },
@@ -78,14 +78,14 @@ export default mcq({
       why: "Parametric means the number of parameters is **fixed, independent of $N$**; non-parametric means it **grows with $N$**. Nearest neighbors keeps the whole training set, so its description is $O(N)$. \"No parameters\" is the tempting reading of the name, and it is wrong. Linearity in the parameters splits the *parametric* family into linear and non-linear models, and both families can draw curved boundaries.",
     },
     {
-      stem: "A model trains on millions of unlabelled sentences by hiding one word at a time and predicting it from the words around it. Where does the deck's taxonomy put this?",
+      stem: "A model trains on millions of unlabelled sentences by hiding one word at a time and predicting it from the words around it. Where does the lecture's taxonomy put this?",
       choices: [
         { text: "Self-supervised learning", correct: true },
         { text: "Unsupervised learning" },
         { text: "Supervised learning" },
         { text: "Reinforcement learning" },
       ],
-      why: "The targets exist, but nobody annotated them. They are **inferred from the data itself** (the hidden word is in the sentence), which is the deck's definition of self-supervised learning, like its video frames that supervise each other. Unsupervised is the tempting answer because no human labels were collected, but unsupervised learning has no targets at all. Sort by *who supervises*: here, the data.",
+      why: "The targets exist, but nobody annotated them. They are **inferred from the data itself** (the hidden word is in the sentence), which is the lecture's definition of self-supervised learning, like its video frames that supervise each other. Unsupervised is the tempting answer because no human labels were collected, but unsupervised learning has no targets at all. Sort by *who supervises*: here, the data.",
     },
   ],
 });

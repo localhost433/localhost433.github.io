@@ -18,7 +18,7 @@ A title field, a passcode field, an **Add New** button, a `JList` of saved entri
 
 ## 1 · Use case diagram — what the User can do
 
-Start from the outside, the [note 12](note.html?course=CSCI-UA-470&note=12-uml-use-case-diagrams) view. One actor, three goals — and note what the slide does *not* draw: no association from the User to `Delete password`. Deleting is reachable only through viewing:
+Start from the outside, the [note 12](note.html?course=CSCI-UA-470&note=12-uml-use-case-diagrams) view. One actor, three goals — and note what the lecture's diagram does *not* draw: no association from the User to `Delete password`. Deleting is reachable only through viewing:
 
 ```artifact src=demos/pk-use-case.jsx static
 ```
@@ -31,7 +31,7 @@ Forward link: each of these three ovals is a *conversation* waiting to be writte
 
 Each use case becomes one [note 13](note.html?course=CSCI-UA-470&note=13-uml-sequence-diagrams) interaction. Read top-to-bottom as time; `new` creates a participant, a dashed arrow returns a value. Three participants recur: `mgr : MainGUI`, `p : Password`, `f : FileManager`.
 
-All three, one knob per use case — the slide's own message names, creations (`new`), self-calls, and the single dashed return:
+All three, one knob per use case — the lecture's own message names, creations (`new`), self-calls, and the single dashed return:
 
 ```artifact src=demos/pk-sequences.jsx
 ```
@@ -40,7 +40,7 @@ Two observations drive the next artifact. First, the **top-row participants** �
 
 ## 3 · Class diagram — the structural blueprint
 
-Read the surviving participants off as three-compartment boxes. Visibility per [note 14](note.html?course=CSCI-UA-470&note=14-uml-class-diagrams): `-` private, `+` public. (One notation wrinkle worth noticing: the L17 slide writes `: void` out in full, while note 14's convention omits it — read either form on an exam without blinking.)
+Read the surviving participants off as three-compartment boxes. Visibility per [note 14](note.html?course=CSCI-UA-470&note=14-uml-class-diagrams): `-` private, `+` public. (One notation wrinkle worth noticing: lecture 17 writes `: void` out in full, while note 14's convention omits it — read either form on an exam without blinking.)
 
 ```artifact src=demos/pk-class-diagram.jsx static
 ```

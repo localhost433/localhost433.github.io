@@ -1,6 +1,6 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
-import { rng, sampleNus, hoeffding, unionBound, vacuousAt } from "@course/logic";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
+import { rng, sampleNus, hoeffding, unionBound, vacuousAt, FAR_TOL } from "@course/logic";
 
 /* Why one bin is verification and many bins is learning. Each bin is a hypothesis
    fixed before the data; its nu is an honest estimate of its own mu. Pick the bin
@@ -26,7 +26,7 @@ class BinsPlot extends Plot {
 
     nus.forEach((v, i) => {
       const cx = this.left + (i + 0.5) * slot;
-      const off = Math.abs(v - MU) > eps;
+      const off = Math.abs(v - MU) > eps + FAR_TOL;
       const g = this.g;
       // a stem to the bin's own baseline reads as "one bin"; a full-height rule read
       // as a table cell and boxed the whole figure in
@@ -76,9 +76,11 @@ function useWidth(ref) {
 
 export default function App() {
   const C = useClassColors();
-  const [M, setM] = React.useState(8);
+  const [M, setM] = React.useState(1);
   const [eps, setEps] = React.useState(0.15);
   const [seed, setSeed] = React.useState(9);
+  // how far the best bin drifts is the Predict's answer, so the caption waits for the guess
+  const [answered, setAnswered] = React.useState(false);
   const ref = React.useRef(null), wrap = React.useRef(null);
   const width = useWidth(wrap);
 
@@ -95,6 +97,17 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Many bins with the same true fraction: the best-looking sample fraction drifts from mu as the number of hypotheses grows, and the bound loosens by a factor of M.</h2>
+      <Predict
+        stem="Every bin has the same μ = 0.5 and each is sampled with N = 40 balls, so a single bin's ν lands between 0.40 and 0.60 about 85% of the time. Now look at 40 bins and take the lowest ν among them. Where does it land?"
+        choices={[
+          { text: "About 0.50, the same as one bin" },
+          { text: "About 0.45, slightly lower" },
+          { text: "About 0.33, well below μ", correct: true },
+          { text: "About 0.10, near zero" },
+        ]}
+        why="About 0.33. Across 300 redraws the best-looking of 40 bins has ν between 0.225 and 0.425, and the middle 80% fall between 0.275 and 0.375; this first draw gives 0.350. Nothing about any bin changed. Picking the lowest of many is a selection, and selection drags the winner away from μ. That is the failure the factor of M pays for."
+        onReveal={() => { setM(40); setAnswered(true); }}
+      />
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>hypotheses M</span>
         <input type="range" min="1" max="40" step="1" value={M} onChange={(e) => setM(+e.target.value)}
@@ -113,9 +126,8 @@ export default function App() {
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Every bin has the same μ (dashed line), so all spread is luck. Green dots are within ε
-        of μ, orange outside it, and the blue ringed dot is the bin that looks best. Raise M:
-        the best bin drifts further below μ, and the bound pays for it as a factor of M,
-        reaching 1 at M = {dead}.
+        of μ, orange outside it, and the blue ringed dot is the bin that looks best.
+        {answered ? " Raise M: the best bin drifts further below μ, and the bound pays for it as a factor of M, reaching 1 at M = " : " Raising M multiplies the bound by M, reaching 1 at M = "}{dead}.
       </p>
     </div>
   );

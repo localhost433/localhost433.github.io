@@ -164,7 +164,7 @@ export default function App() {
     type: "button"
   }, btn(N === 2), {
     onClick: () => setN(2)
-  }), "N = 2 (slide)"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "N = 2 (lecture)"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(N === 4), {
     onClick: () => setN(4)
@@ -209,5 +209,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Each panel: sixty fits (faint), their average \u1E21 (bold), the band \u1E21 \xB1 one standard deviation, and the dashed target. Numbers come from ", T.toLocaleString("en-US"), " datasets (the slide's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68). Walk N up: bias barely moves, variance falls for both, and the line overtakes the constant at N = 4 with f unchanged."));
+  }, "Each panel: sixty fits (faint), their average \u1E21 (bold), the band \u1E21 \xB1 one standard deviation, and the dashed target. Numbers come from ", T.toLocaleString("en-US"), " datasets (the lecture's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68). Walk N up: bias barely moves, variance falls for both, and the line overtakes the constant at N = 4 with f unchanged."));
 }

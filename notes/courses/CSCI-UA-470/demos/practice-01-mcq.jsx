@@ -36,7 +36,7 @@ export default mcq({
         { text: "Both functions automatically return 0" },
         { text: "Compiler rejects this in every case" },
       ],
-      why: "Falling off the end of a value-returning function is **undefined behavior** — the caller reads whatever is left in the return register. `main` is the one exception the standard carves out: reaching its closing brace is defined as `return 0;`, so `int main()` with no `return` exits with status `0`. (The slide's 'leaves whatever is in EAX' describes the *non-*`main` case.)",
+      why: "Falling off the end of a value-returning function is **undefined behavior** — the caller reads whatever is left in the return register. `main` is the one exception the standard carves out: reaching its closing brace is defined as `return 0;`, so `int main()` with no `return` exits with status `0`. (The lecture's 'leaves whatever is in EAX' describes the *non-*`main` case.)",
     },
     {
       stem: "You need an integer type guaranteed to be the same size on 64-bit Windows and 64-bit Linux. Is `long` safe?",

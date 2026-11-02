@@ -48,7 +48,7 @@ export default mcq({
         { text: "Return a `Memento` to a different document" },
         { text: "Hold more than one `Memento` at a time" },
       ],
-      why: "The caretaker's job is **custody**: keep them in order, hand the last one back, and never look inside. Only the originator knows what those fields mean. *Beyond the slide:* the deck draws `Memento` with public fields, which makes the rule unenforceable — a faithful Memento exposes a narrow interface to the caretaker and its full state only to the document, so encapsulation survives being snapshotted.",
+      why: "The caretaker's job is **custody**: keep them in order, hand the last one back, and never look inside. Only the originator knows what those fields mean. *Beyond the lecture:* the lecture draws `Memento` with public fields, which makes the rule unenforceable — a faithful Memento exposes a narrow interface to the caretaker and its full state only to the document, so encapsulation survives being snapshotted.",
     },
     {
       stem: "A visitor could simply be handed the shape. So what does `accept(v) { v.visit(this); }` actually buy?",

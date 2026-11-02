@@ -60,7 +60,7 @@ export default patternFigure({
 
 // n colleagues -> n(n-1) references to create, wire, and unwire.
 // Adding a fifth means editing the four that already exist.`,
-    note: "The deck draws this as a scribble of crossing arrows. Typed out, it is worse than it looks: each peer carries the membership list, so joining, leaving, or muting anyone is a change in **every** other class."
+    note: "The lecture draws this as a scribble of crossing arrows. Typed out, it is worse than it looks: each peer carries the membership list, so joining, leaving, or muting anyone is a change in **every** other class."
   },
   good: {
     width: W,

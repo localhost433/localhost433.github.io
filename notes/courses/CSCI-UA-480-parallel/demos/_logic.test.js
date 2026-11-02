@@ -254,3 +254,109 @@ test("timing: clock() sums CPU time over threads and misses time spent blocked",
   const one = L.timingRun({ threads: 1, user: 2, sys: 0.25 });
   assert.strictEqual(one.clock, one.real);        // one busy thread: the two agree
 });
+
+/* ---- MESI (note 03, L3 slide 39) ---- */
+
+test("MESI: a lone reader gets E, a second reader turns both copies into S", () => {
+  const r = L.mesiRun([[0, "read"], [1, "read"]]);
+  assert.deepStrictEqual(r.map((s) => s.states.join("")), ["EII", "SSI"]);
+  assert.deepStrictEqual(r.map((s) => s.bus), ["BR", "BR"]);
+});
+
+test("MESI: writing an E line is silent; that is what E buys over MSI", () => {
+  const r = L.mesiRun([[0, "read"], [0, "write"]], { variant: "textbook" });
+  assert.strictEqual(r[1].bus, null);
+  assert.strictEqual(r[1].states[0], "M");
+});
+
+test("MESI: the variants differ only in a write from S or I", () => {
+  const ops = [[0, "read"], [1, "read"], [0, "write"], [0, "write"], [2, "write"]];
+  const slide = L.mesiRun(ops, { variant: "slide" }), book = L.mesiRun(ops, { variant: "textbook" });
+  assert.deepStrictEqual(slide.map((s) => s.states.join("")), ["EII", "SSI", "EII", "MII", "IIE"]);
+  assert.deepStrictEqual(book.map((s) => s.states.join("")), ["EII", "SSI", "MII", "MII", "IIM"]);
+  assert.ok(slide[2].memWrite && !book[2].memWrite);   // the slide's write goes through to memory
+  assert.strictEqual(slide[4].supplier, 0);             // the M copy is written back before it is invalidated
+  assert.ok(slide[4].writeBack);
+});
+
+test("MESI: a read miss makes a modified owner supply the line and drop to S", () => {
+  const r = L.mesiRun([[0, "write"], [0, "write"], [1, "read"]], { variant: "textbook" });
+  assert.strictEqual(r[2].supplier, 0);
+  assert.deepStrictEqual(r[2].states.slice(0, 2), ["S", "S"]);
+  assert.deepStrictEqual(r[2].moves.map((m) => [m.core, m.from, m.to, m.label]), [[0, "M", "S", "BR"], [1, "I", "S", "PR"]]);
+});
+
+test("MESI: hits never use the bus", () => {
+  for (const variant of L.MESI_VARIANTS) {
+    const r = L.mesiRun([[0, "read"], [0, "read"], [0, "write"], [0, "write"], [0, "read"]], { variant });
+    assert.deepStrictEqual(r.slice(1).map((s) => s.bus), [null, null, null, null]);
+  }
+});
+
+/* ---- false sharing (note 03, book §2.3.5) ---- */
+
+test("false sharing: the line depends only on address and block size", () => {
+  assert.deepStrictEqual([L.lineOf(56, 64), L.lineOf(64, 64), L.lineOf(56, 128), L.lineOf(64, 128)], [0, 1, 0, 0]);
+});
+
+test("false sharing: different lines miss twice, then always hit", () => {
+  const r = L.falseSharingRun({ addrX: 56, addrY: 64, block: 64, writes: 8 });
+  assert.strictEqual(r.sameLine, false);
+  assert.deepStrictEqual([r.cold, r.coherence, r.hits], [2, 0, 6]);
+});
+
+test("false sharing: one line ping-pongs, every write after the first misses", () => {
+  const r = L.falseSharingRun({ addrX: 56, addrY: 64, block: 128, writes: 8 });
+  assert.strictEqual(r.sameLine, true);
+  assert.deepStrictEqual([r.cold, r.coherence, r.hits], [1, 7, 0]);
+  assert.deepStrictEqual(r.steps.slice(1).map((s) => s.invalidated), [0, 1, 0, 1, 0, 1, 0]);
+});
+
+/* ---- MPI receive order (note 07, book §3.1.9) ---- */
+
+test("greetings: rank order prints 1, 2, 3 and idles while later messages wait", () => {
+  const r = L.greetingsRun({ finish: [9, 6, 3], mode: "rank" });
+  assert.deepStrictEqual(r.order, [1, 2, 3]);
+  assert.strictEqual(r.done, 15);
+  assert.strictEqual(r.idleWithWork, 6);   // from 3 to 9, process 3's message sits unread
+});
+
+test("greetings: MPI_ANY_SOURCE takes messages as they arrive", () => {
+  const r = L.greetingsRun({ finish: [9, 6, 3], mode: "any" });
+  assert.deepStrictEqual(r.order, [3, 2, 1]);
+  assert.strictEqual(r.done, 11);
+  assert.strictEqual(r.idleWithWork, 0);
+});
+
+test("greetings: when messages arrive in rank order the two loops agree", () => {
+  const a = L.greetingsRun({ finish: [2, 4, 6], mode: "rank" }), b = L.greetingsRun({ finish: [2, 4, 6], mode: "any" });
+  assert.deepStrictEqual(a.order, b.order);
+  assert.strictEqual(a.done, b.done);
+});
+
+test("greetings: ANY_SOURCE never finishes later than rank order", () => {
+  const rng = L.mulberry32(7);
+  for (let k = 0; k < 200; k++) {
+    const finish = [1, 2, 3, 4, 5].map(() => Math.floor(rng() * 12));
+    assert.ok(L.greetingsRun({ finish, mode: "any" }).done <= L.greetingsRun({ finish, mode: "rank" }).done, String(finish));
+  }
+});
+
+/* ---- parallel Fibonacci (note 12, book §5.5.2) ---- */
+
+test("fibo: thread 1 first reproduces the book's 1 1 2 3 5 8 0 0 0 0", () => {
+  assert.deepStrictEqual(L.fiboRun(0).fibo, [1, 1, 2, 3, 5, 8, 0, 0, 0, 0]);
+});
+
+test("fibo: the blocks are 2..5 and 6..9, and only a finished thread 0 gives the right answer", () => {
+  const r = L.fiboRun(4);
+  assert.deepStrictEqual(r.block, [[2, 3, 4, 5], [6, 7, 8, 9]]);
+  assert.deepStrictEqual(r.fibo, [1, 1, 2, 3, 5, 8, 13, 21, 34, 55]);
+  assert.deepStrictEqual([0, 1, 2, 3, 4].map((h) => L.fiboRun(h).correct), [false, false, false, false, true]);
+});
+
+test("fibo: with fibo[4] written but not fibo[5], thread 1 ends with 5 5 10 15", () => {
+  const r = L.fiboRun(3);
+  assert.deepStrictEqual(r.fibo.slice(6), [5, 5, 10, 15]);
+  assert.deepStrictEqual(r.reads[6], [0, 5]);
+});

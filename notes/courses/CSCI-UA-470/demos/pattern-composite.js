@@ -140,7 +140,7 @@ fldr1.browse();   // prints [ f1's content, f2's content ]`,
     cols: [{
       tag: "granularity",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The deck's word. A ", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The lecture's word. A ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "File"), " is one thing and a ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"

@@ -172,7 +172,7 @@ $$
 \lim_{n\to\infty} \frac{X_1+\cdots+X_n}{n} = \mu.
 $$
 
-The full proof is subtle. One version (as outlined in the slides) assumes an additional fourth-moment condition $\mathbb{E}|X_1|^4 < \infty$.
+The full proof is subtle. One version assumes an additional fourth-moment condition $\mathbb{E}|X_1|^4 < \infty$.
 
 ### Outline under $\mathbb{E}|X_1|^4<\infty$
 

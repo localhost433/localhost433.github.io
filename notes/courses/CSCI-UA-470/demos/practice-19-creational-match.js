@@ -46,6 +46,6 @@ export default matchBuild({
   }, {
     text: "`ShapeFactory.getRandomShape()` returns a `Shape` the caller did not choose. The caller draws it without ever asking which one it is.",
     answer: "factory",
-    why: "Still one hierarchy and one door — the fact that the *factory* picks at random rather than from a criteria argument changes nothing. Both `getShape(type)` and `getRandomShape()` are the slide's own two Factory methods."
+    why: "Still one hierarchy and one door — the fact that the *factory* picks at random rather than from a criteria argument changes nothing. Both `getShape(type)` and `getRandomShape()` are the lecture's own two Factory methods."
   }]
 });

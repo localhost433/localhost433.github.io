@@ -22,7 +22,7 @@ export default mcq({
     }, {
       text: "Whether the role is an interface or an abstract class"
     }],
-    why: "The deck even gives all three the same method name, `run()`. Strategy: the **client** picks an interchangeable way to do one job. State: the **object's own lifecycle** picks, and the options transition into each other. Command: the **request becomes an object** so the invoker never meets the receiver. Nothing in the class diagram records any of that."
+    why: "The lecture even gives all three the same method name, `run()`. Strategy: the **client** picks an interchangeable way to do one job. State: the **object's own lifecycle** picks, and the options transition into each other. Command: the **request becomes an object** so the invoker never meets the receiver. Nothing in the class diagram records any of that."
   }, {
     stem: "Which observation most strongly indicates **State** rather than Strategy?",
     choices: [{

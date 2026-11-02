@@ -61,7 +61,7 @@ class Booking { String date;  double cost;  String flower;  String food; }
 
 // …and every combination the customer might not want is now a field
 // that every booking carries, plus a flag saying whether it counts.`,
-    note: "The deck crosses out each of these in turn. Adding features by widening the class means one class that knows about every add-on, and every booking paying for all of them — while *combinations* still have to be assembled by hand."
+    note: "The lecture crosses out each of these in turn. Adding features by widening the class means one class that knows about every add-on, and every booking paying for all of them — while *combinations* still have to be assembled by hand."
   },
   good: GOOD,
   client: {

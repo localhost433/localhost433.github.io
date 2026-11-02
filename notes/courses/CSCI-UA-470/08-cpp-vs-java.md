@@ -235,11 +235,11 @@ Step through why the naive reference swap is a no-op and the field swap works:
 | Multiple | yes (risks the diamond problem) | no, not allowed for classes |
 | Multi-level + multiple (the diamond) | yes | no, not allowed for classes |
 
-The slide draws inheritance as four shapes (single, multi-level, multiple, and multi-level + multiple, the diamond) and crosses out the last two for Java: both multiple inheritance and the diamond are forbidden for classes.
+Inheritance comes in four shapes (single, multi-level, multiple, and multi-level + multiple, the diamond), and the last two are ruled out for Java: both multiple inheritance and the diamond are forbidden for classes.
 
 Java forbids multiple class inheritance precisely to avoid the diamond problem. Instead a class may implement multiple interfaces.
 
-The slide also gives the one-line C++ to Java mapping: a C++ class with a pure virtual method corresponds to an `abstract` class in Java, and a C++ class with all methods pure virtual corresponds to an `interface`. The full concrete/abstract/interface comparison is laid out in [OOP: The Four Pillars](note.html?course=CSCI-UA-470&note=18-oop-pillars-roadmap#concrete-vs-abstract-vs-interface).
+The one-line C++ to Java mapping: a C++ class with a pure virtual method corresponds to an `abstract` class in Java, and a C++ class with all methods pure virtual corresponds to an `interface`. The full concrete/abstract/interface comparison is laid out in [OOP: The Four Pillars](note.html?course=CSCI-UA-470&note=18-oop-pillars-roadmap#concrete-vs-abstract-vs-interface).
 
 ## Practice
 

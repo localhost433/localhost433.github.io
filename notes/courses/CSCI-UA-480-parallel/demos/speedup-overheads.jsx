@@ -24,8 +24,8 @@ export default function SpeedupOverheads() {
 
   return (
     <Figure
-      title="One 100-unit serial job and the same job split across four processors, with each processor's time divided into useful work, overhead and idle time, for the deck's four scenarios."
-      caption="Slides 5-6, drawn to one scale. Speedup only sees the tallest column: S = Tserial / Tparallel. Efficiency E = S / p is the share of the four columns that is useful work, and E × Tparallel is the average useful time per core, which is Tserial / p (book §2.6.1); everything above that line is lost to overhead or to waiting for the slowest core. Load imbalance and synchronization cost the same kind of thing, idle or wasted core time, and the last scenario, which the deck calls closest to real parallel programs, pays both. Its split is our reading: the slide gives only four columns of 50, and 30/20/40/10 of work plus 10 of synchronization each is one way to get there."
+      title="One 100-unit serial job and the same job split across four processors, with each processor's time divided into useful work, overhead and idle time, for the lecture's four scenarios."
+      caption="The lecture's four scenarios, drawn to one scale. Speedup only sees the tallest column: S = Tserial / Tparallel. Efficiency E = S / p is the share of the four columns that is useful work, and E × Tparallel is the average useful time per core, which is Tserial / p (book §2.6.1); everything above that line is lost to overhead or to waiting for the slowest core. Load imbalance and synchronization cost the same kind of thing, idle or wasted core time, and the last scenario, which the lecture calls closest to real parallel programs, pays both. Its split is our reading: the lecture gives only four columns of 50, and 30/20/40/10 of work plus 10 of synchronization each is one way to get there."
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
         {Object.entries(OVERHEAD_SCENARIOS).map(([k, s]) => (

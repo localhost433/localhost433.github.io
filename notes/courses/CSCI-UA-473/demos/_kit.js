@@ -539,6 +539,117 @@ const FADE = {
   transition: "opacity .45s ease"
 };
 
+/* ---- question first ------------------------------------------------------
+   The notes pose a question before they answer it, as the lecture decks do.
+   These two pieces let a figure do the same.
+
+   useSteps + StepNav: a figure built one click at a time. Unlike useReveal, which
+   runs on a timer, the reader decides when the next piece appears, so a step can
+   leave a question open for as long as they like. The forward button's text is
+   exactly "Next" (the screenshot script clicks it by text), and "Show all" jumps
+   to the end: nothing is locked behind the clicking, for a reader who is revising.
+
+   Predict: one question and a few choices, answered before the figure shows the
+   result. One pick commits (no changing it after, as with the 470 builders);
+   "Skip, show me" reveals without a pick. `onReveal(k)` fires once with the pick's
+   index, or -1 for a skip, so the figure can move itself to the answer. Choices
+   are shown in the given order, so keep the correct one's length in line with
+   the others. */
+export function useSteps(n) {
+  const [i, setI] = React.useState(0);
+  const set = k => setI(Math.max(0, Math.min(n - 1, k)));
+  return {
+    i,
+    n,
+    set,
+    next: () => set(i + 1),
+    back: () => set(i - 1),
+    last: i === n - 1
+  };
+}
+export function StepNav({
+  s,
+  labels
+}) {
+  const sm = "ui-btn ui-btn--outline ui-btn--size-sm";
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ui-quiz__nav"
+  }, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: sm,
+    disabled: s.i === 0,
+    onClick: s.back
+  }, "Back"), /*#__PURE__*/React.createElement("span", {
+    className: "ui-quiz__pos",
+    "aria-live": "polite"
+  }, labels && labels[s.i] ? labels[s.i] : `Step ${s.i + 1} of ${s.n}`), /*#__PURE__*/React.createElement("span", {
+    style: {
+      display: "flex",
+      gap: ".4rem",
+      alignItems: "center"
+    }
+  }, !s.last ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "ui-btn ui-btn--link ui-btn--size-sm",
+    onClick: () => s.set(s.n - 1)
+  }, "Show all") : null, /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: sm,
+    disabled: s.last,
+    onClick: s.next
+  }, "Next")));
+}
+export function Predict({
+  stem,
+  choices = [],
+  why,
+  onReveal
+}) {
+  const [pick, setPick] = React.useState(null);
+  const done = pick != null;
+  React.useEffect(() => {
+    if (typeof window !== "undefined" && window.typesetMath) window.typesetMath();
+  }, [done]);
+  const choose = k => {
+    if (done) return;
+    setPick(k);
+    if (onReveal) onReveal(k);
+  };
+  return /*#__PURE__*/React.createElement("div", {
+    className: "ui-mcq"
+  }, /*#__PURE__*/React.createElement("div", {
+    key: done ? "done" : "open"
+  }, /*#__PURE__*/React.createElement("p", {
+    className: "ui-mcq__stem"
+  }, renderCaption(stem)), /*#__PURE__*/React.createElement("div", {
+    className: "ui-mcq__choices",
+    role: "group",
+    "aria-label": "Your prediction",
+    style: {
+      marginTop: ".5rem"
+    }
+  }, choices.map((c, k) => {
+    const cls = !done ? "" : c.correct ? " ui-mcq__choice--correct" : k === pick ? " ui-mcq__choice--wrong" : "";
+    return /*#__PURE__*/React.createElement("button", {
+      type: "button",
+      key: k,
+      className: "ui-mcq__choice" + cls,
+      disabled: done,
+      onClick: () => choose(k)
+    }, done && c.correct ? /*#__PURE__*/React.createElement("span", {
+      className: "ui-mcq__mark"
+    }, "\u2713 ") : null, done && k === pick && !c.correct ? /*#__PURE__*/React.createElement("span", {
+      className: "ui-mcq__mark ui-mcq__mark--no"
+    }, "\u2717 ") : null, renderCaption(c.text));
+  })), !done ? /*#__PURE__*/React.createElement("button", {
+    type: "button",
+    className: "ui-btn ui-btn--link ui-mcq__show",
+    onClick: () => choose(-1)
+  }, "Skip, show me") : /*#__PURE__*/React.createElement("p", {
+    className: "ui-mcq__why"
+  }, renderCaption(why))));
+}
+
 /* ---- the shell every figure shares ---------------------------------------
    The sr-only <h2> is the artifact's accessible title and is also what the note
    reads back for its collapsible bar, so it is a sentence describing the figure,
@@ -1369,6 +1480,12 @@ export function Canvas3D({
       placeLabel(labelRefs.current[i], px, py, l);
     });
   };
+
+  // The animation loop below outlives a render, so it must call the latest `render`,
+  // not the one it closed over when it started: otherwise a swayed scene keeps painting
+  // with a stale `draw` and ignores every change to the figure's own state.
+  const renderRef = React.useRef(render);
+  renderRef.current = render;
   React.useEffect(render);
   React.useEffect(() => {
     const canvas = cv.current;
@@ -1396,7 +1513,7 @@ export function Canvas3D({
       if (sway) {
         if (!drag.current) spun.current = sway.amp * Math.sin(2 * Math.PI * (t - t0) / (sway.seconds * 1000));
       } else if (last) spun.current += spin * (t - last) / 1000;
-      if (last) render();
+      if (last) renderRef.current();
       last = t;
       raf = requestAnimationFrame(frame);
     };

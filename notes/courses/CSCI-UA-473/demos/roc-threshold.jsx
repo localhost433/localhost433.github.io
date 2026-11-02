@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetrics } from "@course/logic";
 
 /* One threshold, four counts, every metric, and the ROC (note 07, L7 slides 25-33).
@@ -14,7 +14,14 @@ import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetri
    AUC, sensitivity and specificity stay put, because each is a fraction of one column
    of the matrix. Precision and accuracy move, because they mix the columns. The COVID
    preset puts slide 35's test on this model: d = 2.563 makes sensitivity and
-   specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12. */
+   specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12.
+
+   It opens on a question about that control: drop prevalence from 10% to 0.1%, what
+   does accuracy do? (The note has already said precision depends on prevalence, so
+   precision would not be a real question by then.) Committing a guess or skipping
+   moves the slider to 0.1%, so the answer is read off the figure. At the defaults
+   (d = 2, theta = 0.6) accuracy rises from 0.900 to 0.920 and precision falls from
+   0.502 to 0.009, while AUC 0.921, sensitivity 0.724 and specificity 0.920 stay. */
 
 const W = 330, H = 230, S = [-5, 5];
 const TOTAL = 10000;
@@ -108,6 +115,8 @@ export default function App() {
   const [theta, setTheta] = React.useState(0.6);
   const [d, setD] = React.useState(2);
   const [pi, setPi] = React.useState(3);
+  // the caption's prevalence sentence answers the Predict, so it waits for the guess
+  const [answered, setAnswered] = React.useState(false);
   const rs = React.useRef(null), rr = React.useRef(null);
   const prev = PREVS[pi];
   const t = logit(theta);
@@ -133,6 +142,16 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">A classification threshold on the model's scores for two classes, the confusion matrix it produces for 10,000 people at a chosen prevalence, the metrics derived from it, and the ROC curve with the current operating point.</h2>
+      <Predict
+        stem="Same model, same threshold θ = 0.6. The condition gets rarer: prevalence drops from 10% to 0.1%. What happens to accuracy?"
+        choices={[
+          { text: "It goes up", correct: true },
+          { text: "It goes down" },
+          { text: "It stays the same" },
+        ]}
+        why="It goes up, from 0.900 to 0.920, while precision collapses from 0.50 to 0.009. The slider has moved to 0.1%: compare the readouts. Accuracy is the prevalence-weighted average of sensitivity (0.724) and specificity (0.920), so as positives get rarer it slides toward specificity. The model has not changed, and the AUC, sensitivity and specificity have not moved."
+        onReveal={() => { setPi(0); setAnswered(true); }}
+      />
       <div style={{ display: "grid", gridTemplateColumns: "auto 1fr auto", alignItems: "center", gap: "6px 10px" }}>
         <span style={labelStyle(C)}>threshold θ</span>
         <input type="range" min="0.01" max="0.99" step="0.01" value={theta} onChange={(e) => setTheta(+e.target.value)}
@@ -148,13 +167,13 @@ export default function App() {
         <span style={{ ...readoutStyle(C), margin: 0 }}>{(prev * 100).toLocaleString("en-US", { maximumFractionDigits: 1 })}%</span>
       </div>
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
-        <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>Slide 30: 0.1%, flag no one</button>
-        <button type="button" {...btn()} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>Slide 35: the COVID test</button>
+        <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>0.1%, flag no one</button>
+        <button type="button" {...btn()} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>The COVID test</button>
         <button type="button" {...btn()} onClick={() => {
           // Slide 32: the most specific threshold that still has sensitivity 0.95.
           const tt = d / 2 - 1.6448536;
           setTheta(Math.min(0.99, Math.max(0.01, Math.round(sigmoid(tt) * 100) / 100)));
-        }}>Slide 32: sensitivity 0.95</button>
+        }}>Sensitivity 0.95</button>
       </div>
       <div style={{ display: "flex", flexWrap: "wrap", gap: "12px", alignItems: "flex-start", justifyContent: "center" }}>
         <canvas ref={rs} style={{ flex: `1 1 ${W}px`, minWidth: 0, maxWidth: W, aspectRatio: `${W} / ${H}` }}
@@ -180,8 +199,8 @@ export default function App() {
         Left: scores for each class, each hump of area 1; the dashed line is the threshold at
         s = log(θ / (1 − θ)). The darker <b style={{ color: C.neg }}>orange</b> (FP) and <b style={{ color: C.pos }}>green</b> (FN)
         areas are the two errors, here and in the matrix. Right: the ROC curve, operating point ringed.
-        Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and
-        accuracy move. Only separation changes the ROC.
+        {answered ? " Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and accuracy move." : null}
+        {" "}Only separation changes the ROC.
       </p>
     </div>
   );

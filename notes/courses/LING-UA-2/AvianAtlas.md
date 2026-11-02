@@ -96,7 +96,7 @@ The project also links each species to its **phylogenetic position** (family-lev
 
 - Many words recur in large numbers of names:
   - e.g. *African* (69 species), *Common* (68), *Lesser* (65), *Black* (64).
-- A word cloud in the slides visualizes frequent descriptors:
+- The project's word cloud of frequent name words visualizes the common descriptors:
   - Some are **physical traits** (e.g. *Black*, *White-throated*),
   - Others are **geographic** (e.g. *African*, *Philippine*),
   - Others are **human-centered** or vague (e.g. *Common*, *Northern*).
@@ -115,7 +115,7 @@ Implication: common names form a **limited descriptive vocabulary** that gets re
 - In duplicate coding, **906 species** had **mismatched category assignments** between datasets.
 - Most disagreements involved:
   - Distinguishing between **“both sexes” vs “male only”** physical traits.
-- Example from slides: the **Rose Robin** has differently colored male and female; whether the name describes “both” or “male-only” can be ambiguous.
+- Example: the **Rose Robin** has differently colored male and female; whether the name describes “both” or “male-only” can be ambiguous.
 
 This shows that seemingly simple labels like “color term for both sexes” vs “male-only trait” can be **subtle to code consistently**.
 
@@ -151,7 +151,7 @@ The lecture ends with several research directions and resources:
 1. **Finer-grained trait coding**
    - Within “physical traits”, distinguish more detailed aspects:
      - Color terms, patterns, body parts (crest, tail, throat, etc.).
-   - Slide with labeled bird diagram (“field marks”) suggests subcategories like crown, rump, upper-tail coverts, etc.
+   - The presentation's labeled bird diagram (“field marks”) suggests subcategories like crown, rump, upper-tail coverts, etc.
 
 2. **Regional and multilingual comparisons**
    - Compare **English common names** with **non-English** common names:

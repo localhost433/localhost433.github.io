@@ -21,7 +21,7 @@ export default function GlobalSumTree() {
   return (
     <Figure
       title="The global sum of eight cores' values, collected naively by core 0 or in a tree, drawn at the same vertical scale."
-      caption={`L1 slide 43's numbers. Both versions do 7 additions in total and reach ${tree.total}; they differ in how many of those additions core 0 must do one after another. Naively that is every one of them, 7 steps; in the tree the other additions happen in parallel with core 0's, and core 0 waits through only 3 rounds. At 1000 cores it is ${w1000.naive} steps against ${w1000.tree}: $p - 1$ against $\\lceil \\log_2 p \\rceil$.`}
+      caption={`The global-sum numbers from lecture 1. Both versions do 7 additions in total and reach ${tree.total}; they differ in how many of those additions core 0 must do one after another. Naively that is every one of them, 7 steps; in the tree the other additions happen in parallel with core 0's, and core 0 waits through only 3 rounds. At 1000 cores it is ${w1000.naive} steps against ${w1000.tree}: $p - 1$ against $\\lceil \\log_2 p \\rceil$.`}
     >
       <span data-artifact-title hidden>The global sum: one master core or a tree</span>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>

@@ -87,7 +87,7 @@ export default function App() {
         <input type="range" min="2" max={NMAX} step="1" value={N} onChange={(e) => setN(+e.target.value)}
           aria-label="Number of training points N" style={{ flex: "1 1 150px", minWidth: "130px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "3.5em" }}>N = {N}</span>
-        <button type="button" {...btn(N === 2)} onClick={() => setN(2)}>N = 2 (slide)</button>
+        <button type="button" {...btn(N === 2)} onClick={() => setN(2)}>N = 2 (lecture)</button>
         <button type="button" {...btn(N === 4)} onClick={() => setN(4)}>N = 4</button>
         <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New datasets</button>
       </div>
@@ -105,7 +105,7 @@ export default function App() {
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Each panel: sixty fits (faint), their average ḡ (bold), the band ḡ ± one standard
         deviation, and the dashed target. Numbers come from {T.toLocaleString("en-US")} datasets
-        (the slide's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68).
+        (the lecture's 1.69 for H1's variance is a simulation estimate; the exact value is 1.68).
         Walk N up: bias barely moves, variance falls for both, and the line overtakes the
         constant at N = 4 with f unchanged.
       </p>

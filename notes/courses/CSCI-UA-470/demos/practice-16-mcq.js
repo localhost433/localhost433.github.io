@@ -33,7 +33,7 @@ export default mcq({
     }, {
       text: "No — SRP only applies to interfaces"
     }],
-    why: "The margin note on the slide: SRP \"doesn't mean that the class should perform single or simple task.\" `InvoiceRegister` adds, deletes, *and* sorts invoices — three operations, one responsibility: *keeping the register*. The test is not method count but **reasons to change**: if two different policy changes both edit the same class, it has two responsibilities."
+    why: "The lecture's margin note on SRP: \"doesn't mean that the class should perform single or simple task.\" `InvoiceRegister` adds, deletes, *and* sorts invoices — three operations, one responsibility: *keeping the register*. The test is not method count but **reasons to change**: if two different policy changes both edit the same class, it has two responsibilities."
   }, {
     stem: "`getArea()` contains `if (type == \"circle\") … else if (type == \"rectangle\") …`. Adding `Cylinder` means editing this method. The OCP fix is…",
     choices: [{

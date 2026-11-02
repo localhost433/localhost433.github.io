@@ -53,7 +53,7 @@ In practice, for many distributions, the approximation is already reasonably goo
 
 Recall: $X_n \xrightarrow{d} X$ means $F_{X_n}(x) \to F_X(x)$ at each continuity point of $F_X$.
 
-A useful equivalent (stated in the slides):
+A useful equivalent:
 
 If $X_n \xrightarrow{d} X$ and $f$ is bounded and continuous, then
 $$

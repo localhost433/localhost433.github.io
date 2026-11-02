@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from regularization-path.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic";
 
 /* Coefficient paths under ridge and lasso (note 05, after the closing slide of FML05).
@@ -144,11 +144,15 @@ function Panel({
   li,
   yr,
   C,
-  colorOf
+  colorOf,
+  locked
 }) {
   const pathRef = React.useRef(null),
     barRef = React.useRef(null);
   const w = path[li];
+  // until the guess is in, each path is drawn only as far as the cursor, so the
+  // curves do not give the answer away
+  const shownPath = locked ? path.slice(0, li + 1) : path;
   React.useEffect(() => {
     if (barRef.current) new BarPlot(barRef.current, C, yr).render({
       w,
@@ -156,7 +160,7 @@ function Panel({
       colorOf
     });
     if (pathRef.current) new PathPlot(pathRef.current, C, yr).render({
-      path,
+      path: shownPath,
       trueW,
       li,
       colorOf
@@ -209,8 +213,9 @@ function Panel({
 }
 export default function App() {
   const C = useClassColors();
-  const [li, setLi] = React.useState(20);
+  const [li, setLi] = React.useState(0);
   const [seed, setSeed] = React.useState(11);
+  const [locked, setLocked] = React.useState(true);
   const {
     ridge,
     lasso,
@@ -247,7 +252,24 @@ export default function App() {
     }
   }, /*#__PURE__*/React.createElement("h2", {
     className: "sr-only"
-  }, "Coefficient paths under ridge and lasso penalties on the same six-feature regression as the penalty strength lambda grows, with the coefficients at the current lambda drawn as bars."), /*#__PURE__*/React.createElement("div", {
+  }, "Coefficient paths under ridge and lasso penalties on the same six-feature regression as the penalty strength lambda grows, with the coefficients at the current lambda drawn as bars."), /*#__PURE__*/React.createElement(Predict, {
+    stem: "Truth is [4, 0, \u22123, 0, 2, 0] and x\u2082 is a near-copy of x\u2081 with no signal of its own. On this data at \u03BB = 100, how do the two penalties treat the pair x\u2081, x\u2082?",
+    choices: [{
+      text: "Both keep x₁ large and shrink x₂ to exactly zero"
+    }, {
+      text: "Ridge splits the weight between them; lasso keeps only x₁",
+      correct: true
+    }, {
+      text: "Lasso splits the weight between them; ridge keeps only x₁"
+    }, {
+      text: "Both split the weight about evenly between them"
+    }],
+    why: "At \u03BB = 100 ridge gives x\u2081 = 1.17 and x\u2082 = 0.92: it shares the signal across the copies and neither reaches zero. The lasso gives x\u2081 = 2.96 and x\u2082 = 0, so it keeps one copy and drops the other. On redrawn data (New data) the lasso x\u2082 stays between 0 and 0.08 and ridge x\u2082 between 0.83 and 1.00 at this \u03BB.",
+    onReveal: () => {
+      setLocked(false);
+      preset(100)();
+    }
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",
@@ -263,6 +285,7 @@ export default function App() {
     step: "1",
     value: li,
     onChange: e => setLi(+e.target.value),
+    disabled: locked,
     "aria-label": "Regularization strength lambda, on a log scale",
     style: {
       flex: "1 1 160px",
@@ -277,19 +300,19 @@ export default function App() {
     }
   }, "\u03BB = ", lam < 1 ? lam.toFixed(2) : lam < 10 ? lam.toFixed(1) : Math.round(lam)), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
-  }, btn(), {
+  }, btn(undefined, locked), {
     onClick: preset(0.1)
   }), "\u2248 OLS"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
-  }, btn(), {
+  }, btn(undefined, locked), {
     onClick: preset(10)
   }), "\u03BB = 10"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
-  }, btn(), {
+  }, btn(undefined, locked), {
     onClick: preset(100)
   }), "\u03BB = 100"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
-  }, btn(), {
+  }, btn(undefined, locked), {
     onClick: () => setSeed(s => s + 1)
   }), "New data")), /*#__PURE__*/React.createElement("div", {
     style: {
@@ -305,7 +328,8 @@ export default function App() {
     li: li,
     yr: yr,
     C: C,
-    colorOf: colorOf
+    colorOf: colorOf,
+    locked: locked
   }), /*#__PURE__*/React.createElement(Panel, {
     title: "Lasso: RSS + \u03BB\u2016w\u2016\u2081",
     path: lasso,
@@ -314,12 +338,13 @@ export default function App() {
     li: li,
     yr: yr,
     C: C,
-    colorOf: colorOf
+    colorOf: colorOf,
+    locked: locked
   })), /*#__PURE__*/React.createElement("p", {
     style: {
       ...labelStyle(C),
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Bars: the fit at this \u03BB (outline: unregularized). Lower plots: every coefficient against \u03BB. Green are the true signals x\u2081, x\u2083, x\u2085; grey are true zeros; the dashed grey path is x\u2082, a near-copy of x\u2081 (correlation 0.9). Drag \u03BB up to 100: ridge keeps all six nonzero and shares weight between x\u2081 and x\u2082, while the lasso has dropped everything but three coefficients."));
+  }, "Bars: the fit at this \u03BB (outline: unregularized). Lower plots: every coefficient against \u03BB. Green are the true signals x\u2081, x\u2083, x\u2085; grey are true zeros; the dashed grey path is x\u2082, a near-copy of x\u2081 (correlation 0.9).", locked ? " The controls unlock after your guess." : " On the starting data at λ = 100, ridge keeps all six nonzero and shares weight between x₁ and x₂, while the lasso has dropped everything but three coefficients."));
 }

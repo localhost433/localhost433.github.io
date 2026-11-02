@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from roc-threshold.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetrics } from "@course/logic";
 
 /* One threshold, four counts, every metric, and the ROC (note 07, L7 slides 25-33).
@@ -16,7 +16,14 @@ import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetri
    AUC, sensitivity and specificity stay put, because each is a fraction of one column
    of the matrix. Precision and accuracy move, because they mix the columns. The COVID
    preset puts slide 35's test on this model: d = 2.563 makes sensitivity and
-   specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12. */
+   specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12.
+
+   It opens on a question about that control: drop prevalence from 10% to 0.1%, what
+   does accuracy do? (The note has already said precision depends on prevalence, so
+   precision would not be a real question by then.) Committing a guess or skipping
+   moves the slider to 0.1%, so the answer is read off the figure. At the defaults
+   (d = 2, theta = 0.6) accuracy rises from 0.900 to 0.920 and precision falls from
+   0.502 to 0.009, while AUC 0.921, sensitivity 0.724 and specificity 0.920 stay. */
 
 const W = 330,
   H = 230,
@@ -219,6 +226,8 @@ export default function App() {
   const [theta, setTheta] = React.useState(0.6);
   const [d, setD] = React.useState(2);
   const [pi, setPi] = React.useState(3);
+  // the caption's prevalence sentence answers the Predict, so it waits for the guess
+  const [answered, setAnswered] = React.useState(false);
   const rs = React.useRef(null),
     rr = React.useRef(null);
   const prev = PREVS[pi];
@@ -276,7 +285,22 @@ export default function App() {
     }
   }, /*#__PURE__*/React.createElement("h2", {
     className: "sr-only"
-  }, "A classification threshold on the model's scores for two classes, the confusion matrix it produces for 10,000 people at a chosen prevalence, the metrics derived from it, and the ROC curve with the current operating point."), /*#__PURE__*/React.createElement("div", {
+  }, "A classification threshold on the model's scores for two classes, the confusion matrix it produces for 10,000 people at a chosen prevalence, the metrics derived from it, and the ROC curve with the current operating point."), /*#__PURE__*/React.createElement(Predict, {
+    stem: "Same model, same threshold \u03B8 = 0.6. The condition gets rarer: prevalence drops from 10% to 0.1%. What happens to accuracy?",
+    choices: [{
+      text: "It goes up",
+      correct: true
+    }, {
+      text: "It goes down"
+    }, {
+      text: "It stays the same"
+    }],
+    why: "It goes up, from 0.900 to 0.920, while precision collapses from 0.50 to 0.009. The slider has moved to 0.1%: compare the readouts. Accuracy is the prevalence-weighted average of sensitivity (0.724) and specificity (0.920), so as positives get rarer it slides toward specificity. The model has not changed, and the AUC, sensitivity and specificity have not moved.",
+    onReveal: () => {
+      setPi(0);
+      setAnswered(true);
+    }
+  }), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "grid",
       gridTemplateColumns: "auto 1fr auto",
@@ -356,7 +380,7 @@ export default function App() {
       setPi(0);
       setTheta(0.99);
     }
-  }), "Slide 30: 0.1%, flag no one"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "0.1%, flag no one"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(), {
     onClick: () => {
@@ -364,7 +388,7 @@ export default function App() {
       setD(D_COVID);
       setTheta(0.5);
     }
-  }), "Slide 35: the COVID test"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "The COVID test"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(), {
     onClick: () => {
@@ -372,7 +396,7 @@ export default function App() {
       const tt = d / 2 - 1.6448536;
       setTheta(Math.min(0.99, Math.max(0.01, Math.round(sigmoid(tt) * 100) / 100)));
     }
-  }), "Slide 32: sensitivity 0.95")), /*#__PURE__*/React.createElement("div", {
+  }), "Sensitivity 0.95")), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
@@ -442,5 +466,5 @@ export default function App() {
     style: {
       color: C.pos
     }
-  }, "green"), " (FN) areas are the two errors, here and in the matrix. Right: the ROC curve, operating point ringed. Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and accuracy move. Only separation changes the ROC."));
+  }, "green"), " (FN) areas are the two errors, here and in the matrix. Right: the ROC curve, operating point ringed.", answered ? " Move prevalence: the curve, AUC, sensitivity and specificity stay put, while precision and accuracy move." : null, " ", "Only separation changes the ROC."));
 }

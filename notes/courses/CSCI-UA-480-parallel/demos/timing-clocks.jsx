@@ -24,7 +24,7 @@ export default function TimingClocks() {
   return (
     <Figure
       title="A timeline of several threads, each running its own code and some kernel time, with an optional wait on one thread, and the times a stopwatch, the time command and clock() would report for it."
-      caption="Slide 18's `time prog` prints real (the wall clock), user and sys, and slide 20 warns that for a multithreaded program clock() returns the CPU time of all threads added together. Add threads and clock() climbs while the stopwatch stays put: it measures work done, not time elapsed. Turn on the wait and the stopwatch moves while clock() does not, because a blocked thread is asleep and uses no CPU (book §2.6.4). That is why reported parallel run-times are wall-clock times, taken from a barrier to the last thread's finish."
+      caption="`time prog` prints real (the wall clock), user and sys, and the lecture warns that for a multithreaded program clock() returns the CPU time of all threads added together. Add threads and clock() climbs while the stopwatch stays put: it measures work done, not time elapsed. Turn on the wait and the stopwatch moves while clock() does not, because a blocked thread is asleep and uses no CPU (book §2.6.4). That is why reported parallel run-times are wall-clock times, taken from a barrier to the last thread's finish."
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "8px", alignItems: "center" }}>
         <span style={labelStyle(C)}>threads</span>

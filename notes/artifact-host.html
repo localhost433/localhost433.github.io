@@ -134,10 +134,16 @@
           // React effects can call it reliably. The initial typeset still happens after paint
           // for correct timing. Flagless artifacts never set this global.
           if (payload.math) {
+            // MathJax 3 needs typeset calls serialized: two overlapping typesetPromise()
+            // calls (the host's after-paint pass and a React effect) can leave raw TeX
+            // behind, which showed up under load. Chain every call on one promise,
+            // starting from MathJax's own startup promise.
+            var typesetChain = (window.MathJax && window.MathJax.startup && window.MathJax.startup.promise) || Promise.resolve();
             window.typesetMath = function () {
-              if (window.MathJax && window.MathJax.typesetPromise) {
-                window.MathJax.typesetPromise().catch(function () {});
-              }
+              typesetChain = typesetChain.then(function () {
+                if (window.MathJax && window.MathJax.typesetPromise) return window.MathJax.typesetPromise();
+              }).catch(function () {});
+              return typesetChain;
             };
           }
           injectImportMap(buildImportMap(payload));   // must precede any module import

@@ -1,14 +1,15 @@
 import React from "react";
-import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useReveal, useTypeset, useWidth } from "@course";
+import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useSteps, StepNav, useTypeset, useWidth } from "@course";
 
 /* The components-of-a-learning-system diagram (note 03, L3 slides 7-13).
 
    The deck draws this figure six times, adding one box per click: target, data,
    i.i.d. annotation, hypothesis set, algorithm, final hypothesis. That build order
    IS the lesson — it is why the note calls the figure "built up incrementally" —
-   so this replays it rather than showing the end state. `static` in the note means
-   no controls, not no motion; useReveal starts on scroll-in and honours
-   prefers-reduced-motion by jumping to the last step.
+   so this replays it rather than showing the end state. The note asks what the
+   bank's only window onto the target is before the figure answers, so the build is
+   a click stepper (useSteps) rather than a timer: the reader gets the pause the
+   lecturer's click gives, and Show all jumps to the finished chart.
 
    One addition the slide does not make, and the note's prose does: a dashed
    boundary around what 𝒜 actually sees. The lecturer says it out loud; nothing in
@@ -36,11 +37,23 @@ const NN = {
 };
 
 const STEPS = 7;
+const LABELS = ["The target", "The data", "The i.i.d. assumption", "The hypothesis set",
+  "The algorithm", "The final hypothesis", "What the algorithm sees"];
+const CAPTIONS = [
+  "The bank wants the ideal credit approval formula, the true relationship `f` between a customer's characteristics and what the bank can make from them. Nobody has it. What is the only thing the bank does have to go on? Take a guess before clicking.",
+  "The historical records of current customers, `D`, one pair `(x, y)` per customer. This is the only window onto `f`.",
+  "The records are assumed independent and identically distributed. That assumption is what lets a finite `D` say anything about customers the bank has not seen.",
+  "The family of candidate functions the bank is willing to consider, `H`. Nothing yet says where `f` sits relative to it.",
+  "The learning algorithm `A` takes `D` and `H` and picks one function out of `H`. It is never handed `f`.",
+  "The pick is the final hypothesis `g`, the learned approval function, and the hope is `g ≈ f`.",
+  "Everything the algorithm can see lies inside the dashed boundary: `D`, `H` and `A`. The target `f` is outside it, so everything `A` can know about `f` arrives through the `N` samples in `D`.",
+];
 
 export default function ComponentsDiagram() {
   const C = useClassColors();
   const box = React.useRef(null);
-  const step = useReveal(box, STEPS);
+  const s = useSteps(STEPS);
+  const step = s.i;
   const narrow = useWidth(box) < 560;
   // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip.
   useTypeset([C, step, narrow]);
@@ -98,8 +111,9 @@ export default function ComponentsDiagram() {
   return (
     <Figure
       title="The components of a learning system: the unknown target f, the training data D drawn from it, the hypothesis set H, the learning algorithm A that sees only D and H, and the final hypothesis g that approximates f."
-      caption="Built in the order the lecture builds it. **The algorithm never sees the target.** Everything it can know about `f` arrives through the `N` samples in `D`, which is the work the i.i.d. assumption does."
+      caption={CAPTIONS[step]}
     >
+      <StepNav s={s} labels={LABELS} />
       <div ref={box}>
         {narrow ? narrowSvg() : <FigureSvg viewBox="0 0 790 476" maxWidth={760}
           ariaLabel="Block diagram: unknown target function f maps X to Y; training data D is drawn from it; the learning algorithm A takes D and the hypothesis set H and outputs the final hypothesis g, which approximates f. A dashed boundary marks D, H and A as the only things the algorithm can see.">

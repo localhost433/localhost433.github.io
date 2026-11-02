@@ -198,7 +198,9 @@ export default function App() {
       gap: "12px",
       color: C.fg
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("h2", {
+    className: "sr-only"
+  }, "Constraint regions for lasso and ridge in two parameters, a diamond and a circle, with shared elliptical error contours, the unconstrained solution, and the constrained solution as the budget t changes."), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       alignItems: "center",

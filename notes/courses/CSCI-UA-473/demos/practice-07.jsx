@@ -9,7 +9,7 @@ import { mcq } from "@course";
 export default mcq({
   questions: [
     {
-      stem: "Slide 10 writes binary cross-entropy as $-\\sum_i \\big[y_i \\log \\sigma(w^{\\mathsf T}x_i) + (1-y_i)\\log(1-\\sigma(w^{\\mathsf T}x_i))\\big]$. The rest of the deck labels classes $\\pm 1$. What happens to an example's term if you plug in $y_i = -1$?",
+      stem: "The lecture writes binary cross-entropy as $-\\sum_i \\big[y_i \\log \\sigma(w^{\\mathsf T}x_i) + (1-y_i)\\log(1-\\sigma(w^{\\mathsf T}x_i))\\big]$. The rest of the lecture labels classes $\\pm 1$. What happens to an example's term if you plug in $y_i = -1$?",
       choices: [
         { text: "The first term becomes a reward and the second term counts twice", correct: true },
         { text: "Nothing changes: the bracket reads the same under either label coding" },
@@ -19,14 +19,14 @@ export default mcq({
       why: "This form assumes labels in $\\{0, 1\\}$. With $y_i = -1$ and $s_i = w^{\\mathsf T}x_i$, the bracket is $-\\log\\sigma(s_i) + 2\\log(1 - \\sigma(s_i))$, so after the leading minus the $\\log\\sigma$ term *lowers* the loss (a **reward**) and the $\\log(1 - \\sigma)$ term counts **twice**. The margin form only comes back after recoding $t_i = (1 + y_i)/2$, which maps $-1 \\mapsto 0$. The missing $\\tfrac1N$ is a separate, harmless slip.",
     },
     {
-      stem: "Slide 15 ends with the update $\\Delta w = \\eta\\,\\nabla E_{\\text{in}}$. What does that update do?",
+      stem: "The lecture ends with the update $\\Delta w = \\eta\\,\\nabla E_{\\text{in}}$. What does that update do?",
       choices: [
         { text: "It steps uphill: the minus sign of steepest descent was dropped", correct: true },
         { text: "It steps downhill, since $\\eta$ is taken to be negative by convention" },
         { text: "It steps downhill, because $\\nabla E_{\\text{in}}$ itself already points downhill" },
         { text: "It takes a unit-length step, since $\\eta_t$ divides out the gradient norm" },
       ],
-      why: "Substituting $\\eta_t = \\eta\\|\\nabla E_{\\text{in}}\\|$ and $\\hat v = -\\nabla E_{\\text{in}}/\\|\\nabla E_{\\text{in}}\\|$ gives $\\Delta w = -\\eta\\,\\nabla E_{\\text{in}}$. The gradient points in the direction of steepest **increase**, so without the minus the step climbs; slide 16's algorithm has the correct sign. The norms cancel rather than leaving a unit step, which is why the step *length* still shrinks near the minimum.",
+      why: "Substituting $\\eta_t = \\eta\\|\\nabla E_{\\text{in}}\\|$ and $\\hat v = -\\nabla E_{\\text{in}}/\\|\\nabla E_{\\text{in}}\\|$ gives $\\Delta w = -\\eta\\,\\nabla E_{\\text{in}}$. The gradient points in the direction of steepest **increase**, so without the minus the step climbs; the lecture's algorithm has the correct sign. The norms cancel rather than leaving a unit step, which is why the step *length* still shrinks near the minimum.",
     },
     {
       stem: "SGD runs with a small constant learning rate on a logistic loss that has a minimizer $w^\\ast$. After many steps, what does $w$ do?",
@@ -56,7 +56,7 @@ export default mcq({
         { text: "Squared features make $E_{\\text{in}}$ non-convex in $w$, so the bound fails" },
         { text: "A non-linear $\\Phi$ makes the model non-linear in $w$, which the bound excludes" },
       ],
-      why: "Slide 22's rule: choose $\\Phi$ **before** looking at the data. Every transform you weighed while looking belongs to the hypothesis set you really searched, which is L4's $M$ growing off the books (LFD: *data snooping*). The same slide says **domain knowledge is allowed**, because knowledge that does not come from this $D$ adds nothing to the search. The model also stays linear in $w$, so the loss is still convex.",
+      why: "The lecture's rule: choose $\\Phi$ **before** looking at the data. Every transform you weighed while looking belongs to the hypothesis set you really searched, which is L4's $M$ growing off the books (LFD: *data snooping*). The lecture also says **domain knowledge is allowed**, because knowledge that does not come from this $D$ adds nothing to the search. The model also stays linear in $w$, so the loss is still convex.",
     },
     {
       stem: "At a fixed threshold a classifier has sensitivity 0.80 and specificity 0.95 at a clinic with 20% prevalence. It is deployed as is in a screening program with 1% prevalence, where its score distributions for sick and for healthy patients are unchanged. Which three quantities stay the same?",
@@ -86,7 +86,7 @@ export default mcq({
         { text: "0.9" },
         { text: "1/9" },
       ],
-      why: "Predicting sick risks a false alarm with probability $1 - p$; predicting healthy risks a miss with probability $p$. Predict sick when $\\lambda_{FP}(1 - p) < \\lambda_{FN}\\,p$, i.e. $p > \\lambda_{FP}/(\\lambda_{FP} + \\lambda_{FN}) = 1/(1 + 9) = 0.1$. **Expensive misses lower the bar** for predicting sick, so 0.9 (the costs swapped) goes the wrong way. Equal costs give the deck's 0.5, and $1/9$ is the cost ratio, not the threshold.",
+      why: "Predicting sick risks a false alarm with probability $1 - p$; predicting healthy risks a miss with probability $p$. Predict sick when $\\lambda_{FP}(1 - p) < \\lambda_{FN}\\,p$, i.e. $p > \\lambda_{FP}/(\\lambda_{FP} + \\lambda_{FN}) = 1/(1 + 9) = 0.1$. **Expensive misses lower the bar** for predicting sick, so 0.9 (the costs swapped) goes the wrong way. Equal costs give 0.5, and $1/9$ is the cost ratio, not the threshold.",
     },
     {
       stem: "A test has sensitivity 0.9 and specificity 0.9. In a population where 1% have the disease, a randomly chosen person tests positive. What is the probability that they have it?",
@@ -99,7 +99,7 @@ export default mcq({
       why: "Bayes: $P(\\text{sick} \\mid +) = \\frac{0.9 \\times 0.01}{0.9 \\times 0.01 + 0.1 \\times 0.99} = \\frac{0.009}{0.108} = \\frac{1}{12} \\approx 0.083$. This is the test's **precision** at 1% prevalence. The tempting 0.900 is $P(+ \\mid \\text{sick})$, the sensitivity, with the conditional turned around (**base-rate neglect**). 0.009 is the joint $P(+, \\text{sick})$ and 0.108 is $P(+)$, the numerator and denominator of the fraction.",
     },
     {
-      stem: "Slide 16's gradient is $g_t = -\\frac1N\\sum_i y_i x_i\\,\\sigma(-y_i\\,w^{\\mathsf T}x_i)$. Which training points get the largest weight $\\sigma(-y_i\\,w^{\\mathsf T}x_i)$?",
+      stem: "The lecture's gradient is $g_t = -\\frac1N\\sum_i y_i x_i\\,\\sigma(-y_i\\,w^{\\mathsf T}x_i)$. Which training points get the largest weight $\\sigma(-y_i\\,w^{\\mathsf T}x_i)$?",
       choices: [
         { text: "Points the model classifies wrongly and with high confidence", correct: true },
         { text: "Points the model classifies correctly and with high confidence" },

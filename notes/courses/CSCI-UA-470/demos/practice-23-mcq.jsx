@@ -33,7 +33,7 @@ export default mcq({
       why: "Use cases from the analyst, a UML model from the designer; only the last handoff, programmer to tester, carries a build. This is UML's entire justification and the reason notation rules are worth memorising: a diagram only the author can read has failed at its one job. The board labels analyst and designer *architects* for the same reason — both produce descriptions rather than running code.",
     },
     {
-      stem: "The deck's headline claim is that SOLID and patterns \"describe the physics of software complexity — not the author of the code.\" What is the argument?",
+      stem: "The lecture's headline claim is that SOLID and patterns \"describe the physics of software complexity — not the author of the code.\" What is the argument?",
       choices: [
         { text: "Coupling and cohesion set the cost of change either way", correct: true },
         { text: "Models are trained on code written before the AI era" },
@@ -43,7 +43,7 @@ export default mcq({
       why: "The principles are claims about **systems**, not about typists. A class with five reasons to change is expensive to modify whoever wrote it; an abstraction still marks the seam along which parts can be replaced. Who or what emitted the characters does not enter into it — which is why \"the principles are old, AI is new\" is not an objection.",
     },
     {
-      stem: "\"If the generated code is broken I'll just regenerate it.\" Why does the deck say stable abstractions are what make that plan work?",
+      stem: "\"If the generated code is broken I'll just regenerate it.\" Why does the lecture say stable abstractions are what make that plan work?",
       choices: [
         { text: "Regeneration is non-deterministic and can break callers", correct: true },
         { text: "A model cannot regenerate code it did not itself write" },
@@ -53,7 +53,7 @@ export default mcq({
       why: "Ask twice and you get two different implementations — fine if callers depend only on a fixed interface (ISP and DIP), and a cascade of edits if they reach into the details. The abstraction is what lets you throw the body away without touching anything else. The plan is not wrong; it just has a precondition, and the precondition is design.",
     },
     {
-      stem: "The deck says AI moved the bottleneck. From what, to what?",
+      stem: "The lecture says AI moved the bottleneck. From what, to what?",
       choices: [
         { text: "From writing code to reading and reviewing it", correct: true },
         { text: "From designing systems to specifying them fully" },
@@ -63,14 +63,14 @@ export default mcq({
       why: "Under the old loop you understood the code because you had typed every line of it; understanding was a by-product of writing. Generation is nearly free now, so nothing produces that understanding for you and review becomes the constraint. That is the practical case for structure: well-shaped code is faster to read, and reading is what you are now short of.",
     },
     {
-      stem: "By the deck's account, which of these is *not* something the AI can settle for you?",
+      stem: "By the lecture's account, which of these is *not* something the AI can settle for you?",
       choices: [
         { text: "Where the boundaries between units should fall", correct: true },
         { text: "The canonical form of a pattern you have named" },
         { text: "Tests for behaviour you have already defined" },
         { text: "Boilerplate, glue, and mechanical translation" },
       ],
-      why: "The division of labour the deck draws: models are strong at writing a unit to a clear spec and at recalling a pattern's standard shape, and weak at deciding what should exist at all. Boundaries are a judgment about how the system will change, which is information about the future that no amount of context supplies — and it is the one that survives all of this.",
+      why: "The division of labour the lecture draws: models are strong at writing a unit to a clear spec and at recalling a pattern's standard shape, and weak at deciding what should exist at all. Boundaries are a judgment about how the system will change, which is information about the future that no amount of context supplies — and it is the one that survives all of this.",
     },
   ],
 });

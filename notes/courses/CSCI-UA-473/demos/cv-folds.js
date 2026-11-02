@@ -260,7 +260,7 @@ export default function CvFolds() {
     LW = (BAR_END - X0 - (LOO - 1) * 2) / LOO;
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Five-fold cross-validation: five phases, each validating a different fifth of the data, averaged into one cross-validation error per candidate lambda; the best lambda is then retrained on all of the data. Leave-one-out is the same procedure with one point per fold.",
-    caption: "One run of the loop on slide 20. **The five phases give one number**, `E_cv` for one value of `\u03BB`; repeating them for every candidate and keeping the smallest picks `\u03BB*`. The last row is the fold back from slide 15: retrain on all `N` points with `\u03BB*` fixed, and ship that `g`. Bottom: with `K = N` every fold is a single point, which is leave-one-out."
+    caption: "One run of the loop. **The five phases give one number**, `E_cv` for one value of `\u03BB`; repeating them for every candidate and keeping the smallest picks `\u03BB*`. The last row is the fold back: retrain on all `N` points with `\u03BB*` fixed, and ship that `g`. Bottom: with `K = N` every fold is a single point, which is leave-one-out."
   }, /*#__PURE__*/React.createElement("div", {
     ref: ref
   }, narrow ? /*#__PURE__*/React.createElement(Narrow, {

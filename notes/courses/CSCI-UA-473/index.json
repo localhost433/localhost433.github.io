@@ -45,6 +45,31 @@
         "title": "10 - Probabilistic Interpretation 2: Generative Models & Naive Bayes",
         "date": "2026-10-08"
     },
+    {
+        "slug": "11-support-vector-machines",
+        "title": "11 - Support Vector Machines: Margins, Hinge Loss & the Dual",
+        "date": "2026-10-13"
+    },
+    {
+        "slug": "12-kernels",
+        "title": "12 - Kernels: Feature Maps, Valid Kernels & the Representer Theorem",
+        "date": "2026-10-15"
+    },
+    {
+        "slug": "13-neural-networks",
+        "title": "13 - Deep Learning 1: Neural Networks & Backpropagation",
+        "date": "2026-10-22"
+    },
+    {
+        "slug": "14-convolutional-networks",
+        "title": "14 - Deep Learning 2: Convolutional Networks",
+        "date": "2026-10-29"
+    },
+    {
+        "slug": "15-recurrent-networks",
+        "title": "15 - Deep Learning 3: Recurrent Neural Networks & Backpropagation Through Time",
+        "date": "2026-10-29"
+    },
     { "group": "Supplements" },
     {
         "slug": "00",

@@ -87,7 +87,7 @@ v = new Nurse();
 p.accept(v);           // same patient, a different professional
 
 // hiring a physiotherapist touches no Patient code`,
-    clientNote: "The staff list can grow all week. `Patient` keeps exactly the one method it started with — which is the deck's point in choosing a hospital: the *people who visit* change constantly, the *thing they visit* does not.",
+    clientNote: "The staff list can grow all week. `Patient` keeps exactly the one method it started with — which is the lecture's point in choosing a hospital: the *people who visit* change constantly, the *thing they visit* does not.",
     cols: [
       { tag: "element", kind: "cpp", children: <>The <code className="ui-ic">Patient</code> record. Stable, and deliberately ignorant of who will be treating it.</> },
       { tag: "visitors", kind: "int", children: <>The staff. Each profession is one class holding everything that profession does — and a new profession is a new class, not an edit.</> },

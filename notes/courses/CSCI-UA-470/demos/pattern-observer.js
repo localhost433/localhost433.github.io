@@ -102,6 +102,6 @@ stock.unsubscribe(alerts);        // and now only the chart does`,
         className: "ui-ic"
       }, "unsubscribe"), " put the membership decision in the ", /*#__PURE__*/React.createElement("strong", null, "listener's"), " hands, at run time.")
     }],
-    punch: "The deck draws Mediator and Observer with almost the same UML. Read the direction: Mediator relays between peers who would otherwise talk to each other; Observer announces from one source to listeners who asked to hear it."
+    punch: "The lecture draws Mediator and Observer with almost the same UML. Read the direction: Mediator relays between peers who would otherwise talk to each other; Observer announces from one source to listeners who asked to hear it."
   }
 });

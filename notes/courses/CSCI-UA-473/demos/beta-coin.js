@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from beta-coin.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { betaShape, betaCoin } from "@course/logic";
 
 /* Slide 13's coin, carried past where the slide stops (note 09).
@@ -16,6 +16,10 @@ import { betaShape, betaCoin } from "@course/logic";
    peaks), and the posterior mean, which is also P(next flip is heads | D), the
    answer to the question the slide asks. The "three heads" preset is the case where
    they disagree most: the MLE says tails is impossible.
+
+   It opens on a question the note has not answered above it: keep 3 H, 0 T and swap
+   Beta(2, 2) for Beta(20, 20); where does the MAP go? betaCoin gives MAP 22/41 = 0.537,
+   mean 23/43 = 0.535, MLE 1, against MAP 0.8 and mean 5/7 = 0.714 under Beta(2, 2).
 
    The canvas is drawn at its displayed width rather than scaled from a fixed 560,
    so the 11px labels stay 11px on a phone. */
@@ -164,7 +168,7 @@ const PRIORS = [{
   b: 20
 }];
 const DATA = [{
-  label: "slide 13: 55 H, 45 T",
+  label: "lecture: 55 H, 45 T",
   NH: 55,
   NT: 45
 }, {
@@ -308,7 +312,24 @@ export default function App() {
     }
   }, /*#__PURE__*/React.createElement("h2", {
     className: "sr-only"
-  }, "A Beta prior on a coin's heads probability, the Bernoulli likelihood of the observed flips, and the Beta posterior they multiply into, with the MLE, MAP and posterior mean marked."), /*#__PURE__*/React.createElement("div", {
+  }, "A Beta prior on a coin's heads probability, the Bernoulli likelihood of the observed flips, and the Beta posterior they multiply into, with the MLE, MAP and posterior mean marked."), /*#__PURE__*/React.createElement(Predict, {
+    stem: "The figure opens on 3 heads and 0 tails under Beta(2, 2), where the MAP reads 0.800. Keep the data and switch the prior to Beta(20, 20). Where does the MAP land?",
+    choices: [{
+      text: "Below 0.50"
+    }, {
+      text: "0.50 to 0.60",
+      correct: true
+    }, {
+      text: "0.60 to 0.75"
+    }, {
+      text: "Above 0.75"
+    }],
+    why: "The MAP is 22/41 = 0.537, and the posterior mean 23/43 = 0.535. Beta(20, 20) carries 19 pseudo-heads and 19 pseudo-tails, so three real heads are a small push on 38 pseudo-flips. The prior is now Beta(20, 20): compare the readouts. The MLE is still 1.000, because it ignores the prior.",
+    onReveal: () => {
+      setA(20);
+      setB(20);
+    }
+  }), /*#__PURE__*/React.createElement("div", {
     style: row
   }, /*#__PURE__*/React.createElement("span", {
     style: {

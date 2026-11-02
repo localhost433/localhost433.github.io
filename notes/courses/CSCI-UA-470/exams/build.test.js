@@ -2,8 +2,7 @@ const test = require("node:test");
 const assert = require("node:assert/strict");
 const { buildOne, engineLibSource } = require("../../../../scripts/exams/build.js");
 
-// A minimal, self-contained exam so this test does NOT depend on data/*.js
-// (those are created in Task 6). buildOne reads the real shell + engine files.
+// A minimal, self-contained exam. buildOne reads the real shell + engine files.
 const DATA = { meta: { title: "Build Test", out: "midterm/_buildtest.html", id: "buildtest",
   minutes: 10, shuffleQuestions: false, shuffleOptions: false, introHtml: "<p>t</p>" },
   questions: [{ type: "concept", prose: true, prompt: "P?",

@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic";
 
 /* Coefficient paths under ridge and lasso (note 05, after the closing slide of FML05).
@@ -75,12 +75,15 @@ class BarPlot extends Plot {
   }
 }
 
-function Panel({ title, path, ols, trueW, li, yr, C, colorOf }) {
+function Panel({ title, path, ols, trueW, li, yr, C, colorOf, locked }) {
   const pathRef = React.useRef(null), barRef = React.useRef(null);
   const w = path[li];
+  // until the guess is in, each path is drawn only as far as the cursor, so the
+  // curves do not give the answer away
+  const shownPath = locked ? path.slice(0, li + 1) : path;
   React.useEffect(() => {
     if (barRef.current) new BarPlot(barRef.current, C, yr).render({ w, ols, colorOf });
-    if (pathRef.current) new PathPlot(pathRef.current, C, yr).render({ path, trueW, li, colorOf });
+    if (pathRef.current) new PathPlot(pathRef.current, C, yr).render({ path: shownPath, trueW, li, colorOf });
   });
   const nz = w.filter((v) => Math.abs(v) > 1e-9).length;
   const l2 = Math.sqrt(w.reduce((s, v) => s + v * v, 0));
@@ -103,8 +106,9 @@ function Panel({ title, path, ols, trueW, li, yr, C, colorOf }) {
 
 export default function App() {
   const C = useClassColors();
-  const [li, setLi] = React.useState(20);
+  const [li, setLi] = React.useState(0);
   const [seed, setSeed] = React.useState(11);
+  const [locked, setLocked] = React.useState(true);
 
   const { ridge, lasso, ols, trueW } = React.useMemo(() => {
     const { X, y, trueW: tw } = regressionSample({}, rng(seed));
@@ -122,27 +126,38 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px", color: C.fg }}>
       <h2 className="sr-only">Coefficient paths under ridge and lasso penalties on the same six-feature regression as the penalty strength lambda grows, with the coefficients at the current lambda drawn as bars.</h2>
+      <Predict
+        stem="Truth is [4, 0, −3, 0, 2, 0] and x₂ is a near-copy of x₁ with no signal of its own. On this data at λ = 100, how do the two penalties treat the pair x₁, x₂?"
+        choices={[
+          { text: "Both keep x₁ large and shrink x₂ to exactly zero" },
+          { text: "Ridge splits the weight between them; lasso keeps only x₁", correct: true },
+          { text: "Lasso splits the weight between them; ridge keeps only x₁" },
+          { text: "Both split the weight about evenly between them" },
+        ]}
+        why="At λ = 100 ridge gives x₁ = 1.17 and x₂ = 0.92: it shares the signal across the copies and neither reaches zero. The lasso gives x₁ = 2.96 and x₂ = 0, so it keeps one copy and drops the other. On redrawn data (New data) the lasso x₂ stays between 0 and 0.08 and ridge x₂ between 0.83 and 1.00 at this λ."
+        onReveal={() => { setLocked(false); preset(100)(); }}
+      />
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>penalty λ</span>
         <input type="range" min="0" max={NL - 1} step="1" value={li}
-          onChange={(e) => setLi(+e.target.value)} aria-label="Regularization strength lambda, on a log scale"
+          onChange={(e) => setLi(+e.target.value)} disabled={locked} aria-label="Regularization strength lambda, on a log scale"
           style={{ flex: "1 1 160px", minWidth: "140px", accentColor: C.acc }} />
         <span style={{ ...readoutStyle(C), margin: 0, minWidth: "6em" }}>λ = {lam < 1 ? lam.toFixed(2) : lam < 10 ? lam.toFixed(1) : Math.round(lam)}</span>
-        <button type="button" {...btn()} onClick={preset(0.1)}>≈ OLS</button>
-        <button type="button" {...btn()} onClick={preset(10)}>λ = 10</button>
-        <button type="button" {...btn()} onClick={preset(100)}>λ = 100</button>
-        <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>New data</button>
+        <button type="button" {...btn(undefined, locked)} onClick={preset(0.1)}>≈ OLS</button>
+        <button type="button" {...btn(undefined, locked)} onClick={preset(10)}>λ = 10</button>
+        <button type="button" {...btn(undefined, locked)} onClick={preset(100)}>λ = 100</button>
+        <button type="button" {...btn(undefined, locked)} onClick={() => setSeed((s) => s + 1)}>New data</button>
       </div>
       <div style={{ display: "flex", gap: "16px", flexWrap: "wrap" }}>
-        <Panel title="Ridge: RSS + λ‖w‖₂²" path={ridge} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
-        <Panel title="Lasso: RSS + λ‖w‖₁" path={lasso} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} />
+        <Panel title="Ridge: RSS + λ‖w‖₂²" path={ridge} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} locked={locked} />
+        <Panel title="Lasso: RSS + λ‖w‖₁" path={lasso} ols={ols} trueW={trueW} li={li} yr={yr} C={C} colorOf={colorOf} locked={locked} />
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Bars: the fit at this λ (outline: unregularized). Lower plots: every coefficient
         against λ. Green are the true signals x₁, x₃, x₅; grey are true zeros; the dashed
-        grey path is x₂, a near-copy of x₁ (correlation 0.9). Drag λ up to 100: ridge keeps
-        all six nonzero and shares weight between x₁ and x₂, while the lasso has dropped
-        everything but three coefficients.
+        grey path is x₂, a near-copy of x₁ (correlation 0.9).
+        {locked ? " The controls unlock after your guess."
+          : " On the starting data at λ = 100, ridge keeps all six nonzero and shares weight between x₁ and x₂, while the lasso has dropped everything but three coefficients."}
       </p>
     </div>
   );

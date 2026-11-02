@@ -145,6 +145,6 @@ dbc = new SQLiteCNN();     dbc.write(q);  results = dbc.read(q);`,
         className: "ui-ic"
       }, "SQLite"), " and calls ", /*#__PURE__*/React.createElement("em", null, "its"), " methods. That is the half that faces the ", /*#__PURE__*/React.createElement("strong", null, "stranger"), ". An adapter always has both.")
     }],
-    punch: "The deck's intent line reads \"extend the ability of existing class\", which undersells it: an adapter adds no ability. It changes the shape of an ability that already existed, so an incompatible class can be used through an interface it was never written for."
+    punch: "The lecture's intent line reads \"extend the ability of existing class\", which undersells it: an adapter adds no ability. It changes the shape of an ability that already existed, so an incompatible class can be used through an interface it was never written for."
   }
 });

@@ -109,6 +109,7 @@ export default function App() {
   const preset = (v) => () => setT(v);
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "12px", color: C.fg }}>
+      <h2 className="sr-only">Constraint regions for lasso and ridge in two parameters, a diamond and a circle, with shared elliptical error contours, the unconstrained solution, and the constrained solution as the budget t changes.</h2>
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>budget t</span>
         <input type="range" min="0.15" max="3.4" step="0.01" value={t}

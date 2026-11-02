@@ -3,15 +3,15 @@ title: "4 - Parallel Software: Basics"
 date: "2026-09-17"
 ---
 
-*Reading: Pacheco & Malensek §2.4-2.4.4. The histogram example at the end of the deck is
-that book's §2.7.1 worked through slide by slide. Where the reading goes past the slides,
+*Reading: Pacheco & Malensek §2.4-2.4.4. The histogram example at the end of the lecture is
+that book's §2.7.1 worked through step by step. Where the reading goes past the lecture,
 the paragraph names its section.*
 
 ## The burden moves
 
 [L3](note.html?course=CSCI-UA-480-parallel&note=03-hardware-advanced) ended on the claim
 that communication and memory access are the expensive operations, not computation. This
-deck says who has to act on that. The title of slide 2 gives the framing: **the burden is
+lecture says who has to act on that. Its framing is that **the burden is
 on software.**
 
 From here on, the execution model is one of three shapes, or a mix of them:
@@ -28,13 +28,13 @@ node, a GPU under each thread.
 
 ## The three jobs
 
-Slide 3 lists them, and everything after is an elaboration:
+The lecture lists them, and everything after is an elaboration:
 
 1. **Divide the work** among processes/threads so each gets roughly the same amount.
 2. **Synchronize** them if needed.
 3. **Arrange communication** among them, and *reduce it as much as possible*.
 
-The deck's example of software that makes all three trivial:
+An example of software that makes all three trivial:
 
 ```c
 double x[n], y[n];
@@ -80,7 +80,7 @@ over to the other.
 
 ## Nondeterminism
 
-The setup on slide 6:
+The setup:
 
 ```c
 ...
@@ -88,9 +88,10 @@ printf("Thread %d: my_val = %d\n", my_rank, my_x);
 ...
 ```
 
-executed by several threads. The deck shows two possible outputs side by side, differing
+executed by several threads. Two possible outputs are shown (thread 1's line then thread 0's, or
+thread 0's then thread 1's, with `my_val` 19 and 7 respectively), differing
 only in which thread's line lands first. Nothing is wrong and nothing needs fixing: the
-**order of output is not determined by the program.** That is benign. Slide 7 gives the
+**order of output is not determined by the program.** That is benign. Here is the
 version that is not:
 
 - A **race condition** is a case where the result depends on the interleaving.
@@ -127,13 +128,13 @@ methods only one thread can run at a time).
 
 ## Coherence and nondeterminism
 
-Slide 8, titled "Important!!", asks two questions and moves on:
+The lecture flags two questions as "Important!!" and moves on:
 
 > What is the relationship between cache coherence and nondeterminism?
 >
 > Isn't cache coherence enough to ensure determinism?
 
-**The answer below is mine, not the slide's; confirm it against the recording.** No. The
+**The answer below is mine, not the lecture's; confirm it against the recording.** No. The
 two mechanisms are about different things:
 
 - **Coherence** is a guarantee about a *single* location: all cores eventually agree on
@@ -146,11 +147,11 @@ two mechanisms are about different things:
 
 So coherence is necessary but nowhere near sufficient. It fixes *stale data*; mutual
 exclusion fixes *interleaving*. Ordering **across** locations is a third issue, the memory
-consistency model, which this deck does not open.
+consistency model, which this lecture does not open.
 
 ## Busy-waiting
 
-Slide 9, with the assumption that `ok_for_1` is shared and `my_rank`/`my_val` are private:
+The lecture's code, with the assumption that `ok_for_1` is shared and `my_rank`/`my_val` are private:
 
 ```c
 ok_for_1 = false;
@@ -164,7 +165,7 @@ if (my_rank == 0)
 
 > *What is wrong with the above piece of code?*
 
-The slide leaves it as an exercise. There are four problems, roughly in order of severity:
+The lecture leaves it as an exercise. There are four problems, roughly in order of severity:
 
 1. **It only orders threads 0 and 1.** Every other thread falls straight through to
    `x += my_val` with no guard at all. With more than two threads the race is untouched; the code
@@ -181,7 +182,7 @@ The slide leaves it as an exercise. There are four problems, roughly in order of
 
 ## Thread safety
 
-*§2.4.3, not on the slides.* Most serial functions are safe to call from threads, with a
+*§2.4.3, not in the lecture.* Most serial functions are safe to call from threads, with a
 notable C exception: functions with `static` local variables. Ordinary locals live on each
 thread's own stack and are private, but a `static` local persists across calls and is
 effectively **shared** by every thread that calls the function. `strtok` keeps the string
@@ -207,9 +208,11 @@ if (my_rank == 1) {
 ```
 
 Everything the shared-memory version left implicit is written down here: who sends, who
-receives, how much, and to whom. The deck then draws the tradeoff as a picture
-(slide 12, sourced to Tim Mattson): **distributed memory takes more programmer effort up
-front, shared memory less**. Shared memory, though, brings the races that the explicit
+receives, how much, and to whom. The lecture then draws the tradeoff as an effort-versus-time plot
+(sourced to Tim Mattson): **distributed memory takes more programmer effort up
+front, shared memory less**. Message passing peaks early and then falls away, since optimization and
+debugging are easier; multithreading starts easy but its effort peaks later, because debugging and
+optimization are difficult, so the overall project takes longer. Shared memory, though, brings the races that the explicit
 version cannot have, because nothing is shared to race over.
 
 Read it together with L3's `l + n/b`: a message costs latency once plus size over
@@ -244,7 +247,7 @@ Two alternatives the book describes:
 
 ## Foster's methodology (PCAM)
 
-Slide 13 starts from a serial program. You know you need to divide work, balance load,
+The methodology starts from a serial program. You know you need to divide work, balance load,
 synchronize and reduce communication, and **there is no mechanical process** for doing it.
 First *profile* to find the hotspots, then parallelize those. Ian Foster's framework, from
 *Designing and Building Parallel Programs*, gives the structure for the second step.
@@ -283,7 +286,7 @@ already named (dynamic threads, static threads, or **SPMD**), plus the structura
 one process with several threads, several processes with one thread each, or several
 processes with several threads each.
 
-Slide 23 splits the four stages by machine dependence:
+The four stages split by machine dependence:
 
 | Stage | Concern |
 |---|---|
@@ -305,19 +308,19 @@ for (i = 0; i < data_count; i++) {
 ```
 
 Inputs: `data_count`, the `data` array, `min_meas`, `max_meas`, `bin_count`. Outputs:
-`bin_maxes` (upper bound of each bin) and `bin_counts`. For the deck's data with
+`bin_maxes` (upper bound of each bin) and `bin_counts`. For the lecture's data with
 `data_count = 20`, `min_meas = 0.3`, `max_meas = 4.9`, `bin_count = 5`, the bins come out
 `bin_maxes = [0.9, 1.7, 2.9, 3.9, 4.9]` and `bin_counts = [6, 3, 2, 3, 6]`.
 
-**Boundary values: the deck and the book differ.** Six of the twenty values
+**Boundary values: the lecture and the book differ.** Six of the twenty values
 (0.9, 1.7, 2.9, 3.9 and both 4.9s) sit exactly on a bin edge, so `Find_bin` has to decide
-which side an edge belongs to. The deck's counts come out only if each bin *includes* its
+which side an edge belongs to. The lecture's counts come out only if each bin *includes* its
 upper bound (0.9 goes in bin 0). The book (§2.7.1) uses the opposite rule,
 `bin_maxes[b-1] <= x < bin_maxes[b]`, and on this data that gives `[5, 3, 2, 3, 5]` with
 the two 4.9s in no bin at all, since they equal `max_meas`. Neither is wrong, but the rule
 has to be stated, and the last bin has to include `max_meas` under either one.
 
-**First partition (slide 31).** One `Find_bin` task per element, one increment task per
+**First partition.** One `Find_bin` task per element, one increment task per
 bin, and an arrow from each element to the bin it lands in:
 
 ```artifact src=demos/histogram-first-partition.jsx static
@@ -332,7 +335,7 @@ number of neighbors, and the increments cannot proceed concurrently.
 cannot each afford a private copy of the counts, the book keeps it and makes each
 increment an **atomic** operation, which GPUs implement efficiently.
 
-**Alternative partition (slide 32).** Give each thread a **local** count array, and add a
+**Alternative partition.** Give each thread a **local** count array, and add a
 second layer:
 
 ```artifact src=demos/histogram-local-arrays.jsx static
@@ -343,7 +346,7 @@ global array is touched once per thread per bin at the end. This is agglomeratio
 replicating data (`bin_count` extra integers per thread) to buy locality, which is the
 second agglomeration checklist item.
 
-**Adding the local arrays (slide 33).** The merge is drawn as a binary tree over eight
+**Adding the local arrays.** The merge is drawn as a binary tree over eight
 threads: 1 into 0, 3 into 2, 5 into 4, 7 into 6; then 2 into 0 and 6 into 4; then 4 into 0.
 That is three rounds rather than seven sequential additions, or $\lceil \log_2 p \rceil$
 rounds for $p$ threads. The halving keeps the final reduction from becoming the new
@@ -358,7 +361,7 @@ divided among the threads the way the data was; the tree is for many threads.
 
 ## Conclusions
 
-The deck closes on the four stages (partition, determine communication, aggregate if
+The lecture closes on the four stages (partition, determine communication, aggregate if
 needed, map) and one piece of advice:
 
 > It is better to spend time considering alternative algorithms rather than just

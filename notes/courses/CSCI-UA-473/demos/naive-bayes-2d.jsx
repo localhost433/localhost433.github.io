@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, sampleGauss2, gauss2Pdf, gaussNBFit, gaussNBLogOdds, zeroContour, chainSegments, ruleError } from "@course/logic";
 
 /* Gaussian naive Bayes on two features: slide 24's figure, live (note 10).
@@ -210,6 +210,16 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Gaussian naive Bayes on two features: the per-feature fits for each class, the axis-aligned class models they multiply into, the decision regions and boundary, and the best possible boundary from the true densities.</h2>
+      <Predict
+        stem="Three data sets, each with 60 points per class. Which one leaves naive Bayes furthest above the best possible error?"
+        choices={[
+          { text: "Independent features" },
+          { text: "Correlated features" },
+          { text: "Opposite tilts", correct: true },
+        ]}
+        why="Opposite tilts: 47.6% against 20.5% on the default sample, a gap of 27 points. Correlated features give 15.4% against 4.3%, and independent features 5.2% against 4.9%. Both classes have almost the same per-feature fits in the tilted set, so the product model can barely tell them apart. Across 40 new samples at 60 points per class the tilted gap stayed between 23 and 32 points, and the correlated gap between 1 and 13."
+        onReveal={() => setPreset("tilt")}
+      />
       <div style={row}>
         <span style={{ ...labelStyle(C), minWidth: "3.6em" }}>data</span>
         {Object.entries(PRESETS).map(([k, p]) => (

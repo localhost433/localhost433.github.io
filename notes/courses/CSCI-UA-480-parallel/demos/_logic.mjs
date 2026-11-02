@@ -463,3 +463,154 @@ export function timingRun({ threads = 4, user = 2, sys = 0.25, wait = [] }) {
   const userSum = threads * user, sysSum = threads * sys;
   return { threads: t, finish, real, user: userSum, sys: sysSum, clock: userSum + sysSum };
 }
+
+/* ---- MESI (note 03, L3 slide 39) ----
+   One cache line, private caches, a snooping bus. Each core's copy is in one of
+   M (modified: only copy, dirty), E (exclusive: only copy, clean), S (shared: clean,
+   others may hold it) or I (invalid). The slide's diagram labels edges PR/PW for the
+   core's own read/write and BR/BW for a read/write it observes on the bus.
+
+   The two variants differ only in a processor write from S or I. On the slide both
+   edges go to E (the red PW and the S -> E edge): the write goes through to memory,
+   so the line is still clean, and a second write (E -> M) makes it dirty. Most
+   textbook statements of MESI send both edges straight to M, and memory is not
+   written. Everything else is the same in both. */
+export const MESI_VARIANTS = ["slide", "textbook"];
+
+export function mesiStep(states, core, op, { variant = "slide" } = {}) {
+  if (!MESI_VARIANTS.includes(variant)) throw new Error("unknown MESI variant: " + variant);
+  const before = states.slice();
+  const next = states.slice();
+  const others = states.map((_, i) => i).filter((i) => i !== core);
+  let bus = null, supplier = null, writeBack = false, memWrite = false, hit = false;
+
+  if (op === "read") {
+    if (before[core] !== "I") hit = true;
+    else {
+      bus = "BR";
+      const owner = others.find((i) => before[i] === "M");
+      if (owner !== undefined) { supplier = owner; writeBack = true; }
+      const shared = others.some((i) => before[i] !== "I");
+      others.forEach((i) => { if (before[i] === "M" || before[i] === "E") next[i] = "S"; });
+      next[core] = shared ? "S" : "E";
+    }
+  } else if (op === "write") {
+    if (before[core] === "M") hit = true;
+    else if (before[core] === "E") { hit = true; next[core] = "M"; }
+    else {
+      bus = "BW";
+      const owner = others.find((i) => before[i] === "M");
+      if (owner !== undefined) { supplier = owner; writeBack = true; }
+      others.forEach((i) => { next[i] = "I"; });
+      if (variant === "slide") { next[core] = "E"; memWrite = true; }
+      else next[core] = "M";
+    }
+  } else throw new Error("unknown op: " + op);
+
+  const moves = states.map((s, i) => ({
+    core: i, from: before[i], to: next[i],
+    label: i === core ? (op === "read" ? "PR" : "PW") : bus,
+  })).filter((m) => m.core === core || (bus && m.from !== "I"));
+  return { states: next, bus, hit, supplier, writeBack, memWrite, moves };
+}
+
+export function mesiRun(ops, { cores = 3, variant = "slide" } = {}) {
+  let states = Array(cores).fill("I");
+  return ops.map(([core, op]) => {
+    const r = mesiStep(states, core, op, { variant });
+    states = r.states;
+    return { core, op, ...r };
+  });
+}
+
+/* ---- false sharing (note 03, book §2.3.5) ----
+   A cache works on lines, not variables: the address `a` lives in line floor(a / B)
+   for block size B, whatever the cache's total size or associativity. Two threads on
+   two cores alternately write their own variable. A write needs the line in the
+   writer's cache in M; if the other core holds it, the line moves over and the other
+   copy is invalidated. Different lines: two cold misses, then every write hits.
+   Same line: every write after the first misses, though no variable is shared. */
+export const lineOf = (addr, block) => Math.floor(addr / block);
+
+export function falseSharingRun({ addrX, addrY, block, writes = 8 }) {
+  const lines = [lineOf(addrX, block), lineOf(addrY, block)];
+  const held = [new Map(), new Map()];   // per core: line -> "M"
+  const steps = [];
+  for (let k = 0; k < writes; k++) {
+    const core = k % 2, other = 1 - core, line = lines[core];
+    let kind = "hit", invalidated = null;
+    if (!held[core].has(line)) {
+      if (held[other].has(line)) { kind = "coherence"; held[other].delete(line); invalidated = other; }
+      else kind = "cold";
+      held[core].set(line, "M");
+    }
+    steps.push({ core, variable: core === 0 ? "x" : "y", line, kind, invalidated });
+  }
+  const count = (k) => steps.filter((s) => s.kind === k).length;
+  return { lines, sameLine: lines[0] === lines[1], steps, hits: count("hit"), cold: count("cold"), coherence: count("coherence") };
+}
+
+/* ---- MPI receive order (note 07, L7 slides 19-25, book §3.1.9) ----
+   Processes 1..p-1 each finish their work at finish[q] and send one message, which
+   is available to process 0 from then on (transfer time is folded into finish).
+   Process 0 first prints its own greeting, then receives p-1 messages; that printf
+   and each receive-and-handle take `cost`. With source = q it takes them in rank order and waits
+   for the next rank even when other messages are already waiting; with
+   MPI_ANY_SOURCE it takes whichever pending message arrived first. Ties go to the
+   lower rank, which is one legal choice; MPI does not promise any order between
+   different senders. */
+export function greetingsRun({ finish, mode = "rank", cost = 2 }) {
+  const p = finish.length + 1;
+  const arrive = [0, ...finish];
+  const pending = new Set(Array.from({ length: p - 1 }, (_, i) => i + 1));
+  let now = cost;
+  const recvs = [];
+  for (let k = 1; k < p; k++) {
+    let q;
+    if (mode === "rank") q = k;
+    else {
+      const ready = [...pending].filter((r) => arrive[r] <= now);
+      const pool = ready.length ? ready : [...pending];
+      q = pool.reduce((a, b) => (arrive[b] < arrive[a] || (arrive[b] === arrive[a] && b < a) ? b : a));
+    }
+    pending.delete(q);
+    const start = Math.max(now, arrive[q]);
+    // time spent blocked in MPI_Recv while some other message was already available
+    const queued = [...pending].filter((r) => arrive[r] < start).map((r) => Math.max(arrive[r], now));
+    const stuckFrom = queued.length ? Math.min(...queued) : null;
+    const idleWithWork = stuckFrom === null ? 0 : start - stuckFrom;
+    recvs.push({ q, arrive: arrive[q], start, end: start + cost, waited: start - now, stuckFrom, idleWithWork });
+    now = start + cost;
+  }
+  return {
+    p, recvs, order: recvs.map((r) => r.q), done: now,
+    waited: recvs.reduce((a, r) => a + r.waited, 0),
+    idleWithWork: recvs.reduce((a, r) => a + r.idleWithWork, 0),
+  };
+}
+
+/* ---- parallel Fibonacci (note 12, book §5.5.2) ----
+   fibo[0] = fibo[1] = 1, the rest 0, then iterations i = 2..n-1 split in two blocks:
+   thread 0 gets the first half, thread 1 the second. Thread 1 runs its whole block at
+   the moment thread 0 has finished `head` of its iterations, then thread 0 finishes.
+   head = 0 is the book's bad run; head = all of thread 0's block is the serial order.
+   Each write records what it read, so the figure can show which zeros were picked up. */
+export function fiboRun(head, n = 10) {
+  const fibo = Array.from({ length: n }, (_, i) => (i < 2 ? 1 : 0));
+  const iters = Array.from({ length: n - 2 }, (_, k) => k + 2);
+  const half = Math.ceil(iters.length / 2);
+  const block = [iters.slice(0, half), iters.slice(half)];
+  const owner = fibo.map((_, i) => (i < 2 ? null : block[0].includes(i) ? 0 : 1));
+  const reads = fibo.map(() => null);
+  const step = (i) => {
+    reads[i] = [fibo[i - 1], fibo[i - 2]];
+    fibo[i] = fibo[i - 1] + fibo[i - 2];
+  };
+  const h = Math.max(0, Math.min(head, block[0].length));
+  block[0].slice(0, h).forEach(step);
+  block[1].forEach(step);
+  block[0].slice(h).forEach(step);
+  const serial = Array.from({ length: n }, () => 1);
+  for (let i = 2; i < n; i++) serial[i] = serial[i - 1] + serial[i - 2];
+  return { fibo, owner, reads, serial, block, head: h, correct: fibo.every((v, i) => v === serial[i]) };
+}

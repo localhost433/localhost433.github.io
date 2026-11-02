@@ -22,7 +22,7 @@ export default mcq({
     }],
     why: "A quartic has **five coefficients**, so with five points the design matrix is square and the fit interpolates, whatever $y$ values landed. Noise changes the curve between the points, never the training error. The noise variance is a floor for $E_{\\text{out}}$, not for $E_{\\text{in}}$, which is exactly why this fit looks perfect and predicts badly."
   }, {
-    stem: "In the slide 6 table, the 50th-order target has no noise, yet the 10th-order fit gets $E_{\\text{in}} \\approx 10^{-5}$ and $E_{\\text{out}} = 7680$. What explains this?",
+    stem: "In the lecture's overfitting table, the 50th-order target has no noise, yet the 10th-order fit gets $E_{\\text{in}} \\approx 10^{-5}$ and $E_{\\text{out}} = 7680$. What explains this?",
     choices: [{
       text: "The part of $f$ that $\\mathbb H_{10}$ cannot represent acts on the fit just like noise",
       correct: true
@@ -35,7 +35,7 @@ export default mcq({
     }],
     why: "From $\\mathbb H_{10}$'s point of view, whatever part of the 50th-order target it cannot represent is **indistinguishable from noise**, and the fit chases it as it would chase random error (LFD's deterministic noise). The in-sample fit is nearly perfect, so it is not short of parameters. And being outside $\\mathbb H_{10}$ sets no such floor: the 2nd-order fit to the same target reaches 0.120."
   }, {
-    stem: "Slide 7 writes ridge as $E_{\\text{in}}(w) + \\tfrac{\\lambda}{N}w^{\\mathsf T}w$, with LFD's $E_{\\text{in}} = \\tfrac1N\\operatorname{RSS}$. How does its $\\lambda$ compare with L5's $\\operatorname{RSS} + \\lambda w^{\\mathsf T}w$?",
+    stem: "The lecture writes ridge as $E_{\\text{in}}(w) + \\tfrac{\\lambda}{N}w^{\\mathsf T}w$, with LFD's $E_{\\text{in}} = \\tfrac1N\\operatorname{RSS}$. How does its $\\lambda$ compare with L5's $\\operatorname{RSS} + \\lambda w^{\\mathsf T}w$?",
     choices: [{
       text: "Same $\\lambda$ and same minimizer, since the objective is L5's divided by $N$",
       correct: true
@@ -46,7 +46,7 @@ export default mcq({
     }, {
       text: "Same $\\lambda$ but a new minimizer, since the $\\tfrac1N$ rescales the fit term"
     }],
-    why: "$\\tfrac1N\\operatorname{RSS} + \\tfrac{\\lambda}{N}w^{\\mathsf T}w = \\tfrac1N(\\operatorname{RSS} + \\lambda w^{\\mathsf T}w)$, and **a positive constant factor does not move the minimizer**, so $\\lambda$ means the same number in both lectures. The \"$N$ times\" answer is what you get by reading the slide's first line literally, with a bare RSS; that reading contradicts the second line."
+    why: "$\\tfrac1N\\operatorname{RSS} + \\tfrac{\\lambda}{N}w^{\\mathsf T}w = \\tfrac1N(\\operatorname{RSS} + \\lambda w^{\\mathsf T}w)$, and **a positive constant factor does not move the minimizer**, so $\\lambda$ means the same number in both lectures. The \"$N$ times\" answer is what you get by reading the lecture's first line literally, with a bare RSS; that reading contradicts the second line."
   }, {
     stem: "In the proof that $\\mathbb E[E_{\\text{val}}(g^-)] = E_{\\text{out}}(g^-)$, which step fails if $g^-$ was trained on some of the validation points?",
     choices: [{
@@ -152,7 +152,7 @@ export default mcq({
     }],
     why: "Expanding $(g - f - \\varepsilon)^2$ gives a cross term whose expectation is zero ($\\varepsilon$ has mean zero and is independent of the training data) and **one extra term, $\\sigma^2$**, a floor no choice of $\\mathbb H$ gets under. The var option fails because variance does not need noise: the noiseless $\\sin(\\pi x)$ example has a variance of about 1.68, all of it from the random draw of the two $x$'s."
   }, {
-    stem: "$\\mathbb H_0$ ($h(x) = b$, fitted as the mean of the $y$'s) learns noiseless $\\sin(\\pi x)$ from $N$ points, $x$ uniform on $[-1, 1]$. In the deck's convention, what are bias and var?",
+    stem: "$\\mathbb H_0$ ($h(x) = b$, fitted as the mean of the $y$'s) learns noiseless $\\sin(\\pi x)$ from $N$ points, $x$ uniform on $[-1, 1]$. In the lecture's convention, what are bias and var?",
     choices: [{
       text: "bias $= \\tfrac12$ and var $= \\tfrac{1}{2N}$",
       correct: true
@@ -163,7 +163,7 @@ export default mcq({
     }, {
       text: "bias $= \\tfrac{1}{2N}$ and var $= \\tfrac12$"
     }],
-    why: "$\\bar g = \\mathbb E[b] = 0$ because $\\mathbb E[\\sin(\\pi x)] = 0$, so bias $= \\mathbb E[\\sin^2(\\pi x)] = \\tfrac12$ (the deck's bias is **already squared**). And $b$ is the mean of $N$ values each with variance $\\tfrac12$, so var $= \\tfrac{1}{2N}$, which is $0.25$ at $N = 2$. The zero-bias option mistakes $\\bar g = 0$ for a good fit: zero is the average hypothesis, and it misses the target by $\\tfrac12$."
+    why: "$\\bar g = \\mathbb E[b] = 0$ because $\\mathbb E[\\sin(\\pi x)] = 0$, so bias $= \\mathbb E[\\sin^2(\\pi x)] = \\tfrac12$ (the lecture's bias is **already squared**). And $b$ is the mean of $N$ values each with variance $\\tfrac12$, so var $= \\tfrac{1}{2N}$, which is $0.25$ at $N = 2$. The zero-bias option mistakes $\\bar g = 0$ for a good fit: zero is the average hypothesis, and it misses the target by $\\tfrac12$."
   }, {
     stem: "$\\mathbb H_1$'s bias at $N = 2$ is about 0.207, while its best line ($a = 3/\\pi$, $b = 0$) has error about 0.196. Why do they differ?",
     choices: [{
@@ -172,7 +172,7 @@ export default mcq({
     }, {
       text: "The bias includes some of the variance, which is why it comes out the larger"
     }, {
-      text: "They are the same quantity, and the gap is rounding in the slide's simulation"
+      text: "They are the same quantity, and the gap is rounding in the lecture's simulation"
     }, {
       text: "The best line is fitted without noise, while $\\bar g$ averages fits to noisy data"
     }],

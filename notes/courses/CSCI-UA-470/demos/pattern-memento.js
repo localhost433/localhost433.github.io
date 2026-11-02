@@ -142,7 +142,7 @@ export default patternFigure({
         fontSize: 11
       }
     }, "save pushes a copy; undo pops the last one back. Document gains nothing either way.")),
-    note: "A `Memento` has the document's fields and no methods — it is a photograph, not a machine. Note the deck's own loose end: `undo()` is drawn with no parameter yet its body writes into a `d`, so the CareTaker must already be holding the document. That is what the dashed dependency edge is recording."
+    note: "A `Memento` has the document's fields and no methods — it is a photograph, not a machine. Note the lecture's own loose end: `undo()` is drawn with no parameter yet its body writes into a `d`, so the CareTaker must already be holding the document. That is what the dashed dependency edge is recording."
   },
   client: {
     lang: "java",
@@ -171,7 +171,7 @@ c.undo();               // d.title is "draft" again
       kind: "int",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "The canonical ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "CareTaker"), " stores the stack and does not interpret it. This deck's simplified version exposes the snapshot fields and copies them directly in ", /*#__PURE__*/React.createElement("code", {
+      }, "CareTaker"), " stores the stack and does not interpret it. The lecture's simplified version exposes the snapshot fields and copies them directly in ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "undo()"), ".")
     }],

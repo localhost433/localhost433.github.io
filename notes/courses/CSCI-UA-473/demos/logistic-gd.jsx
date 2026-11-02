@@ -1,5 +1,5 @@
 import React from "react";
-import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
+import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D } from "@course/logic";
 
 /* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07,
@@ -14,7 +14,11 @@ import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D 
    minimizer at w* = (0.45, 1.21), near the target that generated them. "Separable
    data" swaps in a set with no minimizer, where every path heads off the panel and
    the readout's |w| keeps growing: the note's point that separable data need a
-   regularizer, made visible. */
+   regularizer, made visible.
+
+   The figure opens on a question: each method gets one epoch, which ends lower? The
+   paths stay hidden (only w(0) is drawn) until the reader commits a guess or skips;
+   then they run to one epoch, and a button runs them on to all twelve. */
 
 const W = 330, H = 270, EPOCHS = 12, BATCH = 8;
 const DOM = { x: [-2, 3], y: [-1.5, 4] };
@@ -141,6 +145,14 @@ class TracePlot extends Plot {
 }
 
 const cellS = { padding: "2px 5px", whiteSpace: "nowrap" };
+
+// A run cut off after `upto` epochs. path[i] and trace[i] are the same step, so both
+// are cut at the last step whose epoch count is within the limit.
+function upTo(r, upto) {
+  let n = 0;
+  while (n + 1 < r.trace.length && r.trace[n + 1][0] <= upto + 1e-9) n += 1;
+  return { ...r, path: r.path.slice(0, n + 1), trace: r.trace.slice(0, n + 1), w: r.path[n] };
+}
 const ETAS = [0.1, 0.2, 0.5, 1, 2, 4, 8, 12, 16];
 
 export default function App() {
@@ -149,6 +161,7 @@ export default function App() {
   const [sep, setSep] = React.useState(false);
   const [seed, setSeed] = React.useState(1);
   const [show, setShow] = React.useState([true, true, true]);
+  const [upto, setUpto] = React.useState(0);
   const rc = React.useRef(null), rt = React.useRef(null);
   const eta = ETAS[ei];
   const colors = [C.acc, C.pos, C.neg];
@@ -159,7 +172,8 @@ export default function App() {
   const runs = React.useMemo(() => METHODS.map((m, k) =>
     descend(pts, { method: m.key === "mini" ? "mini" : m.key, eta, epochs: EPOCHS, batch: BATCH, w0: START },
       rng(seed * 31 + k))), [pts, eta, seed]);
-  const shown = runs.map((r, k) => (show[k] ? r : null));
+  const cut = runs.map((r) => upTo(r, upto));
+  const shown = cut.map((r, k) => (show[k] ? r : null));
   const e0 = logisticEin(START, pts);
 
   React.useEffect(() => {
@@ -173,6 +187,16 @@ export default function App() {
   return (
     <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <h2 className="sr-only">Batch, mini-batch and stochastic gradient descent on the logistic regression loss for one input and a bias: their paths over the loss contours, and the loss against epochs, with the learning rate on a slider.</h2>
+      <Predict
+        stem="Each method gets one epoch at η = 0.5: forty gradient evaluations. Batch spends them on one exact step, mini-batch on five steps of eight examples, SGD on forty one-example steps. Starting from a loss of 1.48, which ends lower?"
+        choices={[
+          { text: "Batch, because its one step uses the exact gradient" },
+          { text: "SGD and mini-batch, because they take more steps", correct: true },
+          { text: "All about the same, because the work is the same" },
+        ]}
+        why="The noisy methods, by a wide margin. Batch's single step only reaches 1.28. Mini-batch and SGD land between 0.5 and 0.85 depending on which examples they draw (press Redraw SGD samples to see the spread). Early in training a rough direction is good enough, and forty rough steps cover more ground than one careful one. Run all twelve epochs to see the other half: raise η and SGD stalls above the minimum while batch settles on it."
+        onReveal={() => setUpto(1)}
+      />
       <div style={{ display: "flex", alignItems: "center", gap: "10px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>learning rate η</span>
         <input type="range" min="0" max={ETAS.length - 1} step="1" value={ei} onChange={(e) => setEi(+e.target.value)}
@@ -181,6 +205,9 @@ export default function App() {
         <button type="button" {...btn(!sep && ei === 7)} onClick={() => { setSep(false); setEi(7); }}>Overshoot (η = 12)</button>
         <button type="button" {...btn()} onClick={() => setSeed((s) => s + 1)}>Redraw SGD samples</button>
         <button type="button" {...btn(sep)} onClick={() => setSep((s) => !s)}>Separable data</button>
+        {upto > 0 && upto < EPOCHS ? (
+          <button type="button" {...btn()} onClick={() => setUpto(EPOCHS)}>Run all {EPOCHS} epochs</button>
+        ) : null}
       </div>
       <div style={{ display: "flex", alignItems: "center", gap: "14px", flexWrap: "wrap" }}>
         {METHODS.map((m, k) => (
@@ -200,10 +227,10 @@ export default function App() {
           aria-label={`E_in against epochs for the three methods at eta ${eta}`} />
       </div>
       <table style={{ ...readoutStyle(C), margin: 0, borderCollapse: "collapse", fontSize: "12px" }}
-        aria-label={`State after ${EPOCHS} epochs`}>
+        aria-label={`State after ${upto} epochs`}>
         <thead>
           <tr style={{ color: C.muted, textAlign: "right" }}>
-            <th style={{ ...cellS, textAlign: "left", fontWeight: 400 }}>{EPOCHS} epochs</th>
+            <th style={{ ...cellS, textAlign: "left", fontWeight: 400 }}>{upto} {upto === 1 ? "epoch" : "epochs"}</th>
             <th style={{ ...cellS, fontWeight: 400 }}>E_in</th>
             <th style={{ ...cellS, fontWeight: 400 }}>w0</th>
             <th style={{ ...cellS, fontWeight: 400 }}>w1</th>
@@ -212,7 +239,7 @@ export default function App() {
         </thead>
         <tbody>
           {METHODS.map((m, k) => {
-            const w = runs[k].w;
+            const w = cut[k].w;
             return (
               <tr key={m.key} style={{ textAlign: "right" }}>
                 <td style={{ ...cellS, textAlign: "left", color: colors[k] }}>{m.short}</td>

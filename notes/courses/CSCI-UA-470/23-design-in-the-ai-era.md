@@ -24,9 +24,9 @@ Two lectures sit outside the design phase and are worth placing while the board 
 
 ## 2 · Where we are in 2026
 
-The rest of the lecture is one argument, and it starts from a claim about the present. The deck's figures, as given: something near **41%** of newly committed code is now AI-generated, on the order of **256 billion** lines; code duplication is up about **48%**; refactoring activity is down about **60%**. And the catch — AI-generated code carries roughly **2.7× more vulnerabilities**, with a security flaw appearing in **45%** of samples across a hundred-odd models.
+The rest of the lecture is one argument, and it starts from a claim about the present. The lecture's figures, as given: something near **41%** of newly committed code is now AI-generated, on the order of **256 billion** lines; code duplication is up about **48%**; refactoring activity is down about **60%**. And the catch — AI-generated code carries roughly **2.7× more vulnerabilities**, with a security flaw appearing in **45%** of samples across a hundred-odd models.
 
-> **On these numbers —** the deck gives them without sources, and they are worth reading as a description of a direction rather than as measurements to quote. Two of them do most of the work regardless of the exact figure, because they point the same way: duplication rising while refactoring falls is a system producing more structure than anyone is tidying. The deck's own framing is that teams which adopted AI tooling in 2023–24 are hitting month 12–18 now, which is when architectural shortcuts stop being cheap.
+> **On these numbers —** the lecture gives them without sources, and they are worth reading as a description of a direction rather than as measurements to quote. Two of them do most of the work regardless of the exact figure, because they point the same way: duplication rising while refactoring falls is a system producing more structure than anyone is tidying. The lecture's own framing is that teams which adopted AI tooling in 2023–24 are hitting month 12–18 now, which is when architectural shortcuts stop being cheap.
 
 The lecture's summary of it: **output soared, structure did not follow.**
 
@@ -40,7 +40,7 @@ None of those facts mention authorship. So a change in *who* emits the character
 
 ## 4 · The reframe: a pattern name is a compressed instruction
 
-The deck's sharpest practical point is not about principles at all. It is that the catalog you just spent three lectures memorising is now also **vocabulary for the prompt**.
+The sharpest practical point is not about principles at all. It is that the catalog you just spent three lectures memorising is now also **vocabulary for the prompt**.
 
 Ask for *"discounts at checkout"* and you get a tangle of `if`/`else` inside one method — which is, precisely, [L20](note.html?course=CSCI-UA-470&note=21-behavioral-patterns)'s rejected half. Ask for *"discounts at checkout — apply the Strategy pattern: a `DiscountPolicy` interface with Percentage, BOGO and None implementations, selected at run time"* and the first attempt is extensible, testable, and reviewable.
 
@@ -50,7 +50,7 @@ Nothing changed except the words. In both cases the model did exactly what it wa
 
 ## 5 · Four reasons the design skills survive
 
-The deck's spine, and the part worth remembering as four separate arguments rather than one mood.
+The spine of the lecture, and the part worth remembering as four separate arguments rather than one mood.
 
 **System design is still a human job.** A model generates implementations. It does not decide what should exist, where the boundaries fall, or what the system has to become in two years. Those are design decisions, and they are judgments about the *future* — information no amount of context supplies.
 
@@ -62,7 +62,7 @@ The deck's spine, and the part worth remembering as four separate arguments rath
 
 ## 6 · How to work this way
 
-Four steps, and the deck is explicit that your leverage is concentrated in the first and third — the two the model cannot do for you.
+Four steps, and the lecture is explicit that your leverage is concentrated in the first and third — the two the model cannot do for you.
 
 | | Step | What it is |
 |---|---|---|
@@ -88,7 +88,7 @@ The rubric is worth practising on, because none of these failures announces itse
 
 ## 7 · The objections, taken seriously
 
-The deck steel-mans three, which is more useful than the claims themselves.
+The lecture steel-mans three, which is more useful than the claims themselves.
 
 *"AI will refactor the mess later."* It can help — but it optimises for the current prompt, not the system's future, so somebody still has to know what good looks like and ask for it. And the trend runs the other way: refactoring activity is down, not up.
 
@@ -128,7 +128,7 @@ The right-hand column is this course. The left-hand column is why it matters mor
 
 ## Practice
 
-Start with the rubric, applied the way the deck says to apply it. Every one of these six units compiles and passes its tests, so structure is the only thing left to judge.
+Start with the rubric, applied the way the lecture says to apply it. Every one of these six units compiles and passes its tests, so structure is the only thing left to judge.
 
 ```artifact src=demos/practice-23-rubric.jsx
 ```

@@ -104,7 +104,7 @@ export default matchBuild({
   }, {
     text: "A vector-graphics document holds shapes; a `Group` is itself a shape and holds a list of shapes, including other groups. `document.render()` draws the whole picture whatever the nesting.",
     answer: "composite",
-    why: "The self-reference: `Group` **is a** shape and **holds** shapes. One call renders a leaf or an arbitrarily deep tree identically — \"treat a group of objects similarly\", in the deck's words."
+    why: "The self-reference: `Group` **is a** shape and **holds** shapes. One call renders a leaf or an arbitrarily deep tree identically — \"treat a group of objects similarly\", in the lecture's words."
   }, {
     text: "A media player exposes `play(file)`. Inside, it selects a codec, allocates buffers, opens an audio device, and starts a decode thread — all classes an advanced caller could still drive directly.",
     answer: "facade",

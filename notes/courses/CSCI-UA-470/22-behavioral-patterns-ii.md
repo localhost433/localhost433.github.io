@@ -7,7 +7,7 @@ date: "2026-07-29/08-03"
 
 [Note 21](note.html?course=CSCI-UA-470&note=21-behavioral-patterns) covered the six behavioral patterns that vary what an object does by **holding another object** and swapping which one. These four work differently. In each of them a class was doing two things, and one of them moves out:
 
-| Pattern | The deck's intent | What leaves the object |
+| Pattern | Intent | What leaves the object |
 |---|---|---|
 | **Chain of Responsibilities** | *Avoid coupling between request & receiver; enables adding and removing receivers freely* | the **route** leaves the sender |
 | **Iterator** | *Get the next Item of a collection* | the **cursor** leaves the collection |
@@ -20,12 +20,12 @@ The first two are L20's last pair; the second two are all of L21.
 
 ## 7 · Chain of Responsibilities
 
-A student's request has to climb the department's ladder — Secretary, Chair, Dean, Assistant — until it reaches someone authorised to settle it, and the deck's point is that the ladder is different for different kinds of request. Hard-coding one ladder per scenario means the sender knows every possible handler, and the order they come in.
+A student's request has to climb the department's ladder — Secretary, Chair, Dean, Assistant — until it reaches someone authorised to settle it, and the point is that the ladder is different for different kinds of request. Hard-coding one ladder per scenario means the sender knows every possible handler, and the order they come in.
 
 ```artifact src=demos/pattern-chain.jsx
 ```
 
-The payoff is the client half, and the deck spends three whole panels on it: **three different chains built from the same four classes**, by reassigning `nextHandler` fields — the last one even wires the Secretary in as the *final* rung. The chain is *data*, so it can come from a config file, differ per request type, or be rebuilt while the program runs — which is what the second bullet of the intent is promising.
+The payoff is the client half, and the lecture spends three whole panels on it: **three different chains built from the same four classes**, by reassigning `nextHandler` fields — the last one even wires the Secretary in as the *final* rung. The chain is *data*, so it can come from a config file, differ per request type, or be rebuilt while the program runs — which is what the second bullet of the intent is promising.
 
 What makes this a chain rather than ordinary delegation is a field whose type is the class's own abstract parent. That self-reference is the same trick [L19's Composition](note.html?course=CSCI-UA-470&note=20-structural-patterns) uses to recurse; here it makes the structure extensible to any length instead of any depth.
 
@@ -44,7 +44,7 @@ This is also the pattern you have already been using. The course's simplified `j
 
 ## 9 · Memento
 
-The deck opens L21 with a picture everyone recognises: a document, a filmstrip of past versions beside it, and ctrl+Z. The question is who owns the filmstrip.
+The lecture opens with a picture everyone recognises: a document, a filmstrip of past versions beside it, and ctrl+Z. The question is who owns the filmstrip.
 
 ```artifact src=demos/pattern-memento.jsx
 ```
@@ -55,13 +55,13 @@ Snapshots kill that. A `Memento` is the document's three fields and nothing else
 
 The three roles have names worth learning, because the exam question is usually *which object is which*:
 
-| Role | In the deck | Its one job |
+| Role | Class | Its one job |
 |---|---|---|
 | **Originator** | `Document` | holds the live state; can produce a snapshot and accept one back |
 | **Memento** | `Memento` | is the snapshot — data, no behaviour |
 | **Caretaker** | `CareTaker` | keeps the snapshots in order and hands the last one back |
 
-> **Beyond the slide —** the deck gives `Memento` public fields, so anyone can read the document's private state out of one. The catalog's version is stricter, and the strictness is the point: a memento shows a **narrow interface** to the caretaker (who only stores it) and its full contents only to the originator (who made it). Otherwise the pattern buys undo by throwing away the encapsulation of [note 03](note.html?course=CSCI-UA-470&note=03-classes-objects). Read the deck's `undo()` closely and you will also find it writing into a `d` it never declares — the caretaker must already be holding the document, which is what the dashed dependency edge is recording.
+> **Beyond the lecture —** the lecture's `Memento` has public fields, so anyone can read the document's private state out of one. The catalog's version is stricter, and the strictness is the point: a memento shows a **narrow interface** to the caretaker (who only stores it) and its full contents only to the originator (who made it). Otherwise the pattern buys undo by throwing away the encapsulation of [note 03](note.html?course=CSCI-UA-470&note=03-classes-objects). Read the lecture's `undo()` closely and you will also find it writing into a `d` it never declares — the caretaker must already be holding the document, which is what the dashed dependency edge is recording.
 
 ### Memento vs. Command
 
@@ -69,21 +69,21 @@ The three roles have names worth learning, because the exam question is usually 
 
 | | What is in the stack | What undo does |
 |---|---|---|
-| **Command** | the **request**, reified — in the deck, an object with `run()`; an undo method is a common extension | executes the request; reversal requires an explicit undo protocol |
+| **Command** | the **request**, reified — in the lecture, an object with `run()`; an undo method is a common extension | executes the request; reversal requires an explicit undo protocol |
 | **Memento** | the **state the request changed** — fields, no methods | writes the top entry's fields back into the originator |
 
 Two consequences follow, and either settles a disputed case. A Command stack can be **replayed** — run the list forward and you have redo, or a macro — while a memento stack cannot, because a photograph does not describe how the picture was taken. And a Command has to be written once per kind of edit, while one `Memento` class covers every edit there will ever be, at the cost of copying the whole state each time.
 
 ## 10 · Visitor
 
-The deck starts by crossing something out. A `Shape` hierarchy exists, it works, and now the shapes need to be rotated — so `rotate()` goes on `Shape` and on all three subclasses. Then resizing. Then flipping. Four edits per feature, and the hierarchy is being reopened for a reason that has nothing to do with what a shape *is*.
+The lecture starts from a design it then rejects. A `Shape` hierarchy exists, it works, and now the shapes need to be rotated — so `rotate()` goes on `Shape` and on all three subclasses. Then resizing. Then flipping. Four edits per feature, and the hierarchy is being reopened for a reason that has nothing to do with what a shape *is*.
 
 ```artifact src=demos/pattern-visitor.jsx
 ```
 
 That is [note 16](note.html?course=CSCI-UA-470&note=16-solid)'s Open–Closed violation, and the fix is the same move as always — put the varying thing in its own hierarchy — with one twist that makes Visitor the hardest pattern in the course. The operation now lives in a `Visitor` class, so `Rotator` holds *everything* about rotating in one place. But a visitor has to know **which** shape it received in order to do anything, and that is where the twist is.
 
-> **Beyond the slide —** the deck writes the visitor's method as one `visit(Shape)`, and the figure above follows it. Taken literally in Java that single overload could never tell a `Circle` from a `Triangle`, and `accept` would buy nothing. The working version has **one overload per element class**, `visit(Circle)`, `visit(Rectangle)` and `visit(Triangle)`, and that is the version the stepper below runs.
+> **Beyond the lecture —** the lecture writes the visitor's method as one `visit(Shape)`, and the figure above follows it. Taken literally in Java that single overload could never tell a `Circle` from a `Triangle`, and `accept` would buy nothing. The working version has **one overload per element class**, `visit(Circle)`, `visit(Rectangle)` and `visit(Triangle)`, and that is the version the stepper below runs.
 
 ### The one line that makes it work
 
@@ -111,7 +111,7 @@ Visitor is the one pattern in the catalog that is openly a trade, and summaries 
 
 So Visitor buys Open–Closed along one axis by spending it along the other. Reach for it when the hierarchy is settled and the list of things you do to it keeps growing — a compiler's syntax tree with a type checker, a code generator and a pretty-printer is the canonical case. Avoid it when new element kinds arrive faster than new operations.
 
-The deck's second cast makes the same point sideways: a hospital's `Patient` is stable, while the professions that walk into the room are not. Switch the knob on the figure above and the shape of the answer does not change.
+The lecture's second cast makes the same point sideways: a hospital's `Patient` accepts visitors and is stable, while the professions that walk into the room (`Physician`, `Nurse`, `Surgeon`, each with its own `visit(patient)`) are not. Switch the knob on the figure above and the shape of the answer does not change.
 
 ## What to retain from L20–L21
 
@@ -122,7 +122,7 @@ The deck's second cast makes the same point sideways: a hospital's `Patient` is 
 | Chain payoff | the same handler classes rewire into different chains **at run time** — the chain is data |
 | Iterator | traversal extracted into its own hierarchy; each iterator owns its **cursor**, so walks can run concurrently |
 | Iterator in Java | the simplified course view centers on `hasNext()` / `next()`; for-each is sugar over it |
-| Memento, the roles | Originator (`Document`) makes and accepts snapshots · Memento is data · the canonical Caretaker stores and never looks inside (the deck's simplified version reads its public fields directly) |
+| Memento, the roles | Originator (`Document`) makes and accepts snapshots · Memento is data · the canonical Caretaker stores and never looks inside (the lecture's simplified version reads its public fields directly) |
 | Memento, the stack | `save` pushes a copy, `undo` pops the last one back — undo depth lives in the caretaker's list |
 | Memento vs Command | both are a stack you pop; Command stores the **request** (and can replay), Memento the **state** (and cannot) |
 | Visitor, the problem | a new operation reopens the abstract class **and** every subclass — Open–Closed, broken |

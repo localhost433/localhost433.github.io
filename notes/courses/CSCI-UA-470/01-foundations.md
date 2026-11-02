@@ -35,7 +35,7 @@ The same stages end to end, from source through preprocess, compile, assemble, a
 
 > Gotcha: C++ does not check that a value-returning function actually returns one. Falling off the end of a non-`void`, non-`main` function is undefined behavior, and you get whatever happens to be in the return register. `main` is the special case: the standard defines reaching its closing brace as `return 0;`, so `int main()` with no `return` is well-defined and exits with status `0`.
 
-> Reality vs. slide: the slide phrases this as "C++ will happily leave whatever happens to be in `EAX` as the return code," implying `main` too leaks the register (`EAX` is the x86 return register). That is what a non-`main` value-returning function does; the caller reads whatever garbage is left in the return register. `main` is genuinely special. Falling off its end is defined to return `0`, so its exit status is `0`, not leftover register contents.
+> **Beyond the lecture.** The lecture says "C++ will happily leave whatever happens to be in `EAX` as the return code," implying `main` too leaks the register (`EAX` is the x86 return register). That is what a non-`main` value-returning function does; the caller reads whatever garbage is left in the return register. `main` is genuinely special. Falling off its end is defined to return `0`, so its exit status is `0`, not leftover register contents.
 
 ## The preprocessor
 

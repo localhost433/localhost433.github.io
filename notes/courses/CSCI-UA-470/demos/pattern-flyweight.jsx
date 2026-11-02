@@ -81,6 +81,6 @@ while (true) {
       { tag: "shared", kind: "cpp", children: <>Two callers asking for a <em>red car</em> get the <strong>same object</strong>. That is safe only because the shared state is the state that defines it — type and colour.</> },
       { tag: "cost", kind: "int", children: <>The factory grows a field and a lookup; the program loses a thousand allocations and the garbage they become. The trade is memory-for-lookup, and it only pays when duplicates are common.</> },
     ],
-    punch: "The catch the deck leaves implicit: anything that must differ per vehicle — a position, a speed, a health bar — cannot live on a shared object. Flyweight works exactly as far as the objects are interchangeable.",
+    punch: "The catch the lecture leaves implicit: anything that must differ per vehicle — a position, a speed, a health bar — cannot live on a shared object. Flyweight works exactly as far as the objects are interchangeable.",
   },
 });

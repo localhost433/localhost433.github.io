@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from nfl-boolean-cube.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useClassColors, btn, labelStyle } from "@course";
+import { useClassColors, btn, labelStyle, Predict } from "@course";
 import { VERTICES, analyzeNFL } from "@course/logic";
 
 /* No free lunch on the Boolean cube (note 03, L3 slides 50-54).
@@ -87,6 +87,8 @@ export default function NflCube() {
   const [target, setTarget] = React.useState("maj");
   const [D, setD] = React.useState(() => seedFor("maj"));
   const [linearOnly, setLinearOnly] = React.useState(true);
+  // The two guesses run in order: the second appears once the first is answered.
+  const [guessed, setGuessed] = React.useState(false);
   const grid = React.useRef(null);
   const {
     H,
@@ -171,7 +173,40 @@ export default function NflCube() {
       gap: "8px",
       color: C.fg
     }
-  }, /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement(Predict, {
+    stem: "The cube opens with four corners labelled, linear thresholds as the hypothesis set and majority-of-bits as the target, so three of the four unseen corners come out right and the off-training error is 0.25. Keep those four labels but widen the hypothesis set to all 256 functions. What happens to the off-training error?",
+    choices: [{
+      text: "It falls below 0.25, since more hypotheses can fit the sample more closely."
+    }, {
+      text: "It stays at 0.25, since the same four labels are still being fitted."
+    }, {
+      text: "It rises to exactly 0.50, the error of guessing every unseen corner by coin.",
+      correct: true
+    }, {
+      text: "It rises to 1.00, since most of the extra hypotheses are wrong at each corner."
+    }],
+    why: "Every unseen corner now splits 50/50 among the consistent hypotheses: for each one that says +1 there is an equally consistent one that says \u22121. The sample rules out hypotheses in matched pairs, so it never favours either answer at a corner it did not label.",
+    onReveal: () => {
+      setLinearOnly(false);
+      setGuessed(true);
+    }
+  }), guessed ? /*#__PURE__*/React.createElement(Predict, {
+    stem: "Now switch back to linear thresholds and change the target to parity of bits, with the same four corners relabelled by parity. The hypothesis set is the same as in the first state. What is the off-training error?",
+    choices: [{
+      text: "Below 0.25, since the linear bias helped on the previous target."
+    }, {
+      text: "About 0.50, no better than guessing every unseen corner by coin."
+    }, {
+      text: "Above 0.50, so the linear bias does worse than a coin would.",
+      correct: true
+    }],
+    why: "Parity is not a linear threshold function, but 5 of the 104 thresholds still fit the four labels, and their majority vote is wrong at all four unseen corners. The off-training error is 1.00: the bias that beat a coin on one target loses to it on the other.",
+    onReveal: () => {
+      setLinearOnly(true);
+      setTarget("par");
+      setD(seedFor("par"));
+    }
+  }) : null, /*#__PURE__*/React.createElement("div", {
     style: rowStyle
   }, /*#__PURE__*/React.createElement("span", {
     style: labelStyle(C)
