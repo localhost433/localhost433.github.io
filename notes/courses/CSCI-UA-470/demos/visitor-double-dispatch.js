@@ -247,7 +247,7 @@ function Box({
       fill: `var(${c.fg})`,
       fontSize: size,
       fontWeight: strong ? 700 : 500,
-      fontFamily: mono ? 'ui-monospace, "JetBrains Mono", Menlo, monospace' : "system-ui, sans-serif"
+      fontFamily: mono ? 'ui-monospace, "JetBrains Mono", Menlo, monospace' : "var(--ui-font)"
     }
   }, label));
 }

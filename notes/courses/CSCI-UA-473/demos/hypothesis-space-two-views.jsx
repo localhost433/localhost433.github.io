@@ -69,7 +69,8 @@ export default function HypothesisSpaceTwoViews() {
   const { L, R, px, py, EC, ER, DOTS, FDOT } = geom(narrow);
   const sm = narrow ? 12 : 11;
   const step = useReveal(box, STEPS, { ms: 1100 });
-  useTypeset([C, step]);
+  // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip.
+  useTypeset([C, step, narrow]);
 
   const line = ({ a, b }) => `${px(0)},${py(a)} ${px(1)},${py(a + b)}`;
   const fPath = Array.from({ length: 41 }, (_, i) => {

@@ -25,9 +25,11 @@ const SAMPLE = 10;
 const ROWS_MAP = [["\\text{one marble}", "\\text{one input point } x \\in \\mathcal X"], ["\\text{the whole bin}", "\\text{the whole input space } \\mathcal X"], ["\\text{the marble is red}", "h(x) \\neq f(x)"], ["\\mu\\text{, the fraction red in the bin}", "E_{\\text{out}}(h) = \\mathbb P\\big[h(x) \\neq f(x)\\big]"], ["\\text{a drawn sample of } N \\text{ marbles}", "\\text{the training set } D"], ["\\nu\\text{, the fraction red in it}", "E_{\\text{in}}(h) = \\tfrac{1}{N}\\sum_i \\big[h(x_i) \\neq f(x_i)\\big]"], ["\\mu \\text{ is what we cannot see}", "f \\text{ is what we cannot see}"]];
 export default function BinToLearningMap() {
   const C = useClassColors();
-  useTypeset([C]);
   const ref = useRef(null);
   const narrow = useWidth(ref) < 560;
+  // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip
+  // (a hidden frame measures 0 wide, which flips it to narrow and back).
+  useTypeset([C, narrow]);
   const marble = (cx, cy, red, key) => /*#__PURE__*/React.createElement("circle", {
     key: key,
     cx: cx,

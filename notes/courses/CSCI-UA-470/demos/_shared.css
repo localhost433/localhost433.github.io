@@ -13,19 +13,19 @@
   --lang-java-bg:#ead9c6;  --lang-java-fg:#6a3f1c;
   --lang-jvm-bg:#d4ebe9;   --lang-jvm-fg:#0d5150;
 
-  --mm-axis:#9a9a93;  --mm-gap-bd:#d4d3cd;  --mm-muted:#5a6270;
-  --mm-cell-bg:#ffffff; --mm-cell-bd:#d4dbe4; --mm-cell-fg:#1f2733; --mm-addr:#8a8f99;
-  --mm-type-bg:#eef1f6; --mm-type-bd:#dde3ec; --mm-type-fg:#475063;
-  --mm-ptr:#5b53d6;   --mm-ptr-bg:#ecebfb;
+  --mm-axis:#999999;  --mm-gap-bd:#d6d6d6;  --mm-muted:#666666;
+  --mm-cell-bg:#ffffff; --mm-cell-bd:#d6d6d6; --mm-cell-fg:#333333; --mm-addr:#8a8a8a;
+  --mm-type-bg:#f0f0f0; --mm-type-bd:#dddddd; --mm-type-fg:#555555;
+  --mm-ptr:#0055aa;   --mm-ptr-bg:#e8eef6;
   --mm-ref:#0e8aa0;   --mm-ref-bg:#e2f5fa;
-  --mm-hl:#d9870a;    --mm-dangling:#dc2626;  --mm-ok:#16a34a;  --mm-reclaimed-bg:#efeee8;
+  --mm-hl:#d9870a;    --mm-dangling:#dc2626;  --mm-ok:#16a34a;  --mm-reclaimed-bg:#eeeeee;
 
-  --mm-code-bg:#f1f4f8; --mm-code-fg:#26303d; --mm-code-ln:#9aa3b2; --mm-code-hl:#ece9fb;
+  --mm-code-bg:#f5f5f5; --mm-code-fg:#2d2d2d; --mm-code-ln:#9a9a9a; --mm-code-hl:#e8eef6;
   /* syntax tokens; GitHub hljs theme (light) so demo code matches the note's code blocks */
   --tok-kw:#d73a49; --tok-ty:#6f42c1; --tok-fn:#e36209; --tok-str:#032f62; --tok-num:#005cc5; --tok-com:#6a737d; --tok-pre:#d73a49;
-  --mm-con-bar:#e6ebf2; --mm-con-rule:#0000000f; --mm-con-expr:#0e7490;
-  --mm-panel-bg:#f5f7fa; --mm-panel-bd:#e2e7ee;
-  --mm-tip-bg:#1f2733; --mm-tip-fg:#f5f7fa;   /* hover tooltip: dark chip on the light UI */
+  --mm-con-bar:#ebebeb; --mm-con-rule:#0000000f; --mm-con-expr:#0e7490;
+  --mm-panel-bg:#f2f2f2; --mm-panel-bd:#dddddd;
+  --mm-tip-bg:#333333; --mm-tip-fg:#f9f9f9;   /* hover tooltip: dark chip on the light UI */
 }
 html.dark-mode {
   --seg-stack-bg:#10202f;  --seg-stack-bd:#244660;  --seg-stack-fg:#a8cdf0;  --seg-stack-tx:#84b3e2;
@@ -35,19 +35,19 @@ html.dark-mode {
   --lang-java-bg:#2a1d10;  --lang-java-fg:#e2b88f;
   --lang-jvm-bg:#0f2927;   --lang-jvm-fg:#83d2cf;
 
-  --mm-axis:#73726c;  --mm-gap-bd:#3a3f48;  --mm-muted:#9aa5b3;
-  --mm-cell-bg:#161f2c; --mm-cell-bd:#33404f; --mm-cell-fg:#e7ebf1; --mm-addr:#8a93a1;
-  --mm-type-bg:#1b2532; --mm-type-bd:#33404f; --mm-type-fg:#9fb0c4;
-  --mm-ptr:#a78bfa;   --mm-ptr-bg:#2a2450;
+  --mm-axis:#737373;  --mm-gap-bd:#3a3a3a;  --mm-muted:#999999;
+  --mm-cell-bg:#161616; --mm-cell-bd:#3a3a3a; --mm-cell-fg:#dddddd; --mm-addr:#8a8a8a;
+  --mm-type-bg:#1c1c1c; --mm-type-bd:#3a3a3a; --mm-type-fg:#aaaaaa;
+  --mm-ptr:#88aaff;   --mm-ptr-bg:#1a2233;
   --mm-ref:#3fc6dd;   --mm-ref-bg:#0f3640;
-  --mm-hl:#f59e0b;    --mm-dangling:#f87171;  --mm-ok:#4ade80;  --mm-reclaimed-bg:#2b2b29;
+  --mm-hl:#f59e0b;    --mm-dangling:#f87171;  --mm-ok:#4ade80;  --mm-reclaimed-bg:#262626;
 
-  --mm-code-bg:#0c121b; --mm-code-fg:#d7dfeb; --mm-code-ln:#6c7686; --mm-code-hl:#2a2450;
+  --mm-code-bg:#1e1e1e; --mm-code-fg:#d4d4d4; --mm-code-ln:#6e6e6e; --mm-code-hl:#1a2233;
   /* syntax tokens, GitHub hljs theme (dark) */
   --tok-kw:#ff7b72; --tok-ty:#d2a8ff; --tok-fn:#ffa657; --tok-str:#a5d6ff; --tok-num:#79c0ff; --tok-com:#8b949e; --tok-pre:#ff7b72;
   --mm-con-bar:#0000003f; --mm-con-rule:#ffffff10; --mm-con-expr:#7fdce8;
-  --mm-panel-bg:#131b26; --mm-panel-bd:#26303d;
-  --mm-tip-bg:#eef2f8; --mm-tip-fg:#16202c;   /* hover tooltip: light chip on the dark UI */
+  --mm-panel-bg:#161616; --mm-panel-bd:#333333;
+  --mm-tip-bg:#eeeeee; --mm-tip-fg:#1a1a1a;   /* hover tooltip: light chip on the dark UI */
 }
 
 /* ---- scene shell ---- */
@@ -84,7 +84,7 @@ html.dark-mode {
 
 /* collapsible sections, a clear, full-width clickable bar */
 .mm-sec__head { display: flex; align-items: center; gap: .5rem; width: 100%; padding: .4rem .6rem; margin: 0;
-  background: var(--mm-panel-bg); border: 1px solid var(--mm-panel-bd); border-radius: 7px; cursor: pointer;
+  background: var(--mm-panel-bg); border: 1px solid var(--mm-panel-bd); border-radius: 4px; cursor: pointer;
   color: var(--mm-muted); font-family: inherit; font-size: .72rem; font-weight: 700;
   letter-spacing: .06em; text-transform: uppercase; transition: border-color .12s, color .12s; }
 .mm-sec__head:hover { color: hsl(var(--foreground)); border-color: var(--mm-cell-bd); }
@@ -143,7 +143,7 @@ html.dark-mode {
 .mm-sizes { display: flex; flex-direction: column; gap: 1.1rem; }
 .mm-layout { display: flex; flex-direction: column; gap: .4rem; }
 .mm-layout__title { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: .78rem; font-weight: 600; }
-.mm-layout__bar { display: flex; gap: 2px; border-radius: 7px; overflow: hidden;
+.mm-layout__bar { display: flex; gap: 2px; border-radius: 4px; overflow: hidden;
   background: var(--mm-cell-bd); border: 1px solid var(--mm-cell-bd); }
 .mm-layout__block { min-width: 1.7rem; padding: .4rem .2rem; display: flex; flex-direction: column;
   align-items: center; justify-content: center; gap: .1rem; text-align: center; }
@@ -187,7 +187,7 @@ html.dark-mode {
 .mm-axis__line { flex: 1; width: 1px; background: currentColor; opacity: .35; margin: 5px 0; }
 
 .mm-segs { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: .35rem; }
-.mm-seg { border: 1px solid; border-radius: 8px; padding: .4rem .6rem; }
+.mm-seg { border: 1px solid; border-radius: 4px; padding: .4rem .6rem; }
 .mm-seg--empty { opacity: .5; padding: .26rem .6rem; }
 .mm-seg__head { display: flex; align-items: baseline; gap: .55rem; flex-wrap: wrap; }
 .mm-seg__label { font-weight: 600; font-size: .8rem; letter-spacing: -.01em; }
@@ -214,7 +214,7 @@ html.dark-mode {
 /* the region currently doing work: a ring + soft glow. reduced-motion keeps the
    ring but drops the transition. --mm-ptr is the arrow accent; literal fallback. */
 .mm-seg--active {
-  outline: 2px solid var(--mm-ptr, #6366f1);
+  outline: 2px solid var(--mm-ptr, #0055aa);
   outline-offset: 1px;
   box-shadow: 0 0 0 4px color-mix(in srgb, var(--mm-ptr) 20%, transparent);
   transition: box-shadow .18s ease, outline-color .18s ease;
@@ -222,19 +222,19 @@ html.dark-mode {
 @media (prefers-reduced-motion: reduce) { .mm-seg--active { transition: none; } }
 
 .mm-gap { display: flex; align-items: center; gap: .5rem; font-size: .62rem; color: var(--mm-axis);
-  border: 1px dashed var(--mm-gap-bd); border-radius: 6px; padding: .18rem .4rem; }
+  border: 1px dashed var(--mm-gap-bd); border-radius: 4px; padding: .18rem .4rem; }
 .mm-gap__txt { flex: 1; text-align: center; }
 .mm-null { flex: 0 0 auto; display: inline-block; font-family: ui-monospace, monospace;
   font-size: .66rem; color: var(--mm-muted); background: var(--mm-cell-bg);
-  border: 1.5px solid var(--mm-gap-bd); border-radius: 6px; padding: .08rem .4rem; }
+  border: 1.5px solid var(--mm-gap-bd); border-radius: 4px; padding: .08rem .4rem; }
 
 /* ---- cells (uniform width, prominent type chip) ---- */
 /* size drives WIDTH only; every cell is a fixed 3-line, no-wrap layout so
    heights stay uniform (overlong text is ellipsized — hover shows the full text) */
 .mm-cell { position: relative; z-index: 1; width: 9.5rem; overflow: hidden;
   background: var(--mm-cell-bg); color: var(--mm-cell-fg);
-  border: 1.5px solid var(--mm-cell-bd); border-radius: 8px; padding: .45rem .55rem;
-  box-shadow: 0 1px 3px rgba(15,30,50,.08); }
+  border: 1.5px solid var(--mm-cell-bd); border-radius: 4px; padding: .45rem .55rem;
+  }
 .mm-cell__top { display: flex; align-items: center; gap: .35rem; flex-wrap: nowrap; margin-bottom: .2rem; }
 .mm-cell__name { flex: 1; min-width: 0; font-weight: 700; font-size: .82rem; font-family: ui-monospace, monospace;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -245,7 +245,7 @@ html.dark-mode {
   font-size: .68rem; font-weight: 600; font-family: ui-monospace, monospace;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   color: var(--mm-type-fg); background: var(--mm-type-bg); border: 1px solid var(--mm-type-bd);
-  border-radius: 5px; padding: .04rem .32rem; }
+  border-radius: 4px; padding: .04rem .32rem; }
 .mm-cell__value { font-family: ui-monospace, monospace; font-size: .9rem; font-weight: 700; line-height: 1.25;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .mm-cell__meta { display: flex; align-items: baseline; justify-content: space-between; gap: .4rem; margin-top: .2rem; min-height: .85rem; }
@@ -294,9 +294,9 @@ html.dark-mode {
    doesn't clip, so it escapes the cell's overflow:hidden. Inverts the cell
    palette for contrast and adapts to light / dark mode automatically. */
 .mm-tip { position: absolute; z-index: 30; pointer-events: none;
-  max-width: 22rem; padding: .4rem .6rem; border-radius: 7px;
+  max-width: 22rem; padding: .4rem .6rem; border-radius: 4px;
   background: var(--mm-tip-bg); color: var(--mm-tip-fg);
-  box-shadow: 0 6px 22px rgba(15,30,50,.32);
+  box-shadow: 0 6px 22px rgba(0,0,0,.3);
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace;
   font-size: .74rem; line-height: 1.45; }
 .mm-tip--above { transform: translate(-50%, -100%); }
@@ -353,7 +353,7 @@ html.dark-mode {
 .ol__ptr--r { align-items: flex-end; }
 .ol__ptr-box { display: flex; flex-direction: column; align-items: center; line-height: 1.18;
   border: 1.5px solid var(--mm-ptr); background: var(--mm-ptr-bg); color: var(--mm-ptr);
-  border-radius: 6px; padding: .1rem .4rem; font-family: ui-monospace, monospace; white-space: nowrap; }
+  border-radius: 4px; padding: .1rem .4rem; font-family: ui-monospace, monospace; white-space: nowrap; }
 .ol__ptr-stem { width: 1.5px; background: var(--mm-ptr); height: calc(.5rem + var(--lvl, 0) * 1.8rem); }
 .ol__ptr-name { font-size: .68rem; font-weight: 700; }
 .ol__ptr-off { font-size: .56rem; opacity: .85; }
@@ -365,7 +365,7 @@ html.dark-mode {
    and minmax(0,…) stops content from ever widening a track, so the three rows
    line up column-for-column with zero drift. Border is an inset ring so it adds
    no layout width. */
-.ol__strip { display: grid; border-radius: 8px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--mm-cell-bd); }
+.ol__strip { display: grid; border-radius: 4px; overflow: hidden; box-shadow: inset 0 0 0 1.5px var(--mm-cell-bd); }
 .ol__cell { position: relative; box-sizing: border-box; display: flex; flex-direction: column;
   align-items: center; justify-content: center; text-align: center; gap: .14rem; padding: .55rem .28rem;
   min-height: 3rem; background: var(--mm-cell-bg); box-shadow: inset -1px 0 0 var(--mm-cell-bd); overflow: hidden; }
@@ -390,7 +390,7 @@ html.dark-mode {
 
 .ol__brk { display: grid; margin-top: .35rem; }
 .ol__grp { box-sizing: border-box; text-align: center; border: 1.5px solid var(--mm-cell-bd);
-  border-radius: 6px; padding: .2rem .15rem; min-height: 1.1rem;
+  border-radius: 4px; padding: .2rem .15rem; min-height: 1.1rem;
   font-family: ui-monospace, monospace; font-size: .64rem; font-weight: 700;
   white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .ol__grp--gap { border: 0; background: none; }
@@ -447,7 +447,7 @@ html.dark-mode {
 .mm-cmp__code { max-width: 100%; white-space: pre; overflow-x: auto;
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: .82rem;
   background: var(--mm-code-bg); color: var(--mm-code-fg);
-  border: 1px solid var(--mm-panel-bd); border-radius: 6px; padding: .26rem .5rem; }
+  border: 1px solid var(--mm-panel-bd); border-radius: 4px; padding: .26rem .5rem; }
 .mm-cmp__col .mm { margin: 0; width: 100%; }
 /* centre the cells in each column, and widen them enough that an alias label
    like "x · r" isn't clipped to the int's narrow 4-byte width */
@@ -486,7 +486,7 @@ html.dark-mode {
    One shared vocabulary, reused by every scene type; theme-aware via --mm-* tokens.
    No scoring/gamification — the verdict is a neutral, explanatory mark. ---- */
 .mm-knobs { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.1rem;
-  padding: .4rem .6rem; background: var(--mm-panel-bg); border: 1px solid var(--mm-panel-bd); border-radius: 7px; }
+  padding: .4rem .6rem; background: var(--mm-panel-bg); border: 1px solid var(--mm-panel-bd); border-radius: 4px; }
 .mm-knob { display: flex; flex-wrap: wrap; align-items: center; gap: .45rem; min-width: 0; }
 .mm-knob__label { font-size: .68rem; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--mm-muted); }
 /* The options are .ui-btn toggles (theme.css); this only lays them out. */
@@ -504,7 +504,7 @@ html.dark-mode {
   text-transform: uppercase; background: var(--mm-ptr-bg); color: var(--mm-ptr); }
 .mm-predict__choices { display: flex; flex-wrap: wrap; gap: .4rem; }
 .mm-predict__choice { appearance: none; cursor: pointer; font: inherit; font-size: .8rem; text-align: left;
-  padding: .35rem .6rem; border-radius: 6px; background: var(--mm-cell-bg); border: 1px solid var(--mm-cell-bd);
+  padding: .35rem .6rem; border-radius: 4px; background: var(--mm-cell-bg); border: 1px solid var(--mm-cell-bd);
   color: hsl(var(--foreground)); transition: border-color .12s, background .12s; }
 .mm-predict__choice:hover { border-color: var(--mm-ptr); background: var(--mm-ptr-bg); }
 .mm-predict__skip { align-self: flex-start; appearance: none; cursor: pointer; font: inherit; font-size: .74rem;
@@ -550,7 +550,7 @@ html.dark-mode {
 
 /* ---- build-exercise (bex-) shared styles ---- */
 .bex-chip {
-  font: inherit; cursor: pointer; padding: 0.25rem 0.6rem; border-radius: 6px;
+  font: inherit; cursor: pointer; padding: 0.25rem 0.6rem; border-radius: 4px;
   border: 1.5px solid var(--mm-cell-bd); background: var(--mm-cell-bg); color: var(--mm-cell-fg);
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: 0.85rem;
 }
@@ -562,7 +562,7 @@ html.dark-mode {
 .bex-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: 0.75rem; flex-wrap: wrap; }
 .bex-controls__btns { display: flex; gap: 0.5rem; }
 .bex-status { font-size: 0.85rem; color: var(--mm-muted); }
-.bex-slot { border: 1.5px dashed var(--mm-cell-bd); border-radius: 6px; min-height: 2rem; display: flex; align-items: center; padding: 0.25rem 0.5rem; gap: 0.5rem; }
+.bex-slot { border: 1.5px dashed var(--mm-cell-bd); border-radius: 4px; min-height: 2rem; display: flex; align-items: center; padding: 0.25rem 0.5rem; gap: 0.5rem; }
 .bex-slot--over { border-style: solid; border-color: var(--mm-ptr); }
 .bex-why { font-size: 0.8rem; color: var(--mm-muted); margin-top: 0.15rem; }
 .bex-prompt { margin: 0 0 0.75rem; font-size: 0.95rem; }
@@ -583,13 +583,13 @@ html.dark-mode {
 /* right column: the live assembled diagram, set apart as a "result" panel */
 .bex-cbx-preview { flex: 1 1 280px; min-width: 240px; display: flex; flex-direction: column;
   gap: 0.4rem; justify-content: center; background: var(--mm-panel-bg);
-  border: 1px solid var(--mm-panel-bd); border-radius: 8px; padding: 0.65rem 0.7rem; }
+  border: 1px solid var(--mm-panel-bd); border-radius: 4px; padding: 0.65rem 0.7rem; }
 .bex-cbx-preview .dia-svg, .bex-cbx-preview svg { align-self: center; }
 .bex-cbx-preview__hint { font-size: 0.72rem; color: var(--mm-muted); text-align: center; font-style: italic; }
 .bex-zone-label { font-size: 0.7rem; font-weight: 700; letter-spacing: 0.06em;
   text-transform: uppercase; color: var(--mm-muted); }
 .bex-cbx { display: inline-block; min-width: 220px; background: var(--mm-cell-bg);
-  border: 1.5px solid var(--mm-cell-bd); border-radius: 8px; overflow: hidden;
+  border: 1.5px solid var(--mm-cell-bd); border-radius: 4px; overflow: hidden;
   font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; }
 .bex-cbx__name { text-align: center; font-weight: 700; padding: 0.4rem 0.6rem;
   border-bottom: 1.5px solid var(--mm-cell-bd); }
@@ -617,7 +617,7 @@ html.dark-mode {
 .uc-id__sentence { margin: 0.5rem 0.1rem; font-size: 1.02rem; line-height: 2.7; max-width: 46rem;
   color: var(--mm-cell-fg); }
 .uc-id__w { display: inline-block; text-align: center; vertical-align: baseline; cursor: pointer;
-  border-radius: 5px; padding: 0 2px; }
+  border-radius: 4px; padding: 0 2px; }
 .uc-id__w:focus-visible { outline: 2px solid var(--mm-ptr); outline-offset: 2px; }
 .uc-id__tag { display: block; font-size: 0.55rem; font-weight: 700; letter-spacing: 0.07em;
   text-transform: uppercase; line-height: 1.1; min-height: 0.85em; margin-bottom: 1px;
@@ -634,7 +634,7 @@ html.dark-mode {
 .bex-uc-bank { display: flex; align-items: center; gap: 0.4rem; flex-wrap: wrap; margin: 0.35rem 0; }
 .bex-uc-zones { display: grid; grid-template-columns: minmax(120px, 1fr) 2fr; gap: 0.75rem; align-items: stretch; margin: 0.5rem 0; }
 @media (max-width: 520px) { .bex-uc-zones { grid-template-columns: 1fr; } }
-.bex-uc-gutter, .bex-uc-system { border: 1.5px solid var(--mm-cell-bd); border-radius: 8px;
+.bex-uc-gutter, .bex-uc-system { border: 1.5px solid var(--mm-cell-bd); border-radius: 4px;
   padding: 0.5rem; display: flex; flex-wrap: wrap; gap: 0.4rem; align-content: flex-start; min-height: 3.5rem; cursor: pointer; }
 .bex-uc-gutter { border-style: dashed; }
 .bex-uc-system { background: var(--mm-panel-bg); }
@@ -644,7 +644,7 @@ html.dark-mode {
 
 /* MatchBuilder (note 16): scenario cards, each with a graded stamp slot */
 .bex-match { display: flex; flex-direction: column; gap: 0.6rem; margin-top: 0.35rem; }
-.bex-match__item { border: 1px solid var(--mm-cell-bd); border-radius: 8px; background: var(--mm-panel-bg);
+.bex-match__item { border: 1px solid var(--mm-cell-bd); border-radius: 4px; background: var(--mm-panel-bg);
   padding: 0.55rem 0.7rem; display: flex; flex-direction: column; gap: 0.45rem; }
 .bex-match__item .mm-code { margin: 0; }
 .bex-match__scene { font-size: 0.85rem; }

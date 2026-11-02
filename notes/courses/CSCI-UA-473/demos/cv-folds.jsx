@@ -12,7 +12,7 @@ import { useClassColors, Figure, FigureSvg, Box, Lines, Sym, Arrow, TeX, useType
    same fold back that single validation ends with. Leave-one-out sits underneath as
    the K = N end of the same picture rather than as a separate method.
 
-   Green is training data and purple is the fold being validated, the same two
+   Green is training data and blue is the fold being validated, the same two
    colours the validation-size figure uses for the same two roles. */
 
 const K = 5, X0 = 112, CW = 60, GAP = 4, Y0 = 52, RH = 32, CH = 24;

@@ -260,5 +260,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Purple is the feasible set, orange are the error contours (dashed: the lowest one that still reaches the set), green is the constrained solution, ringed when a coefficient is exactly 0. Start at tight, then raise t: the lasso stays at w\u2081 = 0 until t passes about 0.5, while the ridge point never touches an axis."));
+  }, "Blue is the feasible set, orange are the error contours (dashed: the lowest one that still reaches the set), green is the constrained solution, ringed when a coefficient is exactly 0. Start at tight, then raise t: the lasso stays at w\u2081 = 0 until t passes about 0.5, while the ridge point never touches an axis."));
 }

@@ -41,7 +41,7 @@ export default function UseCaseRoles() {
         style={{ fill: "none", stroke: "var(--seg-global-tx)", strokeWidth: 1.4 }} />
       <text x={(bx1 + bx2) / 2} y={brY + 22} textAnchor="middle"
         style={{ fill: "var(--seg-global-tx)", fontSize: 11, fontWeight: 700,
-          fontFamily: "system-ui, sans-serif" }}>author &amp; read the UML model</text>
+          fontFamily: "var(--ui-font)" }}>author &amp; read the UML model</text>
     </DiagramSvg>
   );
 }

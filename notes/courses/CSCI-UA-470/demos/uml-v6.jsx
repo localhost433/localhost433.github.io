@@ -3,7 +3,7 @@ import { DiagramSvg, DiagramCard, treeLayout, ClassTree, UmlLink, diagramCardHei
 
 /* v6 (note 09); interface polymorphism. THREE trees (Shape / Vehicle / Animal,
    per the v6 code) plus the Drawable and Movable interface cards (italic titles,
-   italic abstract method rows). Solid indigo forks are `extends` (is-a); dashed
+   italic abstract method rows). Solid link-blue forks are `extends` (is-a); dashed
    teal edges into the interfaces are `implements` (can-do) — the same colour
    coding InheritFork uses. Shape's draw() row is NON-italic: v6 gives it a
    default body. Animal has draw()/move() bodies but implements nothing — the

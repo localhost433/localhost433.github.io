@@ -1589,7 +1589,7 @@ export function SvgCode({ x, y, lines = [], title, w }) {
       {title ? (
         <text x={x + SVGC.PAD} y={y + SVGC.PAD + 8} dominantBaseline="central"
           style={{ fill: "var(--mm-muted)", fontSize: 10, fontWeight: 700, letterSpacing: ".04em",
-            fontFamily: "system-ui, sans-serif" }}>{title}</text>
+            fontFamily: "var(--ui-font)" }}>{title}</text>
       ) : null}
       {lines.map((l, i) => (
         <text key={i} x={x + SVGC.PAD}
@@ -1607,7 +1607,7 @@ export function SvgCode({ x, y, lines = [], title, w }) {
    (the box around what the system offers), and UmlLink (the four relation kinds).
    COLOUR names the relation, exactly as the class-diagram primitives do:
      association  neutral solid line, no head   (actor ⟷ use case)
-     generalize   indigo solid, hollow triangle (child → parent — reuses «extends»)
+     generalize   link-blue solid, hollow triangle (child → parent — reuses «extends»)
      «include»    teal dashed, open arrow       (base → always-run step)
      «extend»     amber dashed, open arrow       (optional step → complete base)
    Shapes stay neutral so the relation reads at a glance. ---- */
@@ -1621,7 +1621,7 @@ export function ovalEdge(cx, cy, rx, ry, tx, ty) {
 }
 
 // A UML actor: a stick figure whose head starts at (x, y), label(s) centred below.
-// `active` tints it indigo to spotlight the actor under discussion. Returns its
+// `active` tints it link blue to spotlight the actor under discussion. Returns its
 // geometry via well-known offsets so callers can anchor links at arm height (y+22).
 export function Actor({ x, y = 0, label, active }) {
   const col = active ? "var(--mm-ptr)" : "var(--mm-cell-fg)";
@@ -1736,7 +1736,7 @@ export function UmlLink({ from, to, kind = "assoc", label, labelDy = -5, labelDx
             style={{ fill: "var(--mm-panel-bg)" }} />
           <text x={lx + labelDx} y={ly + labelDy} textAnchor="middle"
             style={{ fill: `var(${k.color})`, fontSize: 10.5, fontWeight: 600, fontStyle: "italic",
-              fontFamily: "system-ui, sans-serif" }}>{lab}</text>
+              fontFamily: "var(--ui-font)" }}>{lab}</text>
         </g>
       ) : null}
     </g>
@@ -1785,7 +1785,7 @@ function FigureCaption({ x, y, text, color = "--mm-muted" }) {
   return (
     <text x={x} y={y} textAnchor="middle"
       style={{ fill: `var(${color})`, fontSize: 11, fontWeight: 700, fontStyle: "italic",
-        fontFamily: "system-ui, sans-serif" }}>{text}</text>
+        fontFamily: "var(--ui-font)" }}>{text}</text>
   );
 }
 
@@ -2012,7 +2012,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
       })}
       {roles ? roles.map((r, i) => (
         <text key={"rl" + i} x={r.x} y={r.y} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "system-ui, sans-serif" }}>{r.t}</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{r.t}</text>
       )) : null}
       {caption ? <FigureCaption x={boundCX} y={capY} text={caption.text || caption} color={caption.color} /> : null}
     </DiagramSvg>
@@ -2493,7 +2493,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
           {a.to ? <line x1={a.x} y1={a.y + (a.to.y > a.y ? 3 : -9)} x2={a.to.x} y2={a.to.y}
             style={{ stroke: "var(--mm-muted)", strokeWidth: 1, strokeDasharray: "2 3" }} /> : null}
           <text x={a.x} y={a.y} textAnchor={a.anchor || "middle"}
-            style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "system-ui, sans-serif" }}>{a.t}</text>
+            style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{a.t}</text>
         </g>
       ))}
       {/* guard labels last, on a chip, so they read over lifelines + activation bars */}

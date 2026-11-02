@@ -183,5 +183,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Purple bars are samples within \u03B5 of \u03BC (the shaded band); orange bars missed it. Drag \u03BC: the histogram slides but the bound stays put. Then try the two presets in turn: halving \u03B5 and quadrupling N gives the same bound."));
+  }, "Blue bars are samples within \u03B5 of \u03BC (the shaded band); orange bars missed it. Drag \u03BC: the histogram slides but the bound stays put. Then try the two presets in turn: halving \u03B5 and quadrupling N gives the same bound."));
 }

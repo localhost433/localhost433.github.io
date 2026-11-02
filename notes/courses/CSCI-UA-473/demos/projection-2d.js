@@ -208,7 +208,7 @@ export default function App() {
       alignSelf: "center",
       cursor: drag ? "grabbing" : "grab",
       border: `1px solid ${C.border}`,
-      borderRadius: "8px"
+      borderRadius: "4px"
     },
     "aria-label": `x is [${x[0].toFixed(1)}, ${x[1].toFixed(1)}], a is [${a[0].toFixed(1)}, ${a[1].toFixed(1)}], projection coefficient ${k.toFixed(3)}`
   }), /*#__PURE__*/React.createElement("div", {
@@ -237,5 +237,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Drag the green x or the purple a. The dashed purple line is the span of a, the dashed orange segment is the residual, and the heavy arrow from the origin is the projection. The last readout stays 0 wherever you drag. In \"x along a\" the residual is zero."));
+  }, "Drag the green x or the blue a. The dashed blue line is the span of a, the dashed orange segment is the residual, and the heavy arrow from the origin is the projection. The last readout stays 0 wherever you drag. In \"x along a\" the residual is zero."));
 }

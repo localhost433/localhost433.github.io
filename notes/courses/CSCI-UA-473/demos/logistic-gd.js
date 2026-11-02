@@ -514,7 +514,7 @@ export default function App() {
     style: {
       color: C.acc
     }
-  }, "Purple"), " is batch, ", /*#__PURE__*/React.createElement("b", {
+  }, "Blue"), " is batch, ", /*#__PURE__*/React.createElement("b", {
     style: {
       color: C.pos
     }
@@ -522,5 +522,5 @@ export default function App() {
     style: {
       color: C.neg
     }
-  }, "orange"), " SGD. One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.", " ", wstar ? "Raise η until the purple path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it." : "Separable data: no valley floor, every path heads toward larger |w|, and a larger η only gets there sooner."));
+  }, "orange"), " SGD. One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.", " ", wstar ? "Raise η until the blue path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it." : "Separable data: no valley floor, every path heads toward larger |w|, and a larger η only gets there sooner."));
 }

@@ -200,5 +200,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Every bin has the same \u03BC (dashed line), so all spread is luck. Green dots are within \u03B5 of \u03BC, orange outside it, and the purple ringed dot is the bin that looks best. Raise M: the best bin drifts further below \u03BC, and the bound pays for it as a factor of M, reaching 1 at M = ", dead, "."));
+  }, "Every bin has the same \u03BC (dashed line), so all spread is luck. Green dots are within \u03B5 of \u03BC, orange outside it, and the blue ringed dot is the bin that looks best. Raise M: the best bin drifts further below \u03BC, and the bound pays for it as a factor of M, reaching 1 at M = ", dead, "."));
 }

@@ -117,7 +117,7 @@ export default function App() {
         onPointerUp={() => setDrag(null)} onPointerLeave={() => setDrag(null)}
         style={{ width: "100%", maxWidth: W, aspectRatio: "1 / 1", touchAction: "none",
           alignSelf: "center", cursor: drag ? "grabbing" : "grab",
-          border: `1px solid ${C.border}`, borderRadius: "8px" }}
+          border: `1px solid ${C.border}`, borderRadius: "4px" }}
         aria-label={`x is [${x[0].toFixed(1)}, ${x[1].toFixed(1)}], a is [${a[0].toFixed(1)}, ${a[1].toFixed(1)}], projection coefficient ${k.toFixed(3)}`} />
       <div style={{ display: "flex", gap: "8px", flexWrap: "wrap" }}>
         {PRESETS.map(([name, px, pa]) => (
@@ -131,7 +131,7 @@ export default function App() {
         aᵀ(x − proj) = {Math.abs(dotRes) < 5e-4 ? "0" : dotRes.toFixed(6)}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Drag the green x or the purple a. The dashed purple line is the span of a, the
+        Drag the green x or the blue a. The dashed blue line is the span of a, the
         dashed orange segment is the residual, and the heavy arrow from the origin is the projection. The
         last readout stays 0 wherever you drag. In "x along a" the residual is zero.
       </p>

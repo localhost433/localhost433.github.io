@@ -93,7 +93,7 @@ function draw(cv, hc, state) {
     g.lineTo(X(ta) - 9 * Math.cos(ang - 0.4), Y(tb) - 9 * Math.sin(ang - 0.4));
     g.lineTo(X(ta) - 9 * Math.cos(ang + 0.4), Y(tb) - 9 * Math.sin(ang + 0.4));
     g.fill();
-    g.font = "13px sans-serif";
+    g.font = "13px Georgia, serif";
     g.fillStyle = C.fg;
     g.fillText("w", X(ta) + 6, Y(tb) - 4);
   }
@@ -124,7 +124,7 @@ function draw(cv, hc, state) {
     });
   }
   const M = new Set(misclassified(pts, w));
-  g.font = "11px sans-serif";
+  g.font = "11px Georgia, serif";
   pts.forEach((p, i) => {
     const px = X(p.a),
       py = Y(p.b);
@@ -177,7 +177,7 @@ function draw(cv, hc, state) {
   h.lineTo(28, H - 16);
   h.stroke();
   h.fillStyle = C.muted;
-  h.font = "11px sans-serif";
+  h.font = "11px Georgia, serif";
   h.fillText(String(ym), 4, 14);
   h.fillText("0", 14, H - 14);
   h.fillText(String(hist.length), W - 30, H - 3);
@@ -303,7 +303,7 @@ export default function PerceptronDemo() {
     setCapHit(false);
     setT(0);
   };
-  let note = "Green circles are y = +1, orange squares are y = −1. Grey rings mark misclassified points (y wᵀx ≤ 0); the purple ring is the point just used. Small hollow markers are the held-out set, never shown to the algorithm; a cross is one the line gets wrong. Click a point to delete it.";
+  let note = "Green circles are y = +1, orange squares are y = −1. Grey rings mark misclassified points (y wᵀx ≤ 0); the blue ring is the point just used. Small hollow markers are the held-out set, never shown to the algorithm; a cross is one the line gets wrong. Click a point to delete it.";
   if (pts.length && !M.length) note = "Converged: every training point has y wᵀx > 0. " + note;else if (pts.length && !Math.abs(w[1]) && !Math.abs(w[2]) && !Math.abs(w[0])) note = "w = 0, so y wᵀx = 0 for every point: all count as misclassified under the ≤ 0 convention. " + note;
   if (capHit) note = "Stopped at " + CAP + " updates without converging. " + note;
   if (pts.some(p => p.planted)) note = "The planted point is the midpoint of two same-class points with the opposite label, so no line can separate the data. " + note;
@@ -429,7 +429,7 @@ export default function PerceptronDemo() {
       maxWidth: S,
       aspectRatio: "1 / 1",
       border: `0.5px solid ${C.border}`,
-      borderRadius: "6px",
+      borderRadius: "4px",
       cursor: "crosshair"
     }
   }), /*#__PURE__*/React.createElement("div", {
@@ -470,7 +470,7 @@ export default function PerceptronDemo() {
     style: {
       width: "100%",
       height: 110,
-      borderRadius: "6px",
+      borderRadius: "4px",
       border: `1px solid ${C.border}`,
       visibility: hist.length ? "visible" : "hidden"
     }

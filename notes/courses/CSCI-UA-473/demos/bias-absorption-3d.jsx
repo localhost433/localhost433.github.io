@@ -113,7 +113,7 @@ export default function BiasAbsorption() {
           misclassified on the shelf: {m} of {LIFT_POINTS.length}{Math.abs(w[0]) < 1e-9 ? " (b = 0: the trace passes through (x₁, x₂) = (0, 0))" : ""}
         </p>
         <p style={{ ...readoutStyle(C), fontFamily: "inherit" }}>
-          The tinted square is the shelf x₀ = 1 where the data lives, and the heavy line on it is the 2D boundary; the purple-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.
+          The tinted square is the shelf x₀ = 1 where the data lives, and the heavy line on it is the 2D boundary; the blue-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.
         </p>
       </div>
     </>

@@ -120,9 +120,9 @@ test("useClassColors returns the right structure and light-theme values", async 
   }
 
   // Verify light-theme values (the brief specifies these exact values)
-  assert.strictEqual(colors.pos, "#1D9E75", "pos must have the correct light-theme value");
-  assert.strictEqual(colors.neg, "#D85A30", "neg must have the correct light-theme value");
-  assert.strictEqual(colors.acc, "#7F77DD", "acc must have the correct light-theme value");
+  assert.strictEqual(colors.pos, "#2e7d5b", "pos must have the correct light-theme value");
+  assert.strictEqual(colors.neg, "#b8502c", "neg must have the correct light-theme value");
+  assert.strictEqual(colors.acc, "#0055aa", "acc must have the correct light-theme value");
 
   /* These four used to be returned as `hsl(var(--token))`, and this test required it.
      Canvas cannot parse that form: assigning it to fillStyle/strokeStyle is silently

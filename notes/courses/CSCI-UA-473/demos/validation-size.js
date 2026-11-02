@@ -93,7 +93,7 @@ class CurvePlot extends Plot {
     });
     const tag = (t, x, y, color) => {
       g.save();
-      g.font = "11px sans-serif";
+      g.font = "11px Georgia, serif";
       const w = g.measureText(t).width;
       g.fillStyle = C.bg;
       g.fillRect(x - 3, y - 10, w + 6, 14);
@@ -299,5 +299,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Left: for each K, a thousand datasets of ", N, " noisy sine points. Purple line: mean E_val(g-); purple band: middle 68% of datasets. Orange dotted: mean true error of the same g-, which sits on the purple line because E_val is unbiased. Green dashed: g retrained on all ", N, " points. Right: one dataset, trained on the green points, validated on the purple ones. Walk K from 1 to 30: the band narrows, then the training part shrinks and the whole curve climbs."));
+  }, "Left: for each K, a thousand datasets of ", N, " noisy sine points. Blue line: mean E_val(g-); blue band: middle 68% of datasets. Orange dotted: mean true error of the same g-, which sits on the blue line because E_val is unbiased. Green dashed: g retrained on all ", N, " points. Right: one dataset, trained on the green points, validated on the blue ones. Walk K from 1 to 30: the band narrows, then the training part shrinks and the whole curve climbs."));
 }

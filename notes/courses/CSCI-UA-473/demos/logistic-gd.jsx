@@ -233,10 +233,10 @@ export default function App() {
       </table>
       {!wstar && <p style={{ ...readoutStyle(C), margin: 0, fontSize: "12px" }}>no minimizer: E_in only approaches 0 as |w| grows</p>}
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        <b style={{ color: C.acc }}>Purple</b> is batch, <b style={{ color: C.pos }}>green dashed</b> mini-batch,{" "}
+        <b style={{ color: C.acc }}>Blue</b> is batch, <b style={{ color: C.pos }}>green dashed</b> mini-batch,{" "}
         <b style={{ color: C.neg }}>orange</b> SGD. One epoch is 1 batch step, 5 mini-batch steps or 40 SGD steps.{" "}
         {wstar
-          ? "Raise η until the purple path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it."
+          ? "Raise η until the blue path bounces across the valley. At any η, orange keeps wandering near w* instead of stopping on it."
           : "Separable data: no valley floor, every path heads toward larger |w|, and a larger η only gets there sooner."}
       </p>
     </div>

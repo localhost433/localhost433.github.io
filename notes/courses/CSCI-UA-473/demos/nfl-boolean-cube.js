@@ -36,13 +36,25 @@ const TARGETS = {
 // The four seeded corners, labelled by whichever target is selected. With no target
 // there is nothing to label them by, so the board starts empty and is clicked in.
 const seedFor = t => TARGETS[t] ? Object.fromEntries(SEED.map(i => [i, TARGETS[t](VERTICES[i])])) : {};
+function rgb(color) {
+  const hex = color.match(/^#([0-9a-f]{6})$/i);
+  if (hex) return [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16));
+  const channels = color.match(/^rgb\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/i);
+  return channels ? channels.slice(1).map(Number) : [0, 0, 0];
+}
+
+// A vertex label sits on a fill anywhere between neg, mid and pos, light in one theme
+// and dark in the other, so no fixed colour reads on all of them: take whichever of
+// white and near-black has the higher contrast against this fill.
+function textOn(fill) {
+  const [r, g, b] = rgb(fill).map(v => {
+    v /= 255;
+    return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+  });
+  const L = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  return 1.05 / (L + 0.05) >= (L + 0.05) / 0.0556 ? "#fff" : "#111";
+}
 function mix(p, neg, pos, mid) {
-  const rgb = color => {
-    const hex = color.match(/^#([0-9a-f]{6})$/i);
-    if (hex) return [0, 2, 4].map(i => parseInt(hex[1].slice(i, i + 2), 16));
-    const channels = color.match(/^rgb\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*\)$/i);
-    return channels ? channels.slice(1).map(Number) : [0, 0, 0];
-  };
   const c1 = rgb(neg),
     c2 = rgb(pos),
     cm = rgb(mid);
@@ -127,7 +139,7 @@ export default function NflCube() {
       v
     };
   });
-  let note = "Purple cells: consistent with D. Mid gray: in H but ruled out by D. Faint: outside H. Unseen vertices show the fraction of consistent hypotheses voting +1.";
+  let note = "Blue cells: consistent with D. Mid gray: in H but ruled out by D. Faint: outside H. Unseen vertices show the fraction of consistent hypotheses voting +1.";
   if (!consistent.length) note = "No hypothesis in H fits these labels: the inductive bias excludes this target. " + note;
   if (T) note = "Ring color scores the majority vote at each unseen vertex against the target: green right, orange wrong, gray tie (counted 0.5). " + note;
   const offTraining = T && cnt && consistent.length ? (err / cnt).toFixed(2) : "n/a";
@@ -249,7 +261,7 @@ export default function NflCube() {
     y: y + 4,
     textAnchor: "middle",
     fontSize: "12",
-    fill: i in D || vote[i] !== null ? "#fff" : C.muted
+    fill: i in D || vote[i] !== null ? textOn(fill) : C.muted
   }, text), /*#__PURE__*/React.createElement("text", {
     x: x + (VERTICES[i][0] ? 38 : -38),
     y: y - 26,
@@ -303,7 +315,7 @@ export default function NflCube() {
       width: 224,
       height: 224,
       border: `0.5px solid ${C.border}`,
-      borderRadius: "6px"
+      borderRadius: "4px"
     }
   }), /*#__PURE__*/React.createElement("p", {
     style: {
@@ -321,7 +333,7 @@ function Stat({
   return /*#__PURE__*/React.createElement("div", {
     style: {
       background: C.bg,
-      borderRadius: "6px",
+      borderRadius: "4px",
       padding: "8px 12px",
       minWidth: "120px"
     }
@@ -349,7 +361,7 @@ function selectStyle(C) {
   return {
     background: C.bg,
     border: `1px solid ${C.border}`,
-    borderRadius: "6px",
+    borderRadius: "4px",
     color: C.fg,
     padding: "6px 10px",
     font: "inherit"

@@ -214,7 +214,7 @@ export default function CoherenceWalkthrough() {
       </FigureSvg>
 
       {gated ? (
-        <div style={{ border: `1px solid ${C.fg}`, borderRadius: 8, padding: "10px 12px", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+        <div style={{ border: `1px solid ${C.fg}`, borderRadius: 4, padding: "10px 12px", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
           <span style={{ fontSize: 14 }}>Core 1 is about to run <code style={{ fontFamily: MONO }}>z1 = 4*x;</code> Predict first: what will z1 be?</span>
           {[8, 28].map((v) => (
             <button key={v} type="button" {...btn()} onClick={() => setGuess({ ...guess, [mode]: v })}>{v}</button>

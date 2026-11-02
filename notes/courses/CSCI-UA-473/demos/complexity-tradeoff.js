@@ -250,5 +250,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, c !== C_BASE && "Faint dashed curves are the baseline. ", "A harder f keeps the green in-sample curve higher (question 2 gets harder). The purple model-complexity curve does not move: it comes from the bound, which depends on |H| and N, never on f. So the orange sum bottoms out further right (more capacity needed) and higher (the extra capacity does not buy back the cost). No numbers on the axes: this is a shape, and the measured version is the figure below."));
+  }, c !== C_BASE && "Faint dashed curves are the baseline. ", "A harder f keeps the green in-sample curve higher (question 2 gets harder). The blue model-complexity curve does not move: it comes from the bound, which depends on |H| and N, never on f. So the orange sum bottoms out further right (more capacity needed) and higher (the extra capacity does not buy back the cost). No numbers on the axes: this is a shape, and the measured version is the figure below."));
 }

@@ -19,16 +19,16 @@ export { KnobBar, CompareCaption, CodeBlock,
          Mcq, McqFigure, mcq, renderCaption } from "@kit";
 
 /* Semantic colours for class labels. These are not arbitrary series colours, so
-   they stay named rather than folding into diagramPalette. Light values clear
-   3:1 on white and dark values clear 7:1 on the dark background, which is the
-   WCAG 1.4.11 bar for graphical objects. They do NOT clear 4.5:1 for text, so
-   never draw text in `acc` — use `fg`. */
+   they stay named rather than folding into diagramPalette. `acc` is the site's
+   link blue. Light values clear 4.5:1 on the page (#f9f9f9) and dark values 7:1
+   on #0e0e0e, above the WCAG 1.4.11 bar of 3:1 for graphical objects. Still draw
+   text in `fg`, so no label depends on telling the hues apart. */
 /* `mid` is the midpoint of the pos<->neg diverging scale. Interpolating straight
    from green to orange passes through olive, which reads as a third category
    rather than as "no signal"; routing through a neutral gray says undecided and
    still carries white text (>= 4.5:1 in both themes). */
-const LIGHT = { pos: "#1D9E75", neg: "#D85A30", acc: "#7F77DD", mid: "#6B7280" };
-const DARK  = { pos: "#34D399", neg: "#FB923C", acc: "#A78BFA", mid: "#717A88" };
+const LIGHT = { pos: "#2e7d5b", neg: "#b8502c", acc: "#0055aa", mid: "#6b6b6b" };
+const DARK  = { pos: "#5cc49a", neg: "#f08a5d", acc: "#88aaff", mid: "#737373" };
 
 /* Canvas silently ignores a colour it cannot parse, and it cannot parse
    `hsl(var(--token))`: assigning one leaves strokeStyle/fillStyle at its PREVIOUS
@@ -41,8 +41,8 @@ const DARK  = { pos: "#34D399", neg: "#FB923C", acc: "#A78BFA", mid: "#717A88" }
    Resolved to literals here, once per theme change. The fallbacks match theme.css so
    a figure still renders correctly if it is ever drawn before the stylesheet lands. */
 const FALLBACK = {
-  light: { fg: "#020817", muted: "#64748b", border: "#e2e8f0", bg: "#ffffff" },
-  dark:  { fg: "#f8fafc", muted: "#94a3b8", border: "#1e293b", bg: "#020817" },
+  light: { fg: "#333333", muted: "#666666", border: "#dddddd", bg: "#f9f9f9" },
+  dark:  { fg: "#cccccc", muted: "#999999", border: "#333333", bg: "#0e0e0e" },
 };
 
 function readToken(name, fallback) {
@@ -265,7 +265,7 @@ export class Plot {
   /* Labels carry the same halo as markers, for the same reason. */
   label(text, px, py, { color, size = 11, halo = true, align = "left" } = {}) {
     const g = this.g;
-    g.font = size + "px sans-serif"; g.textAlign = align;
+    g.font = size + "px Georgia, serif"; g.textAlign = align;
     // 3px of halo swallows an 11px glyph; just enough to separate, not to bolden.
     if (halo) { g.lineWidth = 2.25; g.strokeStyle = this.C.bg; g.lineJoin = "round"; g.strokeText(text, px, py); }
     g.fillStyle = color || this.C.muted; g.fillText(text, px, py);
@@ -439,7 +439,7 @@ export function FigureSvg({ viewBox, ariaLabel, maxWidth = 680, children }) {
   return (
     <svg viewBox={viewBox} role="img" aria-label={ariaLabel}
       style={{ width: "100%", height: "auto", maxWidth, display: "block", margin: "0 auto",
-        fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif" }}>
+        fontFamily: "var(--ui-font)" }}>
       <defs>
         {ARROW_ROLES.map((r) => (
           <marker key={r} id={"fig-arrow-" + r} markerWidth="10" markerHeight="10" refX="8" refY="5"
@@ -511,7 +511,8 @@ export function toneOf(C, name = "plain") {
     case "pos":   return tinted(C.pos);
     case "neg":   return tinted(C.neg);
     case "mid":   return tinted(C.mid);
-    case "solid": return { stroke: C.acc, fill: C.acc, fillOpacity: 1, text: "#fff", marker: C.acc };
+    // Text in the background colour, not white: white on the dark-mode accent is 2.3:1.
+    case "solid": return { stroke: C.acc, fill: C.acc, fillOpacity: 1, text: C.bg, marker: C.acc };
     case "ghost": return { stroke: C.border, fill: C.bg, fillOpacity: 1, text: C.muted, marker: C.muted };
     default:      return { stroke: C.muted, fill: C.bg, fillOpacity: 1, text: C.fg, marker: C.muted };
   }
@@ -682,7 +683,7 @@ export function TableGrid({
               stroke={rule ? C.border : "none"} strokeWidth="1" />
             <text x={cx + cw / 2} y={cy + ch / 2 + 4.5} textAnchor="middle" fontSize={size}
               fontFamily={font} fontWeight={cell.bold ? 600 : 400}
-              fill={cell.fg || (cell.tone === "solid" ? "#fff" : C.fg)}>{cell.t}</text>
+              fill={cell.fg || (cell.tone === "solid" ? C.bg : C.fg)}>{cell.t}</text>
           </g>
         );
       }))}
@@ -720,7 +721,7 @@ export class Scene3D {
     this.g = canvas.getContext("2d");
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.g.clearRect(0, 0, w, height);
-    this.g.font = "13px sans-serif";
+    this.g.font = "13px Georgia, serif";
   }
 
   project(p) {
@@ -801,7 +802,7 @@ export class Scene3D {
 
   text(t, p, { dx = 0, dy = 0, color, size = 13, align = "left", halo = true } = {}) {
     const g = this.g, q = this.project(p);
-    g.font = size + "px sans-serif"; g.textAlign = align;
+    g.font = size + "px Georgia, serif"; g.textAlign = align;
     if (halo) { g.lineWidth = 2.5; g.strokeStyle = this.C.bg; g.lineJoin = "round"; g.strokeText(t, q[0] + dx, q[1] + dy); }
     g.fillStyle = color || this.C.muted;
     g.fillText(t, q[0] + dx, q[1] + dy);
@@ -938,7 +939,7 @@ export function Canvas3D({
   return (
     <div ref={box} style={{ position: "relative" }}>
       <canvas ref={cv} role="img" aria-label={ariaLabel} {...handlers}
-        style={{ width: "100%", height, border: `1px solid ${C.border}`, borderRadius: "8px",
+        style={{ width: "100%", height, border: `1px solid ${C.border}`, borderRadius: "4px",
           cursor: interactive ? "grab" : "default", touchAction: interactive ? "none" : undefined }} />
       <TexLayer labels={labels} refs={labelRefs} C={C} />
     </div>

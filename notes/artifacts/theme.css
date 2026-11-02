@@ -1,45 +1,47 @@
 /* notes/artifacts/theme.css; shadcn-inspired tokens + component styles for artifacts. */
+/* Ink: the note page's own values (css/shared.css) so an artifact reads as part of
+   the page, not a card dropped onto it. Neutral greys with no hue, the page
+   background, and the site's link blue as the one accent. */
 :root {
-  --background: 0 0% 100%;            --foreground: 222.2 84% 4.9%;
-  --card: 0 0% 100%;                  --card-foreground: 222.2 84% 4.9%;
-  --primary: 222.2 47.4% 11.2%;       --primary-foreground: 210 40% 98%;
-  --secondary: 210 40% 96.1%;         --secondary-foreground: 222.2 47.4% 11.2%;
-  --muted: 210 40% 96.1%;             --muted-foreground: 215.4 16.3% 46.9%;
-  --accent: 210 40% 96.1%;            --accent-foreground: 222.2 47.4% 11.2%;
-  --destructive: 0 84.2% 60.2%;       --destructive-foreground: 210 40% 98%;
-  --border: 214.3 31.8% 91.4%;        --input: 214.3 31.8% 91.4%;
-  --ring: 222.2 84% 4.9%;             --radius: 0.5rem;
+  --background: 0 0% 97.6%;           --foreground: 0 0% 20%;
+  --card: 0 0% 97.6%;                 --card-foreground: 0 0% 20%;
+  --primary: 0 0% 20%;                --primary-foreground: 0 0% 97.6%;
+  --secondary: 0 0% 94.9%;            --secondary-foreground: 0 0% 20%;
+  --muted: 0 0% 94.9%;                --muted-foreground: 0 0% 40%;
+  --accent: 0 0% 94.9%;               --accent-foreground: 0 0% 20%;
+  --destructive: 3.2 71.3% 41%;       --destructive-foreground: 0 0% 97.6%;
+  --border: 0 0% 86.7%;               --input: 0 0% 86.7%;
+  --ring: 210 100% 33.3%;             --radius: 0.25rem;
 
-  /* Quiz/caption tier. Promoted verbatim from CSCI-UA-470/demos/_shared.css so
-     the shared Mcq renders identically in every course; values are that file's
-     --mm-* literals, not the HSL tokens above, so the look does not shift. */
-  --ui-muted:#5a6270;     --ui-panel-bg:#f5f7fa;  --ui-panel-bd:#e2e7ee;
-  --ui-accent:#5b53d6;    --ui-accent-bg:#ecebfb;   --ui-on-accent:#ffffff;
-  --ui-ok:#16a34a;        --ui-danger:#dc2626;
-  --ui-chip-bg:#eef1f6;   --ui-chip-bd:#dde3ec;   --ui-chip-fg:#1f2733;
+  /* Quiz/caption tier, shared by the Mcq and every course's chrome. */
+  --ui-muted:#666666;     --ui-panel-bg:#f2f2f2;  --ui-panel-bd:#dddddd;
+  --ui-accent:#0055aa;    --ui-accent-bg:#e8eef6;   --ui-on-accent:#ffffff;
+  --ui-ok:#2e7d32;        --ui-danger:#b3261e;
+  --ui-chip-bg:#f2f2f2;   --ui-chip-bd:#dddddd;   --ui-chip-fg:#333333;
+  --ui-font: Georgia, serif;
 }
 html.dark-mode {
-  --background: 222.2 84% 4.9%;       --foreground: 210 40% 98%;
-  --card: 222.2 84% 4.9%;             --card-foreground: 210 40% 98%;
-  --primary: 210 40% 98%;             --primary-foreground: 222.2 47.4% 11.2%;
-  --secondary: 217.2 32.6% 17.5%;     --secondary-foreground: 210 40% 98%;
-  --muted: 217.2 32.6% 17.5%;         --muted-foreground: 215 20.2% 65.1%;
-  --accent: 217.2 32.6% 17.5%;        --accent-foreground: 210 40% 98%;
-  --destructive: 0 62.8% 30.6%;       --destructive-foreground: 210 40% 98%;
-  --border: 217.2 32.6% 17.5%;        --input: 217.2 32.6% 17.5%;
-  --ring: 212.7 26.8% 83.9%;          --radius: 0.5rem;
+  --background: 0 0% 5.5%;            --foreground: 0 0% 80%;
+  --card: 0 0% 5.5%;                  --card-foreground: 0 0% 80%;
+  --primary: 0 0% 80%;                --primary-foreground: 0 0% 5.5%;
+  --secondary: 0 0% 10.2%;            --secondary-foreground: 0 0% 80%;
+  --muted: 0 0% 10.2%;                --muted-foreground: 0 0% 60%;
+  --accent: 0 0% 10.2%;               --accent-foreground: 0 0% 80%;
+  --destructive: 3.5 59.1% 34.5%;     --destructive-foreground: 0 0% 93.3%;
+  --border: 0 0% 20%;                 --input: 0 0% 20%;
+  --ring: 222.9 100% 76.7%;           --radius: 0.25rem;
 
-  --ui-muted:#9aa5b3;     --ui-panel-bg:#131b26;  --ui-panel-bd:#26303d;
-  --ui-accent:#a78bfa;    --ui-accent-bg:#2a2450;   --ui-on-accent:#17132e;
-  --ui-ok:#4ade80;        --ui-danger:#f87171;
-  --ui-chip-bg:#1b2532;   --ui-chip-bd:#33404f;   --ui-chip-fg:#e7ebf1;
+  --ui-muted:#999999;     --ui-panel-bg:#161616;  --ui-panel-bd:#333333;
+  --ui-accent:#88aaff;    --ui-accent-bg:#1a2233;   --ui-on-accent:#0e0e0e;
+  --ui-ok:#7bc47f;        --ui-danger:#f2867e;
+  --ui-chip-bg:#1a1a1a;   --ui-chip-bd:#333333;   --ui-chip-fg:#cccccc;
 }
 
 * { box-sizing: border-box; }
 #root {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  font-family: var(--ui-font);
   font-size: 14px; line-height: 1.5;
 }
 
@@ -48,7 +50,7 @@ html.dark-mode {
    apart at a glance:
    - outline (the default for demo controls): a neutral one-shot action, "New data".
    - outline + aria-pressed: a toggle or one-of-N choice. Pressed takes the accent
-     (the same purple as the sliders) so the current setting reads from across the
+     (the same link blue as the sliders) so the current setting reads from across the
      card; unpressed toggles are outline buttons, so a row of them stays quiet.
    - default: the accent-filled primary, one per card at most ("Check").
    Before this, 473/480 drew theirs from an inline buttonStyle() whose pressed state
@@ -56,7 +58,7 @@ html.dark-mode {
    nav was a third look; inline styles also cannot express hover or focus. */
 .ui-btn {
   display: inline-flex; align-items: center; justify-content: center; gap: .4rem;
-  white-space: nowrap; border-radius: calc(var(--radius) - 2px);
+  white-space: nowrap; border-radius: calc(var(--radius) - 1px);
   font: inherit; font-size: .8125rem; font-weight: 500; line-height: 1;
   height: 2rem; padding: 0 .8rem;
   border: 1px solid transparent; cursor: pointer; user-select: none;
@@ -93,8 +95,7 @@ html.dark-mode {
 
 /* Card */
 .ui-card { background: hsl(var(--card)); color: hsl(var(--card-foreground));
-  border: 1px solid hsl(var(--border)); border-radius: var(--radius);
-  box-shadow: 0 1px 2px 0 hsl(222.2 84% 4.9% / .05); }
+  border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
 .ui-card__header { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem 1.25rem 0; }
 .ui-card__title { font-weight: 600; font-size: 1rem; line-height: 1.2; letter-spacing: -.01em; margin: 0; }
 .ui-card__description { color: hsl(var(--muted-foreground)); font-size: .875rem; margin: 0; }
@@ -110,7 +111,7 @@ html.dark-mode {
 .ui-badge--outline { color: hsl(var(--foreground)); border-color: hsl(var(--border)); }
 
 /* Input */
-.ui-input { display: block; width: 100%; height: 2.25rem; border-radius: calc(var(--radius) - 2px);
+.ui-input { display: block; width: 100%; height: 2.25rem; border-radius: calc(var(--radius) - 1px);
   border: 1px solid hsl(var(--input)); background: hsl(var(--background)); color: hsl(var(--foreground));
   padding: 0 .75rem; font-size: .875rem; transition: box-shadow .15s, border-color .15s; }
 .ui-input::placeholder { color: hsl(var(--muted-foreground)); }
@@ -133,7 +134,7 @@ html.dark-mode {
 .ui-switch:focus-visible { outline: none; box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring)); }
 .ui-switch__thumb { position: absolute; top: 2px; left: 2px;
   height: calc(1.5rem - 4px); width: calc(1.5rem - 4px); border-radius: 9999px;
-  background: hsl(var(--background)); box-shadow: 0 1px 3px hsl(222.2 84% 4.9% / .3);
+  background: hsl(var(--background)); box-shadow: 0 1px 3px hsl(0 0% 0% / .3);
   transition: transform .15s; }
 .ui-switch[data-state="checked"] .ui-switch__thumb { transform: translateX(1.25rem); }
 
@@ -157,8 +158,8 @@ html.dark-mode {
 /* Button group (segmented) */
 .ui-btn-group { display: inline-flex; }
 .ui-btn-group .ui-btn { border-radius: 0; border: 1px solid hsl(var(--border)); margin-left: -1px; }
-.ui-btn-group .ui-btn:first-child { border-top-left-radius: calc(var(--radius) - 2px); border-bottom-left-radius: calc(var(--radius) - 2px); margin-left: 0; }
-.ui-btn-group .ui-btn:last-child { border-top-right-radius: calc(var(--radius) - 2px); border-bottom-right-radius: calc(var(--radius) - 2px); }
+.ui-btn-group .ui-btn:first-child { border-top-left-radius: calc(var(--radius) - 1px); border-bottom-left-radius: calc(var(--radius) - 1px); margin-left: 0; }
+.ui-btn-group .ui-btn:last-child { border-top-right-radius: calc(var(--radius) - 1px); border-bottom-right-radius: calc(var(--radius) - 1px); }
 .ui-btn-group .ui-btn:focus-visible, .ui-btn-group .ui-btn[aria-pressed="true"] { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .ui-btn { transition: none; } .ui-btn:active:not(:disabled) { transform: none; } }
 
@@ -173,7 +174,7 @@ html.dark-mode {
 
 /* Inline code inside a caption or stem (renderCaption's `code` spans). */
 .ui-ic { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: .86em;
-  background: var(--ui-chip-bg); border: 1px solid var(--ui-chip-bd); border-radius: 4px;
+  background: var(--ui-chip-bg); border: 1px solid var(--ui-chip-bd); border-radius: 3px;
   padding: .02em .32em; color: var(--ui-chip-fg); }
 
 /* Quiz nav shell; shared Prev/Next chrome, reused by Mcq. */
@@ -185,10 +186,10 @@ html.dark-mode {
 .ui-mcq { display: flex; flex-direction: column; gap: .6rem; }
 .ui-mcq__stem { margin: 0; font-size: .9rem; line-height: 1.5; color: hsl(var(--foreground)); }
 .ui-mcq__fig { margin: .1rem 0; }
-.ui-mcq__img { max-width: 100%; border-radius: 8px; }
+.ui-mcq__img { max-width: 100%; border-radius: var(--radius); }
 .ui-mcq__choices { display: flex; flex-direction: column; gap: .4rem; }
 .ui-mcq__choice { appearance: none; cursor: pointer; font: inherit; font-size: .84rem; text-align: left;
-  padding: .5rem .7rem; border-radius: 8px; border: 1px solid var(--ui-panel-bd);
+  padding: .5rem .7rem; border-radius: var(--radius); border: 1px solid var(--ui-panel-bd);
   background: var(--ui-panel-bg); color: hsl(var(--foreground)); }
 .ui-mcq__choice:hover:not(:disabled) { border-color: var(--ui-accent); background: var(--ui-accent-bg); }
 .ui-mcq__choice:disabled { cursor: default; }

@@ -28,9 +28,11 @@ function costCells(C, m, max) {
 
 export default function ErrorCostMatrices() {
   const C = useClassColors();
-  useTypeset([C]);
   const ref = useRef(null);
   const narrow = useWidth(ref) < 560;
+  // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip
+  // (a hidden frame measures 0 wide, which flips it to narrow and back).
+  useTypeset([C, narrow]);
   const structure = [
     [{ t: "no error", tone: "pos", alpha: 0.12 }, { t: "false accept", tone: "neg", alpha: 0.12 }],
     [{ t: "false reject", tone: "neg", alpha: 0.12 }, { t: "no error", tone: "pos", alpha: 0.12 }],

@@ -2455,7 +2455,7 @@ export function SvgCode({
       fontSize: 10,
       fontWeight: 700,
       letterSpacing: ".04em",
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, title) : null, lines.map((l, i) => /*#__PURE__*/React.createElement("text", {
     key: i,
@@ -2476,7 +2476,7 @@ export function SvgCode({
    (the box around what the system offers), and UmlLink (the four relation kinds).
    COLOUR names the relation, exactly as the class-diagram primitives do:
      association  neutral solid line, no head   (actor ⟷ use case)
-     generalize   indigo solid, hollow triangle (child → parent — reuses «extends»)
+     generalize   link-blue solid, hollow triangle (child → parent — reuses «extends»)
      «include»    teal dashed, open arrow       (base → always-run step)
      «extend»     amber dashed, open arrow       (optional step → complete base)
    Shapes stay neutral so the relation reads at a glance. ---- */
@@ -2494,7 +2494,7 @@ export function ovalEdge(cx, cy, rx, ry, tx, ty) {
 }
 
 // A UML actor: a stick figure whose head starts at (x, y), label(s) centred below.
-// `active` tints it indigo to spotlight the actor under discussion. Returns its
+// `active` tints it link blue to spotlight the actor under discussion. Returns its
 // geometry via well-known offsets so callers can anchor links at arm height (y+22).
 export function Actor({
   x,
@@ -2771,7 +2771,7 @@ export function UmlLink({
       fontSize: 10.5,
       fontWeight: 600,
       fontStyle: "italic",
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, lab)) : null);
 }
@@ -2846,7 +2846,7 @@ function FigureCaption({
       fontSize: 11,
       fontWeight: 700,
       fontStyle: "italic",
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, text);
 }
@@ -3262,7 +3262,7 @@ export function UseCaseDiagram({
       fill: "var(--mm-muted)",
       fontSize: 10.5,
       fontStyle: "italic",
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, r.t)) : null, caption ? /*#__PURE__*/React.createElement(FigureCaption, {
     x: boundCX,
@@ -4185,7 +4185,7 @@ export function SequenceDiagram({
       fill: "var(--mm-muted)",
       fontSize: 10.5,
       fontStyle: "italic",
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, a.t))), fragments.flatMap((f, i) => {
     const fx = minX - 30,

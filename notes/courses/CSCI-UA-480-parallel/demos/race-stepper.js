@@ -124,7 +124,7 @@ export default function RaceStepper() {
         minWidth: 0,
         border: `1px solid ${C.border}`,
         borderLeft: `4px solid ${C.T[tid]}`,
-        borderRadius: 8,
+        borderRadius: 4,
         padding: "10px 12px"
       }
     }, /*#__PURE__*/React.createElement("div", {
@@ -273,7 +273,7 @@ export default function RaceStepper() {
       gap: 16,
       flexWrap: "wrap",
       border: `1px solid ${doomed && !done ? C.neg : C.border}`,
-      borderRadius: 8,
+      borderRadius: 4,
       padding: "8px 12px"
     }
   }, /*#__PURE__*/React.createElement("span", {

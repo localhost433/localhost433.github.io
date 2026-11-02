@@ -187,7 +187,7 @@ function Box({ x, y, w, h, label, sub, dim, strong, mono = true, size = 11.5 }) 
           strokeWidth: strong ? 2.5 : 1.4 }} />
       <text x={x + w / 2} y={y + h / 2} textAnchor="middle" dominantBaseline="central"
         style={{ fill: `var(${c.fg})`, fontSize: size, fontWeight: strong ? 700 : 500,
-          fontFamily: mono ? 'ui-monospace, "JetBrains Mono", Menlo, monospace' : "system-ui, sans-serif" }}>
+          fontFamily: mono ? 'ui-monospace, "JetBrains Mono", Menlo, monospace' : "var(--ui-font)" }}>
         {label}
       </text>
     </g>

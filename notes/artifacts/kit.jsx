@@ -60,8 +60,8 @@ export function useTheme() {
   return theme;
 }
 
-const CHART_COLORS_LIGHT = ["#6d28d9", "#2563eb", "#059669", "#d97706", "#dc2626"];
-const CHART_COLORS_DARK = ["#a78bfa", "#60a5fa", "#34d399", "#fbbf24", "#f87171"];
+const CHART_COLORS_LIGHT = ["#0055aa", "#2e7d5b", "#b8502c", "#8a6d1f", "#a03040"];
+const CHART_COLORS_DARK = ["#88aaff", "#5cc49a", "#f08a5d", "#d8b25a", "#e38490"];
 
 export function useChartTheme() {
   const dark = useTheme() === "dark";
@@ -69,9 +69,9 @@ export function useChartTheme() {
   return {
     colors,
     line: colors[0],
-    grid: dark ? "#2c2f33" : "#e5e7eb",
-    axis: dark ? "#9aa0a6" : "#6b7280",
-    tooltip: { background: dark ? "#15171a" : "#ffffff", border: "1px solid " + (dark ? "#2c2f33" : "#e5e7eb"), borderRadius: 8, fontSize: 12 },
+    grid: dark ? "#2a2a2a" : "#e5e5e5",
+    axis: dark ? "#999999" : "#666666",
+    tooltip: { background: dark ? "#161616" : "#f9f9f9", border: "1px solid " + (dark ? "#333333" : "#dddddd"), borderRadius: 4, fontSize: 12 },
   };
 }
 

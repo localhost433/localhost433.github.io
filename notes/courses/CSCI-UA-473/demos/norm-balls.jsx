@@ -119,7 +119,7 @@ export default function App() {
         aria-label={`Unit ball of the L${SHOW(p)} norm`} />
       <p style={{ ...readoutStyle(C), margin: 0 }}>{'{'} w : ‖w‖ₚ ≤ 1 {'}'}: {NAME(p)}</p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Purple is the unit ball for the current p; the grey outlines are p = 1 and p = 2.
+        Blue is the unit ball for the current p; the grey outlines are p = 1 and p = 2.
         At p = 1 the corners sit on the axes, where one coefficient is exactly zero. At
         p = 2 there are no corners. At p = ∞ the corners are back, but on the diagonals,
         where neither coefficient is zero.

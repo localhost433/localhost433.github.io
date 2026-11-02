@@ -124,7 +124,8 @@ export default function HypothesisSpaceTwoViews() {
   const step = useReveal(box, STEPS, {
     ms: 1100
   });
-  useTypeset([C, step]);
+  // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip.
+  useTypeset([C, step, narrow]);
   const line = ({
     a,
     b

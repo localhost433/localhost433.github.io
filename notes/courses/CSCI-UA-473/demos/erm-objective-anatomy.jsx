@@ -42,7 +42,7 @@ export default function ErmObjectiveAnatomy() {
   return (
     <Figure
       title="The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's."
-      caption="Term 2 (purple) rewards fitting the N samples, term 4 (green) charges for the model itself, and `λ` (orange) sets the exchange rate between them. At `λ = 0` the penalty vanishes and you are back to plain ERM."
+      caption="Term 2 (blue) rewards fitting the N samples, term 4 (green) charges for the model itself, and `λ` (orange) sets the exchange rate between them. At `λ = 0` the penalty vanishes and you are back to plain ERM."
     >
       <FigureSvg viewBox="0 0 460 500" maxWidth={560}
         ariaLabel="The expression arg min over M in the hypothesis space of one over N times the sum over n of Delta of y-n, M, x-n, plus lambda times C of M, with four numbered terms explained below it and a table translating the notation.">

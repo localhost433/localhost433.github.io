@@ -200,5 +200,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Purple is the unit ball for the current p; the grey outlines are p = 1 and p = 2. At p = 1 the corners sit on the axes, where one coefficient is exactly zero. At p = 2 there are no corners. At p = \u221E the corners are back, but on the diagonals, where neither coefficient is zero."));
+  }, "Blue is the unit ball for the current p; the grey outlines are p = 1 and p = 2. At p = 1 the corners sit on the axes, where one coefficient is exactly zero. At p = 2 there are no corners. At p = \u221E the corners are back, but on the diagonals, where neither coefficient is zero."));
 }

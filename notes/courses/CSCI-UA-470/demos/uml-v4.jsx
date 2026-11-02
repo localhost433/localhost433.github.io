@@ -6,7 +6,7 @@ import { DiagramSvg, treeLayout, ClassTree, ab, cls } from "@course";
    and every concrete subclass MUST implement draw(). Cylinder is the newly added
    concrete shape; the dashed card is the open extension point. Five children make
    this wide, so cardW is narrowed and the demo maxWidth bumped. Boxes are neutral;
-   colour is reserved for the relation (extends, indigo). */
+   colour is reserved for the relation (extends, link blue). */
 
 const shape = {
   title: "Shape",

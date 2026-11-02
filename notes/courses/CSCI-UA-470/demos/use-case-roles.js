@@ -80,7 +80,7 @@ export default function UseCaseRoles() {
       fill: "var(--seg-global-tx)",
       fontSize: 11,
       fontWeight: 700,
-      fontFamily: "system-ui, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, "author & read the UML model"));
 }

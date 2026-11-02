@@ -76,7 +76,7 @@ export default function App() {
         bound 2e^(−2ε²N) = {bound < 1e-4 ? bound.toExponential(1) : bound.toFixed(4)}  |  observed miss rate = {miss.toFixed(4)}
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
-        Purple bars are samples within ε of μ (the shaded band); orange bars missed it.
+        Blue bars are samples within ε of μ (the shaded band); orange bars missed it.
         Drag μ: the histogram slides but the bound stays put. Then try the two presets in
         turn: halving ε and quadrupling N gives the same bound.
       </p>

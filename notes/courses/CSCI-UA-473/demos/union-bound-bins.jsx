@@ -113,7 +113,7 @@ export default function App() {
       </p>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Every bin has the same μ (dashed line), so all spread is luck. Green dots are within ε
-        of μ, orange outside it, and the purple ringed dot is the bin that looks best. Raise M:
+        of μ, orange outside it, and the blue ringed dot is the bin that looks best. Raise M:
         the best bin drifts further below μ, and the bound pays for it as a factor of M,
         reaching 1 at M = {dead}.
       </p>

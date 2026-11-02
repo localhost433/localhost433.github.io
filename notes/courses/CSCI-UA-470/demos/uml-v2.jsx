@@ -6,7 +6,7 @@ import { DiagramSvg, DiagramEdge, treeLayout, ClassTree } from "@course";
    generic draw(); the subclasses are DATA ONLY (empty method compartments). An
    external if/else switch comparing `type` against named constants chooses how
    to draw — the smell (same story as draw-dispatch.jsx). Boxes are neutral;
-   colour is reserved for the relation (extends, indigo). */
+   colour is reserved for the relation (extends, link blue). */
 
 const shape = {
   title: "Shape",

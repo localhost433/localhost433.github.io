@@ -222,5 +222,5 @@ export default function BiasAbsorption() {
       ...readoutStyle(C),
       fontFamily: "inherit"
     }
-  }, "The tinted square is the shelf x\u2080 = 1 where the data lives, and the heavy line on it is the 2D boundary; the purple-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.")));
+  }, "The tinted square is the shelf x\u2080 = 1 where the data lives, and the heavy line on it is the 2D boundary; the blue-outlined plane is the 3D one through the origin. With b = 0 the plane is forced through (0, 0): drag b, or press Set b = 0.9, and the ringed errors disappear.")));
 }

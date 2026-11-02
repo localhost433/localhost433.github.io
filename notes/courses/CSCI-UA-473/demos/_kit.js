@@ -20,25 +20,25 @@ import { registerLang, renderCaption, tokenize, useTheme } from "@kit";
 export { KnobBar, CompareCaption, CodeBlock, Mcq, McqFigure, mcq, renderCaption } from "@kit";
 
 /* Semantic colours for class labels. These are not arbitrary series colours, so
-   they stay named rather than folding into diagramPalette. Light values clear
-   3:1 on white and dark values clear 7:1 on the dark background, which is the
-   WCAG 1.4.11 bar for graphical objects. They do NOT clear 4.5:1 for text, so
-   never draw text in `acc` — use `fg`. */
+   they stay named rather than folding into diagramPalette. `acc` is the site's
+   link blue. Light values clear 4.5:1 on the page (#f9f9f9) and dark values 7:1
+   on #0e0e0e, above the WCAG 1.4.11 bar of 3:1 for graphical objects. Still draw
+   text in `fg`, so no label depends on telling the hues apart. */
 /* `mid` is the midpoint of the pos<->neg diverging scale. Interpolating straight
    from green to orange passes through olive, which reads as a third category
    rather than as "no signal"; routing through a neutral gray says undecided and
    still carries white text (>= 4.5:1 in both themes). */
 const LIGHT = {
-  pos: "#1D9E75",
-  neg: "#D85A30",
-  acc: "#7F77DD",
-  mid: "#6B7280"
+  pos: "#2e7d5b",
+  neg: "#b8502c",
+  acc: "#0055aa",
+  mid: "#6b6b6b"
 };
 const DARK = {
-  pos: "#34D399",
-  neg: "#FB923C",
-  acc: "#A78BFA",
-  mid: "#717A88"
+  pos: "#5cc49a",
+  neg: "#f08a5d",
+  acc: "#88aaff",
+  mid: "#737373"
 };
 
 /* Canvas silently ignores a colour it cannot parse, and it cannot parse
@@ -53,16 +53,16 @@ const DARK = {
    a figure still renders correctly if it is ever drawn before the stylesheet lands. */
 const FALLBACK = {
   light: {
-    fg: "#020817",
-    muted: "#64748b",
-    border: "#e2e8f0",
-    bg: "#ffffff"
+    fg: "#333333",
+    muted: "#666666",
+    border: "#dddddd",
+    bg: "#f9f9f9"
   },
   dark: {
-    fg: "#f8fafc",
-    muted: "#94a3b8",
-    border: "#1e293b",
-    bg: "#020817"
+    fg: "#cccccc",
+    muted: "#999999",
+    border: "#333333",
+    bg: "#0e0e0e"
   }
 };
 function readToken(name, fallback) {
@@ -374,7 +374,7 @@ export class Plot {
     align = "left"
   } = {}) {
     const g = this.g;
-    g.font = size + "px sans-serif";
+    g.font = size + "px Georgia, serif";
     g.textAlign = align;
     // 3px of halo swallows an 11px glyph; just enough to separate, not to bolden.
     if (halo) {
@@ -592,7 +592,7 @@ export function FigureSvg({
       maxWidth,
       display: "block",
       margin: "0 auto",
-      fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, /*#__PURE__*/React.createElement("defs", null, ARROW_ROLES.map(r => /*#__PURE__*/React.createElement("marker", {
     key: r,
@@ -701,12 +701,13 @@ export function toneOf(C, name = "plain") {
       return tinted(C.neg);
     case "mid":
       return tinted(C.mid);
+    // Text in the background colour, not white: white on the dark-mode accent is 2.3:1.
     case "solid":
       return {
         stroke: C.acc,
         fill: C.acc,
         fillOpacity: 1,
-        text: "#fff",
+        text: C.bg,
         marker: C.acc
       };
     case "ghost":
@@ -1050,7 +1051,7 @@ export function TableGrid({
       fontSize: size,
       fontFamily: font,
       fontWeight: cell.bold ? 600 : 400,
-      fill: cell.fg || (cell.tone === "solid" ? "#fff" : C.fg)
+      fill: cell.fg || (cell.tone === "solid" ? C.bg : C.fg)
     }, cell.t));
   })));
 }
@@ -1099,7 +1100,7 @@ export class Scene3D {
     this.g = canvas.getContext("2d");
     this.g.setTransform(dpr, 0, 0, dpr, 0, 0);
     this.g.clearRect(0, 0, w, height);
-    this.g.font = "13px sans-serif";
+    this.g.font = "13px Georgia, serif";
   }
   project(p) {
     const c = this.center;
@@ -1256,7 +1257,7 @@ export class Scene3D {
   } = {}) {
     const g = this.g,
       q = this.project(p);
-    g.font = size + "px sans-serif";
+    g.font = size + "px Georgia, serif";
     g.textAlign = align;
     if (halo) {
       g.lineWidth = 2.5;
@@ -1435,7 +1436,7 @@ export function Canvas3D({
       width: "100%",
       height,
       border: `1px solid ${C.border}`,
-      borderRadius: "8px",
+      borderRadius: "4px",
       cursor: interactive ? "grab" : "default",
       touchAction: interactive ? "none" : undefined
     }

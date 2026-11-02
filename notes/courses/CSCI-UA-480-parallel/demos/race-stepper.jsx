@@ -83,7 +83,7 @@ export default function RaceStepper() {
     const blocked = next === "lock" && !raceCanStep(s, tid);
     return (
       <div key={tid} style={{ flex: "1 1 240px", minWidth: 0, border: `1px solid ${C.border}`,
-        borderLeft: `4px solid ${C.T[tid]}`, borderRadius: 8, padding: "10px 12px" }}>
+        borderLeft: `4px solid ${C.T[tid]}`, borderRadius: 4, padding: "10px 12px" }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 8, flexWrap: "wrap" }}>
           <strong style={{ fontSize: 14 }}>Thread {tid}</strong>
           <span style={{ ...labelStyle(C), fontFamily: MONO }}>
@@ -138,7 +138,7 @@ export default function RaceStepper() {
       </div>
 
       <div style={{ display: "flex", alignItems: "center", gap: 16, flexWrap: "wrap",
-        border: `1px solid ${doomed && !done ? C.neg : C.border}`, borderRadius: 8, padding: "8px 12px" }}>
+        border: `1px solid ${doomed && !done ? C.neg : C.border}`, borderRadius: 4, padding: "8px 12px" }}>
         <span style={{ fontFamily: MONO, fontSize: 15 }}>shared x = <strong>{s.x}</strong></span>
         {useLock && (
           <span style={{ ...labelStyle(C), fontFamily: MONO }}>

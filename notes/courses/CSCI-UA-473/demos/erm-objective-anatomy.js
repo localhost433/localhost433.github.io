@@ -45,7 +45,7 @@ export default function ErmObjectiveAnatomy() {
   };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "The regularized empirical risk minimization objective broken into its four parts, with each part labelled and translated between the supplement's notation and the lecture's.",
-    caption: "Term 2 (purple) rewards fitting the N samples, term 4 (green) charges for the model itself, and `\u03BB` (orange) sets the exchange rate between them. At `\u03BB = 0` the penalty vanishes and you are back to plain ERM."
+    caption: "Term 2 (blue) rewards fitting the N samples, term 4 (green) charges for the model itself, and `\u03BB` (orange) sets the exchange rate between them. At `\u03BB = 0` the penalty vanishes and you are back to plain ERM."
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: "0 0 460 500",
     maxWidth: 560,

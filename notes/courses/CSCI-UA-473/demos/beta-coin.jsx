@@ -30,7 +30,7 @@ class CoinPlot extends Plot {
      with whichever curve peaked near the top-left, and a uniform prior is flat at
      exactly the legend's height. Items wrap to a second row on narrow canvases. */
   static legendRows(g, items, left, right) {
-    g.font = "11px sans-serif";
+    g.font = "11px Georgia, serif";
     let x = left, row = 0;
     return items.map((it) => {
       const sw = it.kind === "dot" ? 16 : it.kind === "vline" ? 12 : 26;
@@ -183,7 +183,7 @@ export default function App() {
       </div>
       <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.5 }}>
         Curves are scaled to height 1; only their shapes compare. Orange dashed is the MLE,
-        the purple dot the MAP, green the posterior mean (the chance the next flip is heads).
+        the blue dot the MAP, green the posterior mean (the chance the next flip is heads).
         Start at 3 H, 0 T, then raise heads and tails together and watch the prior stop
         mattering.
       </p>

@@ -57,7 +57,7 @@ function draw(cv, hc, state) {
     g.lineTo(X(ta) - 9 * Math.cos(ang - 0.4), Y(tb) - 9 * Math.sin(ang - 0.4));
     g.lineTo(X(ta) - 9 * Math.cos(ang + 0.4), Y(tb) - 9 * Math.sin(ang + 0.4));
     g.fill();
-    g.font = "13px sans-serif"; g.fillStyle = C.fg; g.fillText("w", X(ta) + 6, Y(tb) - 4);
+    g.font = "13px Georgia, serif"; g.fillStyle = C.fg; g.fillText("w", X(ta) + 6, Y(tb) - 4);
   }
   // Held-out points are drawn small and hollow: they are never touched by the
   // algorithm, and the picture should make that visible rather than say it.
@@ -78,7 +78,7 @@ function draw(cv, hc, state) {
       g.globalAlpha = 1;
     });
   }
-  const M = new Set(misclassified(pts, w)); g.font = "11px sans-serif";
+  const M = new Set(misclassified(pts, w)); g.font = "11px Georgia, serif";
   pts.forEach((p, i) => {
     const px = X(p.a), py = Y(p.b); g.fillStyle = p.y > 0 ? C.pos : C.neg;
     if (p.y > 0) { g.beginPath(); g.arc(px, py, 6, 0, 2 * Math.PI); g.fill(); }
@@ -107,7 +107,7 @@ function draw(cv, hc, state) {
   h.strokeStyle = C.border; h.lineWidth = 0.5; h.beginPath();
   h.moveTo(28, H - 16); h.lineTo(W - 6, H - 16);
   h.moveTo(28, 6); h.lineTo(28, H - 16); h.stroke();
-  h.fillStyle = C.muted; h.font = "11px sans-serif";
+  h.fillStyle = C.muted; h.font = "11px Georgia, serif";
   h.fillText(String(ym), 4, 14); h.fillText("0", 14, H - 14);
   h.fillText(String(hist.length), W - 30, H - 3);
   if (hist.length) {
@@ -201,7 +201,7 @@ export default function PerceptronDemo() {
     setHist([]); setLast(null); setCapHit(false); setT(0);
   };
 
-  let note = "Green circles are y = +1, orange squares are y = −1. Grey rings mark misclassified points (y wᵀx ≤ 0); the purple ring is the point just used. Small hollow markers are the held-out set, never shown to the algorithm; a cross is one the line gets wrong. Click a point to delete it.";
+  let note = "Green circles are y = +1, orange squares are y = −1. Grey rings mark misclassified points (y wᵀx ≤ 0); the blue ring is the point just used. Small hollow markers are the held-out set, never shown to the algorithm; a cross is one the line gets wrong. Click a point to delete it.";
   if (pts.length && !M.length) note = "Converged: every training point has y wᵀx > 0. " + note;
   else if (pts.length && !Math.abs(w[1]) && !Math.abs(w[2]) && !Math.abs(w[0])) note = "w = 0, so y wᵀx = 0 for every point: all count as misclassified under the ≤ 0 convention. " + note;
   if (capHit) note = "Stopped at " + CAP + " updates without converging. " + note;
@@ -253,7 +253,7 @@ export default function PerceptronDemo() {
         </div>
         <div style={{ display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start" }}>
           <canvas ref={cv} onClick={onCanvasClick} aria-label="Perceptron data and separating line"
-            style={{ width: "100%", maxWidth: S, aspectRatio: "1 / 1", border: `0.5px solid ${C.border}`, borderRadius: "6px", cursor: "crosshair" }} />
+            style={{ width: "100%", maxWidth: S, aspectRatio: "1 / 1", border: `0.5px solid ${C.border}`, borderRadius: "4px", cursor: "crosshair" }} />
           <div style={{ flex: "1 1 250px", minWidth: "250px" }}>
             <p style={readoutStyle(C)}>w = [b, w₁, w₂] = <b>{fmtW(w)}</b>{scale === 2 ? "   (inputs ×2)" : ""}</p>
             <p style={readoutStyle(C)}>updates t = <b>{t}</b>, misclassified = <b>{M.length}</b> / {pts.length}
@@ -274,7 +274,7 @@ export default function PerceptronDemo() {
             <p style={{ ...labelStyle(C), margin: "6px 0 4px",
               visibility: hist.length ? "visible" : "hidden" }}>Misclassified count after each update</p>
             <canvas ref={hc} aria-label="Misclassified count after each update"
-              style={{ width: "100%", height: 110, borderRadius: "6px",
+              style={{ width: "100%", height: 110, borderRadius: "4px",
                 border: `1px solid ${C.border}`,
                 visibility: hist.length ? "visible" : "hidden" }} />
             <p style={{ ...labelStyle(C), margin: "8px 0 0", lineHeight: 1.5 }}>{note}</p>

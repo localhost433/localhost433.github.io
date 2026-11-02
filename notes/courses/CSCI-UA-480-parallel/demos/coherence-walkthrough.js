@@ -547,7 +547,7 @@ export default function CoherenceWalkthrough() {
   })), marks), gated ? /*#__PURE__*/React.createElement("div", {
     style: {
       border: `1px solid ${C.fg}`,
-      borderRadius: 8,
+      borderRadius: 4,
       padding: "10px 12px",
       display: "flex",
       gap: 10,

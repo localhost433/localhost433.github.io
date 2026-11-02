@@ -75,7 +75,7 @@ class DensityPlot extends Plot {
 
   // Swatches above the plot area, wrapping to a second row on a narrow canvas.
   static place(g, items, left, right) {
-    g.font = "11px sans-serif";
+    g.font = "11px Georgia, serif";
     let x = left, row = 0;
     return items.map((it) => {
       const sw = it.kind === "vline" ? 12 : 24;

@@ -6,7 +6,7 @@ import { DiagramSvg, treeLayout, ClassTree } from "@course";
    external if/else dispatch disappears. A 4th DASHED placeholder hangs off the
    same extends fork as a real extension point — a new shape drops in by adding
    one box, no loop to touch. Boxes neutral; colour is reserved for the relation
-   (extends, indigo). */
+   (extends, link blue). */
 
 const shape = {
   title: "Shape",

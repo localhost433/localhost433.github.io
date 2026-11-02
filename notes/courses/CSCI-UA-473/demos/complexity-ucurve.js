@@ -350,5 +350,5 @@ export default function App() {
       margin: 0,
       lineHeight: 1.5
     }
-  }, "Green is E_in, orange is E_out, and the shaded gap is what Hoeffding bounds. The grey dashed line is the M that truly minimizes E_out. The purple dashed curve is E_val, on the ten purple held-out points in the fit panel: the only error you can compute without the target. Let validation pick M, then compare E_val with E_test: E_val is usually lower, because M was chosen to make it low."));
+  }, "Green is E_in, orange is E_out, and the shaded gap is what Hoeffding bounds. The grey dashed line is the M that truly minimizes E_out. The blue dashed curve is E_val, on the ten blue held-out points in the fit panel: the only error you can compute without the target. Let validation pick M, then compare E_val with E_test: E_val is usually lower, because M was chosen to make it low."));
 }

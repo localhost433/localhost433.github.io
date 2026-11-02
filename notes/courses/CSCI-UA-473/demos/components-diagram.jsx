@@ -42,12 +42,13 @@ export default function ComponentsDiagram() {
   const box = React.useRef(null);
   const step = useReveal(box, STEPS);
   const narrow = useWidth(box) < 560;
-  useTypeset([C, step]);
+  // Switching layouts mounts a fresh set of TeX nodes, so typeset again on every flip.
+  useTypeset([C, step, narrow]);
   const cap = { size: 11.5, fill: C.acc };
   const fade = (at) => ({ transition: "opacity .45s ease", opacity: step >= at ? 1 : 0 });
 
   const Node = ({ n, label, tex, at, tone, texSize = 16, shape }) => {
-    const fg = tone === "solid" ? "#fff" : C.fg;
+    const fg = tone === "solid" ? C.bg : C.fg;
     return (
       <>
         <Box x={n.x} y={n.y} w={n.w} h={n.h} shape={shape} C={C} tone={tone} step={step} at={at} />

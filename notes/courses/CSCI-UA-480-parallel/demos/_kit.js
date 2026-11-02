@@ -13,29 +13,31 @@ import React from "react";
 import { renderCaption, useTheme } from "@kit";
 export { renderCaption } from "@kit";
 
-/* Roles, 473's validated values: `acc` is the thing under discussion, `pos` is
-   "correct / allowed", `neg` is "wrong / contended", `mid` is neutral. They
-   clear 3:1 for graphical objects, not 4.5:1 for text: never draw text in them,
-   draw it in `fg` and put the colour on a mark beside it. */
+/* Roles, the same values as 473's: `acc` is the thing under discussion, `pos` is
+   "correct / allowed", `neg` is "wrong / contended", `mid` is neutral. Draw text
+   in `fg` and put the colour on a mark beside it, so no label depends on telling
+   the hues apart. */
 const LIGHT = {
-  pos: "#1D9E75",
-  neg: "#D85A30",
-  acc: "#7F77DD",
-  mid: "#6B7280"
+  pos: "#2e7d5b",
+  neg: "#b8502c",
+  acc: "#0055aa",
+  mid: "#6b6b6b"
 };
 const DARK = {
-  pos: "#34D399",
-  neg: "#FB923C",
-  acc: "#A78BFA",
-  mid: "#717A88"
+  pos: "#5cc49a",
+  neg: "#f08a5d",
+  acc: "#88aaff",
+  mid: "#737373"
 };
 
 /* Thread identity: four categorical hues in a fixed order (thread A/0 is always
-   blue), checked with the dataviz validator against white and against the dark
+   blue), checked with the dataviz validator against white and against the old dark
    background (#020817): CVD separation >= 9 and a normal-vision floor >= 24 in
-   both modes. The light aqua is 2.8:1 on white, so every filled cell also carries
-   its thread's letter; that letter is drawn in INK, which is >= 4.5:1 on all
-   eight fills, rather than in fg, which is white in dark mode and fails there. */
+   both modes; on today's #0e0e0e the dark fills still clear 4.9:1. The light aqua
+   is 2.8:1 on white, so every filled cell also carries its thread's letter; that
+   letter is drawn in INK, which is >= 4.5:1 on all eight fills, rather than in fg,
+   which is light in dark mode and fails there. INK stays this blue-black: a
+   neutral #0e0e0e drops to 4.4:1 on the light blue. */
 const THREADS_LIGHT = ["#2a78d6", "#eb6834", "#1baf7a", "#7F77DD"];
 const THREADS_DARK = ["#3987e5", "#d95926", "#199e70", "#9085e9"];
 export const INK = "#020817";
@@ -45,16 +47,16 @@ export const INK = "#020817";
    fallbacks matching theme.css for a figure drawn before the stylesheet lands. */
 const FALLBACK = {
   light: {
-    fg: "#020817",
-    muted: "#64748b",
-    border: "#e2e8f0",
-    bg: "#ffffff"
+    fg: "#333333",
+    muted: "#666666",
+    border: "#dddddd",
+    bg: "#f9f9f9"
   },
   dark: {
-    fg: "#f8fafc",
-    muted: "#94a3b8",
-    border: "#1e293b",
-    bg: "#020817"
+    fg: "#cccccc",
+    muted: "#999999",
+    border: "#333333",
+    bg: "#0e0e0e"
   }
 };
 function readToken(name, fallback) {
@@ -178,7 +180,7 @@ export function FigureSvg({
       maxWidth,
       display: "block",
       margin: align === "left" ? "0" : "0 auto",
-      fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif"
+      fontFamily: "var(--ui-font)"
     }
   }, /*#__PURE__*/React.createElement("defs", null, ARROW_ROLES.map(r => /*#__PURE__*/React.createElement("marker", {
     key: r,
@@ -223,12 +225,13 @@ export function toneOf(C, name = "plain") {
       return tinted(C.neg);
     case "mid":
       return tinted(C.mid);
+    // Text in the background colour, not white: white on the dark-mode accent is 2.3:1.
     case "solid":
       return {
         stroke: C.acc,
         fill: C.acc,
         fillOpacity: 1,
-        text: "#fff",
+        text: C.bg,
         marker: C.acc
       };
     case "ghost":
@@ -553,7 +556,7 @@ export function SumTree({
       maxWidth: 600,
       display: "block",
       margin: "0 auto",
-      fontFamily: "ui-sans-serif, system-ui, -apple-system, sans-serif"
+      fontFamily: "var(--ui-font)"
     },
     "aria-label": mode === "tree" ? `${rounds.length} rounds: ` + rounds.map((rd, r) => `round ${r + 1}: ` + rd.map(e => `${e.from} into ${e.to}`).join(", ")).join("; ") : `${steps.length} steps, each adding one core's value into core 0`
   }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("marker", {
