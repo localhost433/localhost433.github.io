@@ -7,7 +7,7 @@ import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
 /* What drives overfitting (note 06).
 
    The lecture opens with a three-row table: more data points, less overfitting; more noise,
-   more; a more complex target, more. then shows two LFD experiments, a degree-2
+   more; a more complex target, more. Then it shows two LFD experiments, a degree-2
    and a degree-10 fit to the same small sample. This puts the three rows on
    sliders and runs the two-fit experiment under them.
 

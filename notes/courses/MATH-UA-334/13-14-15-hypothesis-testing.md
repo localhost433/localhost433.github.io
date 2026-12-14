@@ -5,7 +5,7 @@ date: 2026-03-04/09/23
 
 ## Roadmap
 
-This note develops the full framework for hypothesis testing. We start with the basic formulation — null and alternative hypotheses, Type I/II errors — and derive the optimal test for simple-vs-simple hypotheses via the Neyman-Pearson Lemma (the Likelihood Ratio test). We then extend to composite hypotheses using $p$-values, confidence sets, and the duality between them. Finally, we cover the Generalized Likelihood Ratio test for composite hypotheses and Wilks' Theorem, which underpins Pearson's $\chi^2$ test.
+This note develops the framework for hypothesis testing. It starts with the basic formulation (null and alternative hypotheses, Type I/II errors) and derives the optimal test for simple-vs-simple hypotheses via the Neyman-Pearson Lemma (the Likelihood Ratio test). Composite hypotheses come next, with $p$-values, confidence sets, and the duality between them. The last part covers the Generalized Likelihood Ratio test and Wilks' Theorem, which underpins Pearson's $\chi^2$ test.
 
 ---
 
@@ -37,9 +37,9 @@ A test is a formal decision rule, defined as a function $T$ that maps the observ
 
 ### 2.1 Types of Hypotheses
 
-Hypotheses are broadly categorized based on the specific number of parameter values they contain.
+Hypotheses are categorized by how many parameter values they contain.
 
-- **Simple Hypothesis:** The hypothesis precisely specifies exactly one single value for the parameter. For example, $H_0: \theta = \theta_0$. Thus, $|\Theta_0| = 1$.
+- **Simple Hypothesis:** The hypothesis specifies exactly one value for the parameter. For example, $H_0: \theta = \theta_0$. Thus, $|\Theta_0| = 1$.
 - **Composite Hypothesis:** The hypothesis specifies a range or multiple possible values for the parameter. For example, $H_1: \theta > \theta_0$ or $H_1: \theta \neq \theta_0$. Thus, $|\Theta_1| > 1$.
 
 ### 2.2 Examples of Testing Scenarios
@@ -70,7 +70,7 @@ Whenever we make a decision using a statistical test, we risk making one of two 
 | **$H_0$ is true** | Correct decision; $\prob(\text{Output } H_0 \mid H_0 \text{ is true}) = 1 - \alpha$              | **Type I Error** (False Positive); $\alpha = \prob(\text{Output } H_1 \mid H_0 \text{ is true})$ |
 | **$H_1$ is true** | **Type II Error** (False Negative); $\beta = \prob(\text{Output } H_0 \mid H_1 \text{ is true})$ | Correct decision (**Power**); $1 - \beta = \prob(\text{Output } H_1 \mid H_1 \text{ is true})$   |
 
-In rigorous statistical practice, it is mathematically impossible to simultaneously minimize both $\alpha$ and $\beta$ for a fixed sample size $n$. The standard frequentist paradigm dictates that we fix the significance level $\alpha$ at a pre-determined, strictly controlled threshold (such as $0.05$ or $0.01$) and then actively seek the specific test that maximizes the statistical power $1 - \beta$.
+For a fixed sample size $n$, both $\alpha$ and $\beta$ cannot be made small at the same time. The standard frequentist approach fixes the significance level $\alpha$ in advance (such as $0.05$ or $0.01$) and then seeks the test that maximizes the power $1 - \beta$.
 
 > $\alpha$ and $\beta$ move in opposite directions. $\alpha$ and Power move in the same direction.
 
@@ -78,7 +78,7 @@ In rigorous statistical practice, it is mathematically impossible to simultaneou
 
 ## 4. The Likelihood Ratio Test (Simple vs. Simple)
 
-When both $H_0$ and $H_1$ are simple hypotheses (e.g., $H_0: \theta = \theta_0$ and $H_1: \theta = \theta_1$), the **Neyman-Pearson Lemma** provides the absolute optimal test that maximizes power for a given significance level $\alpha$. This optimal test is the **Likelihood Ratio (LR) Test**.
+When both $H_0$ and $H_1$ are simple hypotheses (e.g., $H_0: \theta = \theta_0$ and $H_1: \theta = \theta_1$), the **Neyman-Pearson Lemma** gives the optimal test, the one that maximizes power for a given significance level $\alpha$. This optimal test is the **Likelihood Ratio (LR) Test**.
 
 ### 4.1 The Decision Rule
 
@@ -86,11 +86,11 @@ The Likelihood Ratio is defined as the ratio of the likelihood of the data under
 $$
     \text{LR}(X) = \frac{f_{\theta_1}(X_1, \dots, X_n)}{f_{\theta_0}(X_1, \dots, X_n)}
 $$
-The formal decision rule for the Likelihood Ratio Test states that we should reject $H_0$ if the likelihood ratio strictly exceeds a specific critical threshold $c$:
+The formal decision rule for the Likelihood Ratio Test is to reject $H_0$ if the likelihood ratio exceeds a critical threshold $c$:
 $$
     \text{Reject } H_0 \iff \text{LR}(X) > c
 $$
-The critical value $c$ is meticulously chosen to ensure that the probability of a Type I error exactly equals our desired significance level $\alpha$, that:
+The critical value $c$ is chosen so that the probability of a Type I error equals the significance level $\alpha$:
 $$
     \prob(\text{LR}(X) > c \mid \theta = \theta_0) = \alpha
 $$
@@ -116,7 +116,7 @@ $$
         \overline{X}_n &> \frac{\sigma^2}{n(\mu_1 - \mu_0)} \ln c + \frac{\mu_1 + \mu_0}{2} = \tau
     \end{align*}
 $$
-Because $\mu_1 > \mu_0$, the inequality direction is strictly preserved. The test mathematically reduces to: **Reject $H_0$ if $\overline{X}_n > \tau$.**
+Because $\mu_1 > \mu_0$, the inequality direction is preserved. The test reduces to: **Reject $H_0$ if $\overline{X}_n > \tau$.**
 
 **Step 3: Determine the Critical Threshold**
 We want $\prob(\overline{X}_n > \tau \mid \mu = \mu_0) = \alpha$.
@@ -134,17 +134,17 @@ $$
 
 ## 5. Moving Beyond Simple Hypotheses: Test Statistics and $p$-Values
 
-The LR test is perfectly optimal for differentiating between two simple hypotheses. However, this foundational paradigm is highly restrictive for practical applications.
+The LR test is optimal for two simple hypotheses, but that setting is too restrictive for most applications.
 
 1. **Composite Hypotheses:** The LR test cannot be directly applied when the alternative hypothesis $H_1$ is composite (e.g., $H_1: \theta > \theta_0$).
-2. **Difficult Power Calculations:** Controlling the Type II error probability ($\beta$) is mathematically difficult when dealing with composite alternative spaces, because $\beta$ must be calculated for every single parameter configuration within $H_1$:
+2. **Difficult Power Calculations:** Controlling the Type II error probability ($\beta$) is difficult with a composite alternative, because $\beta$ must be calculated for every parameter value in $H_1$:
     $$
         \beta = \max_{\theta \in \Theta_1} \prob(\text{Accept } H_0 \mid \theta)
     $$
 
-Therefore, in broad practical usage, most statistical tests are exclusively designed to strictly control the Type I error (the significance level $\alpha$), without explicitly optimizing for $\beta$. We accomplish this by relying on test statistics with known null distributions.
+So in practice most tests are designed to control the Type I error (the significance level $\alpha$) without optimizing for $\beta$. They do this through test statistics with known null distributions.
 
-> In addition, under a practical scenario, we fix $\alpha$ because false positives are considered worse than false negatives.
+> We fix $\alpha$ rather than $\beta$ because false positives are usually considered worse than false negatives.
 
 ### 5.1 Test Statistics and Critical Regions
 
@@ -152,20 +152,20 @@ The standard strategy for composite hypothesis testing is to construct a specifi
 
 For a test of $H_0: \theta = \theta_0$, we calculate the test statistic evaluated at the null parameter: $T(X) = h(X, \theta_0)$.
 
-We then establish a **rejection region** based strictly on critical values. For a one-sided test, we reject $H_0$ if $T(X) > c_\alpha$. The threshold $c_\alpha$ is systematically chosen such that:
+We then set a **rejection region** from critical values. For a one-sided test, we reject $H_0$ if $T(X) > c_\alpha$, where $c_\alpha$ satisfies:
 $$
     \prob(T(X) > c_\alpha \mid H_0) = \alpha
 $$
-If the test statistic falls outside this narrowly constructed region, we conclude that the observed data is fundamentally incompatible with the null hypothesis, and we reject $H_0$.
+A statistic in this region is too unlikely under the null, so we reject $H_0$.
 
 ---
 
 ## 6. The $p$-Value
 
-When simply reporting "Reject" or "Accept", a significant amount of statistical context is lost. A test statistic that barely crosses the threshold is treated identically to one that massively exceeds it. The **$p$-value** addresses this limitation by reporting the continuous strength of the evidence against the null hypothesis.
+Reporting only "Reject" or "Accept" loses information: a statistic that barely crosses the threshold is treated the same as one that far exceeds it. The **$p$-value** reports the strength of the evidence against the null on a continuous scale.
 
 **Definition (P-Value):**
-The $p$-value is the probability, calculated precisely under the assumption that the null hypothesis $H_0$ is true, of observing a test statistic at least as extreme as the one that was actually observed in the sample data.
+The $p$-value is the probability, computed assuming the null hypothesis $H_0$ is true, of observing a test statistic at least as extreme as the one that was actually observed in the sample data.
 
 If $T_\text{obs}$ is the realized, observed value of our test statistic $T(X)$, the $p$-value for a right-sided test is:
 $$
@@ -174,8 +174,8 @@ $$
 
 ### 6.1 Properties of the $p$-Value
 
-1. **Decision Rule:** A $p$-value perfectly acts as an alternative decision mechanism. We reject $H_0$ if and only if the calculated $\text{$p$-value} \le \alpha$.
-2. **Uniform Distribution Under the Null:** A fascinating mathematical property is that if the null hypothesis is completely true, and the test statistic is continuous, the $p$-value itself acts as a random variable that is uniformly distributed on the interval $[0, 1]$.
+1. **Decision Rule:** The $p$-value also gives a decision rule. We reject $H_0$ if and only if the calculated $\text{$p$-value} \le \alpha$.
+2. **Uniform Distribution Under the Null:** If the null hypothesis is true and the test statistic is continuous, the $p$-value is itself a random variable, uniformly distributed on $[0, 1]$.
     $$
         \text{$p$-value} \sim \text{Unif}[0, 1] \quad \text{under } H_0
     $$
@@ -184,7 +184,7 @@ $$
 
 ## 7. Confidence Sets and Duality
 
-Hypothesis testing aims to determine if a specific, isolated parameter value $\theta_0$ is plausible. A **Confidence Set** essentially extends this logic by finding *all* possible parameter values that are plausible given the observed data.
+A hypothesis test asks whether one parameter value $\theta_0$ is plausible. A **Confidence Set** collects *all* parameter values that are plausible given the data.
 
 **Definition (Confidence Set):**
 A $(1 - \alpha)$-confidence set (or interval) $CI(X)$ is a data-dependent interval constructed such that the true parameter $\theta_0$ is contained within the set with a probability of at least $1 - \alpha$ prior to sampling.
@@ -194,22 +194,22 @@ $$
 
 ### 7.1 The Duality Principle
 
-There is a profound mathematical duality between hypothesis testing and confidence intervals. A confidence interval simply consists of all the null hypothesis values that would *not* be rejected by a level-$\alpha$ hypothesis test.
+Hypothesis tests and confidence intervals are dual. A confidence interval consists of all the null values that a level-$\alpha$ test would *not* reject.
 
 Let $A(\theta_0)$ be the acceptance region of a level-$\alpha$ test for $H_0: \theta = \theta_0$.
 $$
     \prob(X \in A(\theta_0) \mid \theta = \theta_0) \ge 1 - \alpha
 $$
-The corresponding confidence interval is constructed by simply pivoting this probability statement to isolate the parameter:
+Pivoting this probability statement to isolate the parameter gives the confidence interval:
 $$
     CI(X) = \{ \theta_0 : X \in A(\theta_0) \}
 $$
 
 ### 7.2 Example 1: Normal Mean with Unknown Variance
 
-Suppose $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$, with both parameters fully unknown. We wish to test $H_0: \mu = \mu_0$ versus $H_1: \mu \neq \mu_0$.
+Suppose $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$, with both parameters unknown. We test $H_0: \mu = \mu_0$ versus $H_1: \mu \neq \mu_0$.
 
-Because the true variance $\sigma^2$ is unknown, we use the sample variance $S_n^2$. Our standard test statistic leverages the Student's t-distribution:
+Because $\sigma^2$ is unknown, we use the sample variance $S_n^2$, and the test statistic follows a Student's t-distribution:
 $$
     T(X) = \frac{\overline{X}_n - \mu_0}{S_n / \sqrt{n}} \sim t_{n-1} \quad \text{under } H_0
 $$
@@ -219,7 +219,7 @@ $$
     A(\mu_0) = \{ X : -t_{n-1, \alpha/2} \le \frac{\overline{X}_n - \mu_0}{S_n / \sqrt{n}} \le t_{n-1, \alpha/2} \}
 $$
 
-To find the corresponding confidence interval, we mathematically pivot the inequality inside the acceptance region to isolate $\mu_0$ in the center:
+To get the confidence interval, pivot the inequality inside the acceptance region to isolate $\mu_0$ in the center:
 $$
     \begin{align*}
         -t_{n-1, \alpha/2} &\le \frac{\overline{X}_n - \mu_0}{S_n / \sqrt{n}} \le t_{n-1, \alpha/2} \\
@@ -228,7 +228,7 @@ $$
         \overline{X}_n - t_{n-1, \alpha/2} \frac{S_n}{\sqrt{n}} &\le \mu_0 \le \overline{X}_n + t_{n-1, \alpha/2} \frac{S_n}{\sqrt{n}}
     \end{align*}
 $$
-Thus, the exact $(1-\alpha)$ confidence interval for $\mu$ is directly derived from the hypothesis test's acceptance criteria.
+The last line is the $(1-\alpha)$ confidence interval for $\mu$, read off from the test's acceptance region.
 
 ### 7.3 Example 2: Normal Variance Testing
 
@@ -244,7 +244,7 @@ $$
     A(\sigma_0) = \{ X : c_{1 - \alpha/2} \le \frac{\sum_{i=1}^n (X_i - \overline{X}_n)^2}{\sigma_0^2} \le c_{\alpha/2} \}
 $$
 
-By pivoting this acceptance region, we extract a confidence interval for the unknown variance $\sigma^2$:
+Pivoting this acceptance region gives a confidence interval for $\sigma^2$:
 $$
     \begin{align*}
         c_{1 - \alpha/2} &\le \frac{(n-1)S_n^2}{\sigma_0^2} \le c_{\alpha/2} \\
@@ -252,15 +252,13 @@ $$
         \frac{(n-1)S_n^2}{c_{\alpha/2}} &\le \sigma_0^2 \le \frac{(n-1)S_n^2}{c_{1 - \alpha/2}}
     \end{align*}
 $$
-This precisely constructs the $(1-\alpha)$ confidence interval for $\sigma^2$.
+This is the $(1-\alpha)$ confidence interval for $\sigma^2$.
 
 ---
 
 ## 8. Generalized Likelihood Ratio Tests
 
-The standard Likelihood Ratio (LR) test is strictly optimal for simple hypothesis testing via the Neyman-Pearson Lemma. However, practical statistical problems frequently involve **composite hypotheses**, where the parameter spaces consist of multiple possible values.
-
-We formulate the composite hypothesis testing problem as follows:
+The Likelihood Ratio (LR) test is optimal for simple hypotheses by the Neyman-Pearson Lemma. Many problems involve **composite hypotheses**, where the parameter space holds several values. The problem is:
 $$
     H_0: \theta \in \Theta_0 \quad \text{vs.} \quad H_1: \theta \in \Theta_1
 $$
@@ -274,11 +272,11 @@ Because the numerator restricts the parameter to a subset $\Theta_0 \subseteq \T
 
 **Decision Rule:**
 If the observed data is highly compatible with the null hypothesis, the constrained maximum will be very close to the unconstrained global maximum, making $LR \approx 1$. If the data strongly contradicts $H_0$, the constrained maximum will be far smaller, yielding a small $LR$.
-Thus, our test strictly instructs us to:
+So the test is:
 $$
     \text{Reject } H_0 \iff LR < c
 $$
-for some critically chosen threshold $c$.
+for a threshold $c$ chosen to give level $\alpha$.
 
 ---
 
@@ -286,7 +284,7 @@ for some critically chosen threshold $c$.
 
 ### 9.1 Gaussian Location Model (Two-Sided Test)
 
-Suppose we observe $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$ where the variance $\sigma^2$ is perfectly known. We wish to test:
+Suppose we observe $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$ where the variance $\sigma^2$ is known. We wish to test:
 $$
     H_0: \mu = \mu_0 \quad \text{vs.} \quad H_1: \mu \neq \mu_0
 $$
@@ -309,17 +307,17 @@ Dividing the numerator by the denominator cancels out the leading constants:
 $$
     LR = \exp\left( -\frac{1}{2\sigma^2} \sum_{i=1}^n (X_i - \mu_0)^2 + \frac{1}{2\sigma^2} \sum_{i=1}^n (X_i - \overline{X}_n)^2 \right)
 $$
-Using the algebraic identity $\sum_{i=1}^n (X_i - \mu_0)^2 = \sum_{i=1}^n (X_i - \overline{X}_n)^2 + n(\overline{X}_n - \mu_0)^2$, the sum terms magically cancel, leaving:
+Using the algebraic identity $\sum_{i=1}^n (X_i - \mu_0)^2 = \sum_{i=1}^n (X_i - \overline{X}_n)^2 + n(\overline{X}_n - \mu_0)^2$, the sum terms cancel, leaving:
 $$
     LR = \exp\left( -\frac{n}{2\sigma^2} (\overline{X}_n - \mu_0)^2 \right)
 $$
 
 **Step 4: Decision Rule**
-We reject $H_0$ if $LR < c$. Taking the natural logarithm algebraically transforms this into:
+We reject $H_0$ if $LR < c$. Taking the natural logarithm turns this into:
 $$
     |\overline{X}_n - \mu_0| > \tau
 $$
-This precisely recovers the familiar two-sided Z-test!
+This is the familiar two-sided Z-test.
 
 ### 9.2 Gaussian Location Model (One-Sided Test)
 
@@ -330,20 +328,20 @@ $$
 The parameter space is $\Theta = [\mu_0, \infty)$.
 The constrained maximum remains the same. However, the unconstrained MLE over $\Theta$ is now $\hat{\mu} = \max\{\overline{X}_n, \mu_0\}$.
 
-If $\overline{X}_n \le \mu_0$, the maximum occurs at $\mu_0$, so $LR = 1$ (we absolutely do not reject $H_0$).
-If $\overline{X}_n > \mu_0$, the maximum is at $\overline{X}_n$, yielding the exact same expression as the two-sided case.
-Rejecting $H_0$ for $LR < c$ directly reduces to rejecting $H_0$ if $\overline{X}_n - \mu_0 > \tau$, which is the standard one-sided Z-test.
+If $\overline{X}_n \le \mu_0$, the maximum occurs at $\mu_0$, so $LR = 1$ and we do not reject $H_0$.
+If $\overline{X}_n > \mu_0$, the maximum is at $\overline{X}_n$, giving the same expression as the two-sided case.
+Rejecting $H_0$ for $LR < c$ reduces to rejecting $H_0$ if $\overline{X}_n - \mu_0 > \tau$, which is the standard one-sided Z-test.
 
 ---
 
 ## 10. Wilks' Theorem and Asymptotic Distribution
 
-In the previous Gaussian example, taking $-2 \log LR$ reveals a fascinating structure:
+In the Gaussian example above, $-2 \log LR$ has a simple form:
 $$
     -2 \log LR = \frac{n}{\sigma^2}(\overline{X}_n - \mu_0)^2 = \left( \frac{\overline{X}_n - \mu_0}{\sigma/\sqrt{n}} \right)^2
 $$
-Because the inner term is distributed as $\mathcal{N}(0, 1)$ under $H_0$, the entire statistic $-2 \log LR$ follows a $\chi^2_1$ distribution.
-This elegant relationship generalizes broadly across statistics, forming the foundation of **Wilks' Theorem**.
+Because the inner term is distributed as $\mathcal{N}(0, 1)$ under $H_0$, the statistic $-2 \log LR$ follows a $\chi^2_1$ distribution.
+This generalizes to most models and is the content of **Wilks' Theorem**.
 
 **Theorem (Wilks' Theorem):**
 Under standard regularity conditions, as the sample size $n \to \infty$, the test statistic $-2 \log LR$ evaluated under the null hypothesis converges in distribution to a Chi-Square distribution:
@@ -356,7 +354,7 @@ $$
 $$
 
 **Implications:**
-Wilks' theorem is practically revolutionary. It tells us that to perform a level-$\alpha$ hypothesis test for virtually any complex statistical model, we merely need to solve two MLE problems (constrained and unconstrained), compute $-2 \log LR$, and check if it strictly exceeds the $(1-\alpha)$ critical value of the $\chi^2_d$ distribution.
+To run a level-$\alpha$ test in almost any model, solve two MLE problems (constrained and unconstrained), compute $-2 \log LR$, and check whether it exceeds the $(1-\alpha)$ quantile of the $\chi^2_d$ distribution.
 
 ### 10.1 Proof Sketch (One-Dimensional Case)
 
@@ -365,7 +363,7 @@ Let $\ell_n(\theta) = \log L_n(\theta)$ be the log-likelihood. The test statisti
 $$
     -2 \log LR = -2 (\ell_n(\theta_0) - \ell_n(\hat{\theta}_n))
 $$
-We perform a second-order Taylor expansion of $\ell_n(\theta_0)$ strictly around the unconstrained MLE $\hat{\theta}_n$:
+Expand $\ell_n(\theta_0)$ to second order around the unconstrained MLE $\hat{\theta}_n$:
 $$
     \ell_n(\theta_0) \approx \ell_n(\hat{\theta}_n) + (\theta_0 - \hat{\theta}_n)\dot{\ell}_n(\hat{\theta}_n) + \frac{1}{2}(\theta_0 - \hat{\theta}_n)^2 \ddot{\ell}_n(\hat{\theta}_n)
 $$
@@ -375,7 +373,7 @@ Substituting these yields:
 $$
     -2 \log LR \approx -2 \left( -\frac{1}{2}(\hat{\theta}_n - \theta_0)^2 n I(\theta_0) \right) = \left( \sqrt{n I(\theta_0)}(\hat{\theta}_n - \theta_0) \right)^2
 $$
-By the asymptotic normality of the MLE, $\sqrt{n I(\theta_0)}(\hat{\theta}_n - \theta_0) \xrightarrow{d} \mathcal{N}(0, 1)$. The square of a standard normal random variable is by definition $\chi^2_1$.
+By the asymptotic normality of the MLE, $\sqrt{n I(\theta_0)}(\hat{\theta}_n - \theta_0) \xrightarrow{d} \mathcal{N}(0, 1)$. The square of a standard normal random variable is $\chi^2_1$.
 
 ---
 
@@ -395,7 +393,7 @@ The multinomial likelihood is:
 $$
     L_n(p) = \frac{n!}{X_1! \dots X_m!} p_1^{X_1} \dots p_m^{X_m}
 $$
-The unconstrained MLE for the multinomial distribution is simply the empirical frequencies: $\hat{p}_j = X_j / n$.
+The unconstrained MLE for the multinomial distribution is the empirical frequencies: $\hat{p}_j = X_j / n$.
 The generalized likelihood ratio is therefore:
 $$
     LR = \prod_{j=1}^m \left( \frac{p_{0j}}{X_j / n} \right)^{X_j}
@@ -404,7 +402,7 @@ Taking the natural logarithm and multiplying by $-2$:
 $$
     -2 \log LR = 2 \sum_{j=1}^m X_j \log \left( \frac{X_j / n}{p_{0j}} \right)
 $$
-To connect this to classical statistics, we approximate the function $f(x) = x \log(x/p)$ using a second-order Taylor expansion around $x = p$. The linear terms perfectly sum to zero, leaving strictly the quadratic terms:
+To connect this to classical statistics, expand $f(x) = x \log(x/p)$ to second order around $x = p$. The linear terms sum to zero, leaving the quadratic terms:
 $$
     \begin{align*}
         -2 \log LR
@@ -413,7 +411,7 @@ $$
         &= \sum_{j=1}^m \frac{(X_j - n p_{0j})^2}{n p_{0j}}
     \end{align*}
 $$
-This final expression is exactly **Pearson's $\chi^2$ statistic** (1900), fundamentally defined as:
+This is **Pearson's $\chi^2$ statistic** (1900):
 $$
     \sum \frac{(\text{Observed} - \text{Expected})^2}{\text{Expected}}
 $$
@@ -425,8 +423,8 @@ Under $H_0$, Pearson's statistic also converges in distribution to $\chi^2_{m-1}
 
 ### 12.1 Mendel's Pea Data
 
-Gregor Mendel observed $n = 556$ peas across four distinct phenotypes.
-The theoretical probabilities under his genetic model, alongside his actual observed counts, were:
+Gregor Mendel observed $n = 556$ peas across four phenotypes.
+His genetic model gives the probabilities below, next to his observed counts:
 
 - **Smooth yellow:** $\prob = 9/16$, Observed $X_1 = 315$
 - **Smooth green:** $\prob = 3/16$, Observed $X_2 = 108$
@@ -441,11 +439,11 @@ The degrees of freedom is $d = 4 - 1 = 3$. We consult the $\chi^2_3$ distributio
 $$
     \text{p-value} = \prob(\chi^2_3 \ge 0.47) \approx 0.93
 $$
-Because $0.93 \gg 0.05$, we absolutely do not reject the null hypothesis. The fit is incredibly tight; in fact, future statisticians have extensively debated whether Mendel's data were "too good to be true."
+Because $0.93 \gg 0.05$, we do not reject the null hypothesis. The fit is very close, and later statisticians have debated whether Mendel's data were "too good to be true."
 
 ### 12.2 Poisson Dispersion Test
 
-Suppose $X_1, \dots, X_n \sim \text{Poi}(\lambda_i)$ independently. We wish to test if all observations share the exact same underlying rate:
+Suppose $X_1, \dots, X_n \sim \text{Poi}(\lambda_i)$ independently. We wish to test if all observations share the same rate:
 $$
     H_0: \lambda_1 = \dots = \lambda_n \quad \text{vs.} \quad H_1: \lambda_i \neq \lambda_j \text{ for some } (i, j)
 $$
@@ -463,11 +461,11 @@ $$
     -2 \log LR = 2 \sum_{i=1}^n X_i \log \frac{X_i}{\overline{X}_n}
 $$
 *(Note that the linear $\sum_{i=1}^n (X_i - \overline{X}_n)$ terms naturally evaluate to $0$).*
-By applying a Taylor expansion identical to the multinomial case, we discover a simple Pearson-type approximation:
+The same Taylor expansion as in the multinomial case gives a Pearson-type approximation:
 $$
     -2 \log LR \approx \sum_{i=1}^n \frac{(X_i - \overline{X}_n)^2}{\overline{X}_n}
 $$
-Here, the full space has $n$ parameters and the null space has $1$ parameter. By Wilks' Theorem, the test statistic elegantly converges to $\chi^2_{n-1}$ under $H_0$.
+Here, the full space has $n$ parameters and the null space has $1$ parameter. By Wilks' Theorem, the test statistic converges to $\chi^2_{n-1}$ under $H_0$.
 
 ---
 

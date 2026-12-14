@@ -5,7 +5,7 @@ date: 2026-01-20
 
 ## Roadmap
 
-This lecture introduces the fundamental concepts of algorithm analysis using **Insertion Sort** as a case study. We define the sorting problem formally, present the algorithm, prove its correctness using **Loop Invariants**, and analyze its running time.
+These notes introduce algorithm analysis through **Insertion Sort**. We define the sorting problem formally, present the algorithm, prove its correctness using **Loop Invariants**, and analyze its running time.
 
 1. **The Sorting Problem**: Formal definition.
 2. **Insertion Sort**: Algorithm mechanics and pseudocode.

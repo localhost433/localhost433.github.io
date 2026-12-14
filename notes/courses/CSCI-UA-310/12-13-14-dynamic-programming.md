@@ -5,7 +5,7 @@ date: 2026-03-02/04/09
 
 ## Roadmap
 
-**Dynamic Programming (DP)** is an algorithm design paradigm for solving optimization problems by breaking them into overlapping subproblems and storing results to avoid redundant computation. These lectures introduce the core concepts and apply the DP recipe to five classical problems: rod cutting, LCS, 0/1 knapsack, matrix chain multiplication, and subset sum.
+**Dynamic Programming (DP)** is an algorithm design paradigm for solving optimization problems by breaking them into overlapping subproblems and storing results to avoid redundant computation. These notes set out the core concepts and apply the DP recipe to five classical problems: rod cutting, LCS, 0/1 knapsack, matrix chain multiplication, and subset sum.
 
 1. **Motivation**: Overlapping subproblems vs. divide-and-conquer.
 2. **The DP Recipe**: Four steps.
@@ -282,8 +282,8 @@ FIBONACCI-DP(n)
 
 **Example**: For $A_1 (30 \times 35)$, $A_2 (35 \times 15)$, $A_3 (15 \times 5)$, $A_4 (5 \times 10)$:
 
-- $((A_1 A_2) A_3) A_4$: $30 \cdot 35 \cdot 15 + 30 \cdot 15 \cdot 5 + 30 \cdot 5 \cdot 10 = 18{,}000$ multiplications.
-- $(A_1 (A_2 (A_3 A_4)))$: $15 \cdot 5 \cdot 10 + 35 \cdot 15 \cdot 10 + 30 \cdot 35 \cdot 10 = 16{,}250$ multiplications.
+- $((A_1 A_2) A_3) A_4$: $30 \cdot 35 \cdot 15 + 30 \cdot 15 \cdot 5 + 30 \cdot 5 \cdot 10 = 19{,}500$ multiplications.
+- $(A_1 (A_2 (A_3 A_4)))$: $15 \cdot 5 \cdot 10 + 35 \cdot 15 \cdot 10 + 30 \cdot 35 \cdot 10 = 16{,}500$ multiplications.
 
 ### 8.2 Optimal Substructure
 

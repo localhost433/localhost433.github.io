@@ -1,17 +1,15 @@
 import React from "react";
 import { useClassColors, Figure, PlotFigure } from "@course";
 
-/* The three losses the lecture names, drawn (note 04).
+/* The three losses the lecture names, drawn (note 04): binary 0-1, squared,
+   cross-entropy.
 
-   The lecture lists them: binary 0-1, squared, cross-entropy. The note adds the
-   sentence the lecture does not — that 0-1 has zero gradient almost everywhere,
-   which is WHY the list has three entries instead of one — and that sentence is a
-   claim about a shape. A flat step next to a smooth surrogate settles it on sight.
+   The note adds that 0-1 has zero gradient almost everywhere, which is why the list
+   has three entries instead of one; a flat step next to a smooth surrogate shows it.
 
-   Two panels because the x axes are genuinely different quantities, and sharing
-   one would be a lie: squared loss is a function of the residual h(x) − f(x),
-   while 0-1 and cross-entropy are functions of the margin y·h(x). Drawing them on
-   one axis is a common figure and a wrong one. */
+   Two panels because the x axes are different quantities: squared loss is a
+   function of the residual h(x) - f(x), while 0-1 and cross-entropy are functions
+   of the margin y·h(x). */
 
 const W = 344, H = 216;
 const xent = (z) => Math.log(1 + Math.exp(-z)) / Math.LN2;   // scaled to 1 at z = 0

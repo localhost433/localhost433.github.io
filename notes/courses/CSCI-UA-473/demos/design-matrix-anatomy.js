@@ -4,17 +4,15 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useR
 
 /* The shapes in linear regression, once, before the algebra moves them (note 05).
 
-   The lecture answers a question note 02 left open — X is N by (d+1), rows are
-   examples, the bias column is inside X — and it answers it in one line of prose.
-   Every later formula in the lecture depends on having got that right: whether
-   XᵀX is (d+1)×(d+1) or N×N, whether ŵ is a column of d+1 numbers, whether the
-   leading 1 belongs to the data or to the model. A reader who transposed X
-   can follow every subsequent derivation and be wrong about all of them,
-   which is why this is a picture and not a sentence.
+   The lecture answers a question note 02 left open (X is N by (d+1), rows are
+   examples, the bias column is inside X) in one line of prose. Every later formula
+   depends on it: whether XᵀX is (d+1)×(d+1) or N×N, whether ŵ is a column of d+1
+   numbers, whether the leading 1 belongs to the data or to the model. A reader who
+   transposes X can follow every later derivation and be wrong about all of them.
 
-   Drawn on the lecture's own credit-line example with N = 4 and d = 2, small
-   enough to count. The weights stay symbolic: the figure is about shape, and a
-   grid of solved numbers invites the reader to check arithmetic instead. */
+   Drawn on the lecture's credit-line example with N = 4 and d = 2, small enough to
+   count. The weights stay symbolic: the figure is about shape, and a grid of solved
+   numbers invites checking arithmetic instead. */
 
 const ROWS = [[5.2, 3], [7.8, 1], [3.1, 9], [9.4, 5]];
 const Y = [12.0, 15.5, 8.2, 20.1];

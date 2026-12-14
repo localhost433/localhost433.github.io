@@ -7,7 +7,7 @@ date: 2025-12-02
 
 ### Overview
 
-Today’s focus: **proper names used online**, especially cases where the name is chosen (or at least editable) and where “being said aloud” is optional.
+This note covers **proper names used online**, especially cases where the name is chosen (or at least editable) and where “being said aloud” is optional.
 
 **Domains**
 - **Social media names / handles** (Instagram, LinkedIn, etc.)
@@ -23,10 +23,9 @@ Today’s focus: **proper names used online**, especially cases where the name i
 
 Across many settings, **easy-to-pronounce names** tend to be evaluated more positively.
 
-- Prior result we’ve seen before:
-  - **Song & Schwartz (2009)**: easier-to-pronounce **brand names** are rated as **less risky** (hard-to-pronounce names can feel “riskier” in some contexts).
+- **Song & Schwartz (2009)**: easier-to-pronounce **brand names** are rated as **less risky** (hard-to-pronounce names can feel “riskier” in some contexts).
 
-This motivates asking whether pronounceability also matters for:
+The same question can be asked of:
 - **Surnames**
 - **Usernames**
 - **Email addresses**
@@ -45,7 +44,7 @@ This motivates asking whether pronounceability also matters for:
 
 #### Study 2 (minimal-information “voting” task)
 - Participants were told people can make voting decisions based on little information.
-- Given a set of surnames varying in difficulty, participants ranked who they’d vote for.
+- Given a set of surnames varying in difficulty, participants ranked who they would vote for.
 - Result: **more pronounceable** surnames were ranked **higher**.
 
 #### Study 4 (in-group vs out-group labels)
@@ -174,17 +173,8 @@ Usernames (from a dating site) were categorized into:
 
 ---
 
-### Summary: what these studies suggest
+### Discussion questions
 
-1. **Pronounceability remains influential** even when the name-like string is “just text” (usernames, handles).
-2. **Context matters**, but not always via interaction effects (for example, pronounceability helps on both Instagram and LinkedIn).
-3. **Email addresses behave like a professionalism signal**: usually weak, but correlated with other measures and potentially relevant as a warning sign.
-4. **Dating handles are interpreted as self-advertisement**, and different “signals” (physical, intellectual, wealth) invite different reactions.
-
----
-
-### Practical discussion questions (for class or review)
-
-- If usernames aren’t spoken aloud, why might pronounceability still matter? (Think: fluency, ease of processing, “feels familiar”.)
-- Should employers treat email addresses as evidence of personality, or mostly as an artifact of age/culture? Where’s the fairness line?
+- If usernames are not spoken aloud, why might pronounceability still matter? (Think: fluency, ease of processing, “feels familiar”.)
+- Should employers treat email addresses as evidence of personality, or mostly as an artifact of age/culture? Where is the fairness line?
 - How do these results connect to earlier themes about names as social signals (bias, identity, strategy)?

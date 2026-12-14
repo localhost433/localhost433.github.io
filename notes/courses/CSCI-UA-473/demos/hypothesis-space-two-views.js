@@ -4,26 +4,23 @@ import { useClassColors, Figure, FigureSvg, Lines, TeX, useReveal, useTypeset, u
 
 /* The components diagram, instantiated (note 03).
 
-   `components-diagram` draws the lecture's own chart and is accurate, but every
-   box in it is a name: f is "unknown target function", ℍ is "hypothesis set", g is
-   "final hypothesis". Nothing on that chart says what kind of object any of them
-   is, so it can be read correctly and still leave ℍ as a word rather than a thing.
+   `components-diagram` draws the lecture's chart, but every box in it is a name: f is
+   "unknown target function", ℍ is "hypothesis set", g is "final hypothesis". Nothing on
+   that chart says what kind of object each of them is.
 
-   This figure draws one running example twice, because the two readings of ℍ are
-   what the rest of the course alternates between without announcing it:
+   This figure draws one running example twice, once for each reading of ℍ the course
+   alternates between:
 
-     left   a hypothesis is a BOUNDARY drawn on the input space, and ℍ is a family
-            of them — the picture used whenever someone says "a linear model"
-     right  a hypothesis is a POINT, and ℍ is the region of a space those points
-            fill — the picture every optimisation argument uses, because "search
-            ℍ for the best g" only means something once ℍ has a geometry
+     left   a hypothesis is a boundary drawn on the input space, and ℍ is a family
+            of them (the picture behind "a linear model")
+     right  a hypothesis is a point, and ℍ is the region of a space those points
+            fill (the picture behind optimisation: "search ℍ for the best g")
 
-   The same five hypotheses appear in both, in the same colour, and the whole point
-   of the figure is the correspondence line between them: one boundary on the left
-   is one point on the right. f is drawn deliberately curved, so that on the left it
-   is a shape no straight line can match and on the right it is a point outside the
-   region — two readings of "the target is not in your hypothesis set", which is the
-   gap No Free Lunch is about and the one bias-variance will decompose. */
+   The same five hypotheses appear in both, in the same colour, joined by correspondence
+   lines: one boundary on the left is one point on the right. f is curved, so on the
+   left it is a shape no straight line can match and on the right it is a point outside
+   the region: two readings of "the target is not in your hypothesis set", the gap No
+   Free Lunch is about and bias-variance decomposes. */
 
 const STEPS = 4;
 const S_H = 1,

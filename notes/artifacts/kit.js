@@ -679,7 +679,7 @@ export function Mcq({
   const n = questions.length;
   const pick = picks[cur];
   const answered = pick != null;
-  // MathJax doesn't re-typeset on its own when React repaints the stem/choices
+  // MathJax does not re-typeset on its own when React repaints the stem/choices
   // for a new question or an answer reveal. `window.typesetMath` only exists
   // when this artifact opted into the `math` fence flag; `?.()` is a no-op
   // otherwise, so this is harmless for any Mcq instance without TeX in it.

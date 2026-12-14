@@ -112,7 +112,7 @@ Geographic features:
   - **Campbell, Duncan, Robertson, MacDonald, MacKenzie**.
 - Morphology:
   - **Mac/Mc** = ‘son of’ (Gaelic).
-  - **-son** and **-s** in English also serve as patronymic markers (e.g. **Robertson, Adams**).
+  - **-son** and **-s** in English also mark patronymics (e.g. **Robertson, Adams**).
 
 #### Korean clans
 
@@ -150,14 +150,3 @@ Geographic features:
   - Requiring names to be **spelled in a particular script**,
   - Allowing or restricting certain **morphological patterns** (e.g. gendered endings).
 
----
-
-### Takeaways
-
-- Surname systems encode:
-  - **Family structure** (patronymic vs hereditary),
-  - **History of professions, places, and traits**,
-  - **Tribal or clan affiliation**.
-- Given-name systems show how **governments and societies**:
-  - Shape personal identity through **law and policy**,
-  - Balance **individual choice** with **linguistic and cultural norms**.

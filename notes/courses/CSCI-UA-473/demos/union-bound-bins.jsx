@@ -3,9 +3,9 @@ import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@c
 import { rng, sampleNus, hoeffding, unionBound, vacuousAt, FAR_TOL } from "@course/logic";
 
 /* Why one bin is verification and many bins is learning. Each bin is a hypothesis
-   fixed before the data; its nu is an honest estimate of its own mu. Pick the bin
-   that looks best after seeing the data and you are no longer estimating anything,
-   because the selection used the sample. The bound pays for that by a factor of M. */
+   fixed before the data, so its nu is a valid estimate of its own mu. Picking the bin
+   that looks best after seeing the data uses the sample for selection, so nu no longer
+   estimates anything. The bound pays for that by a factor of M. */
 
 const WMAX = 620, WMIN = 290, H = 170, MU = 0.5, N = 40;
 

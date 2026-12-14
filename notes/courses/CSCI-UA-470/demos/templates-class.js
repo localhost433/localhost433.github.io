@@ -49,7 +49,7 @@ const steps = [{
   line: [1, 2, 3, 4, 5, 6],
   cells: [],
   caption: {
-    cpp: "`template <class T>` declares a **pattern**, not a class. The compiler parses the definition but emits **no concrete type** — the Code and Stack segments are empty.",
+    cpp: "`template <class T>` declares a **pattern** for classes. The compiler parses the definition but emits **no concrete type**; the Code and Stack segments are empty.",
     intuition: "A class template is a **recipe for a family of types**. Nothing exists until you name a concrete `T`."
   }
 }, {
@@ -57,28 +57,28 @@ const steps = [{
   cells: [BI(true)],
   caption: {
     cpp: "`Box<int> bi;` fixes `T = int`, stamping out a concrete class whose sole member `value` is an **`int` (4 bytes)**. `bi` is constructed on the stack.",
-    intuition: "The first use with `int` **instantiates** one distinct class — `Box<int>` — with its own 4-byte layout."
+    intuition: "The first use with `int` **instantiates** one distinct class, `Box<int>`, with its own 4-byte layout."
   }
 }, {
   line: 10,
   cells: [BI(), BD(true)],
   caption: {
-    cpp: "`Box<double> bd;` fixes `T = double`, stamping a **separate, unrelated class** with `value` as a **`double` (8 bytes)**. `Box<double>` is not `Box<int>` — you cannot assign one to the other.",
-    intuition: "A new `T` means a **new, independent type** with its own layout. The two classes share no relationship at all."
+    cpp: "`Box<double> bd;` fixes `T = double`, stamping a **separate, unrelated class** with `value` as a **`double` (8 bytes)**. `Box<double>` is not `Box<int>`; you cannot assign one to the other.",
+    intuition: "A new `T` means a **new, independent type** with its own layout. The two classes are unrelated."
   }
 }, {
   line: 11,
   cells: [BI(), BD(), BS(true)],
   caption: {
-    cpp: "`Box<string> bs;` stamps `Box<string>`, whose `value` member is a **`std::string` (32 bytes)** — visibly wider than the previous two. Same template, dramatically larger object.",
-    intuition: "Each instantiation's layout **follows its `T`**. The width contrast — 4 B, 8 B, 32 B — is the point: the template produces types, not just functions."
+    cpp: "`Box<string> bs;` stamps `Box<string>`, whose `value` member is a **`std::string` (32 bytes)**, visibly wider than the previous two. Same template, larger object.",
+    intuition: "Each instantiation's layout **follows its `T`**. The widths (4 B, 8 B, 32 B) show that a template produces types as well as functions."
   }
 }, {
   line: [1, 2, 3, 4, 5, 6],
   cells: [BI(true), BD(true), BS(true)],
   caption: {
-    cpp: "One template produced **three distinct classes** — `Box<int>`, `Box<double>`, `Box<string>` — each with its own size, each resolved at **compile time**. None is assignable to another.",
-    intuition: "Class templates **monomorphize** just like function templates (see *Monomorphization* above), but the stamped artifact is a **type with its own layout**, not a function body."
+    cpp: "One template produced **three distinct classes** (`Box<int>`, `Box<double>`, `Box<string>`), each with its own size, each resolved at **compile time**. None is assignable to another.",
+    intuition: "Class templates **monomorphize** just like function templates (see *Monomorphization* above), and the stamped artifact is a **type with its own layout**."
   }
 }];
 export default scene({

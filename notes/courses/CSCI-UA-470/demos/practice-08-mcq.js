@@ -18,7 +18,7 @@ export default mcq({
     }, {
       text: "Both produce platform-independent binaries"
     }],
-    why: "C++ compiles **all the way to machine code** for one platform, so you must recompile to get a different binary per target (`a.out` vs `.exe`). Java compiles once to **bytecode** (`.class`), and a **JVM** on each machine runs it — write once, run anywhere."
+    why: "C++ compiles **all the way to machine code** for one platform, so you must recompile to get a different binary per target (`a.out` vs `.exe`). Java compiles once to **bytecode** (`.class`), and a **JVM** on each machine runs it: write once, run anywhere."
   }, {
     stem: "This Java `swap` is meant to exchange two objects. What do callers observe?",
     figure: {
@@ -26,12 +26,12 @@ export default mcq({
       lang: "java"
     },
     choices: [{
-      text: "Nothing — refs by value; local rebinding doesn't apply",
+      text: "Nothing: refs by value; local rebinding doesn't apply",
       correct: true
     }, {
       text: "The two objects are swapped correctly"
     }, {
-      text: "A compile error — cannot reassign parameters"
+      text: "A compile error: cannot reassign parameters"
     }, {
       text: "The two references become `null`"
     }],
@@ -43,14 +43,14 @@ export default mcq({
       lang: "java"
     },
     choices: [{
-      text: "`p1.age`=30, `p1.name`=\"Maya\" — same object; \"James\" garbage",
+      text: "`p1.age`=30, `p1.name`=\"Maya\": same object; \"James\" garbage",
       correct: true
     }, {
-      text: "`p1` still holds \"James\", 20 — assignment copies the object"
+      text: "`p1` still holds \"James\", 20: assignment copies the object"
     }, {
-      text: "`p1.age` is 18 — `p1` sees a snapshot from assignment time"
+      text: "`p1.age` is 18: `p1` sees a snapshot from assignment time"
     }, {
-      text: "A compile error — cannot assign one object to another"
+      text: "A compile error: cannot assign one object to another"
     }],
     why: "Assignment copies the **reference**, not the object. After `p1 = p2`, both point at the **same** `\"Maya\"` object, so `p2.age = 30` is visible through `p1`. The original `\"James\"` object now has no reference and becomes eligible for **garbage collection**."
   }, {
@@ -65,7 +65,7 @@ export default mcq({
     }, {
       text: "Java allocates on stack; C++ only on heap"
     }],
-    why: "In Java **every** object is created with `new` on the **heap**, reached through a reference — there is no `Person p1;` stack object and no `delete`. The **garbage collector** reclaims unreferenced objects, so Java has **no destructor** (its finalizer is not a C++-style destructor)."
+    why: "In Java **every** object is created with `new` on the **heap**, reached through a reference; there is no `Person p1;` stack object and no `delete`. The **garbage collector** reclaims unreferenced objects, so Java has **no destructor** (its finalizer is not a C++-style destructor)."
   }, {
     stem: "Which inheritance/binding statement about Java (vs C++) is correct?",
     choices: [{
@@ -78,7 +78,7 @@ export default mcq({
     }, {
       text: "Forbids overriding; must use interfaces for everything"
     }],
-    why: "Every non-`static`/`final`/`private` Java method is **virtual by default** (late binding, no keyword). Java has a single **`public`** inheritance mode, and forbids **multiple class inheritance** — precisely to avoid the diamond problem — offering multiple **interfaces** instead."
+    why: "Every non-`static`/`final`/`private` Java method is **virtual by default** (late binding, no keyword). Java has a single **`public`** inheritance mode, and forbids **multiple class inheritance** (precisely to avoid the diamond problem), offering multiple **interfaces** instead."
   }, {
     stem: "The note's one-line C++→Java mapping for abstraction: a C++ class with **one** pure virtual, vs one where **all** methods are pure virtual?",
     choices: [{
@@ -91,6 +91,6 @@ export default mcq({
     }, {
       text: "Both map to an ordinary concrete class"
     }],
-    why: "A C++ class with **at least one** pure virtual method corresponds to a Java **`abstract` class** (some behavior defined, some deferred). A C++ class with **every** method pure virtual — pure interface, no state or bodies — corresponds to a Java **`interface`**."
+    why: "A C++ class with **at least one** pure virtual method corresponds to a Java **`abstract` class** (some behavior defined, some deferred). A C++ class with **every** method pure virtual (pure interface, no state or bodies) corresponds to a Java **`interface`**."
   }]
 });

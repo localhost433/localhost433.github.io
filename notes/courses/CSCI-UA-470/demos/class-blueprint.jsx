@@ -2,12 +2,12 @@ import React from "react";
 import { DiagramSvg, DiagramCard, DiagramEdge, diagramCardHeight } from "@course";
 
 /* "Classes vs. objects: one blueprint, many instances" (note 03), reworked from a
-   memory stepper into a STRUCTURAL concept SVG. LEFT: the class Circle as a UML-style
-   blueprint card — its attributes (types) and methods (behaviour), no values. RIGHT:
-   two instance cards (objects) stamped from it, showing DATA ONLY (no methods). The
-   "instance of" edges + caption carry the teaching beat: each object owns its own
-   attributes, but all objects share the one set of methods.
-   Blueprint = sub 0 (blue); instances = sub 2 (amber) — same kind, stamped out. */
+   memory stepper into a structural concept SVG. Left: the class Circle as a UML-style
+   blueprint card with its attributes (types) and methods (behaviour), no values. Right:
+   two instance cards (objects) stamped from it, showing data only (no methods). The
+   "instance of" edges + caption say that each object owns its own attributes, but all
+   objects share the one set of methods.
+   Blueprint = sub 0 (blue); instances = sub 2 (amber), the same kind stamped out. */
 
 const blueprintSections = [
   { rows: ["color : string", "radius : double"] },

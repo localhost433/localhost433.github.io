@@ -17,7 +17,7 @@ import { mesiStep } from "@course/logic";
    when it changed), so the four states no longer float in a wide empty field. The
    footer that explained the edge labels is two sentences; PR/PW are the acting
    core's own read and write, BR/BW what every other holder observes on the bus, and
-   the two moves worth trying are a read then a write on one core (E to M with no bus
+   the two moves to try are a read then a write on one core (E to M with no bus
    traffic, the reason E exists) and reads on two cores before a write (S means
    someone else may have a copy, so the writer must broadcast). */
 

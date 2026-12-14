@@ -5,7 +5,7 @@ date: 2025-11-20
 
 ## Overview
 
-This recitation develops digital logic from the physics of transistors up through logic gates, Boolean algebra, and arithmetic circuits such as adders and a simple ALU.
+This note develops digital logic from the physics of transistors up through logic gates, Boolean algebra, and arithmetic circuits such as adders and a simple ALU.
 
 ## Transistors and CMOS Inverter
 

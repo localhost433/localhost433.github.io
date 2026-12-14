@@ -1,10 +1,9 @@
 import { useCaseDiagram } from "@course";
 
-/* password-keeper, the L17 use case diagram, exactly as the slide draws it: one
-   actor, three goals, and ONE case-to-case relation. The user associates with Add
-   and View only; Delete hangs off View by a dashed «extend» arrow pointing from the
-   extension to the base — deleting is optional behaviour reachable only while
-   viewing, not a standalone goal. */
+/* password-keeper, the L17 use case diagram as the lecture draws it: one actor, three
+   goals, and one case-to-case relation. The user associates with Add and View only;
+   Delete hangs off View by a dashed «extend» arrow pointing from the extension to the
+   base (deleting is optional behaviour reachable only while viewing). */
 
 export default useCaseDiagram({
   system: "Password Keeper",
@@ -18,5 +17,5 @@ export default useCaseDiagram({
   relations: [
     { id: "x-delete", from: "delete", to: "view", kind: "extend", labelDy: -8 },
   ],
-  caption: { text: "the extend arrow leaves the extension and lands on the base — Delete knows View, never the reverse", color: "--mm-muted" },
+  caption: { text: "the extend arrow leaves the extension and lands on the base: Delete refers to View, and View does not mention Delete", color: "--mm-muted" },
 });

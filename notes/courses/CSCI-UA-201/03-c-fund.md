@@ -137,10 +137,3 @@ scanf("%d", &number);
 - `scanf` needs a pointer so it knows where to store the parsed result.
 
 If you forget the `&` for non-array variables, the program passes the value instead of the address, which leads to undefined behavior.
-
-## Summary
-
-- C source code goes through compilation and assembly to become an executable.
-- Machine dependence means you must compile separately for each target architecture.
-- Data types determine memory size and interpretation.
-- Format specifiers let `printf` and `scanf` treat the same bits as numbers, characters, or floating point values, depending on intent.

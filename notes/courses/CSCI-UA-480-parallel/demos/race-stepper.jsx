@@ -10,7 +10,7 @@ import {
 
 /* The race on x += my_val (note 04), stepped one machine operation at a time. The
    textbook's numbers: x starts at 0, thread 0 computes 7, thread 1 computes 19, so the
-   right answer is 26. `x += my_val` is shown as the three operations it really is
+   right answer is 26. `x += my_val` is shown as the three operations it breaks into
    (load, add, store), because the race lives in the gap between the load and the store
    and is invisible at statement level.
 

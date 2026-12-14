@@ -2,15 +2,13 @@
 import React from "react";
 import { patternFigure, treeLayout, ClassTree, UmlLink } from "@course";
 
-/* note 20; Bridge. The rejected half is the one place in this note where the code
-   block is a LIST OF CLASS NAMES, because that is exactly the damage: three device
-   kinds crossed with three operating systems is nine classes, and a fourth OS makes
-   it twelve. The pattern half puts the two hierarchies side by side with one line
-   between them, and the count drops to 3 + 3 + 1.
+/* Note 20: Bridge. The rejected code block is a list of class names, because that is
+   the damage: three device kinds crossed with three operating systems is nine
+   classes, and a fourth OS makes it twelve. The pattern half puts the two
+   hierarchies side by side with one line between them, and the count drops to
+   3 + 3 + 1. The `- os : OS` field is the bridge. */
 
-   The `- os : OS` field is the bridge. Everything else is two ordinary hierarchies. */
-
-// Tight on purpose: two trees side by side, and at 138/16/76 the figure rendered
+// Tight: two trees side by side, and at 138/16/76 the figure rendered
 // at about 0.7 scale with 7px class text in a normal-width column.
 const PAD = 14,
   CARD_W = 122,
@@ -63,12 +61,11 @@ const label = (x, y, text) => /*#__PURE__*/React.createElement("text", {
   style: {
     fill: "var(--mm-muted)",
     fontSize: 11,
-    fontWeight: 700,
-    letterSpacing: ".05em"
+    fontWeight: 700
   }
 }, text);
 export default patternFigure({
-  title: "Bridge — two hierarchies instead of their product",
+  title: "Bridge",
   intent: "[ Decouple Abstraction from implementation ]",
   bad: {
     lang: "java",
@@ -79,7 +76,7 @@ class DesktopWin { } class DesktopLinux { } class DesktopMac { }
 // 3 devices x 3 systems = 9 classes.
 // add one OS -> 12.  add one device -> 16.  and every
 // shutdown() bug has to be fixed in three of them.`,
-    note: "Crossing two independent dimensions with inheritance multiplies them. The give-away is a class name that is two nouns glued together — `LaptopLinux` is not a kind of thing, it is a **cell in a table**."
+    note: "Crossing two independent dimensions with inheritance multiplies them. A class name made of two nouns, such as `LaptopLinux`, marks a **cell in a table** of combinations."
   },
   good: {
     width: W,
@@ -87,7 +84,7 @@ class DesktopWin { } class DesktopLinux { } class DesktopMac { }
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 820,
     ariaLabel: "Two separate hierarchies. On the left, an abstract computer class holding cpu, RAM and an os field of type OS, with subclasses Pc, Laptop and desktop. On the right, an abstract OS class with startup, shutdown and manageMemory, and subclasses win, Mac and Linux. A single association labelled the bridge joins computer to OS.",
-    node: /*#__PURE__*/React.createElement("g", null, label(A.parent.cx + aShift, PAD - 2, "ABSTRACTION"), label(B.parent.cx + bShift, PAD - 2, "IMPLEMENTATION"), /*#__PURE__*/React.createElement("g", {
+    node: /*#__PURE__*/React.createElement("g", null, label(A.parent.cx + aShift, PAD - 2, "Abstraction"), label(B.parent.cx + bShift, PAD - 2, "Implementation"), /*#__PURE__*/React.createElement("g", {
       transform: `translate(${aShift}, 12)`
     }, /*#__PURE__*/React.createElement(ClassTree, {
       layout: A
@@ -124,22 +121,22 @@ c.os = new Linux();          // any device x any system, chosen at run time
 c.os.startup();
 
 c.os = new Mac();            // and changed later, which nine classes could not do`,
-    note: "The last line is the part inheritance could not express at all. A `LaptopLinux` **is** its operating system for life; a `Laptop` merely *has* one, so it can be handed a different one."
+    note: "The last line changes the operating system after construction, which the nine-class design cannot do. A `LaptopLinux` **is** tied to its operating system; a `Laptop` *has* one and can be given a different one."
   },
   caption: {
     cols: [{
       tag: "abstraction",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The side the client holds and calls \u2014 ", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The side the client holds and calls: ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "computer"), " and its kinds. It varies for its own reasons: form factor, price, ports.")
     }, {
       tag: "implementation",
       kind: "int",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The side that does the platform work \u2014 ", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The side that does the platform work: ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "OS"), " and its kinds. It varies for entirely different reasons, on its own schedule.")
     }],
-    punch: "The trigger for Bridge is two dimensions that change independently. Ask whether the two axes would ever be released, tested, or owned separately — if yes, do not multiply them into one hierarchy."
+    punch: "Bridge applies when two dimensions change independently. Ask whether the two axes would ever be released, tested, or owned separately; if yes, do not multiply them into one hierarchy."
   }
 });

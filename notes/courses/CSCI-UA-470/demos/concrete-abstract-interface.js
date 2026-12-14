@@ -94,7 +94,7 @@ function Slot({
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 8.4,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "abs"));
@@ -124,7 +124,7 @@ function NewBadge({
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 12.5,
+      fontSize: 12,
       fontWeight: 800
     }
   }, "new T()"), ok ? /*#__PURE__*/React.createElement("path", {
@@ -198,8 +198,8 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: fg,
-      fontSize: 15,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, col.title), /*#__PURE__*/React.createElement("text", {
     x: cx,
@@ -208,7 +208,7 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: fg,
-      fontSize: 10,
+      fontSize: 11,
       opacity: 0.78
     }
   }, col.subtitle), /*#__PURE__*/React.createElement("text", {
@@ -217,11 +217,10 @@ function Panel({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 8.6,
-      fontWeight: 800,
-      letterSpacing: 0.5
+      fontSize: 11,
+      fontWeight: 700
     }
-  }, "METHODS"), col.slots.map((f, k) => /*#__PURE__*/React.createElement(Slot, {
+  }, "Methods"), col.slots.map((f, k) => /*#__PURE__*/React.createElement(Slot, {
     key: k,
     x: slotX0 + k * (slotW + slotGap),
     y: slotY,
@@ -235,7 +234,7 @@ function Panel({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 9.8
+      fontSize: 11
     }
   }, col.ratio), /*#__PURE__*/React.createElement("line", {
     x1: x + 16,
@@ -258,7 +257,7 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 8.8
+      fontSize: 11
     }
   }, col.newNote.length > 22 ? (p => [p[0] + " /", p.slice(1).join(" / ")])(col.newNote.split(" / ")).map((t, k) => /*#__PURE__*/React.createElement("tspan", {
     key: k,
@@ -272,7 +271,7 @@ export default function ConcreteAbstractInterface() {
     style: {
       display: "none"
     }
-  }, "Concrete vs abstract vs interface - a spectrum of how much is left unimplemented"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Concrete vs abstract vs interface"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 900 360",
     maxWidth: 790,
     ariaLabel: "A single spectrum from concrete class to abstract class to interface, ordered by how much is left unimplemented, shown as a row of four method slots per class. A filled slot has a body; a dashed slot is abstract. A concrete class fills all four slots and can be instantiated with new. An abstract class leaves at least one slot empty and cannot be instantiated. An interface leaves all four empty by default, apart from default, static and private bodies, and also cannot be instantiated. Defining a reference of any of the three is always legal; only new tracks the spectrum."
@@ -282,10 +281,10 @@ export default function ConcreteAbstractInterface() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "how much is left unimplemented?"), /*#__PURE__*/React.createElement("line", {
+  }, "Methods left unimplemented"), /*#__PURE__*/React.createElement("line", {
     x1: 62,
     y1: 66,
     x2: 838,
@@ -301,7 +300,7 @@ export default function ConcreteAbstractInterface() {
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "fully implemented \xB7 instantiable"), /*#__PURE__*/React.createElement("text", {
@@ -310,7 +309,7 @@ export default function ConcreteAbstractInterface() {
     textAnchor: "end",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "nothing implemented \xB7 pure contract"), COLS.map((col, i) => /*#__PURE__*/React.createElement(Panel, {
@@ -323,7 +322,7 @@ export default function ConcreteAbstractInterface() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.4
+      fontSize: 11
     }
   }, "A reference of any of the three is legal; only new T() needs every slot filled.")), /*#__PURE__*/React.createElement(CompareCaption, {
     cols: [{
@@ -355,6 +354,6 @@ export default function ConcreteAbstractInterface() {
         className: "ui-ic"
       }, "private"), " bodies.")
     }],
-    punch: "The single axis is how much is left unimplemented; that one difference drives instantiability and every other rule."
+    punch: "The three kinds differ in how much is left unimplemented, and that determines whether new is allowed."
   }));
 }

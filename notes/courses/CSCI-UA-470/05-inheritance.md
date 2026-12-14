@@ -37,7 +37,7 @@ The object `s` physically holds **four** slots -- `Person::id`, `Person::name`, 
 
 ## How a derived object is laid out in memory
 
-Inheritance isn't magic -- under the hood it's just **struct embedding**. A derived object begins with the *entire* base subobject laid out inline at **offset 0**, then appends its own members after it. So a `student` is literally "a `person`, followed by the extra `student` fields."
+Under the hood, inheritance is **struct embedding**. A derived object begins with the *entire* base subobject laid out inline at **offset 0**, then appends its own members after it. So a `student` is literally "a `person`, followed by the extra `student` fields."
 
 The payoff is that **`&derived` and `(base*)&derived` are the same address**: upcasting to a base pointer costs nothing and moves nothing -- it just narrows which members are visible. Step through the layout and the two pointers:
 
@@ -48,7 +48,7 @@ The payoff is that **`&derived` and `(base*)&derived` are the same address**: up
 
 ## Construction and destruction order
 
-When a derived object is created, its sub-objects are built **base-first** -- the most-derived constructor body runs *last*. Destruction is the exact reverse. The L05 program (`code/lectures/L05`) makes this visible by printing from every constructor and destructor; step through what it actually prints:
+When a derived object is created, its sub-objects are built **base-first** -- the most-derived constructor body runs *last*. Destruction is the reverse. Printing from every constructor and destructor makes the order visible; step through what such a program prints:
 
 ```artifact src=demos/trace-l05.jsx
 ```
@@ -159,7 +159,7 @@ int main() {
 
 The first two calls are unsurprising. The third is the point: `ptr` *points at a `Student`*, but its **static type** is `Person*`, so the compiler binds `ptr->intro()` to `Person::intro()` and prints **"I am a person"** -- the `Student` override is never reached. The choice is frozen at compile time from the pointer's declared type, ignoring what the object really is at runtime.
 
-This is **early binding** (a.k.a. *static binding*): method-to-call is resolved by the compiler from static types. It is exactly the limitation that motivates polymorphism -- making the call dispatch on the object's *runtime* type instead requires `virtual` functions, covered in [Polymorphism & Virtual Functions](note.html?course=CSCI-UA-470&note=06-polymorphism).
+This is **early binding** (a.k.a. *static binding*): method-to-call is resolved by the compiler from static types. This limitation motivates polymorphism: making the call dispatch on the object's *runtime* type instead requires `virtual` functions, covered in [Polymorphism & Virtual Functions](note.html?course=CSCI-UA-470&note=06-polymorphism).
 
 ## The map of class relations
 
@@ -179,7 +179,7 @@ The four combinations at a glance:
 
 ## Practice
 
-The layout rules and the early-binding trap are what the next note builds on — make sure they hold before `virtual` enters:
+Layout and early binding, before `virtual` enters:
 
 ```artifact src=demos/practice-05-mcq.jsx
 ```

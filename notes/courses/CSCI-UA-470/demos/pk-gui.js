@@ -2,10 +2,10 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, diagramCardHeight } from "@course";
 
-/* password-keeper, the finished Swing window from the L17 slide, so every later
+/* password-keeper, the finished Swing window from L17, so every later
    diagram has a referent. Drawn in the converter-gui-walkthrough idiom (a DiagramCard
    whose rows imitate the widgets), with each widget annotated by the MainGUI field it
-   will become in the class diagram — the traceability spine of the whole note. */
+   will become in the class diagram. */
 
 const winSections = [{
   rows: ["[ yahoo     ]  [ 22        ]", "                  [ Add New ]"]
@@ -36,7 +36,7 @@ const note = (y, lines) => /*#__PURE__*/React.createElement("g", null, /*#__PURE
   y: y + 4 + i * 14,
   style: {
     fill: "var(--mm-muted)",
-    fontSize: 10.5
+    fontSize: 11
   }
 }, t)));
 export default function PkGui() {
@@ -60,5 +60,5 @@ export default function PkGui() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "every widget is a MainGUI field \u2014 the class diagram is already visible in the window"));
+  }, "every widget is a MainGUI field, so the window outlines the class diagram"));
 }

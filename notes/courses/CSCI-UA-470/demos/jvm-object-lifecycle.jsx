@@ -35,7 +35,7 @@ const steps = [
     active: ["method"],
     cells: [BP(true), PC("before 0")],
     caption: {
-      jvm: "The class `Point` is already loaded: its blueprint (field names and types) lives in the **Method Area**. The Heap and operand stack are empty; the PC sits before the first opcode. (`NEW` / `STORE` / `DESCRIBE` are the workshop's simplified opcodes — real `javac` output would use `new` / `dup` / `invokespecial` / `putfield`.)",
+      jvm: "The class `Point` is already loaded: its blueprint (field names and types) lives in the **Method Area**. The Heap and operand stack are empty; the PC sits before the first opcode. (`NEW` / `STORE` / `DESCRIBE` are the workshop's simplified opcodes; real `javac` output would use `new` / `dup` / `invokespecial` / `putfield`.)",
       intuition: "A class is loaded once as a blueprint; individual objects are stamped from it later.",
     },
   },
@@ -72,7 +72,7 @@ const steps = [
     cells: [BP(), OBJ(3, 4, true), REF(), PC("3: DESCRIBE", true)],
     outputs: [{ expr: "DESCRIBE", result: "Point{x=3, y=4}" }],
     caption: {
-      jvm: "`DESCRIBE` reads the object's fields from the **Heap** and prints `Point{x=3, y=4}` — the workshop's Program A checkpoint.",
+      jvm: "`DESCRIBE` reads the object's fields from the **Heap** and prints `Point{x=3, y=4}`, the workshop's Program A checkpoint.",
       intuition: "Reading is the mirror of writing: same reference, same heap object, values now populated.",
     },
   },
@@ -81,13 +81,13 @@ const steps = [
     cells: [BP(), OBJ(3, 4, false, { reclaimed: true }), PC("(reference dropped)", true)],
     caption: {
       jvm: "Once the frame's reference is gone, nothing points at the `Point`. It is now **unreachable**, so the garbage collector may reclaim its heap memory.",
-      intuition: "The heap object outlives no one: reachability, not an explicit `free`, decides its fate. This is the GC story the reachability demo tells in full.",
+      intuition: "The collector decides by reachability; there is no explicit `free`. The reachability demo covers this in full.",
     },
   },
 ];
 
 export default scene({
-  title: "JVM object lifecycle - NEW, STORE, DESCRIBE across Method Area, Heap, operand stack",
+  title: "JVM object lifecycle: NEW, STORE, DESCRIBE across Method Area, Heap, operand stack",
   code,
   lang: "java",
   segments: REGIONS,

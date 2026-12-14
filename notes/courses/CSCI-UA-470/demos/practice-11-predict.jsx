@@ -4,7 +4,7 @@ import { scene, stack } from "@course";
 const OP = (id, val, hl) => stack(id, "operand", val, { id, hl });
 
 export default scene({
-  title: "Operand stack: what's on top?",
+  title: "Operand stack push order",
   lang: "java",
   code: "iload_1   // push a = 5\niload_2   // push b = 7",
   steps: [

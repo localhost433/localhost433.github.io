@@ -223,7 +223,7 @@ $$
 
 As $n \to \infty$, the sample variance $S_n^2$ gets so accurate at estimating $\sigma^2$ that the extra uncertainty vanishes.
 
-Consequently, the t-distribution $t_n$ converges precisely to the Standard Normal $\mathcal{N}(0, 1)$. For large sample sizes (often considered $n \ge 30$), the Z-distribution is frequently used as an approximation.
+So the t-distribution $t_n$ converges to the Standard Normal $\mathcal{N}(0, 1)$. For large sample sizes (often considered $n \ge 30$), the Z-distribution is frequently used as an approximation.
 
 ---
 

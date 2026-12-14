@@ -18,7 +18,7 @@ The mindset that governs every UML model:
 
 ## The three families of UML diagrams
 
-UML diagrams split into three groups. The one this note develops is the use case diagram.
+UML diagrams split into three groups. This note develops the use case diagram.
 
 | Family | Captures | Diagrams |
 |---|---|---|
@@ -30,8 +30,6 @@ UML diagrams split into three groups. The one this note develops is the use case
 - **Behavioral** diagrams show the system in motion: the use case diagram (external actors and the goals they pursue), the activity diagram (a flowchart of a process with forks/joins and decisions), and the state machine diagram (the states of one object and its transitions).
 - **Interaction** diagrams are a zoom-in on behavior: the [sequence diagram](note.html?course=CSCI-UA-470&note=13-uml-sequence-diagrams) (messages ordered top-to-bottom along lifelines), collaboration (the same messages numbered on an object graph), and timing (state against time).
 
-The rest of this note is about the use case diagram, the L12 topic.
-
 ## Use case diagrams
 
 A use case diagram answers "what should this system let people do?" from the outside. It serves to:
@@ -40,7 +38,7 @@ A use case diagram answers "what should this system let people do?" from the out
 - Communicate with clients and teammates.
 - Describe what the system does from the standpoint of an external observer: again, what and not how.
 
-A use case diagram is built from exactly three kinds of things: use cases, actors, and relationships.
+A use case diagram is built from three kinds of things: use cases, actors, and relationships.
 
 ### Use case
 
@@ -65,7 +63,7 @@ A use case diagram is built from exactly three kinds of things: use cases, actor
 
 ## Building a use case diagram
 
-The lecture walks through the Medical Clinic scenario:
+Take a Medical Clinic scenario:
 
 > "A patient calls the clinic to make an appointment for a yearly checkup. The receptionist finds the nearest empty time slot in the appointment book and schedules the appointment for that time slot."
 
@@ -152,7 +150,7 @@ Extend uses a dashed arrow from each optional extension back to the base it may 
 
 Include versus extend in one line: `include` is mandatory, factored-out common behavior that always runs as part of the base, while `extend` is optional behavior that runs only under certain conditions, on a base that is already complete on its own.
 
-Examples from the lecture:
+Examples of each:
 
 - Generalization: `Phone Order` and `Internet Order` both generalize to `Place Order`.
 - Include: `updating grades` and `output generating` each `<<include>>` `verifying student id`, the shared step both need.
@@ -168,12 +166,12 @@ Actors connect to use cases by associations, indicating that the actor and the u
 
 ## Worked examples
 
-- **Online Banking** — actor `Customer`; use cases `Open Account`, `Deposit Funds`, `Withdraw Funds`, `Close Account`. Drawn out, this is the everyday shape of a use-case diagram: one actor, several goals inside the boundary.
+- **Online Banking**: actor `Customer`; use cases `Open Account`, `Deposit Funds`, `Withdraw Funds`, `Close Account`. Drawn out, this is the everyday shape of a use-case diagram: one actor, several goals inside the boundary.
 
 ```artifact src=demos/use-case-banking.jsx static
 ```
 
-- **Library System** — actors `Borrower (Member)` and `Librarian`. The borrower can `Borrow Book`, `Search for book`, `Return Book`, `List all Borrowings`; the librarian can `Add book`, `Remove Book`, `update Book`, `List all Borrowings`, and `Organize Books`. A refined version splits the use cases per actor and adds `<<extend>>` links, so that `Borrow Book` extends `Search for book` and `Return Book` extends `List all Borrowings`. This is the first diagram with real structure, with two actors, a shared use case, and relations between use cases, so it is worth building up one piece at a time.
+- **Library System**: actors `Borrower (Member)` and `Librarian`. The borrower can `Borrow Book`, `Search for book`, `Return Book`, `List all Borrowings`; the librarian can `Add book`, `Remove Book`, `update Book`, `List all Borrowings`, and `Organize Books`. A refined version splits the use cases per actor and adds `<<extend>>` links, so that `Borrow Book` extends `Search for book` and `Return Book` extends `List all Borrowings`. This is the first diagram with real structure, with two actors, a shared use case, and relations between use cases, so it is worth building up one piece at a time.
 
 ```artifact src=demos/use-case-library-steps.jsx
 ```
@@ -183,48 +181,48 @@ The finished diagram, for reference:
 ```artifact src=demos/use-case-library.jsx static
 ```
 
-- **Digital Sound Recorder** — actor `User`; use cases `Record a file`, `View Recordings`, `Play a Recording`, `Delete a Recording`, `Edit settings`, `Edit recording`. The refined version has `Play a Recording`, `Delete a Recording`, and `Edit recording` `<<extend>>` `View Recordings`, so the three refinements hang off `View Recordings` as optional add-ons.
+- **Digital Sound Recorder**: actor `User`; use cases `Record a file`, `View Recordings`, `Play a Recording`, `Delete a Recording`, `Edit settings`, `Edit recording`. The refined version has `Play a Recording`, `Delete a Recording`, and `Edit recording` `<<extend>>` `View Recordings`, so the three refinements hang off `View Recordings` as optional add-ons.
 
 ```artifact src=demos/use-case-recorder.jsx static
 ```
 
 ## Common UML tools
 
-None of this is drawn by hand in practice; the lecture closes with a list of dedicated diagram editors, any of which can produce every diagram in the UML unit: Edraw Max, Moqups, Visio, ConceptDraw, StarUML, Umbrello, UML Designer Tool, UMLet.
+None of this is drawn by hand in practice. Dedicated diagram editors can produce every diagram in the UML unit: Edraw Max, Moqups, Visio, ConceptDraw, StarUML, Umbrello, UML Designer Tool, UMLet.
 
 ## What to retain from L12
 
 | Topic | Key test point |
 |---|---|
-| UML's job | a shared notation for communicating design — describes *what* a system does, never *how* |
+| UML's job | a shared notation for communicating design: describes *what* a system does, never *how* |
 | Three families | Structural (class, object, …), Behavioral (use case, activity, state), Interaction (sequence, collaboration, timing) |
 | Use case | an oval, labeled verb-noun (`Make Appointment`); a goal an actor can pursue |
-| Actor | stick figure, labeled with a noun; the initiator — and not necessarily a person (an external system counts) |
+| Actor | stick figure, labeled with a noun; the initiator, and not necessarily a person (an external system counts) |
 | Association | plain line between an actor and a use case; actors sit *outside* the system boundary |
 | Building steps | identify actors → identify use cases → draw the relations; back each oval with a textual description |
 | Include | dashed `<<include>>` arrow, base → included; mandatory factored-out step, the base cannot stand alone without it |
 | Extend | dashed `<<extend>>` arrow, extending → base; optional behavior on a base that is complete on its own |
-| Generalization | hollow-triangle arrow, child → parent, for use cases *and* for actors — the same is-a notation as class inheritance |
+| Generalization | hollow-triangle arrow, child → parent, for use cases *and* for actors, the same is-a notation as class inheritance |
 | The exam trap | include = always runs, arrow leaves the base; extend = conditional, arrow points at the base |
 
 ## Practice
 
-Reading these diagrams is one skill; drawing one is another. Assemble a small Library System yourself. First place each element — actors belong *outside* the boundary, use cases *inside* it — then connect the actors to their use cases and join `Borrow Book` to `Search for book`. The diagram lays itself out as you build.
+Assemble a small Library System. Place each element first (actors belong *outside* the boundary, use cases *inside* it), then connect the actors to their use cases and join `Borrow Book` to `Search for book`. The diagram lays itself out as you build.
 
 ```artifact src=demos/practice-12-usecase.jsx
 ```
 
-Now a second diagram that forces the relationship you have to reach for most on the exam. In this Online Store, one case-to-case link is `<<include>>` and the other is `<<extend>>` — watch which way each dashed arrow points as you place them.
+In this Online Store, one case-to-case link is `<<include>>` and the other is `<<extend>>`. Watch which way each dashed arrow points as you place them.
 
 ```artifact src=demos/practice-12-usecase-store.jsx
 ```
 
-That leaves the third case-to-case relation, generalization. Build the note's own example: `Phone Order` and `Internet Order` are two specialized *kinds* of `Place Order`, so each joins it with the hollow triangle, not a dashed step arrow.
+Generalization is the third case-to-case relation. `Phone Order` and `Internet Order` are two specialized *kinds* of `Place Order`, so each joins it with the hollow triangle, not a dashed step arrow.
 
 ```artifact src=demos/practice-12-usecase-generalize.jsx
 ```
 
-Having built all three, drill the distinction directly — it is the part of this note most likely to be tested:
+The include versus extend distinction, directly:
 
 ```artifact src=demos/practice-12-mcq.jsx
 ```

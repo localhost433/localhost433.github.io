@@ -150,7 +150,7 @@ $$
 \mathbb{E}[\text{bits}]=\sum_k \mathbb{P}(X=x_k) n_k.
 $$
 
-### Shannon’s coding theorem (as stated in lecture)
+### Shannon’s coding theorem
 
 - For any such binary encoding, the expected number of bits satisfies
   $$
@@ -188,7 +188,7 @@ A Huffman code can achieve expected length
 $$
 \mathbb{E}[\text{bits}]=\frac{8}{3}\approx 2.6667,
 $$
-which is within $1$ bit of $H(X)$, as promised.
+which is within $1$ bit of $H(X)$.
 
 ---
 

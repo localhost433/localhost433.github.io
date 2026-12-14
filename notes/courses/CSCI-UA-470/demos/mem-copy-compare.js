@@ -1,10 +1,10 @@
 /* AUTO-GENERATED from mem-copy-compare.jsx by `npm run build:artifacts`. Do not edit. */
 import { dualScene, stack, heap } from "@course";
 
-/* Shallow vs deep copy, side by side: the SAME operation stepped through twice
-   shallow (default copy) on the left, deep (user copy ctor) on the right — so the
+/* Shallow vs deep copy, side by side: the same operation stepped through twice,
+   shallow (default copy) on the left and deep (user copy ctor) on the right, so the
    one-block-shared vs two-blocks-owned difference is visible at a glance. Both
-   sides reuse note 04's Circle, a class that OWNS a heap int (`int* radius`).
+   sides reuse note 04's Circle, a class that owns a heap int (`int* radius`).
    See demos/mem-copy.jsx for the single-scene version. */
 
 // a Circle is a stack cell with a color field + an owned radius pointer field
@@ -35,7 +35,7 @@ const RB = rec => heap("", "int", "0", {
   reclaimed: rec
 });
 
-/* ---------- LEFT: shallow (default) copy ---------- */
+/* ---------- left: shallow (default) copy ---------- */
 const shallowCode = `class Circle {
     string color;
     int*   radius;
@@ -66,7 +66,7 @@ Circle::~Circle:
   call operator delete
 … epilogue elided`;
 
-// source line -> asm line numbers (1-based, NON-elision targets only)
+// source line -> asm line numbers (1-based, non-elision targets only)
 const shallowMap = {
   7: [3],
   // radius = new int(0)  -> default ctor: call operator new
@@ -89,7 +89,7 @@ const shallowSteps = [{
   cells: [circle("a", "ra"), circle("b", "ra", true), RA()],
   caption: {
     cpp: "`Circle b = a;` with the **default** copy: members are copied memberwise.",
-    asm: "Two movs: `mov rax, [a.radius]` then `mov [b.radius], rax` — the **pointer value** is copied, no new allocation.",
+    asm: "Two movs: `mov rax, [a.radius]` then `mov [b.radius], rax`; the **pointer value** is copied, no new allocation.",
     intuition: "A shallow copy duplicates the **pointer**, so `a` and `b` share **one** heap block."
   }
 }, {
@@ -97,12 +97,12 @@ const shallowSteps = [{
   cells: [circle("a", "ra", true), RA(true)],
   caption: {
     cpp: "`delete radius;` runs in reverse: `~b` fires first, then `~a` deletes the **same** address.",
-    asm: "`mov rdi, [radius]` loads the shared address; `call operator delete` frees it — this happens **twice**.",
+    asm: "`mov rdi, [radius]` loads the shared address; `call operator delete` frees it; this happens **twice**.",
     intuition: "Shared ownership leads to a **double free** (undefined behaviour)."
   }
 }];
 
-/* ---------- RIGHT: deep (user-defined) copy ---------- */
+/* ---------- right: deep (user-defined) copy ---------- */
 const deepCode = `class Circle {
     string color;
     int*   radius;
@@ -138,7 +138,7 @@ Circle::~Circle:
   call operator delete
 … epilogue elided`;
 
-// source line -> asm line numbers (1-based, NON-elision targets only)
+// source line -> asm line numbers (1-based, non-elision targets only)
 const deepMap = {
   7: [3],
   // radius = new int(0)         -> default ctor: call operator new
@@ -162,7 +162,7 @@ const deepSteps = [{
   line: [11, 19],
   cells: [circle("a", "ra", true), circle("b", "rb", true), RA(), RB()],
   caption: {
-    cpp: "The user-defined copy ctor does `radius = new int(*o.radius)` — `b` gets its **own** heap int.",
+    cpp: "The user-defined copy ctor does `radius = new int(*o.radius)`, so `b` gets its **own** heap int.",
     asm: "`call operator new` gives `b` a **separate** block; `b.radius` holds a **different** address from `a.radius`.",
     intuition: "A deep copy means two allocations, so `a` and `b` own **independent** blocks (Rule of Three)."
   }
@@ -170,9 +170,9 @@ const deepSteps = [{
   line: 14,
   cells: [circle("a", "ra", true), RA(), RB(true)],
   caption: {
-    cpp: "`delete radius;` runs in reverse: `~b` frees `rb`, then `~a` frees `ra` — two **separate** addresses.",
-    asm: "Each dtor loads its OWN `radius` and calls `operator delete` once — the two frees never touch the same block.",
-    intuition: "Two allocations mean two distinct frees — **no double free**."
+    cpp: "`delete radius;` runs in reverse: `~b` frees `rb`, then `~a` frees `ra`, at two **separate** addresses.",
+    asm: "Each dtor loads its own `radius` and calls `operator delete` once; the two frees never touch the same block.",
+    intuition: "Two allocations mean two distinct frees, so **no double free**."
   }
 }];
 const asmLabel = "x86-64 · Intel (idealized)";

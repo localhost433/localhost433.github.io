@@ -36,17 +36,17 @@ export default scene({
     predict: {
       ask: "With the **default** copy `Circle b = a;`, how many heap `int`s exist afterward?",
       choices: [{
-        label: "One — `a` and `b` share it",
+        label: "One: `a` and `b` share it",
         correct: true
       }, {
-        label: "Two — `b` gets its own"
+        label: "Two: `b` gets its own"
       }],
-      why: "The default copy is **memberwise**: it copies the `radius` **pointer value**, not the block it points to. So `a` and `b` share one heap `int` — the setup for a double free."
+      why: "The default copy is **memberwise**: it copies the `radius` **pointer value**, not the block it points to. So `a` and `b` share one heap `int`, the setup for a double free."
     },
     cells: [circle("a", "ra"), circle("b", "ra", true), RA()],
     caption: {
       cpp: "Members are copied memberwise, so `b.radius` holds the **same address** as `a.radius`.",
-      intuition: "A shallow copy duplicates the pointer, not the pointee."
+      intuition: "A shallow copy duplicates the pointer and leaves the pointee shared."
     }
   }]
 });

@@ -4,22 +4,22 @@ import React from "react";
 import { DiagramSvg, DiagramCard, CodeBlock, KnobBar, diagramPalette } from "@course";
 import { Button } from "@kit";
 
-/* note 22, the double-dispatch tracer. The one thing in L21 a static diagram cannot
-   carry: `s.accept(v)` reaches one of NINE method bodies, and it takes three separate
-   language rules to get there — a virtual call, then an OVERLOAD chosen at compile
+/* note 22, the double-dispatch tracer. What a static diagram cannot carry in L21:
+   `s.accept(v)` reaches one of nine method bodies, and it takes three separate
+   language rules to get there: a virtual call, then an overload chosen at compile
    time, then a second virtual call.
 
-   The grid is the point. Columns are shapes and rows are visitors, and the two axes
-   are selected by DIFFERENT mechanisms:
+   Columns are shapes and rows are visitors, and the two axes
+   are selected by different mechanisms:
 
-     column  <- which `visit` OVERLOAD the compiler bound, from the STATIC type of
+     column  <- which `visit` overload the compiler bound, from the static type of
                 `this` inside accept (a Circle, because we are in Circle.accept)
-     row     <- which class's implementation runs, from the RUNTIME type of `visitor`
+     row     <- which class's implementation runs, from the runtime type of `visitor`
 
    Turn `accept` off and the three columns collapse into one: `v.visit(s)` binds
-   `visit(Shape)` because `s` is DECLARED Shape, and the concrete type has to be
+   `visit(Shape)` because `s` is declared Shape, and the concrete type has to be
    recovered by hand with instanceof. Nine cells become three, and note 06's
-   static-vs-dynamic binding is the whole explanation. */
+   static-vs-dynamic binding is the explanation. */
 
 const SHAPES = ["Circle", "Rectangle", "Triangle"];
 const VISITORS = ["Rotator", "Resizer", "Flipper"];
@@ -127,7 +127,7 @@ const acceptSteps = (shape, vis, si) => [{
     className: "ui-ic"
   }, "this"), " ", "is statically a ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
-  }, shape), " \u2014 so the compiler picked", " ", /*#__PURE__*/React.createElement("code", {
+  }, shape), ", so the compiler picked", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
   }, "visit(", shape, ")"), " when it compiled this line, and no", " ", "other overload can ever run from here. That fixes the ", /*#__PURE__*/React.createElement("strong", null, "column"), ",", " ", "and it is why every element class needs its own one-line", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
@@ -147,7 +147,7 @@ const acceptSteps = (shape, vis, si) => [{
   title: "③ a virtual call on the visitor",
   body: /*#__PURE__*/React.createElement(React.Fragment, null, "That chosen overload is still a virtual call, now on", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
-  }, "visitor"), " \u2014 whose run-time type is", " ", /*#__PURE__*/React.createElement("code", {
+  }, "visitor"), ", whose run-time type is", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
   }, vis), ". That fixes the ", /*#__PURE__*/React.createElement("strong", null, "row"), ". Two runtime types, consulted one at a time, land on one of nine bodies:", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
@@ -163,7 +163,7 @@ const directSteps = (shape, vis) => [{
     className: "ui-ic"
   }, "s"), " is ", /*#__PURE__*/React.createElement("em", null, "declared"), " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
-  }, "Shape"), ". Overload resolution is a compile-time rule, so it can only use that declared type \u2014 it binds ", /*#__PURE__*/React.createElement("code", {
+  }, "Shape"), ". Overload resolution is a compile-time rule, so it can only use that declared type, so it binds ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
   }, "visit(Shape)"), ".", " ", "That ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
@@ -182,7 +182,7 @@ const directSteps = (shape, vis) => [{
     className: "ui-ic"
   }, "visitor"), " to", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
-  }, vis, ".visit(Shape)"), " \u2014 and now the method has to recover by hand what the compiler discarded. Nine bodies have collapsed into three, each holding the ", /*#__PURE__*/React.createElement("code", {
+  }, vis, ".visit(Shape)"), ", and now the method has to recover by hand what the compiler discarded. Nine bodies have collapsed into three, each holding the ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
   }, "instanceof"), " chain that Open\u2013Closed exists", " ", "to delete. This is the design Visitor is bought to avoid.")
 }];
@@ -360,29 +360,26 @@ function Grid({
     y: HDR_Y - 6,
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
-      fontWeight: 700,
-      letterSpacing: ".05em"
+      fontSize: 11,
+      fontWeight: 700
     }
-  }, "THE OBJECTS"), /*#__PURE__*/React.createElement("text", {
+  }, "The objects"), /*#__PURE__*/React.createElement("text", {
     x: COL0_X,
     y: HDR_Y - 6,
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
-      fontWeight: 700,
-      letterSpacing: ".05em"
+      fontSize: 11,
+      fontWeight: 700
     }
-  }, accept ? "WHICH OVERLOAD  (compile time)" : "THE ONLY OVERLOAD  (compile time)"), /*#__PURE__*/React.createElement("text", {
+  }, accept ? "Which overload (compile time)" : "The only overload (compile time)"), /*#__PURE__*/React.createElement("text", {
     x: GRID_X,
     y: H - 8,
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
-      fontWeight: 700,
-      letterSpacing: ".05em"
+      fontSize: 11,
+      fontWeight: 700
     }
-  }, accept ? "WHICH CLASS  (run time)" : "WHICH CLASS  (run time) — 9 bodies became 3"));
+  }, accept ? "Which class (run time)" : "Which class (run time): 9 bodies became 3"));
 }
 export default function VisitorDoubleDispatch() {
   const [shape, setShape] = React.useState("Circle");
@@ -404,7 +401,7 @@ export default function VisitorDoubleDispatch() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Double dispatch \u2014 how s.accept(v) finds one of nine bodies"), /*#__PURE__*/React.createElement(KnobBar, {
+  }, "Double dispatch: how s.accept(v) finds one of nine bodies"), /*#__PURE__*/React.createElement(KnobBar, {
     knobs: KNOBS,
     value: {
       shape,
@@ -427,7 +424,7 @@ export default function VisitorDoubleDispatch() {
     activeLine: step.lines
   }), /*#__PURE__*/React.createElement("p", {
     className: "mm-scene__caption"
-  }, /*#__PURE__*/React.createElement("strong", null, step.title), " — ", step.body), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, step.title), ": ", step.body), /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__nav"
   }, /*#__PURE__*/React.createElement(Button, {
     variant: "ghost",

@@ -15,7 +15,7 @@ export default mcq({
     }, {
       text: "Native method stacks"
     }],
-    why: "The **heap** and **method area** are shared across all threads. JVM stacks, PC registers, and native method stacks are **per-thread** — each thread gets its own."
+    why: "The **heap** and **method area** are shared across all threads. JVM stacks, PC registers, and native method stacks are **per-thread**: each thread gets its own."
   }, {
     stem: "In what order does class loading proceed for a class on first active use?",
     choices: [{
@@ -28,7 +28,7 @@ export default mcq({
     }, {
       text: "load → initialize → link"
     }],
-    why: "A class is **loaded** (bytecode → `Class` metadata), then **linked** — verify, prepare (static defaults), resolve — then **initialized** (static initializers run) on first active use."
+    why: "A class is **loaded** (bytecode → `Class` metadata), then **linked** (verify, prepare static defaults, resolve), then **initialized** (static initializers run) on first active use."
   }, {
     stem: "True or false: `.class` files contain native machine instructions for the host CPU.",
     choices: [{
@@ -37,7 +37,7 @@ export default mcq({
       text: "False",
       correct: true
     }],
-    why: "`.class` files contain **JVM bytecode** and class metadata — a portable, software-defined instruction set. The interpreter or JIT turns bytecode into native instructions at run time."
+    why: "`.class` files contain **JVM bytecode** and class metadata, a portable, software-defined instruction set. The interpreter or JIT turns bytecode into native instructions at run time."
   }, {
     stem: "After `iconst_1`, `iconst_2`, `iadd`, what is on top of the operand stack?",
     figure: {
@@ -52,7 +52,7 @@ export default mcq({
     }, {
       text: "`1`, with `2` below it"
     }, {
-      text: "nothing — the stack is empty"
+      text: "nothing: the stack is empty"
     }],
     why: "`iadd` pops the two top ints (`2` then `1`), adds them, and pushes the single result `3`. Two operands are consumed, one is produced."
   }]

@@ -1,13 +1,12 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge, Actor } from "@course";
 
-/* note 15, the Boundary/Control/Entity picture from L15, drawn as the lecture
-   drew it: the system box between the user and the DBMS, sliced into three
-   layers. Boundary objects sit wherever the system touches the outside — the
-   input/output forms on the user edge AND the DB connection on the database
-   edge. One control object (the Handler) orchestrates in the middle, fanning
-   out to the entity objects that hold the domain data. Colour names the
-   stereotype, so the legend is part of the figure. */
+/* Note 15: the Boundary/Control/Entity picture from L15. The system box sits between
+   the user and the DBMS, sliced into three layers. Boundary objects are where the
+   system touches the outside (input/output forms on the user edge, the DB connection
+   on the database edge). One control object (the Handler) fans out to the entity
+   objects that hold the domain data. Colour names the stereotype; the legend is part
+   of the figure. */
 
 const SYS = { x: 150, y: 40, w: 560, h: 280 };
 const CTRL = { cx: 455, cy: 195 };
@@ -57,15 +56,15 @@ export default function BceThreeLayer() {
       {entities.map((ex, i) => (
         <DiagramBox key={i} cx={ex} cy={ENTY} w={48} h={28} label={"e" + (i + 1)} sub={1} />
       ))}
-      <text x={460} y={62} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic" }}>
-        entity objects — the data
+      <text x={460} y={62} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>
+        entity objects: the data
       </text>
 
       {/* DB-connection boundary on the DBMS edge */}
       <DiagramBox cx={DBB.cx} cy={DBB.cy} w={84} h={34} label="DBConn" note="boundary" sub={0} />
       <DiagramEdge from={{ x: CTRL.cx + 46, y: CTRL.cy }} to={{ x: DBB.cx - 42, y: DBB.cy }} />
 
-      {/* external DBMS — a proper database cylinder (top rim + curved base) */}
+      {/* external DBMS: database cylinder (top rim + curved base) */}
       <g>
         <path d="M 774 160 L 774 210 A 30 8 0 0 0 834 210 L 834 160"
           style={{ fill: "var(--mm-cell-bg)", stroke: "var(--mm-cell-bd)", strokeWidth: 1.5 }} />
@@ -73,7 +72,7 @@ export default function BceThreeLayer() {
           style={{ fill: "var(--mm-cell-bg)", stroke: "var(--mm-cell-bd)", strokeWidth: 1.5 }} />
         <text x={804} y={191} textAnchor="middle" style={{ fill: "var(--mm-cell-fg)", fontSize: 12, fontWeight: 700 }}>DBMS</text>
       </g>
-      {/* request out to the store, rows back — two clean parallel arrows */}
+      {/* request out to the store, rows back: two parallel arrows */}
       <DiagramEdge from={{ x: 694, y: 174 }} to={{ x: 770, y: 174 }} />
       <DiagramEdge from={{ x: 770, y: 192 }} to={{ x: 694, y: 192 }} />
 
@@ -85,7 +84,7 @@ export default function BceThreeLayer() {
             style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{l.label}</text>
         </g>
       ))}
-      <text x={430} y={386} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic" }}>
+      <text x={430} y={386} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>
         boundary = every edge the system touches, including the database
       </text>
     </DiagramSvg>

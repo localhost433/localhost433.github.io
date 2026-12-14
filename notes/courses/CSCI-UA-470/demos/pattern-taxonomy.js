@@ -2,24 +2,22 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, DiagramCard, DiagramEdge, diagramCardHeight } from "@course";
 
-/* notes 19–21, the opener; L18's roadmap slide turned into the map the three
-   pattern notes share. The deck draws OOP → SOLID → Design patterns and then splits
-   the last one three ways; the useful addition is the QUESTION each category
-   answers, because that is what actually tells them apart on an exam. The card for
-   each category also lists its members, so the map doubles as a checklist of what
-   the three lectures cover. */
+/* Notes 19-21, the opener: L18's roadmap as the map the three pattern notes share.
+   The roadmap draws OOP -> SOLID -> Design patterns and splits the last three ways;
+   this adds the question each category answers. The card for each category also lists
+   its members, so the map doubles as a checklist of what the three lectures cover. */
 
 const CATS = [{
   title: "Creational",
-  q: "how objects get MADE",
+  q: "how objects get made",
   rows: ["Singleton", "Factory", "Abstract Factory"]
 }, {
   title: "Structural",
-  q: "how objects are COMPOSED",
+  q: "how objects are composed",
   rows: ["Adapter", "Composition", "Flyweight", "Proxy", "Facade", "Bridge", "Decorator"]
 }, {
   title: "Behavioral",
-  q: "how objects TALK",
+  q: "how objects talk",
   rows: ["Template Method", "Strategy", "State", "Command", "Mediator", "Observer", "Chain of Resp.", "Iterator"]
 }];
 const PAD = 14,
@@ -52,7 +50,7 @@ export default function PatternTaxonomy() {
   }, "The catalog, in three questions"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 760,
-    ariaLabel: "Design patterns split into three categories. Creational \u2014 how objects get made: Singleton, Factory, Abstract Factory. Structural \u2014 how objects are composed: Adapter, Composition, Flyweight, Proxy, Facade, Bridge, Decorator. Behavioral \u2014 how objects talk: Template Method, Strategy, State, Command, Mediator, Observer, Chain of Responsibilities, Iterator."
+    ariaLabel: "Design patterns split into three categories. Creational, how objects get made: Singleton, Factory, Abstract Factory. Structural, how objects are composed: Adapter, Composition, Flyweight, Proxy, Facade, Bridge, Decorator. Behavioral, how objects talk: Template Method, Strategy, State, Command, Mediator, Observer, Chain of Responsibilities, Iterator."
   }, /*#__PURE__*/React.createElement(DiagramBox, {
     cx: hubCx,
     cy: hubCy,
@@ -84,5 +82,5 @@ export default function PatternTaxonomy() {
     }));
   })), /*#__PURE__*/React.createElement("p", {
     className: "mm-scene__caption"
-  }, "The three categories are not a filing convenience \u2014 they are three different questions. Ask ", /*#__PURE__*/React.createElement("strong", null, "how does this object get created"), " and you are in the creational column; ", /*#__PURE__*/React.createElement("strong", null, "how are these objects wired together"), " and you are in the structural one; ", /*#__PURE__*/React.createElement("strong", null, "who calls whom, and when"), " and you are in the behavioral one. Most \"which pattern is this?\" questions are answered by picking the column first."));
+  }, "The three categories correspond to three different questions. Ask ", /*#__PURE__*/React.createElement("strong", null, "how does this object get created"), " and you are in the creational column; ", /*#__PURE__*/React.createElement("strong", null, "how are these objects wired together"), " and you are in the structural one; ", /*#__PURE__*/React.createElement("strong", null, "who calls whom, and when"), " and you are in the behavioral one. Most \"which pattern is this?\" questions are answered by picking the column first."));
 }

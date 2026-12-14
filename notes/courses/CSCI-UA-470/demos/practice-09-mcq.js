@@ -15,7 +15,7 @@ export default mcq({
     }, {
       text: "Both are resolved at compile time"
     }],
-    why: "**Overriding** is dynamic dispatch — the runtime class picks the body. **Overloading** is chosen by the compiler from the static argument types, so it's resolved at compile time."
+    why: "**Overriding** is dynamic dispatch: the runtime class picks the body. **Overloading** is chosen by the compiler from the static argument types, so it's resolved at compile time."
   }, {
     stem: "Given `Drawable d = new Circle();`, what must be true for this to compile?",
     figure: {
@@ -32,7 +32,7 @@ export default mcq({
     }, {
       text: "`Circle` must extend `Drawable` instead"
     }],
-    why: "Java is **nominally** typed: a handle of interface type accepts an object only if its class actually **`implements`** that interface — having a matching method by coincidence is not enough."
+    why: "Java is **nominally** typed: a handle of interface type accepts an object only if its class actually **`implements`** that interface; having a matching method by coincidence is not enough."
   }, {
     stem: "True or false: a class with an `abstract` method can still be instantiated with `new`.",
     choices: [{
@@ -52,8 +52,8 @@ export default mcq({
     }, {
       text: "Marks the method `final` so it can't be overridden further"
     }, {
-      text: "Required syntax — nothing would compile without it"
+      text: "Required syntax: nothing would compile without it"
     }],
-    why: "`@Override` is a **compile-time check**: if the method doesn't match a supertype method (e.g. a typo'd signature), compilation fails. It doesn't change dispatch — Java methods are already virtual by default."
+    why: "`@Override` is a **compile-time check**: if the method doesn't match a supertype method (e.g. a typo'd signature), compilation fails. It doesn't change dispatch: Java methods are already virtual by default."
   }]
 });

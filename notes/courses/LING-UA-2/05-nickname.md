@@ -58,10 +58,6 @@ This single-syllable output is the **truncatum**.
 - whatever → whatev → whatevs;
 - amazing → amaz → amazeballs.
 
-**Takeaways**
-- English nicknaming ≈ **truncate** then **affix**, subject to **phonotactics**, stress, and a few well-attested exceptions.
-- The process is **productive**, historically **attested**, and part of speakers’ tacit knowledge.
-
 ---
 
 ## Reduplication (focus on French; English comparisons)
@@ -99,9 +95,7 @@ French uses **truncation** and, in many cases, **reduplication**, governed by ro
 ### English–French parallels
 - Both exhibit **assembly-line** processing, but English leans on **[i]-affixation** after a **single-syllable truncatum**, while French frequently **reduplicates** to meet **disyllabicity** and **open-syllable** preferences.
 
-**Takeaways**
-- French hypocoristics = truncation **+** constraint-satisfying **reduplication**; strategy choice (left/right edge, reversal, simplification) follows general phonological pressures.
-- Reduplication as a nickname device in Indo-European is **concentrated in hypocoristics**, even if reduplication is widespread typologically.
+In Indo-European, reduplication as a nickname device is **concentrated in hypocoristics**, even though reduplication is widespread typologically.
 
 ---
 

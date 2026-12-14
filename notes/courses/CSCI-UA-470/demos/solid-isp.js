@@ -2,11 +2,11 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, CrossOut, diagramCardHeight, ab, cls } from "@course";
 
-/* note 16; ISP. Left, crossed out: one fat Movable interface with move() AND
-   jump(), realized by Vehicle, Person, and Bird — forcing Vehicle to stub
-   jump() with an empty body (the lecture's `{}` margin note). Right: the
-   interface split in two; every class now implements exactly the methods it
-   can honour. Dashed edges are realization, as in note 15. */
+/* Note 16; ISP. Left, crossed out: one fat Movable interface with move() and jump(),
+   realized by Vehicle, Person, and Bird, forcing Vehicle to stub jump() with an empty
+   body (the lecture's `{}` margin note). Right: the interface split in two; every
+   class implements exactly the methods it can honour. Dashed edges are realization,
+   as in note 15. */
 
 const iface = (title, methods) => ({
   title,
@@ -73,26 +73,26 @@ export default function SolidIsp() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 990 362",
     maxWidth: 760,
-    ariaLabel: "Interface Segregation Principle. Left, crossed out: a fat Movable interface declaring move and jump, realized by Vehicle, Person, and Bird \u2014 Vehicle is forced to stub jump with an empty body. Right: the split into Movable (move) and Jump-able (jump); Vehicle realizes only Movable, while Person and Bird realize both. All realization edges are dashed with hollow triangles."
+    ariaLabel: "Interface Segregation Principle. Left, crossed out: a fat Movable interface declaring move and jump, realized by Vehicle, Person, and Bird; Vehicle is forced to stub jump with an empty body. Right: the split into Movable (move) and Jump-able (jump); Vehicle realizes only Movable, while Person and Bird realize both. All realization edges are dashed with hollow triangles."
   }, /*#__PURE__*/React.createElement("text", {
     x: 218,
     y: 34,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-hl)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "BEFORE \u2014 one fat interface"), /*#__PURE__*/React.createElement("text", {
+  }, "Before: one fat interface"), /*#__PURE__*/React.createElement("text", {
     x: 768,
     y: 34,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "AFTER \u2014 two thin interfaces"), badKids.map((k, i) => /*#__PURE__*/React.createElement(UmlLink, {
+  }, "After: two thin interfaces"), badKids.map((k, i) => /*#__PURE__*/React.createElement(UmlLink, {
     key: i,
     orth: true,
     elbow: "vhv",
@@ -136,13 +136,13 @@ export default function SolidIsp() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "vehicles don't jump \u2014 the fat interface forces the empty stub"), /*#__PURE__*/React.createElement("text", {
+  }, "vehicles don't jump; the fat interface forces the empty stub"), /*#__PURE__*/React.createElement("text", {
     x: 492,
     y: 190,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 24,
+      fontSize: 26,
       fontWeight: 800
     }
   }, "\u21D2"), GOOD_EDGES.map(([fx, tx, my], i) => /*#__PURE__*/React.createElement(UmlLink, {
@@ -191,5 +191,5 @@ export default function SolidIsp() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "two thin contracts \u2014 each class signs only what it can honour"));
+  }, "two thin interfaces; each class implements what it can"));
 }

@@ -1,10 +1,10 @@
 import { scene, stack } from "@course";
 
-/* A reference is an ALIAS; another name for the same storage, with no object of
+/* A reference is an alias; another name for the same storage, with no object of
    its own. A *local* reference compiles to no storage (`&r == &x`); we draw it as
-   the SAME cell relabelled `x · r`. A pointer, by contrast, is a separate object
-   that stores an address. (A reference that must persist — e.g. a reference data
-   member — is implemented as a hidden 8-byte pointer; noted in a caption.) */
+   the same cell relabelled `x · r`. A pointer, by contrast, is a separate object
+   that stores an address. (A reference that must persist, such as a reference data
+   member, is implemented as a hidden 8-byte pointer; noted in a caption.) */
 
 const code =
 `int  x = 5;
@@ -21,16 +21,16 @@ const steps = [
     caption: {
       cpp: "`int x = 5;` declares a normal `int` variable on the stack.",
       asm: "`mov dword [x], 5` writes the value `5` into a real 4-byte slot.",
-      intuition: "A normal variable is real storage — the compiler emits a store for it.",
+      intuition: "A normal variable is real storage; the compiler emits a store for it.",
     },
   },
   {
     line: 2,
     cells: [X("x · r", true)],
     caption: {
-      cpp: "`int& r = x;` binds reference `r` to `x` — `r` is another name for the **same** slot (`&r == &x`).",
-      asm: "No instruction — `r` compiles to nothing; the compiler simply uses `x`'s slot wherever `r` appears.",
-      intuition: "A reference is an alias, not an object — it occupies **zero** storage of its own.",
+      cpp: "`int& r = x;` binds reference `r` to `x`; `r` is another name for the **same** slot (`&r == &x`).",
+      asm: "No instruction: `r` compiles to nothing; the compiler uses `x`'s slot wherever `r` appears.",
+      intuition: "A reference is an alias and occupies **zero** storage of its own.",
     },
   },
   {
@@ -38,7 +38,7 @@ const steps = [
     cells: [X("x · r"), P(true)],
     caption: {
       cpp: "`int* p = &x;` declares a **separate** pointer variable that stores `x`'s address.",
-      asm: "`lea rax, [x]` computes `x`'s address; `mov qword [p], rax` stores it — `p` is its own 8-byte object.",
+      asm: "`lea rax, [x]` computes `x`'s address; `mov qword [p], rax` stores it; `p` is its own 8-byte object.",
       intuition: "A pointer holds an address and can be reseated or made `null`; a reference can't.",
     },
   },

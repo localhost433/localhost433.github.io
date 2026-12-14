@@ -3,14 +3,14 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L10 - C++ const vs Java final vs true immutability.
-   The axis is WHAT gets frozen, shown as a padlock on a shared
-   name -> reference -> object chain. C++ const is fine-grained: a lock can
-   sit on the pointer, the handle, or the value — you choose. Java final is
-   coarse: the lock sits on the BINDING (the link), so the object reached
-   through it stays mutable. Immutability locks the OBJECT itself. The classic
-   trap - `final Circle c` - is a lock on the link, not on the Circle.
+   The axis is what gets frozen, shown as a padlock on a shared
+   name -> reference -> object chain. C++ const is fine-grained: the lock can
+   sit on the pointer, the handle, or the value. Java final is coarse: the lock
+   sits on the binding (the link), so the object reached through it stays
+   mutable. Immutability locks the object itself. The classic trap, `final Circle c`,
+   locks the link, not the Circle.
 
-   Drawn at viewBox width 780 with maxWidth 780 so 1 unit ≈ 1 rendered px; the
+   Drawn at viewBox width 780 with maxWidth 780 so 1 unit ≈ 1 rendered px and the
    small chain labels (name / ref / field) stay legible. */
 
 const COLS = [{
@@ -37,7 +37,7 @@ const COLS = [{
 }, {
   key: "immutable",
   title: "Immutable object",
-  subtitle: "a design, not a keyword",
+  subtitle: "a design property",
   sub: "code",
   name: "s",
   obj: "String",
@@ -151,8 +151,8 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: fg,
-      fontSize: 15,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, col.title), /*#__PURE__*/React.createElement("text", {
     x: cx,
@@ -161,7 +161,7 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: fg,
-      fontSize: 10,
+      fontSize: 11,
       opacity: 0.78
     }
   }, col.subtitle), /*#__PURE__*/React.createElement("rect", {
@@ -182,7 +182,7 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
   }, col.name), /*#__PURE__*/React.createElement("text", {
@@ -192,7 +192,7 @@ function Panel({
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 8.6
+      fontSize: 11
     }
   }, "name"), /*#__PURE__*/React.createElement("line", {
     x1: linkX1 + 2,
@@ -210,7 +210,7 @@ function Panel({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "ref"), /*#__PURE__*/React.createElement("rect", {
@@ -279,20 +279,19 @@ function Panel({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9,
+      fontSize: 11,
       fontStyle: "italic"
     }
-  }, "pick one, not all at once"), /*#__PURE__*/React.createElement("text", {
+  }, "choose one of the three"), /*#__PURE__*/React.createElement("text", {
     x: cx,
     y: PANEL.top + PANEL.h - 28,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.4,
-      fontWeight: 800,
-      letterSpacing: 0.4
+      fontSize: 11,
+      fontWeight: 700
     }
-  }, "LOCKS"), /*#__PURE__*/React.createElement("text", {
+  }, "Locks"), /*#__PURE__*/React.createElement("text", {
     x: cx,
     y: PANEL.top + PANEL.h - 13,
     textAnchor: "middle",
@@ -309,7 +308,7 @@ export default function ConstFinalImmutable() {
     style: {
       display: "none"
     }
-  }, "const vs final vs immutability - what exactly is frozen"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "const vs final vs immutability"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 780 320",
     maxWidth: 780,
     ariaLabel: "Three columns comparing what is frozen on a shared name-to-reference-to-object chain. C++ const is fine-grained: a lock can sit on the pointer, the handle, or the value, so you choose what is constant. Java final is coarse: the lock sits on the binding link only, so the object reached through it stays mutable. Immutability locks the object itself, freezing the whole observable state, as in String. The trap is that a final reference to a mutable object is not an immutable object."
@@ -319,10 +318,10 @@ export default function ConstFinalImmutable() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16.5,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "what exactly gets frozen?"), /*#__PURE__*/React.createElement("text", {
+  }, "What const, final and immutability lock"), /*#__PURE__*/React.createElement("text", {
     x: 390,
     y: 50,
     textAnchor: "middle",
@@ -331,7 +330,7 @@ export default function ConstFinalImmutable() {
       fontSize: 11,
       fontStyle: "italic"
     }
-  }, "put the padlock on the binding, the handle, or the whole object"), COLS.map((col, i) => /*#__PURE__*/React.createElement(Panel, {
+  }, "A lock can sit on the binding, the handle, or the whole object"), COLS.map((col, i) => /*#__PURE__*/React.createElement(Panel, {
     key: col.key,
     col: col,
     i: i
@@ -339,7 +338,7 @@ export default function ConstFinalImmutable() {
     cols: [{
       tag: "C++ const",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Fine-grained: you choose ", /*#__PURE__*/React.createElement("em", null, "what"), " is constant \u2014 the value, the pointee viewed through a handle (", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Fine-grained: you choose ", /*#__PURE__*/React.createElement("em", null, "what"), " is constant: the value, the pointee viewed through a handle (", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "const T*"), "), the pointer itself (", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
@@ -351,7 +350,7 @@ export default function ConstFinalImmutable() {
     }, {
       tag: "Java final",
       kind: "java",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Coarse: the lock sits on a ", /*#__PURE__*/React.createElement("strong", null, "name or edge"), " \u2014 a binding (", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Coarse: the lock sits on a ", /*#__PURE__*/React.createElement("strong", null, "name or edge"), ": a binding (", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "final T x"), "), an override (", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
@@ -361,10 +360,10 @@ export default function ConstFinalImmutable() {
     }, {
       tag: "immutable",
       kind: "asm",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "A ", /*#__PURE__*/React.createElement("strong", null, "design property"), ", not a keyword: all-final fields + no setters + defensive copies freeze the ", /*#__PURE__*/React.createElement("strong", null, "whole observable state"), " (e.g. ", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "A ", /*#__PURE__*/React.createElement("strong", null, "design property"), " with no keyword of its own: all-final fields + no setters + defensive copies freeze the ", /*#__PURE__*/React.createElement("strong", null, "whole observable state"), " (e.g. ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "String"), ").")
     }],
-    punch: "const/final lock a binding or a handle; immutability locks the object itself. A final reference to a mutable object is not immutable \u2014 final Circle c still allows c.radius = 10."
+    punch: "const/final lock a binding or a handle; immutability locks the object itself. A final reference to a mutable object is not immutable: final Circle c still allows c.radius = 10."
   }));
 }

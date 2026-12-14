@@ -18,7 +18,7 @@ export default mcq({
     }, {
       text: "As a single compressed token"
     }],
-    why: "In a **text** file every datum is first turned into characters and each character encoded (e.g. ASCII). So `3.4567` becomes the six characters `3 . 4 5 6 7` — which is why a text editor can display it. A **binary** file would instead store the actual floating-point representation. Both are bits; the difference is **what the bits mean**."
+    why: "In a **text** file every datum is first turned into characters and each character encoded (e.g. ASCII). So `3.4567` becomes the six characters `3 . 4 5 6 7`, which is why a text editor can display it. A **binary** file would instead store the actual floating-point representation. Both are bits; the difference is **what the bits mean**."
   }, {
     stem: "Likewise, how is the integer `2` stored in a text file versus a binary file?",
     choices: [{
@@ -46,9 +46,9 @@ export default mcq({
     }, {
       text: "Implement `Serializable` and define its `serialize()` method"
     }, {
-      text: "Nothing — any object can be serialized by default"
+      text: "Nothing: any object can be serialized by default"
     }],
-    why: "`ObjectOutputStream.writeObject` requires the object's class to implement **`Serializable`**, a **marker interface** — it declares no methods; its mere presence tells Java the class's objects may be serialized."
+    why: "`ObjectOutputStream.writeObject` requires the object's class to implement **`Serializable`**, a **marker interface**: it declares no methods; its mere presence tells Java the class's objects may be serialized."
   }, {
     stem: "You wrote `os.writeObject(x); os.writeObject(c);` (an `Integer` then a `Circle`). How must the reader recover them?",
     figure: {
@@ -63,9 +63,9 @@ export default mcq({
     }, {
       text: "Read once into a single array of all objects"
     }, {
-      text: "No cast needed — `readObject()` returns the exact type"
+      text: "No cast needed: `readObject()` returns the exact type"
     }],
-    why: "Serialization is **positional**: the first `readObject()` must match the first `writeObject`, and so on. And `readObject()` is declared to return `Object`, so each result needs an **explicit cast** to the type you wrote. The stream does record each object's class — that's how a wrong cast is detected — but reads are still strictly positional."
+    why: "Serialization is **positional**: the first `readObject()` must match the first `writeObject`, and so on. And `readObject()` is declared to return `Object`, so each result needs an **explicit cast** to the type you wrote. The stream does record each object's class (that's how a wrong cast is detected) but reads are still strictly positional."
   }, {
     stem: "What do the three uses of `final` restrict?",
     choices: [{
@@ -86,15 +86,15 @@ export default mcq({
       lang: "java"
     },
     choices: [{
-      text: "(1) illegal, (2) fine — `final` freezes reference only",
+      text: "(1) illegal, (2) fine; `final` freezes reference only",
       correct: true
     }, {
-      text: "Both illegal — `final` makes the object fully immutable"
+      text: "Both illegal: `final` makes the object fully immutable"
     }, {
-      text: "Both legal — `final` only documents intent"
+      text: "Both legal: `final` only documents intent"
     }, {
       text: "(2) illegal but (1) is fine"
     }],
-    why: "For a reference, `final` freezes the **binding**: `c` cannot be reassigned to a different `Circle` (line 1 is an error). The **object itself stays mutable** — `c.radius = 5` is fine — unless the class's own fields/methods prevent it. `final` alone does **not** make an object immutable."
+    why: "For a reference, `final` freezes the **binding**: `c` cannot be reassigned to a different `Circle` (line 1 is an error). The **object itself stays mutable** (`c.radius = 5` is fine) unless the class's own fields/methods prevent it. `final` alone does **not** make an object immutable."
   }]
 });

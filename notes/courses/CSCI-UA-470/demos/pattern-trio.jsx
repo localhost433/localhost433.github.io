@@ -1,15 +1,14 @@
 import React from "react";
 import { PatternFigure, patternTree, KnobBar, ab } from "@course";
 
-/* note 21; Strategy, State and Command drawn ONCE, with a knob for the cast.
-   L20 gives all three the same picture and even the same method name (`run()`),
-   which is not sloppiness — it is the lesson. Three different problems collapse to
-   one structure: replace a String field plus an if-chain with a field of an abstract
-   type plus one polymorphic call.
+/* Note 21; Strategy, State and Command drawn once, with a knob for the cast.
+   L20 gives all three the same picture and the same method name (`run()`).
+   Three different problems share one structure: replace a String field plus an
+   if-chain with a field of an abstract type plus one polymorphic call.
 
-   Splitting these into three near-identical figures would hide exactly what the
-   student needs to see. What actually separates them is intent, and that lives in
-   the caption (and in the note's "telling the trio apart" section), not in the UML. */
+   One figure instead of three near-identical ones, because what separates them is
+   intent, which lives in the caption (and in the note's "telling the trio apart"
+   section), not in the UML. */
 
 const role = (title, kids) => ({
   parent: { title, abstract: true, sections: [{ rows: [ab("+ run()")] }] },
@@ -64,7 +63,7 @@ t.play();`,
         else                             { vibrate(); }
     }
 }`,
-    badNote: "Identical shape to Strategy's rejected half — and to Command's. That is the point: one smell, three problems.",
+    badNote: "Identical shape to Strategy's rejected half, and to Command's. The same smell appears in three different problems.",
     client: `Phone p1 = new Phone();
 p1.setState(new Vibrate());    // and it will change again later
 p1.receiveSMS();`,
@@ -91,12 +90,12 @@ p1.receiveSMS();`,
         else                               { ... }
     }
 }`,
-    badNote: "The third copy of the same rejected design. If you can spot one of these, you can spot all three — telling them apart is the harder skill.",
+    badNote: "The third copy of the same rejected design. If you can spot one of these, you can spot all three; telling them apart is the harder skill.",
     client: `Soldier s1 = new Soldier();
 s1.setCommand(new Drive());    // an object, so it can be stored,
 s1.execute();                  // queued, logged, or handed on`,
     cols: [
-      { tag: "who picks", kind: "cpp", children: <>Whoever <strong>issues</strong> the request — and the issuer and the receiver need never meet. The command object travels between them.</> },
+      { tag: "who picks", kind: "cpp", children: <>Whoever <strong>issues</strong> the request; the issuer and the receiver need never meet. The command object travels between them.</> },
       { tag: "what varies", kind: "int", children: <>The <strong>request itself becomes an object</strong>, so it can be put in a list, replayed, queued, or undone. Neither neighbour aims at that.</> },
     ],
   },
@@ -126,7 +125,7 @@ export default function PatternTrio() {
   return (
     <div className="mm-scene">
       <div className="mm-scene__title" data-artifact-title>
-        Strategy, State, Command — one picture, three meanings
+        Strategy, State, Command
       </div>
       <KnobBar knobs={KNOBS} value={{ cast }} onChange={(_, v) => setCast(v)} />
       <PatternFigure
@@ -137,7 +136,7 @@ export default function PatternTrio() {
         client={{ code: c.client, lang: "java", label: "client code" }}
         caption={{
           cols: c.cols,
-          punch: "Switch the knob and only the words change — the boxes, the arrows and the delegating call are identical in all three. Structure cannot tell these apart; intent can.",
+          punch: "Switch the knob and only the words change: the boxes, the arrows and the delegating call are identical in all three. The three patterns differ in intent.",
         }}
       />
     </div>

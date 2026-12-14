@@ -2,14 +2,13 @@
 import React from "react";
 import { patternFigure, DiagramCard, diagramCardHeight, UmlLink } from "@course";
 
-/* note 20; Facade, on L19's restaurant. The figure has to make one thing obvious:
-   the subsystem does NOT shrink. waiter, kitchen and Food are all still there, all
-   still doing the same work — the pattern adds ONE more class on top of them. That
-   is why the facade card sits below with three dashed dependencies climbing into
-   the subsystem rather than replacing it.
+/* Note 20: Facade, on L19's restaurant. The subsystem does not shrink: waiter,
+   kitchen and Food are all still there doing the same work, and the pattern adds
+   one more class on top. The facade card sits below with three dashed dependencies
+   climbing into the subsystem rather than replacing it.
 
    The seven-line client block moving from the "rejected" half into the facade's own
-   body is the entire before/after. */
+   body is the before/after. */
 
 const PAD = 14,
   CARD_W = 176,
@@ -57,7 +56,7 @@ const W = Math.round(PAD * 2 + rowW);
 const H = Math.round(facY + facH + 20 + PAD);
 const facX = PAD + rowW / 2 - CARD_W / 2;
 export default patternFigure({
-  title: "Facade — one call in front of seven",
+  title: "Facade",
   intent: "[ Hide Complexity ]",
   bad: {
     lang: "java",
@@ -68,14 +67,14 @@ food f = new food();
 w1.takeOrder(...);
 k.prepareFood(f);
 w1.deliver(f);`,
-    note: "Seven lines to place one order — and the caller has to know the objects, the order of the calls, and which of the two waiters delivers. Every client repeats the sequence, so every client can get it wrong in a new way."
+    note: "Seven lines to place one order, and the caller has to know the objects, the order of the calls, and which of the two waiters delivers. Every client repeats the sequence, so every client can get it wrong in a new way."
   },
   good: {
     width: W,
     height: H,
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 700,
-    ariaLabel: "Three subsystem classes — waiter with takeOrder and deliver, kitchen with prepareFood, and Food — sit in a row. Below them a facade class Order offers prepare(), whose body creates and drives the three, and depends on waiter, kitchen and Food with dashed arrows. The subsystem classes are unchanged.",
+    ariaLabel: "Three subsystem classes (waiter with takeOrder and deliver, kitchen with prepareFood, and Food) sit in a row. Below them a facade class Order offers prepare(), whose body creates and drives the three, and depends on waiter, kitchen and Food with dashed arrows. The subsystem classes are unchanged.",
     node: /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("text", {
       x: PAD + rowW / 2,
       y: PAD + 6,
@@ -83,10 +82,9 @@ w1.deliver(f);`,
       style: {
         fill: "var(--mm-muted)",
         fontSize: 11,
-        fontWeight: 700,
-        letterSpacing: ".05em"
+        fontWeight: 700
       }
-    }, "SUBSYSTEM \u2014 UNCHANGED"), SUB.map((s, i) => /*#__PURE__*/React.createElement(DiagramCard, {
+    }, "Subsystem, unchanged"), SUB.map((s, i) => /*#__PURE__*/React.createElement(DiagramCard, {
       key: s.title,
       x: PAD + i * (CARD_W + GAP),
       y: PAD + 16,
@@ -125,14 +123,14 @@ w1.deliver(f);`,
         fill: "var(--mm-muted)",
         fontSize: 11
       }
-    }, "the facade \u2014 the one class that is new"))
+    }, "the facade: the one class that is new"))
   },
   client: {
     lang: "java",
     label: "client code",
     code: `Order o = new Order(...);
 o.prepare();`,
-    note: "The seven lines did not vanish — they moved **inside** `Order.prepare()`, where they exist once and are written by whoever owns the restaurant, not by whoever wants dinner."
+    note: "The seven lines did not vanish; they moved **inside** `Order.prepare()`, where they exist once and are written by whoever owns the restaurant code."
   },
   caption: {
     cols: [{
@@ -144,14 +142,14 @@ o.prepare();`,
         className: "ui-ic"
       }, "kitchen"), " and ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "Food"), " are untouched and still directly usable. A facade ", /*#__PURE__*/React.createElement("strong", null, "adds"), " an entrance; it does not seal the building.")
+      }, "Food"), " are untouched and still directly usable. A facade ", /*#__PURE__*/React.createElement("strong", null, "adds"), " an entry point on top of them.")
     }, {
       tag: "new & smaller",
       kind: "int",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "Order"), " offers an interface that did not exist before \u2014 one method where there were four objects and a required call order.")
+      }, "Order"), " offers an interface that did not exist before: one method where there were four objects and a required call order.")
     }],
-    punch: "This is the wrapper that invents a new interface rather than preserving one. Adapter reshapes one class's interface; Proxy and Decorator keep an interface identical; Facade introduces a smaller one over several objects at once."
+    punch: "Facade is the wrapper that introduces a new interface. Adapter reshapes one class's interface; Proxy and Decorator keep an interface identical; Facade introduces a smaller one over several objects at once."
   }
 });

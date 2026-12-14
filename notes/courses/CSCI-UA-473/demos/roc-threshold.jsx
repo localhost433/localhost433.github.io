@@ -10,9 +10,9 @@ import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetri
    drawn per class (each integrates to 1), which is what TPR and FPR are fractions of;
    the counts in the matrix are for 10,000 people at the chosen prevalence.
 
-   The prevalence control is the point of the figure. Move it and the ROC curve, the
-   AUC, sensitivity and specificity stay put, because each is a fraction of one column
-   of the matrix. Precision and accuracy move, because they mix the columns. The COVID
+   Moving the prevalence control leaves the ROC curve, the AUC, sensitivity and
+   specificity unchanged, because each is a fraction of one column of the matrix.
+   Precision and accuracy move, because they mix the columns. The COVID
    preset puts the lecture's COVID test on this model: d = 2.563 makes sensitivity and
    specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12.
 

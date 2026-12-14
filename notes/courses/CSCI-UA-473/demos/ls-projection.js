@@ -2,24 +2,21 @@
 import React from "react";
 import { useClassColors, Figure, Canvas3D } from "@course";
 
-/* Least squares as an orthogonal projection (note 05; the figure is
-   after Elements of Statistical Learning, which draws it flat).
+/* Least squares as an orthogonal projection (note 05; after Elements of Statistical
+   Learning, which draws it flat).
 
-   Flat is the problem. The whole content of the picture is that the residual
-   leaves the plane at a right angle, and a fixed 2D projection of a 3D right
-   angle is exactly the thing a reader cannot verify by looking. Here it is drawn
-   with the shared Scene3D camera and a slow sway: a few degrees of parallax, and
-   which vector is in front of the plane stops being a guess. Reduced motion pins
-   it at the canonical pose, which is the flat drawing's pose.
+   The figure shows the residual leaving the plane at a right angle, which a fixed 2D
+   projection of a 3D right angle cannot let a reader verify. It uses the shared
+   Scene3D camera with a slow sway; a few degrees of parallax show which vector is in
+   front of the plane. Reduced motion pins the canonical pose, which is the flat
+   drawing's pose.
 
-   It is also draggable, which the sway alone cannot replace. Parallax of a few
-   degrees tells you the residual is in front of the plane; only turning the scene
-   until you are looking along the plane tells you that ŷ is *in* it and that the
-   angle at the foot of the residual is a real right angle rather than a drawn one.
-   That is the one fact the figure exists to establish, and it should be checkable.
+   The scene is also draggable: turning it until the view runs along the plane shows
+   that ŷ is in the plane and that the angle at the foot of the residual is a real
+   right angle.
 
    Scene coordinates: the column space is the z = 0 plane, so "leaves the plane"
-   is literally "has a z component". */
+   means "has a z component". */
 
 const X1 = [2.7, 0, 0];
 const X2 = [0.9, 2.1, 0];
@@ -36,9 +33,8 @@ function draw(s, C) {
     width: 1
   });
   /* Prose stays on the canvas in the UI face; every symbol is a TeX label above it.
-     Anchored to the scene's centring point rather than to a corner of the plane:
-     the corners swing off the canvas once the reader turns the scene, and a caption
-     that slides out of frame is worse than one that does not track its subject. */
+     Anchored to the scene's centring point rather than to a corner of the plane: the
+     corners swing off the canvas once the reader turns the scene. */
   s.text("the column space of X: every Xw lives here", [1.45, 1.1, 0], {
     dx: 0,
     dy: 116,
@@ -49,7 +45,7 @@ function draw(s, C) {
 
   // the two columns, and ŷ written as a combination of them
   // ŷ written head-to-tail as ŵ₁x₁ + ŵ₂x₂, so "in the plane" reads as "a
-  // combination of the columns" rather than as a claim about the picture.
+  // combination of the columns".
   s.seg([0, 0, 0], [A * X1[0], A * X1[1], 0], {
     color: C.muted,
     width: 1.5,

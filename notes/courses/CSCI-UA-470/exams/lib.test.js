@@ -79,7 +79,7 @@ test("inlineExam does not false-trip on bare __FILE__/__LINE__ tokens in questio
 test("inlineExam inserts data containing $-substitution sequences literally", () => {
   const d = { ...goodData, questions: [{ ...goodQ, prompt: "cost is $$5 and $& and $1" }] };
   const out = inlineExam({ shell: SHELL, engineLib: "", data: d });
-  // The literal text must survive JSON-encoded, not be mangled by $-substitution
+  // The literal text must survive JSON-encoded, not altered by $-substitution
   assert.ok(out.includes(JSON.stringify("cost is $$5 and $& and $1").slice(1, -1)));
 });
 

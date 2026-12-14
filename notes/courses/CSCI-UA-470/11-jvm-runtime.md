@@ -12,8 +12,7 @@ Use [note 10](note.html?course=CSCI-UA-470&note=10-java-files-final) for files, 
 ## The life of one Java program
 
 A single program passes through seven stages, from source to reclaimed memory.
-This note follows the same seven steps, and the demos below animate several of
-them.
+The demos below animate several of them.
 
 | # | Stage | Who acts | What happens |
 |---|---|---|---|
@@ -47,7 +46,7 @@ The final executable contains machine code for a particular platform. Therefore:
 - A Linux executable is for Linux.
 - A Windows executable is for Windows.
 
-This is why the lecture labels C++ as platform dependent / not portable.
+That is why C++ is called platform dependent (not portable).
 
 ### Java: platform-independent bytecode
 
@@ -55,13 +54,13 @@ Java starts from `.java` source files, and the Java compiler produces `.class` f
 
 A `.class` file contains bytecode, not native machine code. The user runs the program through a JVM installed for their platform: `.java` source → `javac` compiler → `.class` bytecode → a JVM for macOS / Linux / Windows → native execution on that machine.
 
-This is why the lecture labels Java as platform independent / portable.
+That is why Java is called platform independent (portable).
 
 Portability comes from moving the platform-specific part into the JVM. Each platform needs its own JVM implementation, but the same `.class` file can be fed to all of them.
 
 ## The JVM at a glance
 
-The lecture diagram separates the JVM into three major parts, the class loaders, the runtime areas, and the execution engine, plus the Java Native Interface (JNI) that bridges out to platform-native libraries (`.dll`, `.so`, `.dylib`):
+The JVM has three major parts, the class loaders, the runtime areas, and the execution engine, plus the Java Native Interface (JNI) that bridges out to platform-native libraries (`.dll`, `.so`, `.dylib`):
 
 ```artifact src=demos/jvm-architecture-map.jsx static
 ```
@@ -70,11 +69,11 @@ Every section that follows covers one box of this map, and each box corresponds 
 
 ## Physical machine versus virtual machine
 
-The lecture contrasts a physical machine with a virtual machine. Recall the two pipelines above; the deeper difference is the machine model each targets.
+Beyond the two pipelines above, the deeper difference between C++ and Java is the machine model each targets.
 
 ### Physical machine model
 
-C++ assembly code is close to the physical CPU's instruction set. The lecture diagram uses register-style operations such as:
+C++ assembly code is close to the physical CPU's instruction set. Register-style operations look like this:
 
 ```asm
 mov $5, %rbx
@@ -86,16 +85,16 @@ add %rcx, %rax
 
 The machine has:
 
-- **CPU** — includes components such as a control unit and an arithmetic logic unit.
-- **Registers** — used directly by native instructions.
-- **RAM** — contains areas such as stack, heap, global/static storage, and code.
-- **Persistent storage** — an HDD or SSD.
+- **CPU**: includes components such as a control unit and an arithmetic logic unit.
+- **Registers**: used directly by native instructions.
+- **RAM**: contains areas such as stack, heap, global/static storage, and code.
+- **Persistent storage**: an HDD or SSD.
 
 This is a register-based execution model: instructions often name registers explicitly.
 
 ### Virtual machine model
 
-The `.class` file contains bytecode plus other class metadata. The lecture diagram uses stack-style bytecode such as `iload_1`, `iload_2`, `iadd`, `ireturn`. That is not a simplification: it is exactly what `javac` emits for `int add(int a, int b) { return a + b; }` (as an instance method), and the operand-stack demo below shows the real `javap -c` output beside the method that produced it.
+The `.class` file contains bytecode plus other class metadata. Stack-style bytecode looks like `iload_1`, `iload_2`, `iadd`, `ireturn`. That is what `javac` emits for `int add(int a, int b) { return a + b; }` (as an instance method), and the operand-stack demo below shows the real `javap -c` output beside the method that produced it.
 
 The JVM is a software machine. It defines a virtual instruction set, virtual runtime memory areas, and rules for loading and executing bytecode. The physical CPU still does the final work, but Java bytecode is not itself the physical CPU's native instruction set.
 
@@ -120,7 +119,7 @@ trace below steps through the stack machine on its own, running
 
 The operand-stack trace above is pure arithmetic. Object creation adds two more
 regions: the Method Area (the class blueprint) and the Heap (the object
-itself). Step through the workshop's Program A (`new Point()`, set `x` and `y`,
+itself). Step through Program A from the mini-VM workshop above (`new Point()`, set `x` and `y`,
 print) and watch each JVM region light up as its opcode runs:
 
 ```artifact src=demos/jvm-object-lifecycle.jsx
@@ -137,7 +136,7 @@ A class meets the three subsystems of the map above in order: the class loaders 
 
 ### Class loaders
 
-The lecture names three loaders:
+There are three loaders:
 
 | Loader | What it loads |
 |---|---|
@@ -179,7 +178,7 @@ the JVM: it must pass the same verification as any other.
 
 ### Runtime areas
 
-The lecture JVM memory diagram includes the following areas:
+The JVM has these runtime areas:
 
 | JVM area | Role |
 |---|---|
@@ -189,17 +188,9 @@ The lecture JVM memory diagram includes the following areas:
 | Heap Area | stores object data |
 | Method Area | stores class-level information loaded from `.class` files, including method/class metadata |
 
-The diagram labels:
-
-- "stack for every thread" near the Stack Area,
-- "address of current instruction" near the PC Register,
-- "stack for native method code" near the native-method area,
-- "object data" near the Heap Area,
-- "input class" near the Method Area.
-
 ### Execution engine
 
-The execution engine runs bytecode. The lecture lists:
+The execution engine runs bytecode. It has three components:
 
 | Component | Role |
 |---|---|

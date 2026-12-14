@@ -4,7 +4,7 @@
  * This proves it: compile demos/bytecode/*.java, run javap -c, and assert every
  * opcode line embedded in the demo .jsx still matches, in order.
  *
- * Run: npm run check:bytecode      (skips cleanly when no JDK is installed)
+ * Run: npm run check:bytecode      (skipped when no JDK is installed)
  */
 "use strict";
 
@@ -69,7 +69,7 @@ function embeddedMethodDecl(jsx) {
   return norm(lines[codeIdx - 1]);
 }
 
-// Parse `const asmMap = { ... };` out of the .jsx source WITHOUT executing it
+// Parse `const asmMap = { ... };` out of the .jsx source without executing it;
 // a regex over the object-literal text is enough: keys are line numbers, values
 // are `[n, n, ...]` arrays of asm line numbers.
 function parseAsmMap(jsx) {
@@ -99,21 +99,21 @@ function parseStepAsmLines(jsx) {
   return { pairs, all };
 }
 
-// The asmMap CONTRACT: every target line it (or a step's asmLine) points at must
+// The asmMap contract: every target line it (or a step's asmLine) points at must
 // be a real instruction line in the demo's `asm` literal, and a step's own
 // asmLine must agree with what asmMap says for that step's source line. Content
-// equality (checked above) says nothing about this, it's what actually decides
-// which rows the pane highlights. Returns a list of human-readable problems.
+// equality (checked above) does not cover this, and it decides which rows the
+// pane highlights. Returns a list of human-readable problems.
 function checkAsmMapContract(jsx, jsxName) {
   const problems = [];
   const lines = rawAsm(jsx).split("\n");
   const N = lines.length;
   const isRealInstr = (n) => n >= 1 && n <= N && INSTR.test(lines[n - 1]);
-  // One deliberate exception: a demo may map its Java method-signature source
-  // line to the bytecode's own method-declaration row (e.g. jvm-operand-stack.jsx
-  // maps "int add(int a, int b) {" -> "int add(int, int);"), pairing the two
-  // signatures. That row isn't an instruction, but it's a real, addressable line,
-  // unlike a blank line, an elision row, or the "class"/"Code:" structural rows.
+  // Exception: a demo may map its Java method-signature source line to the
+  // bytecode's own method-declaration row (e.g. jvm-operand-stack.jsx maps
+  // "int add(int a, int b) {" -> "int add(int, int);"), pairing the two signatures.
+  // That row is not an instruction but is a real, addressable line, unlike a blank
+  // line, an elision row, or the "class"/"Code:" structural rows.
   const codeIdx = lines.findIndex((l) => /^\s*Code:\s*$/.test(l));
   const declLine = codeIdx >= 1 ? codeIdx : -1; // 1-based index of the line just above "Code:"
   const isValidTarget = (n) => isRealInstr(n) || n === declLine;
@@ -150,7 +150,7 @@ function checkAsmMapContract(jsx, jsxName) {
     }
   } else if (all.length) {
     // (2), fallback: no adjacent line/asmLine pair could be parsed, so only check
-    // that every asmLine value appears SOMEWHERE in the union of asmMap's targets.
+    // that every asmLine value appears somewhere in the union of asmMap's targets.
     const union = new Set(targets.map((t) => t.asmLine));
     for (const a of all) {
       if (!union.has(a)) problems.push(`${jsxName}: step asmLine ${a} is not a member of any asmMap target group`);

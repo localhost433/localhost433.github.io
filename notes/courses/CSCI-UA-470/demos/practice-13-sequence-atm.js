@@ -3,13 +3,13 @@
 import { sequenceOrder } from "@course";
 
 /* note 13 practice (3 of 3), the step up: withdrawing cash at an ATM. No self-call
-   this time, but TWO round-trips to the bank (authorize, then debit), so the order
-   is forced by data dependencies — you cannot withdraw before you are authorized,
-   and cash is only dispensed after the account is actually debited. The bank's
-   activation bar therefore appears twice down its lifeline. Direction is given. */
+   this time, but two round-trips to the bank (authorize, then debit), so the order
+   is forced by data dependencies: no withdrawal before authorization, and cash is
+   only dispensed after the account is debited. The bank's activation bar
+   therefore appears twice down its lifeline. Direction is given. */
 
 export default sequenceOrder({
-  prompt: "Order the messages of an ATM cash withdrawal. Watch the data dependencies — each call needs the result of an earlier one.",
+  prompt: "Order the messages of an ATM cash withdrawal. Watch the data dependencies: each call needs the result of an earlier one.",
   participants: [{
     id: "cust",
     label: "Customer",
@@ -27,7 +27,7 @@ export default sequenceOrder({
     to: "atm",
     label: "insertCard(card, pin)",
     kind: "sync",
-    why: "Nothing can happen until the card and PIN enter the machine — this call opens the session."
+    why: "Nothing can happen until the card and PIN enter the machine; this call opens the session."
   }, {
     id: "auth",
     from: "atm",
@@ -55,7 +55,7 @@ export default sequenceOrder({
     to: "bank",
     label: "debit(account, amount)",
     kind: "sync",
-    why: "The account is debited before any money is released — the bank records it first."
+    why: "The account is debited before any money is released; the bank records it first."
   }, {
     id: "balance",
     from: "bank",
@@ -69,7 +69,7 @@ export default sequenceOrder({
     to: "cust",
     label: "cash",
     kind: "return",
-    why: "Cash is handed over last, only after the account has actually been charged."
+    why: "Cash is handed over last, only after the account has been charged."
   }],
   activations: [{
     p: "atm",

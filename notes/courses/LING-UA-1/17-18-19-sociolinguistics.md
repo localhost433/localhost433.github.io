@@ -249,7 +249,7 @@ Dialect spoken by many Mexican Americans in California and the Southwestern regi
 - Many ChE speakers (and AAE speakers) are bidialectal, which means they use both ChE and SAE depending on the context
   - Code-switching
   - Translanguaging, Translingual Practice
-- ChE is not just English with a Spanish accent; it has specific features and, like any dialect, is rule-governed
+- ChE has its own specific features and, like any dialect, is rule-governed; it is more than English with a Spanish accent
 
 ---
 

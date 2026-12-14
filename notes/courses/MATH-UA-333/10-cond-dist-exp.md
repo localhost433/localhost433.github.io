@@ -19,13 +19,11 @@ Example: roll two dice.
   P(Y=2+k\mid X=2)=\frac16,\quad k=1,\dots,6.
   $$
 
-This leads to **conditional distributions**.
-
 ---
 
 ## Discrete conditional distributions
 
-Let $X,Y$ be discrete with joint pmf $p_{X,Y}$.
+Conditioning on an observed value changes the distribution, so we give the new distribution a name. Let $X,Y$ be discrete with joint pmf $p_{X,Y}$.
 
 For $b$ with $p_Y(b)>0$, the **conditional pmf of $X$ given $Y=b$** is
 $$
@@ -130,8 +128,6 @@ $$
 \E[Y] = \E\big[\E[Y\mid X]\big]
 = \E[2X] = 1.
 $$
-
-This illustrates conditional expectation and the law of total expectation.
 
 ---
 

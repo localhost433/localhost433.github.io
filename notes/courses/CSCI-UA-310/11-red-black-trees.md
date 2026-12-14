@@ -5,7 +5,7 @@ date: 2026-02-25
 
 ## Roadmap
 
-**Red-Black Trees** are a self-balancing variant of BSTs that guarantee $O(\log n)$ height. This lecture covers the structural invariants, rotations, and insertion.
+**Red-Black Trees** are a self-balancing variant of BSTs that guarantee $O(\log n)$ height. These notes cover the structural invariants, rotations, and insertion.
 
 1. **Red-Black Properties**: The five invariants.
 2. **Height Guarantee**: Why the properties ensure $O(\log n)$ height.
@@ -131,7 +131,7 @@ Running time: $O(\log n)$ — the fixup traverses up at most $O(\log n)$ levels,
 
 Deletion is similar in structure: remove the node with standard BST deletion, then call a fixup procedure. The fixup handles four cases (symmetric to insertion) and runs in $O(\log n)$ time.
 
-The key insight is that a "double-black" violation is introduced when a black node is removed, and the fixup redistributes blackness through rotations and recolorings.
+Removing a black node introduces a "double-black" violation, and the fixup redistributes blackness through rotations and recolorings.
 
 ---
 

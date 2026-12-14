@@ -54,7 +54,7 @@ const steps = [
     cells: [THIS(), A(), B(), EMPTY(), PC("before 0", "")],
     caption: {
       jvm: "A JVM frame starts with a local-variable array and an empty operand stack. In this instance method, local slot `0` holds `this`, while slots `1` and `2` hold the integer arguments.",
-      intuition: "`add` takes **two** parameters, yet the bytecode reads slots **1** and **2** — because slot `0` is the invisible `this`. That is why the first argument is not slot `0`.",
+      intuition: "`add` takes **two** parameters, yet the bytecode reads slots **1** and **2**, because slot `0` is the invisible `this`. That is why the first argument is not slot `0`.",
     },
   },
   {
@@ -92,7 +92,7 @@ const steps = [
 ];
 
 export default scene({
-  title: "JVM operand stack trace - frame, iload, iadd, ireturn",
+  title: "JVM operand stack trace: frame, iload, iadd, ireturn",
   code,
   lang: "java",
   asm,

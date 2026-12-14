@@ -83,7 +83,7 @@ const steps = [{
   cells: [X(), C(true), XOBJ(), COBJ(true), R1(), R2(true)],
   caption: {
     java: "`os.writeObject(c)` appends a second record after the first one. The `Circle` does not replace the `Integer`; it follows it.",
-    intuition: "Reading later is positional, not name-based."
+    intuition: "Reading later is by position."
   }
 }, {
   line: 7,
@@ -103,12 +103,12 @@ const steps = [{
   line: 10,
   cells: [X(), C(), XOBJ(true), COBJ(), R1(true), R2(), BAD(true)],
   caption: {
-    java: "Counterfactual: had the **first** read been cast to `Circle`, it would still hand back `file[0]` — an `Integer` — and the cast would fail. (This is an alternative to the correct first read above, not a third read: the stream has already been consumed.)",
+    java: "Counterfactual: had the **first** read been cast to `Circle`, it would still hand back `file[0]` (an `Integer`) and the cast would fail. (This is an alternative to the correct first read above, not a third read: the stream has already been consumed.)",
     intuition: "`readObject()` returns `Object`, but the runtime object still has its real class. A wrong cast fails."
   }
 }];
 export default scene({
-  title: "Serialization stream order - write order fixes read order",
+  title: "Serialization stream order",
   code,
   lang: "java",
   steps

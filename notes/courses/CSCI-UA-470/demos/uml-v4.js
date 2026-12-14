@@ -2,9 +2,9 @@
 import React from "react";
 import { DiagramSvg, treeLayout, ClassTree, ab, cls } from "@course";
 
-/* v4 (note 09); Shape is now ABSTRACT. Its title is italic (UML abstract class)
+/* v4 (note 09); Shape is now abstract. Its title is italic (UML abstract class)
    and draw() is an italic row (UML abstract method), so `new Shape()` is illegal
-   and every concrete subclass MUST implement draw(). Cylinder is the newly added
+   and every concrete subclass must implement draw(). Cylinder is the newly added
    concrete shape; the dashed card is the open extension point. Five children make
    this wide, so cardW is narrowed and the demo maxWidth bumped. Boxes are neutral;
    colour is reserved for the relation (extends, link blue). */
@@ -49,7 +49,7 @@ export default function UmlV4() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 748,
-    ariaLabel: "Version 4 UML: an abstract Shape base class (italic title) with color, x, y and an abstract draw method (italic). Five children extend Shape \u2014 Cylinder (the newly added concrete shape), Circle, Rectangle, Triangle, each with their own data and a concrete draw(), plus a dashed placeholder labelled question mark marking an open extension point. Because Shape and draw() are abstract, new Shape() is illegal and every concrete subclass must implement draw()."
+    ariaLabel: "Version 4 UML: an abstract Shape base class (italic title) with color, x, y and an abstract draw method (italic). Five children extend Shape: Cylinder (the newly added concrete shape), Circle, Rectangle, Triangle, each with their own data and a concrete draw(), plus a dashed placeholder labelled question mark marking an open extension point. Because Shape and draw() are abstract, new Shape() is illegal and every concrete subclass must implement draw()."
   }, /*#__PURE__*/React.createElement(ClassTree, {
     layout: L
   }));

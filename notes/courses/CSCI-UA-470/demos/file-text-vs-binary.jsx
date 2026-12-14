@@ -2,7 +2,7 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L10 - text file versus binary file representation.
-   The figure is intentionally not a memory-layout diagram. It compares two
+   This is not a memory-layout diagram. It compares two
    Java I/O contracts over the same logical values. Text output first converts
    values into characters and then encodes those characters. Binary output
    follows a byte-level format contract. The binary examples use
@@ -38,9 +38,9 @@ function panel(x, y, w, h, title, note, sub) {
       <rect x={x} y={y} width={w} height={46} rx={15}
         style={{ fill: `var(--seg-${sub}-bg)`, stroke: `var(--seg-${sub}-bd)`, strokeWidth: 1.4 }} />
       <text x={x + w / 2} y={y + 19} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 15, fontWeight: 900 }}>{title}</text>
+        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 14, fontWeight: 700 }}>{title}</text>
       <text x={x + w / 2} y={y + 35} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 10.5, opacity: 0.78 }}>{note}</text>
+        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 11, opacity: 0.78 }}>{note}</text>
     </g>
   );
 }
@@ -51,9 +51,9 @@ function valueChip(x, y, value, type) {
       <rect x={x} y={y} width={108} height={42} rx={9}
         style={{ fill: "var(--seg-stack-bg)", stroke: "var(--seg-stack-bd)", strokeWidth: 1.3 }} />
       <text x={x + 54} y={y + 16} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--seg-stack-fg)", fontSize: 13.5, fontWeight: 900 }}>{value}</text>
+        style={{ fill: "var(--seg-stack-fg)", fontSize: 13, fontWeight: 700 }}>{value}</text>
       <text x={x + 54} y={y + 31} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--seg-stack-fg)", fontSize: 9.5, opacity: 0.78 }}>{type}</text>
+        style={{ fill: "var(--seg-stack-fg)", fontSize: 11, opacity: 0.78 }}>{type}</text>
     </g>
   );
 }
@@ -64,7 +64,7 @@ function byteChip(x, y, b, sub, w) {
       <rect x={x} y={y} width={w} height={24} rx={5}
         style={{ fill: `var(--seg-${sub}-bg)`, stroke: `var(--seg-${sub}-bd)`, strokeWidth: 1.1 }} />
       <text x={x + w / 2} y={y + 12} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 9.8, fontWeight: 900 }}>{b}</text>
+        style={{ fill: `var(--seg-${sub}-fg)`, fontSize: 11, fontWeight: 700 }}>{b}</text>
     </g>
   );
 }
@@ -86,11 +86,11 @@ function recordRow(x, y, w, row, mode) {
       <rect x={x + 12} y={y + 13} width={62} height={32} rx={7}
         style={{ fill: "var(--seg-stack-bg)", stroke: "var(--seg-stack-bd)", strokeWidth: 1 }} />
       <text x={x + 43} y={y + 30} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--seg-stack-fg)", fontSize: 11.5, fontWeight: 900 }}>{row.value}</text>
+        style={{ fill: "var(--seg-stack-fg)", fontSize: 11, fontWeight: 700 }}>{row.value}</text>
       <text x={x + 86} y={y + 18} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 10.6, fontWeight: 800 }}>{op}</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 11, fontWeight: 800 }}>{op}</text>
       <text x={x + 86} y={y + 41} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-muted)", fontSize: 9 }}>bytes</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11 }}>bytes</text>
       {byteRun(x + 120, y + 29, bytes, sub)}
     </g>
   );
@@ -100,7 +100,7 @@ export default function FileTextVsBinary() {
   const PW = 352, TX = 26, BX = 402, RY = 192, RX_T = TX + 8, RX_B = BX + 8, RW = PW - 16;
   return (
     <div>
-      <span data-artifact-title style={{ display: "none" }}>Text file vs binary file - same values, different decoding rules</span>
+      <span data-artifact-title style={{ display: "none" }}>Text file vs binary file</span>
 
       <DiagramSvg viewBox="0 0 780 506" maxWidth={780}
         ariaLabel="The same Java values shown as text output bytes and as DataOutputStream binary bytes. The file contains bytes; decoding gives those bytes meaning.">
@@ -108,7 +108,7 @@ export default function FileTextVsBinary() {
           style={{ fill: "var(--mm-panel-bg)", stroke: "var(--mm-gap-bd)", strokeWidth: 1.3 }} />
 
         <text x={390} y={42} textAnchor="middle"
-          style={{ fill: "var(--mm-cell-fg)", fontSize: 15.5, fontWeight: 900 }}>one logical sequence of Java values</text>
+          style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 700 }}>One logical sequence of Java values</text>
         {values.map((v, i) => valueChip(165 + i * 118, 58, v.value, v.type))}
 
         {panel(TX, 124, PW, 308, "Text file", "characters → encoded bytes", "heap")}
@@ -119,9 +119,9 @@ export default function FileTextVsBinary() {
 
         <line x1="26" y1="450" x2="754" y2="450" style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1 }} />
         <text x={32} y={468} textAnchor="start"
-          style={{ fill: "var(--mm-muted)", fontSize: 9.6 }}>Text bytes assume an ASCII/UTF-8-compatible encoding of these characters.</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11 }}>Text bytes assume an ASCII/UTF-8-compatible encoding of these characters.</text>
         <text x={32} y={484} textAnchor="start"
-          style={{ fill: "var(--mm-muted)", fontSize: 9.6 }}>The binary side is DataOutputStream primitive output; ObjectOutputStream uses a richer object-stream format.</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11 }}>The binary side is DataOutputStream primitive output; ObjectOutputStream uses a richer object-stream format.</text>
       </DiagramSvg>
 
       <CompareCaption
@@ -129,7 +129,7 @@ export default function FileTextVsBinary() {
           { tag: "text", kind: "java", children: <>A text writer converts the value to characters first. The bytes are intended to be decoded as text.</> },
           { tag: "binary", kind: "cpp", children: <>A binary writer stores bytes according to a particular file or stream format. The reader must know that format.</> },
         ]}
-        punch="A file is always bits. The difference is the decoding convention."
+        punch="A file always holds bytes. Text and binary files differ in how those bytes are decoded."
       />
     </div>
   );

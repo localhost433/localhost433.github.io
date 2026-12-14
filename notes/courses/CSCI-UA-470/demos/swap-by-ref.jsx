@@ -1,13 +1,13 @@
 import { scene, stack, obj } from "@course";
 
-/* Java passes references BY VALUE. The `pass` knob toggles two swap strategies:
+/* Java passes references by value. The `pass` knob toggles two swap strategies:
 
    - "val" (reassigning handles): the method rebinds the local parameter copies
-     (x, y). The caller's p1/p2 are untouched — the classic "swap does nothing" outcome.
+     (x, y). The caller's p1/p2 are untouched: the classic "swap does nothing" outcome.
    - "ref" (mutating fields): the method aliases the caller's objects through the
-     references and swaps their FIELDS, so the caller sees swapped state.
+     references and swaps their fields, so the caller sees swapped state.
 
-   Both are faithful to how Java executes; the two code panels toggle via
+   Both match how Java executes; the two code panels toggle via
    step.code and all explanation lives in captions. */
 
 const codeVal =
@@ -47,7 +47,7 @@ const intro = (code) => ({
     A('"James"', "20"), B('"Maya"', "18"),
   ],
   caption: {
-    java: "`p1` and `p2` are **reference** variables — each holds a reference to a heap `Person` object, not the object itself.",
+    java: "`p1` and `p2` are **reference** variables: each holds a reference to a heap `Person` object, not the object itself.",
     intuition: "Variables hold references (handles to objects). `p1`→A(James,20), `p2`→B(Maya,18).",
   },
 });
@@ -62,7 +62,7 @@ const call = (code) => ({
     A('"James"', "20"), B('"Maya"', "18"),
   ],
   caption: {
-    java: "`swap(p1, p2)` copies the **reference values** into fresh parameters `x` and `y`. Both `x`→A and `y`→B — the **same** heap objects `p1`/`p2` point to.",
+    java: "`swap(p1, p2)` copies the **reference values** into fresh parameters `x` and `y`. Both `x`→A and `y`→B: the **same** heap objects `p1`/`p2` point to.",
     intuition: "`x` is not `p1`; it is an independent copy of the same reference. Java passes references **by value**.",
   },
 });
@@ -83,7 +83,7 @@ const valSteps = [
     ],
     caption: {
       java: "`tmp = x; x = y; y = tmp;` rebinds the **local** copies: `x`→B, `y`→A. The heap objects A and B are **unchanged**. `p1` still points to A; `p2` still points to B.",
-      intuition: "Reassigning `x` or `y` only changes which object that local variable refers to — the caller's `p1`/`p2` are separate variables and are never touched.",
+      intuition: "Reassigning `x` or `y` only changes which object that local variable refers to; the caller's `p1`/`p2` are separate variables and are never touched.",
     },
   },
   {
@@ -94,7 +94,7 @@ const valSteps = [
       A('"James"', "20"), B('"Maya"', "18"),
     ],
     caption: {
-      java: "`swap` returns; the stack frame (with `x`, `y`, `tmp`) is popped. `p1`→A(James,20) and `p2`→B(Maya,18) — **no visible change**.",
+      java: "`swap` returns; the stack frame (with `x`, `y`, `tmp`) is popped. `p1`→A(James,20) and `p2`→B(Maya,18), with **no visible change**.",
       intuition: "Passing references by value, then swapping the handles, is a no-op outside the method. The contents are left untouched.",
     },
     outputs: [
@@ -107,7 +107,7 @@ const valSteps = [
 ];
 
 /* --------------------------------------------------------------------------
-   mutating fields: alias the caller's objects and swap their FIELDS.
+   mutating fields: alias the caller's objects and swap their fields.
    Caller's p1/p2 see swapped state.
    -------------------------------------------------------------------------- */
 const refSteps = [
@@ -123,7 +123,7 @@ const refSteps = [
     ],
     caption: {
       java: "`x.age = y.age; x.name = y.name; ...` write **through** the references into the heap objects. Both fields of A and B are swapped; `x` and `y` still point to A and B.",
-      intuition: "Change the **contents**, not the handles. Mutating a field via a reference is visible everywhere that reference is reachable.",
+      intuition: "Change the **contents** of the objects. Mutating a field via a reference is visible everywhere that reference is reachable.",
     },
   },
   {
@@ -134,8 +134,8 @@ const refSteps = [
       A('"Maya"', "18"), B('"James"', "20"),
     ],
     caption: {
-      java: "After the field-swapping `swap`: A now holds (Maya,18) and B holds (James,20). `p1`→A reads Maya/18; `p2`→B reads James/20. The **references never moved**; the state did.",
-      intuition: "Same objects, swapped contents — the pattern for exchanging Java objects is to swap their fields, not their references.",
+      java: "After the field-swapping `swap`: A now holds (Maya,18) and B holds (James,20). `p1`→A reads Maya/18; `p2`→B reads James/20. The **references are unchanged** and the state is swapped.",
+      intuition: "Same objects, swapped contents: to exchange two Java objects, swap their fields.",
     },
     outputs: [
       { expr: "p1.name", result: '"Maya"' },
@@ -147,7 +147,7 @@ const refSteps = [
 ];
 
 export default scene({
-  title: "Swapping Java objects: reassign the handles, or mutate the fields?",
+  title: "Swapping Java objects by reassigning handles or mutating fields",
   code: codeVal,
   lang: "java",
   knobs: [

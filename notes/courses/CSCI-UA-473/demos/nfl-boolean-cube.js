@@ -6,23 +6,20 @@ import { VERTICES, analyzeNFL } from "@course/logic";
 
 /* No free lunch on the Boolean cube (note 03).
 
-   The first version of this figure opened empty: no labels, so every unseen vertex
-   voted 0.50, "off-training error" read n/a, and both hypothesis sets reported the
-   same consistent count. Everything on screen was true and none of it was the point.
-   It now opens mid-experiment, on the four corners below and the majority target,
-   because the theorem is a comparison and a comparison needs two numbers.
+   The figure opens mid-experiment, on the four corners below and the majority target,
+   because the theorem is a comparison and a comparison needs two numbers. (Opening
+   empty left every unseen vertex at 0.50, "off-training error" at n/a, and both
+   hypothesis sets with the same consistent count.)
 
-   The sample is {000, 010, 100, 111} — the all-zeros corner, two of its neighbours
-   and the all-ones corner — chosen because it is the arrangement that makes all
-   three readings come out cleanly at once:
+   The sample is {000, 010, 100, 111}: the all-zeros corner, two of its neighbours
+   and the all-ones corner. It gives all three readings cleanly at once:
 
      all 256 functions, either target   every unseen vertex votes 0.50, error 0.50
      linear threshold, majority         all four decided, error 0.25
      linear threshold, parity           all four decided, error 1.00
 
-   That last row is the theorem, not an illustration of it: the same bias that beat
-   chance on one target is beaten BY chance on another, and nothing in the training
-   data could have told you which one you were in. */
+   The last row is the theorem itself: the same bias that beat chance on one target is
+   beaten by chance on another, and nothing in the training data says which case holds. */
 
 const SEED = [0, 2, 4, 7]; // 000, 010, 100, 111
 
@@ -146,10 +143,10 @@ export default function NflCube() {
   if (T) note = "Ring color scores the majority vote at each unseen vertex against the target: green right, orange wrong, gray tie (counted 0.5). " + note;
   const offTraining = T && cnt && consistent.length ? (err / cnt).toFixed(2) : "n/a";
 
-  /* How many unseen vertices the surviving hypotheses actually agree about. This is
-     the quantity the theorem is about: an unrestricted H leaves it at zero however
-     much data you show it, because for every hypothesis that votes +1 somewhere
-     unseen there is another, equally consistent, that votes \u22121. */
+  /* How many unseen vertices the surviving hypotheses agree about. This is the
+     quantity the theorem is about: an unrestricted H leaves it at zero however much
+     data is shown, because for every hypothesis that votes +1 somewhere unseen there
+     is another, equally consistent, that votes \u22121. */
   const unseen = VERTICES.map((_, i) => i).filter(i => !(i in D));
   const decided = unseen.filter(i => vote[i] !== null && vote[i] !== 0.5).length;
   const verdict = !unseen.length ? "Every vertex is labelled, so there is nothing left to generalize to." : !consistent.length ? "Nothing in H fits this sample: the bias has ruled the target out entirely." : decided === 0 ? `All ${consistent.length} surviving hypotheses disagree about every one of the ${unseen.length} unseen vertices: each one votes exactly 0.50. The sample has told you nothing about them, and a bigger sample would not change that.` : `The surviving hypotheses agree about ${decided} of the ${unseen.length} unseen vertices.` + (T ? ` Off-training error against the target: ${offTraining}, versus 0.50 for a coin.` : "");

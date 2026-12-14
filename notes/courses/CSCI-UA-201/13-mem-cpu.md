@@ -5,7 +5,7 @@ date: 2025-11-25/12-02
 
 ## Overview
 
-This recitation builds up the “state” and “dataflow” story inside a CPU (simplified):
+This note builds up the “state” and “dataflow” story inside a CPU (simplified):
 
 - **Combinational vs. sequential** circuits (memory comes from feedback).
 - The **SR latch** as the minimal 1-bit memory element.
@@ -50,7 +50,7 @@ Truth table (classic SR latch behavior):
 
 Why the invalid case matters: we are commanding “set” and “reset” simultaneously.
 
-**Mental model:** SR latch is a sticky toggle: “set to 1,” “reset to 0,” or “hold what you were.”
+An SR latch is a sticky toggle: it can be set to 1, reset to 0, or left holding what it had.
 
 ## Gated SR latch (adds *Write Enable*)
 

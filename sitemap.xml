@@ -159,6 +159,13 @@
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=13-neural-networks</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=14-convolutional-networks</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=15-recurrent-networks</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=16-nonparametric-models</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=17-bagging-random-forests</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=18-ensembles-boosting</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=19-dimensionality-reduction</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=20-nonlinear-dimensionality-reduction</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=21-clustering</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=23-self-supervised-learning</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-473&amp;note=00</loc></url>
   <url><loc>https://localhost433.github.io/course.html?id=CSCI-UA-480-parallel</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=01-why-parallel</loc></url>
@@ -173,4 +180,11 @@
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=10-mpi-4</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=11-openmp-1</loc></url>
   <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=12-openmp-2</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=13-openmp-3</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=14-openmp-4</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=15-openmp-5</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=16-gpus</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=17-cuda-1</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=18-cuda-2</loc></url>
+  <url><loc>https://localhost433.github.io/note.html?course=CSCI-UA-480-parallel&amp;note=19-cuda-3</loc></url>
 </urlset>

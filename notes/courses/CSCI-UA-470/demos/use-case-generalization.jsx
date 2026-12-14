@@ -1,12 +1,12 @@
 import { useCaseRelation } from "@course";
 
-/* note 12; GENERALIZATION between use cases: a child is a specialised parent and
-   inherits its behaviour. Slide example: Phone Order and Internet Order both
+/* note 12; generalization between use cases: a child is a specialised parent and
+   inherits its behaviour. Example: Phone Order and Internet Order both
    generalize to Place Order. Same hollow-triangle arrow as class inheritance. */
 
 export default useCaseRelation({
   kind: "generalize",
   focal: "Place Order",
   satellites: ["Phone Order", "Internet Order"],
-  caption: "child “is a kind of” parent — inherits its behaviour",
+  caption: "child “is a kind of” parent: inherits its behaviour",
 });

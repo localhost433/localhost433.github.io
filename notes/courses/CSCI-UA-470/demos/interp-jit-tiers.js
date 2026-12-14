@@ -3,16 +3,15 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L11 - interpreter then JIT, over the lifetime of one hot method.
-   The JVM does NOT pick interpretation OR compilation once and for all. It
-   interprets from the first call (fast startup, no compile pause), counts
+   The JVM interprets from the first call (fast startup, no compile pause), counts
    invocations, and when a method crosses the "hot" threshold the JIT compiles it
-   to native code ONCE (a one-time cost spike); later calls run that native code
+   to native code once (a one-time cost spike); later calls run that native code
    far more cheaply. The chart plots per-call cost over the method's life:
      - tall amber bars  = interpreted calls (decode every bytecode, every time)
      - one purple spike = the single JIT compilation
      - short green bars = native calls (run compiled machine code)
-   The faint dashed line marks the per-call cost you keep paying if the method is
-   never compiled, so the green gap underneath it is the cost the JIT removes. */
+   The faint dashed line marks the per-call cost if the method is never compiled,
+   so the green gap underneath it is the cost the JIT removes. */
 
 const X0 = 70,
   X1 = 742; // axis span
@@ -60,7 +59,7 @@ export default function InterpJitTiers() {
     style: {
       display: "none"
     }
-  }, "Interpreter then JIT - the JVM interprets a method from the first call, then compiles it to native code once it becomes hot"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Interpreter then JIT"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 780 372",
     maxWidth: 780,
     ariaLabel: "A chart of one method's per-call cost across repeated calls. Early calls are interpreted, shown as tall amber bars at a high cost level because the interpreter decodes each bytecode on every call. The JVM counts invocations; when the count crosses a hot threshold, marked by a dashed vertical line, the JIT compiler runs once, shown as a single tall purple spike, translating the whole method to native machine code. After that, calls run that native code directly, shown as short green bars at a much lower cost level. A faint dashed line continues the interpreted cost across the native region; the gap below it is the per-call cost the JIT removes. Interpreter and JIT both live in the execution engine and operate together; tiered compilation means a quick first compile, C1, can later be replaced by a more optimized one, C2."
@@ -70,10 +69,10 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "one method over its lifetime: interpret first, then JIT-compile"), /*#__PURE__*/React.createElement("line", {
+  }, "One method over its lifetime: interpret first, then JIT-compile"), /*#__PURE__*/React.createElement("line", {
     x1: X0,
     y1: 64,
     x2: X0,
@@ -88,7 +87,7 @@ export default function InterpJitTiers() {
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "cost per call"), /*#__PURE__*/React.createElement("line", {
@@ -108,7 +107,7 @@ export default function InterpJitTiers() {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.5
+      fontSize: 11
     }
   }, "high"), /*#__PURE__*/React.createElement("line", {
     x1: X0,
@@ -127,7 +126,7 @@ export default function InterpJitTiers() {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.5
+      fontSize: 11
     }
   }, "low"), interpBars.map((x, i) => bar(x, INTERP.w, HIGH, "global", "ib" + i)), bar(THRESH + 8, 24, 72, "code", "spike"), /*#__PURE__*/React.createElement("text", {
     x: THRESH + 20,
@@ -135,8 +134,8 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--seg-code-fg)",
-      fontSize: 9.6,
-      fontWeight: 900
+      fontSize: 11,
+      fontWeight: 700
     }
   }, "compile"), /*#__PURE__*/React.createElement("text", {
     x: THRESH + 20,
@@ -144,7 +143,7 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--seg-code-fg)",
-      fontSize: 9.2,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "once"), nativeBars.map((x, i) => bar(x, NATIVE.w, LOW, "heap", "nb" + i)), /*#__PURE__*/React.createElement("line", {
@@ -164,7 +163,7 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--seg-global-fg)",
-      fontSize: 9.8,
+      fontSize: 11,
       fontStyle: "italic",
       fontWeight: 700
     }
@@ -184,7 +183,7 @@ export default function InterpJitTiers() {
     textAnchor: "end",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "invocations / time \u2192"), /*#__PURE__*/React.createElement("line", {
@@ -204,7 +203,7 @@ export default function InterpJitTiers() {
     style: {
       fill: "var(--mm-ptr)",
       fontSize: 11,
-      fontWeight: 900
+      fontWeight: 700
     }
   }, "hot threshold"), /*#__PURE__*/React.createElement("text", {
     x: (INTERP.x0 + interpBars[interpBars.length - 1]) / 2,
@@ -212,8 +211,8 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--seg-global-fg)",
-      fontSize: 12.5,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
   }, "Interpreted"), /*#__PURE__*/React.createElement("text", {
     x: (INTERP.x0 + interpBars[interpBars.length - 1]) / 2,
@@ -221,7 +220,7 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6
+      fontSize: 11
     }
   }, "decode each bytecode, every call"), /*#__PURE__*/React.createElement("text", {
     x: (NATIVE.x0 + nativeBars[nativeBars.length - 1]) / 2,
@@ -229,8 +228,8 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--seg-heap-fg)",
-      fontSize: 12.5,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
   }, "Native (JIT-compiled)"), /*#__PURE__*/React.createElement("text", {
     x: (NATIVE.x0 + nativeBars[nativeBars.length - 1]) / 2,
@@ -238,22 +237,22 @@ export default function InterpJitTiers() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6
+      fontSize: 11
     }
   }, "run compiled machine code directly")), /*#__PURE__*/React.createElement(CompareCaption, {
     cols: [{
       tag: "start: interpret",
       kind: "java",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Every method begins ", /*#__PURE__*/React.createElement("strong", null, "interpreted"), " \u2014 no compile pause, so startup is fast, but each call re-decodes the bytecode, so the per-call cost stays high.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Every method begins ", /*#__PURE__*/React.createElement("strong", null, "interpreted"), ": no compile pause, so startup is fast, but each call re-decodes the bytecode, so the per-call cost stays high.")
     }, {
       tag: "hot: compile",
       kind: "asm",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The JVM counts invocations; past a threshold the ", /*#__PURE__*/React.createElement("strong", null, "JIT"), " compiles the method to ", /*#__PURE__*/React.createElement("strong", null, "native code"), " once \u2014 a one-time cost \u2014 and every later call runs that code far more cheaply.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The JVM counts invocations; past a threshold the ", /*#__PURE__*/React.createElement("strong", null, "JIT"), " compiles the method to ", /*#__PURE__*/React.createElement("strong", null, "native code"), " once (a one-time cost) and every later call runs that code far more cheaply.")
     }, {
       tag: "both, together",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Interpreter and JIT are ", /*#__PURE__*/React.createElement("strong", null, "both"), " in the execution engine. This is why \"Java is interpreted\" is only half true \u2014 hot code ends up as native machine code, like C++.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Interpreter and JIT are ", /*#__PURE__*/React.createElement("strong", null, "both"), " in the execution engine. This is why \"Java is interpreted\" is only half true: hot code ends up as native machine code, like C++.")
     }],
-    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "Interpretation is the default for fast startup; JIT compilation is the optimization for hot code \u2014 the JVM uses both over a method's lifetime. ", /*#__PURE__*/React.createElement("em", null, "Tiered compilation"), " goes further: a quick first compile (C1) may be replaced by a more optimized one (C2), and a wrong assumption can deoptimize back to the interpreter.")
+    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "Interpretation is the default for fast startup; JIT compilation is the optimization for hot code; the JVM uses both over a method's lifetime. ", /*#__PURE__*/React.createElement("em", null, "Tiered compilation"), " goes further: a quick first compile (C1) may be replaced by a more optimized one (C2), and a wrong assumption can deoptimize back to the interpreter.")
   }));
 }

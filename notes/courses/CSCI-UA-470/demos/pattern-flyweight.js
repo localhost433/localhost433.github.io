@@ -2,11 +2,11 @@
 import React from "react";
 import { patternFigure, patternTree, SvgCode, svgCodeSize } from "@course";
 
-/* note 20; Flyweight. The deck's teaching device is that the client loop is
-   character-for-character IDENTICAL before and after; the only change is inside
-   `getVehicle`, where a `repo` is consulted before anything is allocated. So the
-   figure spends its space on that method body rather than on the class picture,
-   which is just a factory over a two-subclass hierarchy.
+/* Note 20: Flyweight. The client loop is character-for-character identical before
+   and after; the only change is inside `getVehicle`, where a `repo` is consulted
+   before anything is allocated. The figure spends its space on that method body
+   rather than on the class picture, which is a factory over a two-subclass
+   hierarchy.
 
    The heap companion (pattern-flyweight-heap) shows the consequence: a thousand
    requests, a handful of objects. */
@@ -51,7 +51,7 @@ const body = svgCodeSize(BODY, "getVehicle(type, color)");
 const W = Math.round(Math.max(T.width, 14 + body.w + 14));
 const H = Math.round(T.height + body.h + 8);
 export default patternFigure({
-  title: "Flyweight — ask a thousand times, allocate five",
+  title: "Flyweight",
   intent: "[ Improves the performance ]",
   bad: {
     lang: "java",
@@ -64,7 +64,7 @@ while (true) {
     v = VehicleFactory.getVehicle(random_type, random_color);
     v.show();
 }`,
-    note: "A thousand vehicles on screen means a thousand objects allocated — even though only a handful of *distinct* (type, colour) pairs exist. The duplicates carry identical state and differ in nothing but their address."
+    note: "A thousand vehicles on screen means a thousand objects allocated, even though only a handful of *distinct* (type, colour) pairs exist. The duplicates carry identical state and differ in nothing but their address."
   },
   good: {
     width: W,
@@ -81,23 +81,23 @@ while (true) {
   },
   client: {
     lang: "java",
-    label: "client code — unchanged",
+    label: "client code, unchanged",
     code: `while (true) {
     v = VehicleFactory.getVehicle(random_type, random_color);
     v.show();
 }`,
-    note: "Identical to the rejected version, deliberately. Flyweight is invisible from the outside: no caller opts in, no caller can tell whether the vehicle it just received is new or shared."
+    note: "Identical to the rejected version. Flyweight is invisible from the outside: no caller opts in, and no caller can tell whether the vehicle it just received is new or shared."
   },
   caption: {
     cols: [{
       tag: "shared",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Two callers asking for a ", /*#__PURE__*/React.createElement("em", null, "red car"), " get the ", /*#__PURE__*/React.createElement("strong", null, "same object"), ". That is safe only because the shared state is the state that defines it \u2014 type and colour.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Two callers asking for a ", /*#__PURE__*/React.createElement("em", null, "red car"), " get the ", /*#__PURE__*/React.createElement("strong", null, "same object"), ". That is safe only because the shared state is the state that defines it: type and colour.")
     }, {
       tag: "cost",
       kind: "int",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "The factory grows a field and a lookup; the program loses a thousand allocations and the garbage they become. The trade is memory-for-lookup, and it only pays when duplicates are common.")
     }],
-    punch: "The catch the lecture leaves implicit: anything that must differ per vehicle — a position, a speed, a health bar — cannot live on a shared object. Flyweight works exactly as far as the objects are interchangeable."
+    punch: "The lecture leaves one limit implicit: anything that must differ per vehicle (a position, a speed, a health bar) cannot live on a shared object. Flyweight works only when the objects are interchangeable."
   }
 });

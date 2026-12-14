@@ -3,7 +3,7 @@ import { mcq } from "@course";
 
 /* note 07 practice; templates as compile-time monomorphization: a template emits
    no code by itself, each type argument stamps out a separate concrete function or
-   class, resolved entirely at compile time with no runtime cost — and the
+   class, resolved entirely at compile time with no runtime cost; also the
    one-type-parameter constraint that forces every argument to the same type. */
 
 export default mcq({
@@ -23,7 +23,7 @@ export default mcq({
   }, {
     stem: "What is the **runtime** cost of using a template versus a hand-written function for that type?",
     choices: [{
-      text: "None — templates are fully resolved at compile-time",
+      text: "None: templates are fully resolved at compile-time",
       correct: true
     }, {
       text: "A vtable lookup on every call, like virtual dispatch"
@@ -32,7 +32,7 @@ export default mcq({
     }, {
       text: "A dynamic type check that throws on mismatch"
     }],
-    why: "Templates are a **compile-time** mechanism. Each instantiation is fully type-checked and generates concrete code with **no runtime cost** — it is exactly as if you had written the type-specific function yourself."
+    why: "Templates are a **compile-time** mechanism. Each instantiation is fully type-checked and generates concrete code with **no runtime cost**; it behaves as if you had written the type-specific function yourself."
   }, {
     stem: "With `template <class T> void f(T x1, T x2)`, which call is an error?",
     figure: {
@@ -40,16 +40,16 @@ export default mcq({
       lang: "cpp"
     },
     choices: [{
-      text: "(2) — one `T` forces both arguments to a single type",
+      text: "(2): one `T` forces both arguments to a single type",
       correct: true
     }, {
-      text: "(1) — a template cannot take two arguments"
+      text: "(1): a template cannot take two arguments"
     }, {
-      text: "Neither — `T` deduces separately per argument"
+      text: "Neither: `T` deduces separately per argument"
     }, {
-      text: "Both — templates reject all class types"
+      text: "Both: templates reject all class types"
     }],
-    why: "A single type parameter `T` binds to **one** type for the whole call, so `f(p1, p2)` is fine but `f(p1, c1)` fails — `T` can't be `Person` and `Circle` at once. To allow different types, use two parameters: `template <class T1, class T2> void f(T1, T2)`."
+    why: "A single type parameter `T` binds to **one** type for the whole call, so `f(p1, p2)` is fine but `f(p1, c1)` fails: `T` can't be `Person` and `Circle` at once. To allow different types, use two parameters: `template <class T1, class T2> void f(T1, T2)`."
   }, {
     stem: "For a class template `Box<T>`, how do `Box<int>` and `Box<double>` relate?",
     choices: [{
@@ -66,7 +66,7 @@ export default mcq({
   }, {
     stem: "In `template <typename T>` vs `template <class T>`, what is the difference?",
     choices: [{
-      text: "None — `typename` and `class` are interchangeable here",
+      text: "None: `typename` and `class` are interchangeable here",
       correct: true
     }, {
       text: "`class` accepts only class types; `typename` only primitives"
@@ -75,6 +75,6 @@ export default mcq({
     }, {
       text: "`class` instantiates at compile time; `typename` at run time"
     }],
-    why: "When declaring a template type parameter, `typename` and `class` mean exactly the **same thing** — the choice is stylistic. (`class` there does *not* restrict the argument to class types; `f<int>` is still fine.)"
+    why: "When declaring a template type parameter, `typename` and `class` mean the **same thing**; the choice is stylistic. (`class` there does *not* restrict the argument to class types; `f<int>` is still fine.)"
   }]
 });

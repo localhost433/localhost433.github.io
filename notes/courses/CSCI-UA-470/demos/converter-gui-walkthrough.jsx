@@ -1,12 +1,12 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, DiagramEdge, diagramCardHeight } from "@course";
 
-/* note 14, the application the whole note designs, drawn as its three windows.
+/* Note 14, the application the note designs, drawn as its three windows.
    The main window offers two conversions and a quit; either button opens a dialog
-   that reads a number, converts it, and shows the result. The two dialogs are the
-   point: they differ in ONE label and ONE formula and are otherwise the same
-   window. That visual duplication is what the use-case generalization, the merged
-   sequence, and finally the class diagram all exist to delete. */
+   that reads a number, converts it, and shows the result. The two dialogs differ
+   in one label and one formula and are otherwise the same window. That duplication
+   is what the use-case generalization, the merged sequence, and the class diagram
+   remove. */
 
 const mainSections = [{ rows: ["[  Kg → Lb   ]", "[  Cm → Inch ]", "[  Quit      ]"] }];
 const kgSections = [
@@ -37,7 +37,7 @@ export default function ConverterGuiWalkthrough() {
 
       <text x={285} y={288} textAnchor="middle"
         style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
-        the two dialogs differ in one label and one formula — nothing else
+        the two dialogs differ in one label and one formula
       </text>
     </DiagramSvg>
   );

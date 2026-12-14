@@ -50,7 +50,7 @@ function Slot({ x, y, w, h, filled, sub }) {
         </g>
       ) : (
         <text x={x + w / 2} y={y + h / 2 + 0.5} textAnchor="middle" dominantBaseline="central"
-          style={{ fill: "var(--mm-muted)", fontSize: 8.4, fontStyle: "italic" }}>abs</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>abs</text>
       )}
     </g>
   );
@@ -63,7 +63,7 @@ function NewBadge({ x, y, w, ok }) {
       <rect x={x} y={y} width={w} height={28} rx={9}
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1.3 }} />
       <text x={x + 13} y={y + 14} textAnchor="start" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 12.5, fontWeight: 800 }}>new T()</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 12, fontWeight: 800 }}>new T()</text>
       {/* check or cross */}
       {ok ? (
         <path d={`M ${x + w - 26} ${y + 14} l 5 5 l 9 -10`}
@@ -97,25 +97,25 @@ function Panel({ col, i }) {
       <rect x={x} y={PANEL.top} width={PANEL.w} height={52} rx={16}
         style={{ fill: `var(--seg-${sub}-bg)`, stroke: bd, strokeWidth: 1.2 }} />
       <text x={cx} y={PANEL.top + 21} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: fg, fontSize: 15, fontWeight: 900 }}>{col.title}</text>
+        style={{ fill: fg, fontSize: 14, fontWeight: 700 }}>{col.title}</text>
       <text x={cx} y={PANEL.top + 39} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: fg, fontSize: 10, opacity: 0.78 }}>{col.subtitle}</text>
+        style={{ fill: fg, fontSize: 11, opacity: 0.78 }}>{col.subtitle}</text>
 
-      {/* method slots — the spectrum made visible */}
+      {/* method slots */}
       <text x={cx} y={PANEL.top + 67} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 8.6, fontWeight: 800, letterSpacing: 0.5 }}>METHODS</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>Methods</text>
       {col.slots.map((f, k) => (
         <Slot key={k} x={slotX0 + k * (slotW + slotGap)} y={slotY} w={slotW} h={slotH} filled={!!f} sub={sub} />
       ))}
       <text x={cx} y={slotY + slotH + 16} textAnchor="middle"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 9.8 }}>{col.ratio}</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 11 }}>{col.ratio}</text>
 
       {/* the consequence: can you new it? */}
       <line x1={x + 16} y1={PANEL.top + 156} x2={x + PANEL.w - 16} y2={PANEL.top + 156}
         style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1 }} />
       <NewBadge x={x + 18} y={PANEL.top + 170} w={96} ok={col.canNew} />
       <text x={x + 124} y={PANEL.top + 184} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-muted)", fontSize: 8.8 }}>
+        style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
         {col.newNote.length > 22
           ? ((p) => [p[0] + " /", p.slice(1).join(" / ")])(col.newNote.split(" / "))
               .map((t, k) => <tspan key={k} x={x + 124} dy={k === 0 ? 0 : 11}>{t}</tspan>)
@@ -128,25 +128,25 @@ function Panel({ col, i }) {
 export default function ConcreteAbstractInterface() {
   return (
     <div>
-      <span data-artifact-title style={{ display: "none" }}>Concrete vs abstract vs interface - a spectrum of how much is left unimplemented</span>
+      <span data-artifact-title style={{ display: "none" }}>Concrete vs abstract vs interface</span>
 
       <DiagramSvg viewBox="0 0 900 360" maxWidth={790}
         ariaLabel="A single spectrum from concrete class to abstract class to interface, ordered by how much is left unimplemented, shown as a row of four method slots per class. A filled slot has a body; a dashed slot is abstract. A concrete class fills all four slots and can be instantiated with new. An abstract class leaves at least one slot empty and cannot be instantiated. An interface leaves all four empty by default, apart from default, static and private bodies, and also cannot be instantiated. Defining a reference of any of the three is always legal; only new tracks the spectrum.">
         <text x={450} y={28} textAnchor="middle"
-          style={{ fill: "var(--mm-cell-fg)", fontSize: 16, fontWeight: 900 }}>how much is left unimplemented?</text>
+          style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 700 }}>Methods left unimplemented</text>
 
         {/* spectrum axis */}
         <line x1={62} y1={66} x2={838} y2={66} markerEnd="url(#dia-arrow)"
           style={{ stroke: "var(--mm-muted)", strokeWidth: 1.6 }} />
         <text x={62} y={84} textAnchor="start"
-          style={{ fill: "var(--mm-muted)", fontSize: 9.6, fontStyle: "italic" }}>fully implemented · instantiable</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>fully implemented · instantiable</text>
         <text x={838} y={84} textAnchor="end"
-          style={{ fill: "var(--mm-muted)", fontSize: 9.6, fontStyle: "italic" }}>nothing implemented · pure contract</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>nothing implemented · pure contract</text>
 
         {COLS.map((col, i) => <Panel key={col.key} col={col} i={i} />)}
 
         <text x={450} y={344} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 10.4 }}>
+          style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
           A reference of any of the three is legal; only new T() needs every slot filled.
         </text>
       </DiagramSvg>
@@ -157,7 +157,7 @@ export default function ConcreteAbstractInterface() {
           { tag: "abstract", kind: "java", children: <>One <code className="ui-ic">abstract</code> method is enough to block <code className="ui-ic">new</code>. The C++ analogue is a class with a pure virtual method (<code className="ui-ic">= 0</code>). Extends one class.</> },
           { tag: "interface", kind: "asm", children: <>Abstract by default; a class can implement <strong>many</strong>, Java's controlled substitute for multiple inheritance. Modern Java adds <code className="ui-ic">default</code>/<code className="ui-ic">static</code>/<code className="ui-ic">private</code> bodies.</> },
         ]}
-        punch="The single axis is how much is left unimplemented; that one difference drives instantiability and every other rule."
+        punch="The three kinds differ in how much is left unimplemented, and that determines whether new is allowed."
       />
     </div>
   );

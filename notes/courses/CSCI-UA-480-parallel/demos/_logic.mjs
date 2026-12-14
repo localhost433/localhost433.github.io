@@ -95,7 +95,7 @@ class CoarseGrained extends IssuePolicy {
     if (c < this.switchUntil) { this.switchCycles.push(c); return; }
     const th = this.threads[this.cur];
     if (th.ready(c)) { this.issue(this.cur, Math.min(this.width, th.left), col, c); return; }
-    if (th.stall !== "miss") return;   // short stalls are not worth a switch
+    if (th.stall !== "miss") return;   // short stalls do not cause a switch
     const T = this.threads.length;
     for (let off = 1; off < T; off++) {
       const j = (this.cur + off) % T;
@@ -2040,7 +2040,7 @@ export function cFormatE(x, digits = 14) {
    which is the split libomp printed for 9 iterations: 3/2/2/2 on four threads, 5/4 on
    two (scheduleChunks "block"). Every thread's copy of the reduction variable starts at
    the identity, 0 for + and -, and applies `op` with its own items. At the end the copies
-   are ADDED to the shared variable, which still holds its value from before the block,
+   are added to the shared variable, which still holds its value from before the block,
    so that value counts once. For `-` that is the standard's rule: the partial results
    are added, not subtracted. Snapshots: before, fork, one per round of iterations,
    combine, and (when `after` is given) the statement after the loop. */

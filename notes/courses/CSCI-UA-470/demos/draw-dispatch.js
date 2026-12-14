@@ -4,9 +4,9 @@ import { scene, stack, glob, text, obj } from "@course";
 /* The Java analog of vtable-internals: instead of an explicit `int type` tag the
    caller switches on, each object header carries a class pointer; each class has
    a method table whose `draw` slot points at that class's body. `s.draw()` is
-   `invokevirtual Shape.draw:()V` — load the receiver's class pointer, index its
-   table at the `draw` slot, call that body. Mirror its glob-table + text-body +
-   heap-obj wiring, adapted to Java references-to-heap. */
+   `invokevirtual Shape.draw:()V`: load the receiver's class pointer, index its
+   table at the `draw` slot, call that body. Mirrors vtable-internals' glob-table +
+   text-body + heap-obj wiring, adapted to Java references-to-heap. */
 
 const codeV2 = `void drawAll(Shape[] shapes) {
     for (Shape s : shapes) {
@@ -186,7 +186,7 @@ const steps = [{
   }), DRAW_CIRCLE(true), DRAW_RECT(), DRAW_TRI()],
   caption: {
     java: "`s.type == CIRCLE` is true, so `drawCircle(s)` runs.",
-    intuition: "It works, but *which* draw lives in the **ladder**, not the object."
+    intuition: "It works, but the choice of which draw to call is made in the **ladder**."
   }
 }, {
   code: codeV2Pent,
@@ -201,7 +201,7 @@ const steps = [{
     hl: true
   }), DRAW_CIRCLE(), DRAW_RECT(), DRAW_TRI(), DRAW_PENT(true)],
   caption: {
-    java: "A new `Pentagon` forces a **new `else if`** — repeated in every type switch.",
+    java: "A new `Pentagon` forces a **new `else if`**, repeated in every type switch.",
     intuition: "The smell: code that must change whenever the **data** does. This is the ladder the note warns about."
   }
 }, {
@@ -250,7 +250,7 @@ const steps = [{
   caption: {
     java: "Add `class Pentagon extends Shape` with its own `draw()`; `drawAll` **never changes**.",
     jvm: "The new object's class pointer finds the **Pentagon table**; the same `invokevirtual` lands on `Pentagon.draw`.",
-    intuition: "Open to extension, closed to modification — new behaviour is a **new class**, not a new `else if`. (Choosing *which* shape to `new` is a separate problem — a factory.)"
+    intuition: "Open to extension, closed to modification: new behaviour is a **new class**. (Choosing *which* shape to `new` is a separate problem, solved by a factory.)"
   }
 }];
 export default scene({

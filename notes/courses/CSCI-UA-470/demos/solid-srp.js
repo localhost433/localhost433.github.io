@@ -2,11 +2,11 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, CrossOut, diagramCardHeight, cls } from "@course";
 
-/* note 16; SRP, drawn as the lecture drew it: the Invoice god-class crossed
-   out on the left, the split on the right. Invoice keeps the DATA (its one
-   responsibility); the register keeps the BOOKKEEPING (adding, deleting,
-   sorting invoices — a different responsibility, a different reason to
-   change). The hollow diamond says the register aggregates invoices. */
+/* note 16; SRP, drawn as the lecture drew it: the Invoice god class crossed
+   out on the left, the split on the right. Invoice keeps the data (its one
+   responsibility); the register keeps the bookkeeping (adding, deleting,
+   sorting invoices), a different responsibility with a different reason to
+   change. The hollow diamond says the register aggregates invoices. */
 
 const bad = cls("Invoice", ["- no : int", "- date : String", "- details : String"], ["+ addInvoice()", "+ deleteInvoice()", "+ sortInvoices()"]);
 const invoice = cls("Invoice", ["- no : int", "- date : String", "- details : String"], []);
@@ -37,17 +37,17 @@ export default function SolidSrp() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 850 300",
     maxWidth: 760,
-    ariaLabel: "Single Responsibility Principle. Left, crossed out: one Invoice class holding both the invoice data (no, date, details) and the bookkeeping operations (addInvoice, deleteInvoice, sortInvoices). Right: the split \u2014 Invoice keeps only the data; a separate InvoiceRegister holds a list of invoices and the three operations, aggregating Invoice with a hollow diamond."
+    ariaLabel: "Single Responsibility Principle. Left, crossed out: one Invoice class holding both the invoice data (no, date, details) and the bookkeeping operations (addInvoice, deleteInvoice, sortInvoices). Right: the split. Invoice keeps only the data; a separate InvoiceRegister holds a list of invoices and the three operations, aggregating Invoice with a hollow diamond."
   }, /*#__PURE__*/React.createElement("text", {
     x: cx,
     y: 40,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-hl)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "BEFORE \u2014 two jobs, one class"), /*#__PURE__*/React.createElement(DiagramCard, {
+  }, "Before: one class"), /*#__PURE__*/React.createElement(DiagramCard, {
     x: BAD.x,
     y: BAD.y,
     w: BAD.w,
@@ -65,7 +65,7 @@ export default function SolidSrp() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 24,
+      fontSize: 26,
       fontWeight: 800
     }
   }, "\u21D2"), /*#__PURE__*/React.createElement("text", {
@@ -74,10 +74,10 @@ export default function SolidSrp() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "AFTER \u2014 data here, bookkeeping there"), /*#__PURE__*/React.createElement(UmlLink, {
+  }, "After: two classes"), /*#__PURE__*/React.createElement(UmlLink, {
     from: {
       x: REG.x,
       y: 160
@@ -109,5 +109,5 @@ export default function SolidSrp() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "same cure for Car: totalSales does not belong on Car \u2014 a static counter (or a registry) tracks the fleet"));
+  }, "Same fix for Car: totalSales moves off Car into a static counter or a registry that tracks the fleet."));
 }

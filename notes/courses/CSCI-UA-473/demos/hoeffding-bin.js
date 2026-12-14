@@ -4,9 +4,9 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, HistogramPlot, Predict } from "@course";
 import { rng, sampleNus, missRate, hoeffding } from "@course/logic";
 
-/* The bin experiment with the bound drawn on top of it. Two claims from note 04 are
-   checkable here rather than takeable on faith: the bound never moves when you drag
-   mu, and the exponent is eps^2 N, so halving eps costs four times the data. */
+/* The bin experiment with the bound drawn on top of it. Two claims from note 04 can be
+   checked here: the bound does not move when mu is dragged, and the exponent is
+   eps^2 N, so halving eps costs four times the data. */
 
 const TRIALS = 500;
 const W = 620,

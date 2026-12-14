@@ -4,7 +4,7 @@ import { useColors, Figure, FigureSvg, Sym, useWidth, FS } from "@course";
 /* Run-times of the five histogram versions (note 11; the lecture's numbers, from the
    futurechips.org article, measured on a quad-core machine). The unprotected parallel
    for has no time because it gives wrong counts. The figure is drawn whole, with the
-   reason for the atomic version's time underneath (it used to sit behind a Predict).
+   reason for the atomic version's time underneath.
    The axis is logarithmic because 114.89 s would otherwise flatten the three bars near
    4 s. Speedups are 10.36 / t: 0.09, 2.73, 2.34, 2.88, drawn as a column at the right.
 

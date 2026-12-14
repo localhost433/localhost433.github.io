@@ -2,10 +2,10 @@
 import React from "react";
 import { CompareCaption } from "@course";
 
-/* note 15; finding the classes by reading the requirements as GRAMMAR. The
+/* Note 15: finding the classes by reading the requirements as grammar. The
    part-of-speech table from L15, plus a live sentence with each word tagged the
-   way the analysis would tag it. Rendered as HTML (not SVG) because it IS a
-   table; the sentence above it shows the rules firing on real text. */
+   way the analysis would tag it. Rendered as HTML (not SVG) because it is a
+   table. */
 
 const ROWS = [["Proper noun", "instance (object)", "Alice, Ace of Hearts"], ["Common noun", "class (or attribute)", "Student, DailyReport, color"], ["Doing verb", "operation", "submits, deletes, runs"], ["Being verb", "inheritance", "is one of, is a kind of"], ["Having verb", "aggregation / composition", "has, consists of, includes"], ["Modal verb", "constraint", "must be"], ["Adjective", "helps identify an attribute", "a yellow ball (i.e. color)"]];
 
@@ -74,7 +74,7 @@ export default function NounVerbAnalysis() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Natural-language analysis \u2014 nouns become classes, verbs become operations"), /*#__PURE__*/React.createElement("p", {
+  }, "Natural-language analysis: nouns become classes, verbs become operations"), /*#__PURE__*/React.createElement("p", {
     className: "nv-sentence"
   }, SENTENCE.map((t, i) => {
     if (!t.tag) return /*#__PURE__*/React.createElement(React.Fragment, {
@@ -104,7 +104,7 @@ export default function NounVerbAnalysis() {
     style: {
       borderCollapse: "collapse",
       width: "100%",
-      fontSize: 12.5,
+      fontSize: 12,
       margin: "8px 0 4px"
     }
   }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", null, ["Part of speech", "Model component", "Examples"].map(h => /*#__PURE__*/React.createElement("th", {
@@ -134,7 +134,7 @@ export default function NounVerbAnalysis() {
     }, {
       tag: "CRC",
       kind: "int",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The second pass is a walk-through with ", /*#__PURE__*/React.createElement("strong", null, "CRC cards"), " \u2014 one card per candidate class, listing its ", /*#__PURE__*/React.createElement("em", null, "Responsibilities"), " and ", /*#__PURE__*/React.createElement("em", null, "Collaborators"), ". Re-walking the scenarios grows and prunes the cards.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The second pass is a walk-through with ", /*#__PURE__*/React.createElement("strong", null, "CRC cards"), ", one card per candidate class, listing its ", /*#__PURE__*/React.createElement("em", null, "Responsibilities"), " and ", /*#__PURE__*/React.createElement("em", null, "Collaborators"), ". Re-walking the scenarios grows and prunes the cards.")
     }],
     punch: "Grammar proposes the classes; walking the scenarios disposes."
   }));

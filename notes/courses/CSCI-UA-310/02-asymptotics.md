@@ -74,7 +74,7 @@ Since $0 < 2 < \infty$, $f(n) = \Theta(n^2)$.
 
 Let $f(n) = 4^n$ and $g(n) = 2^n$.
 $$\lim_{n \to \infty} \frac{4^n}{2^n} = \lim_{n \to \infty} \left(\frac{4}{2}\right)^n = \lim_{n \to \infty} 2^n = \infty$$
-Thus, $4^n = \Omega(2^n)$ and $4^n \neq O(2^n)$. The base of the exponent matters significantly!
+So $4^n = \Omega(2^n)$ and $4^n \neq O(2^n)$: the base of an exponential changes its growth rate.
 
 ---
 

@@ -5,7 +5,7 @@ date: 2026-04-01
 
 ## Roadmap
 
-This lecture covers the two fundamental graph traversal algorithms: **Breadth-First Search (BFS)** and **Depth-First Search (DFS)**. Both run in $O(V + E)$ and serve as subroutines for many other graph algorithms.
+The two basic graph traversal algorithms are **Breadth-First Search (BFS)** and **Depth-First Search (DFS)**. Both run in $O(V + E)$ and serve as subroutines for many other graph algorithms.
 
 1. **BFS**: Level-order traversal, shortest paths in unweighted graphs.
 2. **DFS**: Recursive exploration, timestamps, edge classification.

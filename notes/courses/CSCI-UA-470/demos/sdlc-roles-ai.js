@@ -2,19 +2,18 @@
 import React from "react";
 import { Pipeline, KnobBar } from "@course";
 
-/* note 23, the L22 whiteboard's spine, as one figure with three readings of the same
-   seven bands. Reuses the vertical `Pipeline` the C++ build flow is drawn with, because
-   the shape is identical: ordered phases, one artifact per phase, an optional side feed.
+/* Note 23, the L22 whiteboard as one figure with three readings of the same seven
+   bands. Reuses the vertical `Pipeline` the C++ build flow is drawn with: ordered
+   phases, one artifact per phase, an optional side feed.
 
-   The three knobs are the three things the whiteboard actually says:
-     phases  — what each stage produces (the artifact, not the activity)
-     roles   — who owns each stage, which is the board's analyst -> designer ->
-               programmer -> tester chain, and which retroactively explains the order
-               this course taught its material in
-     ai      — the board's "AI SDLC" band: AI can draft at every stage, and the question
-               that decides whether that is enough is how large the system is
+   The three knobs:
+     phases: what each stage produces (the artifact, not the activity)
+     roles:  who owns each stage (the board's analyst -> designer -> programmer ->
+             tester chain), which also explains the order this course taught in
+     ai:     the board's "AI SDLC" band: AI can draft at every stage, and whether
+             that is enough depends on how large the system is
 
-   Design is `accent` in all three views. That band is where this whole course lives. */
+   Design is `accent` in all three views. */
 
 const P = (zone, label, note, sub, via, accent) => ({
   zone,
@@ -67,8 +66,8 @@ const ROLES = feed(PHASES, [{
 }]);
 
 /* `via` rides a ~58px edge and the feed box is 120 wide, so labels are capped at about
-   9 characters and notes at about 16 — anything longer is clipped by the boxes at
-   either end. "AI drafts" is true of every band, which is the point of the view, so
+   9 characters and notes at about 16; anything longer is clipped by the boxes at
+   either end. "AI drafts" is true of every band, so
    the ownership split lives in the box rather than on the arrow. */
 const AI = feed(PHASES, [{
   label: "you own it",
@@ -135,9 +134,9 @@ const KNOBS = [{
   }]
 }];
 const CAPTION = {
-  phases: "Everything this course taught sits in one band. Use cases are the output of Analysis; UML, SOLID and the pattern catalog are the output of Design. Code arrives one phase later — which is why the course spent six lectures on drawings before it wrote a line of the capstone.",
-  roles: "The chain explains the syllabus. An analyst hands the designer use cases and the designer hands the programmer a model, each a document in a notation both sides can read; only the last handoff, programmer to tester, is a build. That is what UML is for, and why a diagram nobody else can read has failed at its only job.",
-  ai: "The lecture's claim in one column: AI can draft in every band, but people still decide what should exist, set the implementation contract, and judge whether what came back is right. Note where Design sits — it is the phase AI helps with most and can settle least."
+  phases: "Everything this course taught sits in one band. Use cases are the output of Analysis; UML, SOLID and the pattern catalog are the output of Design. Code arrives one phase later, which is why the course spent six lectures on drawings before it wrote a line of the capstone.",
+  roles: "The chain explains the syllabus. An analyst hands the designer use cases and the designer hands the programmer a model, each a document in a notation both sides can read; only the last handoff, programmer to tester, is a build. That is what UML is for, so a diagram the next person cannot read does not do its job.",
+  ai: "The lecture's claim in one column: AI can draft in every band, but people still decide what should exist, set the implementation contract, and judge whether what came back is right. Note where Design sits: it is the phase AI helps with most and can settle least."
 };
 export default function SdlcRolesAi() {
   const [view, setView] = React.useState("phases");

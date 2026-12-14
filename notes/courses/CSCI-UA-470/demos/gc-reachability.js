@@ -3,12 +3,12 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L11 - garbage collection reachability.
-   The collector keeps what is REACHABLE from a GC root (live stack frames, static
+   The collector keeps what is reachable from a GC root (live stack frames, static
    fields), not merely what is "referenced". Objects D and E reference each other
    (a cycle), so neither has a zero reference count, yet the whole D-E-F island is
    unreachable from any root and is collected. The two curved arrows between D and
    E make that mutual reference explicit: reachability, not reference counting, is
-   the JVM's rule, which is exactly why a self-referential island is still
+   the JVM's rule, which is why a self-referential island is still
    garbage. Live objects are solid green; the unreachable island is dashed grey. */
 
 const ROOTS = [{
@@ -127,8 +127,8 @@ function RootBox({
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 12.5,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
   }, r.label), /*#__PURE__*/React.createElement("text", {
     x: r.cx,
@@ -137,7 +137,7 @@ function RootBox({
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 9.2,
+      fontSize: 11,
       opacity: 0.82
     }
   }, r.note));
@@ -165,8 +165,8 @@ function ObjNode({
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 15,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, o.id));
 }
@@ -188,7 +188,7 @@ function legendDot(x, y, seg, dashed, label) {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: 700
     }
   }, label));
@@ -199,20 +199,20 @@ export default function GcReachability() {
     style: {
       display: "none"
     }
-  }, "Garbage collection - reachable from a root is live; an unreachable island is collected even if its objects reference each other"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Garbage collection by reachability"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 760 446",
     maxWidth: 760,
-    ariaLabel: "A garbage-collection reachability graph. Two GC roots, a main method stack frame and a static field, point into the heap. Object A is reached from the first root and points to B and C; C is also reached from the static field, so A, B and C are reachable and live. Separately, D and E point at each other through two curved arrows and E points at F, but no root reaches them, so the whole D-E-F island is unreachable and is collected, even though D and E still reference each other. The JVM collects by reachability, not reference counting, so a self-referential cycle of garbage is still garbage."
+    ariaLabel: "A garbage-collection reachability graph. Two GC roots, a main method stack frame and a static field, point into the heap. Object A is reached from the first root and points to B and C; C is also reached from the static field, so A, B and C are reachable and live. Separately, D and E point at each other through two curved arrows and E points at F, but no root reaches them, so the whole D-E-F island is unreachable and is collected, even though D and E still reference each other. The JVM collects by reachability, so a self-referential cycle of garbage is still garbage."
   }, /*#__PURE__*/React.createElement("text", {
     x: 380,
     y: 26,
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "reachable from a root = live; everything else is garbage"), legendDot(286, 48, "heap", false, "live (reachable)"), legendDot(456, 48, "code", true, "garbage (unreachable)"), /*#__PURE__*/React.createElement("rect", {
+  }, "Reachability from GC roots"), legendDot(286, 48, "heap", false, "live (reachable)"), legendDot(456, 48, "code", true, "garbage (unreachable)"), /*#__PURE__*/React.createElement("rect", {
     x: 232,
     y: 72,
     width: 508,
@@ -302,27 +302,27 @@ export default function GcReachability() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.8,
+      fontSize: 11,
       fontStyle: "italic"
     }
-  }, "D \u2194 E still reference each other \u2014 still garbage"), /*#__PURE__*/React.createElement("text", {
+  }, "D \u2194 E still reference each other, still garbage"), /*#__PURE__*/React.createElement("text", {
     x: 526,
     y: 392,
     textAnchor: "middle",
     style: {
       fill: "var(--seg-code-fg)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "unreachable island \u2192 collected")), /*#__PURE__*/React.createElement(CompareCaption, {
     cols: [{
       tag: "reachable",
       kind: "java",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "An object is ", /*#__PURE__*/React.createElement("strong", null, "live"), " while a chain of references reaches it from a ", /*#__PURE__*/React.createElement("strong", null, "GC root"), " \u2014 a live stack frame's locals or a static field. A, B and C qualify.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "An object is ", /*#__PURE__*/React.createElement("strong", null, "live"), " while a chain of references reaches it from a ", /*#__PURE__*/React.createElement("strong", null, "GC root"), ": a live stack frame's locals or a static field. A, B and C qualify.")
     }, {
       tag: "garbage",
       kind: "asm",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "D, E and F are ", /*#__PURE__*/React.createElement("strong", null, "unreachable"), " from every root, so the collector reclaims them \u2014 even though D and E point at each other. ", /*#__PURE__*/React.createElement("strong", null, "Reachability"), ", not reference counting, is the rule.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "D, E and F are ", /*#__PURE__*/React.createElement("strong", null, "unreachable"), " from every root, so the collector reclaims them, even though D and E point at each other. The collector decides by ", /*#__PURE__*/React.createElement("strong", null, "reachability"), ".")
     }, {
       tag: "vs C++",
       kind: "cpp",
@@ -330,8 +330,8 @@ export default function GcReachability() {
         className: "ui-ic"
       }, "delete"), " manually, and naive reference counting (e.g. ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "shared_ptr"), " cycles) ", /*#__PURE__*/React.createElement("em", null, "leaks"), " exactly this island. The JVM does not.")
+      }, "shared_ptr"), " cycles) ", /*#__PURE__*/React.createElement("em", null, "leaks"), " this island. The JVM does not.")
     }],
-    punch: "\"No longer reachable\" — not \"no longer referenced\" — is what makes an object collectible."
+    punch: "An object becomes collectible when no root can reach it, even if other objects still reference it."
   }));
 }

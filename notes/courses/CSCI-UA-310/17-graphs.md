@@ -5,7 +5,7 @@ date: 2026-03-30
 
 ## Roadmap
 
-This lecture introduces graphs formally and covers the two standard representations. We also define key graph properties needed for subsequent algorithms.
+A graph is defined formally here, with its two standard representations and the graph properties the later algorithms rely on.
 
 1. **Graph Definitions**: Directed and undirected graphs.
 2. **Representations**: Adjacency lists vs. adjacency matrices.

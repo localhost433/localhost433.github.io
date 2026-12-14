@@ -28,12 +28,12 @@ f("Ten");   // OK — myType = const char*
 
 ### How templates compile: monomorphization
 
-A template emits no machine code by itself. The first time you call it with a given type, the compiler **stamps out** a separate concrete function for that type — for a template like the `max` in the demo below, `max<int>`, `max<double>`, and `max<string>` become three independent functions in the Code segment, generated from one source pattern and resolved entirely at compile time. Calling again with a type the compiler has already seen reuses that instantiation. Step through it:
+A template emits no machine code by itself. The first time you call it with a given type, the compiler **stamps out** a separate concrete function for that type (for a template like the `max` in the demo below, `max<int>`, `max<double>`, and `max<string>` become three independent functions in the Code segment, generated from one source pattern and resolved at compile time). Calling again with a type the compiler has already seen reuses that instantiation. Step through it:
 
 ```artifact src=demos/templates-mono.jsx
 ```
 
-One consequence: the compiler can only stamp out an instantiation if it can see the template's full **definition** at the call site. That's why templates live in header files — define one in a `.cpp` and other translation units that use it compile fine but fail at link time, because no instantiation was ever generated.
+One consequence: the compiler can only stamp out an instantiation if it can see the template's full **definition** at the call site. That's why templates live in header files: define one in a `.cpp` and other translation units that use it compile fine but fail at link time, because no instantiation was ever generated.
 
 ### Generic by class type
 
@@ -59,7 +59,7 @@ f(p1, p2);   // OK — both Person
 f(p1, c1);   // ERROR — T can't be both Person and Circle
 ```
 
-The same conflict bites with primitives — and naming the type explicitly sidesteps deduction:
+The same conflict bites with primitives, and naming the type explicitly sidesteps deduction:
 
 ```cpp
 max(3, 7.5);          // ERROR — T = int or double?
@@ -95,9 +95,9 @@ The same pattern works for whole **classes**, not just functions. A class templa
 
 ## Practice
 
-Templates are a compile-time mechanism — monomorphization, not runtime generics. Check the model:
+Templates are resolved at compile time (monomorphization), with no runtime generics:
 
 ```artifact src=demos/practice-07-mcq.jsx
 ```
 
-> The second half of this lecture pivots from C++ to Java -- the compilation-to-bytecode model, Java's primitive types and wrappers, `String`, casting, and basic I/O. That material is developed in [C++ vs. Java](note.html?course=CSCI-UA-470&note=08-cpp-vs-java).
+> The note turns to Java next: the compilation-to-bytecode model, primitive types and wrappers, `String`, casting, and basic I/O, all in [C++ vs. Java](note.html?course=CSCI-UA-470&note=08-cpp-vs-java).

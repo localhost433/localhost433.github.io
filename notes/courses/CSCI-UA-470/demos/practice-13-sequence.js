@@ -3,14 +3,14 @@
 import { sequenceOrder } from "@course";
 
 /* note 13 practice, the flip side of the worked example: instead of reading a
-   finished sequence diagram, BUILD one. Same coffee-shop "Make order" cast; the
-   student orders the messages and watches the real diagram assemble itself. The
+   finished sequence diagram, build one. Same coffee-shop "Make order" cast; the
+   student orders the messages and watches the diagram assemble itself. The
    `why` on each message names what forces it into that slot (a call before its
    return, payment only after the price is known, delivery before the quality
    self-check). Direction is given on each chip, so the sole task is time order. */
 
 export default sequenceOrder({
-  prompt: "Order the messages of “Make order” top-to-bottom as time. Direction is given — you choose only the sequence.",
+  prompt: "Order the messages of “Make order” top-to-bottom as time. Direction is given; you choose only the sequence.",
   participants: [{
     id: "cust",
     label: "Customer",
@@ -31,7 +31,7 @@ export default sequenceOrder({
     to: "cashier",
     label: "place_order(order_details)",
     kind: "sync",
-    why: "The customer opens the interaction — nothing precedes the first call in."
+    why: "The customer opens the interaction: nothing precedes the first call in."
   }, {
     id: "price",
     from: "cashier",
@@ -67,7 +67,7 @@ export default sequenceOrder({
     label: "checkQuality(order)",
     kind: "sync",
     self: true,
-    why: "A self-call — the receptionist checks it before releasing it."
+    why: "A self-call: the receptionist checks it before releasing it."
   }, {
     id: "order",
     from: "recep",

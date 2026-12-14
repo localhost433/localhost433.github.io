@@ -4,36 +4,32 @@ import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 /* The lecture's tradeoff picture, with the second axis it keeps separate made
    movable (note 04).
 
-   The lecture draws three curves against the complexity of H — in-sample error
-   falling, a model-complexity penalty rising, out-of-sample error the sum of the
-   two — and marks the optimum where they balance. Beside it, in words only, it
-   says that a more complex f needs a more complex g and hence a more complex H.
-   Those are the same picture, and the note's own warning ("do not collapse those
-   two complexities into one") is much easier to obey once you have watched one of
-   them move while the other stays put.
+   Three curves against the complexity of H: in-sample error falling, a model-complexity
+   penalty rising, out-of-sample error the sum of the two, with the optimum where they
+   balance. The lecture says only in words that a more complex f needs a more complex g
+   and hence a more complex H. This figure moves the complexity of f while that of H
+   stays put.
 
-   The model, which is the note's claim and not a new one:
+   The model (the note's claim, not a new one):
 
-     E_in(M; c) = A·c/(c+M)    falls with the complexity of H, and a more complex
-                               target keeps it up longer — this is question 2
+     E_in(M; c) = A·c/(c+M)    falls with the complexity of H; a more complex
+                               target keeps it up longer (question 2)
      Ω(M)       = B·√M         the penalty from the bound: it depends on |H| and N
-                               and NOT on f — this is question 1
+                               and not on f (question 1)
      E_out      = E_in + Ω
 
-   So raising c lifts the falling curve and leaves the rising one exactly where it
-   was, and the minimum of their sum slides right and up. Right: you must spend
-   more capacity. Up: the best you can do is worse, and no choice of H recovers it.
+   Raising c lifts the falling curve and leaves the rising one where it was, so the
+   minimum of their sum slides right and up. Right: more capacity is needed. Up: the
+   best achievable error is worse, and no choice of H recovers it.
 
-   Deliberately unnumbered on both axes, like the lecture's sketch. It is a schematic of a
-   relationship, and the measured version — real fits, real errors — is the demo
-   immediately below it in the note. Putting numbers on this one would invite them
-   to be compared with those, which they cannot be. */
+   Both axes are unnumbered, like the lecture's sketch. The measured version is the demo
+   immediately below it in the note; numbers here would invite comparison with it. */
 
 const W = 620, H = 320, MMAX = 20;
-/* Tuned, not arbitrary. A flatter penalty moves the optimum further when c rises
-   but flattens the U until it stops looking like that sketch; a steeper one keeps a
-   sharp U and barely moves. These constants keep the U unmistakable at every c
-   while the optimum still shifts by about half again across the slider. */
+/* Constants tuned by eye. A flatter penalty moves the optimum further when c rises
+   but flattens the U until it no longer resembles the sketch; a steeper one keeps a
+   sharp U and barely moves. These keep the U sharp at every c while the optimum
+   still shifts by about half again across the slider. */
 const A = 0.5, B = 0.024, POW = 0.85;
 const C_MIN = 1, C_MAX = 8, C_BASE = 2;      // the complexity of f; base is the ghost
 
@@ -41,9 +37,9 @@ const ein = (M, c) => (A * c) / (c + M);
 const omega = (M) => B * Math.pow(M, POW);
 const eout = (M, c) => ein(M, c) + omega(M);
 
-/* The optimum, found by scanning rather than by solving. The stationarity
-   condition here has a closed form, but the figure would still have to scan to
-   draw the curves, and a scan cannot disagree with what is on screen. */
+/* The optimum, found by scanning rather than solving. The stationarity condition has
+   a closed form, but the figure scans anyway to draw the curves, so the scan matches
+   what is on screen. */
 function bestM(c) {
   let best = 0, bv = Infinity;
   for (let M = 0; M <= MMAX; M += 0.02) {

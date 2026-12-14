@@ -14,7 +14,7 @@ $$
 |x_n - x| < \varepsilon.
 $$
 
-We now introduce analogous notions for random variables.
+For random variables there are three analogues, since "close to $X$" can be asked of every outcome, of the probability of a deviation, or of the distribution function.
 
 ---
 
@@ -228,18 +228,11 @@ which is bounded by a constant times $n^2$ under $\mathbb{E}|X_1|^4<\infty$.
 
 ---
 
-## Summary of convergence and LLNs
+## Which tool proves which law
 
-- Modes of convergence:
-  $$
-  X_n \xrightarrow{a.s.} X
-  \;\Rightarrow\;
-  X_n \xrightarrow{P} X
-  \;\Rightarrow\;
-  X_n \xrightarrow{d} X.
-  $$
+Both laws say the sample average approaches $\mu$, and they differ in the mode of convergence and in what they need.
 
-- **WLLN:** sample averages converge to the mean in probability.
-- **SLLN:** sample averages converge to the mean almost surely.
+- **WLLN** (convergence in probability): Chebyshev's inequality applied to $\overline{X}_n$, whose variance is $\sigma^2/n$. This needs a finite variance.
+- **SLLN** (almost sure convergence): Markov's inequality on a fourth power gives summable probabilities $\mathbb{P}(A_n)$, and Borel–Cantelli turns that into almost sure convergence. The outline above needs $\mathbb{E}|X_1|^4<\infty$, although the law itself needs only a finite mean.
 
-Inequalities from earlier (Markov, Chebyshev) and tools like Borel–Cantelli are central to proving these laws.
+Since almost sure convergence implies convergence in probability, the SLLN contains the WLLN.

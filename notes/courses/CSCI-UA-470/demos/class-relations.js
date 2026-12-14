@@ -3,7 +3,7 @@ import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge } from "@course";
 
 /* "The map of class relations" (note 05): the full inheritance taxonomy as a 2x2
-   grid — {single | multiple} bases x {single-level | multi-level} depth. Derived
+   grid: {single | multiple} bases x {single-level | multi-level} depth. Derived
    -> base "is-a" arrows, sibling of diamond-chart. Bases use sub 0/1, derived use
    sub 2/3. The bottom-right cell trends toward the diamond, so it is captioned as
    a pointer to note 06 / diamond-chart rather than fully derived. */
@@ -109,7 +109,7 @@ export default function ClassRelations() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 640 520",
     maxWidth: 620,
-    ariaLabel: "Inheritance taxonomy as a 2x2 grid: single base single-level (B is-a A); multiple bases single-level (C is-a A and B); single base multi-level (C is-a B is-a A); multiple bases multi-level (D is-a B and C, where B is-a A and C is-a A) forming a true diamond \u2014 the diamond problem."
+    ariaLabel: "Inheritance taxonomy as a 2x2 grid: single base single-level (B is-a A); multiple bases single-level (C is-a A and B); single base multi-level (C is-a B is-a A); multiple bases multi-level (D is-a B and C, where B is-a A and C is-a A) forming a true diamond, the diamond problem."
   }, /*#__PURE__*/React.createElement("line", {
     x1: "320",
     y1: "14",

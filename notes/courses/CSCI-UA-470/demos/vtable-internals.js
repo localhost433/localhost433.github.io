@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from vtable-internals.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, obj, glob, text } from "@course";
 
-/* The vtable is an ARRAY indexed by a compile-time slot offset. `Person` has two
+/* The vtable is an array indexed by a compile-time slot offset. `Person` has two
    virtuals: intro (#0) and eat (#1); `Student` overrides only intro. Each slot
    holds the address of a body that lives once in the Code segment; the object's
    hidden vptr selects which vtable; the fixed slot offset selects the function.
@@ -91,9 +91,9 @@ const steps = [{
   line: [4, 5],
   cells: [PVT(true), PIN(), PEAT()],
   caption: {
-    cpp: "`virtual void intro();` — marking a member `virtual` means the call target is chosen at **run time**, not from the static type.",
-    asm: "The compiler emits **`Person::vtable`** in `.rodata`: one `.quad` per virtual, in declaration order — slot **#0** = `intro`, slot **#1** = `eat`, each the **address** of a body in the Code segment (real vtables carry extra RTTI slots first — elided here).",
-    intuition: "A vtable is just a **constant array of function pointers** — one table per polymorphic class."
+    cpp: "`virtual void intro();`: marking a member `virtual` means the call target is chosen at **run time**, not from the static type.",
+    asm: "The compiler emits **`Person::vtable`** in `.rodata`: one `.quad` per virtual, in declaration order: slot **#0** = `intro`, slot **#1** = `eat`, each the **address** of a body in the Code segment (real vtables carry extra RTTI slots first, elided here).",
+    intuition: "A vtable is just a **constant array of function pointers**, one table per polymorphic class."
   }
 }, {
   line: [7, 9],
@@ -109,13 +109,13 @@ const steps = [{
   caption: {
     cpp: "`Person* p = new Student();` builds a `Student` on the heap, held through a base `Person*`.",
     asm: "`operator new` allocates it (`mov edi, 40` = `sizeof(Student)`); then `lea rdx, [Student::vtable]` + `mov [rbx], rdx` write the **vptr** into the object's first 8 bytes.",
-    intuition: "Every object carries a hidden **vptr** to its class's vtable, set by the constructor — the pointer's static type never changes it."
+    intuition: "Every object carries a hidden **vptr** to its class's vtable, set by the constructor; the pointer's static type never changes it."
   }
 }, {
   line: 14,
   cells: [PVT(), PIN(), PEAT(true), SVT(true), SIN(), OBJ(true)],
   caption: {
-    cpp: "`p->eat();` — a virtual call through a `Person*` whose runtime type is `Student`.",
+    cpp: "`p->eat();`: a virtual call through a `Person*` whose runtime type is `Student`.",
     asm: "`mov rax, [rbx]` loads the vptr; `call [rax+8]` dispatches through **slot #1 (+8)** -> **`Person::eat`** (not overridden).",
     intuition: "The offset **(+8)** is fixed at **compile time**; the **vptr** picks the table, so the object decides which body runs."
   }
@@ -123,9 +123,9 @@ const steps = [{
   line: 15,
   cells: [PVT(), PIN(), PEAT(), SVT(true), SIN(true), OBJ(true)],
   caption: {
-    cpp: "`p->intro();` — same pointer `p`, another virtual call.",
+    cpp: "`p->intro();`: same pointer `p`, another virtual call.",
     asm: "`mov rax, [rbx]` reloads the vptr; `call [rax+0]` dispatches through **slot #0 (+0)** -> **`Student::intro`** (the override).",
-    intuition: "Same vptr, **different offset** (+0 vs +8) -> a different function. The offset is the function; the vptr is the object."
+    intuition: "Same vptr, **different offset** (+0 vs +8) -> a different function."
   }
 }];
 

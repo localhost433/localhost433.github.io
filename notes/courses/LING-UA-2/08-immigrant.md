@@ -25,7 +25,7 @@ Topics:
   - Many immigrants **changed their own names**:
     - Before travel, or
     - After arrival, as they adjusted to US/Canadian life.
-- “Ellis Island” thus became a metaphor for the **whole early immigrant experience**:
+- “Ellis Island” became a metaphor for the **whole early immigrant experience**:
   - Navigating the city, learning English, finding work/housing, schooling, and
   - **Adjusting names** to new spellings/pronunciations.
 
@@ -127,15 +127,3 @@ Topics:
 
 Audit-style evidence on name-based discrimination in hiring (resumes, email requests, callbacks) is summarized in [Naming & Bias](https://robinc.vercel.app/note.html?course=LING-UA-2&note=10-bias). This note focuses on the **pressures and strategies** that shape immigrant naming choices.
 
----
-
-### Takeaways
-
-- Immigrant naming is shaped by:
-  - **Historical myths** (like Ellis Island) vs. the real, self-driven process of name change.
-  - Pressures of **assimilation**, **identity**, and **legibility** in host societies.
-- Name choices are **strategic**:
-  - To avoid discrimination,
-  - To maintain heritage links,
-  - Or to balance both.
-- Empirical studies show that names can significantly affect **employment prospects**, revealing **structural biases** even when qualifications are held constant.

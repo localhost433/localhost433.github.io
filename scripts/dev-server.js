@@ -2,7 +2,7 @@
 /*
  * Minimal zero-dependency static file server for local development.
  *
- * Serves the repository ROOT, so absolute paths used throughout the site
+ * Serves the repository root, so absolute paths used throughout the site
  * (/notes/..., /js/..., /css/..., /notes/artifact-host.html, ...) resolve
  * exactly as they do in production, and there is no `builds` allowlist to
  * trip over (that is a vercel.json concern, see README).

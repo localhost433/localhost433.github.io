@@ -63,7 +63,7 @@ html.dark-mode {
 }
 
 /* Code listing tier (moved here from CSCI-UA-470's _shared.css so 473 and 480 get it
-   too; 473 re-exported CodeBlock without these rules and drew unstyled code).
+   too; 473 re-exported CodeBlock without these rules and rendered unstyled code).
    Elision rows ("..." for trimmed boilerplate) are muted code, not italic prose. */
 .mm-code { margin: 0; background: var(--mm-code-bg); color: var(--mm-code-fg);
   border-radius: var(--radius); padding: .5rem 0;
@@ -206,10 +206,10 @@ html.dark-mode {
 .ui-btn-group .ui-btn:focus-visible, .ui-btn-group .ui-btn[aria-pressed="true"] { position: relative; z-index: 1; }
 @media (prefers-reduced-motion: reduce) { .ui-btn { transition: none; } .ui-btn:active:not(:disabled) { transform: none; } }
 
-/* Visually-hidden heading for screen readers. Three CSCI-UA-473 demos have used
-   this class since they were written, but no rule ever defined it, so their
-   descriptions rendered as full-size headings above the figure. Artifacts only
-   receive theme.css and the course _shared.css, so it belongs here. */
+/* Visually-hidden heading for screen readers. Three CSCI-UA-473 demos use this
+   class, but no rule defined it, so their descriptions rendered as full-size
+   headings above the figure. Artifacts only receive theme.css and the course
+   _shared.css, so the rule lives here. */
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;

@@ -2,14 +2,13 @@
 import React from "react";
 import { patternFigure, patternTree, SvgCode, svgCodeSize, ab } from "@course";
 
-/* note 21; Mediator. The deck draws the rejected half as a scribble of arrows
-   between four boxes; the honest translation into code is a class holding a list of
-   its peers and looping over it, which is what a "mesh" actually is once you type it.
+/* Note 21: Mediator. The lecture draws the rejected half as a scribble of arrows
+   between four boxes; here it is a class holding a list of its peers and looping over
+   it, which is what a "mesh" is once typed.
 
-   Paired deliberately with pattern-observer: the two UML pictures are near-identical
-   and the note's "Mediator vs Observer" section is where they separate. The one
-   structural difference visible here is `if (c != sender)` — a colleague does not
-   receive its own message, because it was the one talking. */
+   Paired with pattern-observer: the two UML pictures are near-identical and the
+   note's "Mediator vs Observer" section separates them. The one structural difference
+   visible here is `if (c != sender)`: a colleague does not receive its own message. */
 
 const BODY = ["for (c : colleagues)", "    if (c != sender)", "        c.receiveNotification(msg);"];
 const T = patternTree({
@@ -46,7 +45,7 @@ const body = svgCodeSize(BODY, "Mediator.broadcast(sender, msg)");
 const W = Math.round(Math.max(T.width, 14 + body.w + 14));
 const H = Math.round(T.height + body.h + 6);
 export default patternFigure({
-  title: "Mediator — everyone talks to the hub, nobody to each other",
+  title: "Mediator",
   intent: "[Reduce chaotic dependencies between objects]",
   bad: {
     lang: "java",
@@ -84,7 +83,7 @@ room.colleagues.add(c2);
 room.colleagues.add(c3);
 
 room.broadcast(c1, "the build is red");   // c2 and c3 hear it; c1 does not`,
-    note: "`c1` names no recipient and holds no list. It knows the room, and the room knows who is in it — so adding `c4` is one line here and no change anywhere else."
+    note: "`c1` names no recipient and holds no list. It knows the room, and the room knows who is in it, so adding `c4` is one line here and no change anywhere else."
   },
   caption: {
     cols: [{

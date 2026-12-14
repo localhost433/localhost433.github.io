@@ -180,4 +180,4 @@ For certain Markov chains (e.g. finite, irreducible, aperiodic chains—often ca
 > **Example (Random walk on a regular graph).**  
 > Suppose the chain is a simple random walk on a finite, undirected, $d$-regular graph (each vertex has degree $d$). Then the uniform distribution on the vertices is stationary: starting from the uniform distribution, after one step you remain uniform. Under irreducibility and aperiodicity, this uniform distribution is also the limiting distribution.
 
-In contrast, periodic chains can have stationary distributions but fail to have $P^n$ converge as $n\to\infty$. Understanding irreducibility, recurrence, transience, and periodicity is the next step in Markov chain theory.
+In contrast, periodic chains can have stationary distributions but fail to have $P^n$ converge as $n\to\infty$.

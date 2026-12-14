@@ -5,16 +5,16 @@ date: "2026-06-22"
 
 ## Files and data representation
 
-The lecture examples use the data values `'A'`, `"Hi"`, `2`, and `3.4567`.
+The examples below use the data values `'A'`, `"Hi"`, `2`, and `3.4567`.
 
-A **file** is ultimately a sequence of bits stored on disk, but the interpretation of those bits depends on the file format. The lecture splits files into two broad categories:
+A **file** is ultimately a sequence of bits stored on disk, but how to interpret those bits depends on the file format. Files fall into two broad categories:
 
 - **Text files**
 - **Binary files**
 
 ### Text files
 
-In a **text file**, every datum is first turned into characters, and each character is encoded as bytes, for example using ASCII in the lecture diagram.
+In a **text file**, every datum is first turned into characters, and each character is encoded as bytes, for example using ASCII.
 
 | Data value | Stored as text | What is encoded |
 |---|---|---|
@@ -52,7 +52,7 @@ The demo uses Java's `DataOutputStream` primitive writers (`writeChar`, `writeUT
 
 ## Java text-file I/O
 
-The lecture uses `java.io.*` and `java.util.*`.
+The examples use `java.io.*` and `java.util.*`.
 
 ### Writing a text file
 
@@ -79,7 +79,7 @@ Important points:
 - `new FileWriter(f, true)` opens the file for writing in append mode.
 - `fw.write(...)` writes characters.
 - `fw.close()` releases the file resource.
-- File operations can fail, so the lecture wraps them in `try` / `catch`.
+- File operations can fail, so the code wraps them in `try` / `catch`.
 
 ### Reading a text file
 
@@ -108,13 +108,13 @@ try {
 Important points:
 
 - `Scanner` reads tokens or lines from a file.
-- `s.hasNext()` checks whether another *token* remains — pairing it with `nextLine()` works here but skips trailing blank lines; `hasNextLine()` is the matching check.
+- `s.hasNext()` checks whether another *token* remains; pairing it with `nextLine()` works here but skips trailing blank lines; `hasNextLine()` is the matching check.
 - `s.nextLine()` reads the next whole line as a `String`.
 - `s.close()` releases the resource.
 
 ## Java binary-file I/O and serialization
 
-For binary files, the lecture uses Java **object serialization**.
+For binary files, Java provides **object serialization**.
 
 A class whose objects are written by `ObjectOutputStream` must implement `Serializable`:
 
@@ -130,7 +130,7 @@ class Circle implements Serializable {
 
 ### Writing binary data
 
-The lecture pattern is:
+The write pattern is:
 
 ```java
 import java.io.*;
@@ -211,7 +211,7 @@ Two related keywords are worth knowing. A field marked `transient` is skipped du
 
 ## The keyword `final`
 
-The Java keyword `final` means that something is restricted from further change. The exact restriction depends on where `final` is used.
+The Java keyword `final` restricts something from further change. What it restricts depends on where `final` is used.
 
 | Use of `final` | Meaning | Restriction |
 |---|---|---|
@@ -268,7 +268,7 @@ A `final` class cannot be extended.
 ```artifact src=demos/java-final-restrictions.jsx
 ```
 
-`final` is often compared to C++ `const`, but they are not the same tool, and neither one alone makes an object *immutable*. It helps to line up all three by asking what each actually freezes:
+`final` is often compared to C++ `const`, but they are different tools, and neither one alone makes an object *immutable*. The figure lines up all three by what each freezes:
 
 ```artifact src=demos/const-final-immutable.jsx static
 ```
@@ -286,7 +286,7 @@ For exam-style questions, the most important distinctions are:
 
 ## Practice
 
-These are the exam distinctions the table above names — the text/binary split, the serialization read/write contract, and the three meanings of `final`:
+The text/binary split, the serialization read/write contract, and the three meanings of `final`:
 
 ```artifact src=demos/practice-10-mcq.jsx
 ```

@@ -3,7 +3,7 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L10 - text file versus binary file representation.
-   The figure is intentionally not a memory-layout diagram. It compares two
+   This is not a memory-layout diagram. It compares two
    Java I/O contracts over the same logical values. Text output first converts
    values into characters and then encodes those characters. Binary output
    follows a byte-level format contract. The binary examples use
@@ -85,8 +85,8 @@ function panel(x, y, w, h, title, note, sub) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${sub}-fg)`,
-      fontSize: 15,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, title), /*#__PURE__*/React.createElement("text", {
     x: x + w / 2,
@@ -95,7 +95,7 @@ function panel(x, y, w, h, title, note, sub) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${sub}-fg)`,
-      fontSize: 10.5,
+      fontSize: 11,
       opacity: 0.78
     }
   }, note));
@@ -119,8 +119,8 @@ function valueChip(x, y, value, type) {
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 13.5,
-      fontWeight: 900
+      fontSize: 13,
+      fontWeight: 700
     }
   }, value), /*#__PURE__*/React.createElement("text", {
     x: x + 54,
@@ -129,7 +129,7 @@ function valueChip(x, y, value, type) {
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 9.5,
+      fontSize: 11,
       opacity: 0.78
     }
   }, type));
@@ -153,8 +153,8 @@ function byteChip(x, y, b, sub, w) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${sub}-fg)`,
-      fontSize: 9.8,
-      fontWeight: 900
+      fontSize: 11,
+      fontWeight: 700
     }
   }, b));
 }
@@ -196,8 +196,8 @@ function recordRow(x, y, w, row, mode) {
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 11.5,
-      fontWeight: 900
+      fontSize: 11,
+      fontWeight: 700
     }
   }, row.value), /*#__PURE__*/React.createElement("text", {
     x: x + 86,
@@ -206,7 +206,7 @@ function recordRow(x, y, w, row, mode) {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 10.6,
+      fontSize: 11,
       fontWeight: 800
     }
   }, op), /*#__PURE__*/React.createElement("text", {
@@ -216,7 +216,7 @@ function recordRow(x, y, w, row, mode) {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9
+      fontSize: 11
     }
   }, "bytes"), byteRun(x + 120, y + 29, bytes, sub));
 }
@@ -233,7 +233,7 @@ export default function FileTextVsBinary() {
     style: {
       display: "none"
     }
-  }, "Text file vs binary file - same values, different decoding rules"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Text file vs binary file"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 780 506",
     maxWidth: 780,
     ariaLabel: "The same Java values shown as text output bytes and as DataOutputStream binary bytes. The file contains bytes; decoding gives those bytes meaning."
@@ -254,10 +254,10 @@ export default function FileTextVsBinary() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 15.5,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "one logical sequence of Java values"), values.map((v, i) => valueChip(165 + i * 118, 58, v.value, v.type)), panel(TX, 124, PW, 308, "Text file", "characters → encoded bytes", "heap"), panel(BX, 124, PW, 308, "Binary file", "format-specific byte records", "global"), rows.map((row, i) => recordRow(RX_T, RY + i * 60, RW, row, "text")), rows.map((row, i) => recordRow(RX_B, RY + i * 60, RW, row, "binary")), /*#__PURE__*/React.createElement("line", {
+  }, "One logical sequence of Java values"), values.map((v, i) => valueChip(165 + i * 118, 58, v.value, v.type)), panel(TX, 124, PW, 308, "Text file", "characters → encoded bytes", "heap"), panel(BX, 124, PW, 308, "Binary file", "format-specific byte records", "global"), rows.map((row, i) => recordRow(RX_T, RY + i * 60, RW, row, "text")), rows.map((row, i) => recordRow(RX_B, RY + i * 60, RW, row, "binary")), /*#__PURE__*/React.createElement("line", {
     x1: "26",
     y1: "450",
     x2: "754",
@@ -272,7 +272,7 @@ export default function FileTextVsBinary() {
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6
+      fontSize: 11
     }
   }, "Text bytes assume an ASCII/UTF-8-compatible encoding of these characters."), /*#__PURE__*/React.createElement("text", {
     x: 32,
@@ -280,7 +280,7 @@ export default function FileTextVsBinary() {
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 9.6
+      fontSize: 11
     }
   }, "The binary side is DataOutputStream primitive output; ObjectOutputStream uses a richer object-stream format.")), /*#__PURE__*/React.createElement(CompareCaption, {
     cols: [{
@@ -292,6 +292,6 @@ export default function FileTextVsBinary() {
       kind: "cpp",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "A binary writer stores bytes according to a particular file or stream format. The reader must know that format.")
     }],
-    punch: "A file is always bits. The difference is the decoding convention."
+    punch: "A file always holds bytes. Text and binary files differ in how those bytes are decoded."
   }));
 }

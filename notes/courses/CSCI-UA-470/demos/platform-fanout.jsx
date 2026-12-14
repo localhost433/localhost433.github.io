@@ -1,28 +1,28 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, CompareTitles, CompareCaption } from "@course";
 
-/* L08; C++ vs Java compilation, compared STAGE BY STAGE (preprocessor and all) with
-   the per-platform fan-out drawn INSIDE each column as a clean FORK (trunk -> bus ->
+/* L08; C++ vs Java compilation, compared stage by stage (preprocessor and all) with
+   the per-platform fan-out drawn inside each column as a fork (trunk -> bus ->
    drops), not diagonal rays.
 
    Shared stage axis (top -> bottom):
      Source -> Preprocess -> Compile -> Assemble -> Link -> Run·JVM -> Machine·CPU
-   Structural comparison + the language-specific GAPS: C++ has Preprocess, Assemble and
+   Structural comparison + the language-specific gaps: C++ has Preprocess, Assemble and
    Link steps Java lacks; Java has a JVM step C++ lacks; both compile and both reach the CPU.
 
-   Each language's stages are grouped into labelled PHASE ZONES (large background blocks):
+   Each language's stages are grouped into labelled phase zones (large background blocks):
      C++  -> Compilation (Source..Link)            + Execution (CPU)
      Java -> Compilation (Source..Compile) + Interpretation / JIT (JVM) + Execution (CPU)
    The zones are per-column because the phases differ; faint per-stage bands nest inside.
 
-   Each column forks to the three platforms (macOS / Linux / Windows): C++ forks EARLY
-   at Link (main.o -> three native binaries). Java keeps ONE Main.class travelling
-   straight down and forks LATE, right at the JVM. The fork HEIGHT is the punchline —
+   Each column forks to the three platforms (macOS / Linux / Windows): C++ forks early
+   at Link (main.o -> three native binaries). Java keeps one Main.class travelling
+   straight down and forks late, right at the JVM. The fork height shows
    build-time vs run-time multiplication.
 
-   Colour = ROLE (source blue, native amber, bytecode purple, JVM green, machine neutral;
+   Colour = role (source blue, native amber, bytecode purple, JVM green, machine neutral;
    preprocess is a dashed pass-through). Highlighting a platform lights its whole route
-   down BOTH columns as one --mm-ptr path and dims the other branches. */
+   down both columns as one --mm-ptr path and dims the other branches. */
 
 const GAP = 76;   // horizontal spacing between platform sub-lanes (also the hover-strip width)
 const PLATFORMS = [
@@ -43,8 +43,8 @@ const sx = (col, dx) => COL[col] + dx;
 const topY = (y, b) => y - b.h / 2;
 const botY = (y, b) => y + b.h / 2;
 
-/* The two columns as data, so one Branch render covers both. C++ forks EARLY (its
-   binaries sit at the Link row), Java forks LATE (its JVMs at Run·JVM). `trunkFrom` is
+/* The two columns as data, so one Branch render covers both. C++ forks early (its
+   binaries sit at the Link row), Java forks late (its JVMs at Run·JVM). `trunkFrom` is
    the row of the last single (pre-fork) box, so the trunk drops from there to the bus;
    each fork's bus is derived to sit just above its row, so editing ROW keeps it in step. */
 const COLS = [
@@ -81,7 +81,7 @@ const ARIA =
   "the compiler to assembly main.s, the assembler to the native object main.o, and the " +
   "linker to an executable; its Execution phase runs that binary directly on the CPU. " +
   "Because assembly and object code are already architecture and OS specific, C++ recompiles " +
-  "the source separately for each target — compile, assemble and link are redone per platform — " +
+  "the source separately for each target (compile, assemble and link are redone per platform) " +
   "producing three native binaries: a.out for macOS, a.out for Linux, app.exe for Windows. " +
   "Java's Compilation phase runs javac from " +
   "Main.java to portable bytecode Main.class; its Interpretation / JIT phase is the JVM, one per " +
@@ -103,7 +103,7 @@ const MachineBox = ({ cx, cy, label, note }) => (
     <text x={cx} y={cy - 4} textAnchor="middle" dominantBaseline="central"
       style={{ fill: "hsl(var(--foreground))", fontSize: 13, fontWeight: 700 }}>{label}</text>
     <text x={cx} y={cy + 9} textAnchor="middle" dominantBaseline="central"
-      style={{ fill: "var(--mm-muted)", fontSize: 10 }}>{note}</text>
+      style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{note}</text>
   </g>
 );
 
@@ -114,11 +114,11 @@ const StepChip = ({ cx, cy, label, note }) => (
     <text x={cx} y={cy - 3} textAnchor="middle" dominantBaseline="central"
       style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic", fontWeight: 600 }}>{label}</text>
     <text x={cx} y={cy + 8} textAnchor="middle" dominantBaseline="central"
-      style={{ fill: "var(--mm-muted)", fontSize: 10 }}>{note}</text>
+      style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{note}</text>
   </g>
 );
 
-// stacked backing cards: signals "one of these PER TARGET", C++ compiles/assembles
+// stacked backing cards: signals "one of these per target", C++ compiles/assembles
 // the source separately for each platform, so main.s and main.o are not shared artifacts.
 const StackBacking = ({ cx, cy, w, h }) => (
   <g>
@@ -132,17 +132,17 @@ const StackBacking = ({ cx, cy, w, h }) => (
 const StageLabel = ({ y, label, sub }) => (
   <g>
     <text x={MID} y={sub ? y - 7 : y} textAnchor="middle" dominantBaseline="central"
-      style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700, letterSpacing: ".04em" }}>{label}</text>
+      style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>{label}</text>
     {sub ? (
       <text x={MID} y={y + 8} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--mm-muted)", fontSize: 9, fontStyle: "italic", opacity: 0.85 }}>{sub}</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic", opacity: 0.85 }}>{sub}</text>
     ) : null}
   </g>
 );
 
 const Via = ({ x, y, anchor, children }) => (
   <text x={x} y={y} textAnchor={anchor} dominantBaseline="central"
-    style={{ fill: "var(--mm-muted)", fontSize: 10, fontStyle: "italic" }}>{children}</text>
+    style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>{children}</text>
 );
 
 // one platform's route through one column: bus segment -> drop -> forked box -> CPU
@@ -184,7 +184,7 @@ export default function PlatformFanout() {
 
   return (
     <div onMouseLeave={() => setActive(null)}>
-      <span data-artifact-title style={{ display: "none" }}>C++ vs Java — compilation, stage by stage across platforms</span>
+      <span data-artifact-title style={{ display: "none" }}>C++ vs Java compilation, stage by stage</span>
 
       <CompareTitles cols={[
         { tag: "C++", kind: "cpp", text: "recompile per platform" },
@@ -211,7 +211,7 @@ export default function PlatformFanout() {
           </marker>
         </defs>
 
-        {/* per-column PHASE ZONES — the large grouping blocks behind the stage bands */}
+        {/* per-column phase zones: the large grouping blocks behind the stage bands */}
         {COLS.map((c) => PHASES[c.col].map((ph, pi) => {
           const cb = COLBAND[c.col];
           const zTop = ROW[ph.from] - BAND_HALF - ZONE_HEADER;
@@ -222,7 +222,7 @@ export default function PlatformFanout() {
           );
         }))}
 
-        {/* per-column faint stage bands — nested inside the phase zones */}
+        {/* per-column faint stage bands, nested inside the phase zones */}
         {COLS.map((c) => COL_ROWS[c.col].map((rk) => {
           const cb = COLBAND[c.col];
           return (
@@ -231,14 +231,14 @@ export default function PlatformFanout() {
           );
         }))}
 
-        {/* phase labels — a header strip at the top of each zone, centred on its column */}
+        {/* phase labels: a header strip at the top of each zone, centred on its column */}
         {COLS.map((c) => PHASES[c.col].map((ph, pi) => (
           <text key={"zlbl-" + c.col + pi} x={COL[c.col]} y={ROW[ph.from] - BAND_HALF - ZONE_HEADER + 14}
             textAnchor="middle"
-            style={{ fill: "var(--mm-muted)", fontSize: 11.5, fontWeight: 800, letterSpacing: ".05em" }}>{ph.label}</text>
+            style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>{ph.label}</text>
         )))}
 
-        {/* centre stage axis — short labels; gaps flagged, no detail that collides */}
+        {/* centre stage axis: short labels, gaps flagged, no detail that collides */}
         <StageLabel y={ROW.src} label="Source" />
         <StageLabel y={ROW.pre} label="Preprocess" sub="C++ only" />
         <StageLabel y={ROW.compile} label="Compile" />
@@ -259,8 +259,8 @@ export default function PlatformFanout() {
           <FlowEdge key={"trunk-" + c.col} x1={COL[c.col]} y1={botY(c.trunkFrom, SBOX)} x2={COL[c.col]} y2={c.bus} on={lit} head={false} />
         ))}
 
-        {/* per-platform routes — the whole branch dims when another platform is active,
-            and lights as one --mm-ptr path when it's active (both columns at once) */}
+        {/* per-platform routes: the whole branch dims when another platform is active,
+            and lights as one --mm-ptr path when it is active (both columns at once) */}
         {PLATFORMS.map((p) => (
           <g key={"route-" + p.key} className="pf-route" style={{ opacity: dim(p.key) }}>
             {COLS.map((c) => <Branch key={c.col} c={c} p={p} on={active === p.key} />)}
@@ -303,7 +303,7 @@ export default function PlatformFanout() {
             <>Has a <strong>preprocessor</strong>, <strong>assembler</strong> and <strong>linker</strong> Java lacks. Forks at <strong>build</strong> time:
             because assembly and objects are already CPU/OS-specific, the source is <strong>recompiled per target</strong> into
             <strong> three native binaries</strong>, each running directly on its OS (compile and assemble are also redone
-            per target — the stacked cards).</>
+            per target, the stacked cards).</>
           ) },
           { tag: "Java", kind: "java", children: (
             <>No preprocessor, assembler or linker. Forks at <strong>run</strong> time (the JVM): <strong>one</strong>{" "}
@@ -311,8 +311,7 @@ export default function PlatformFanout() {
           ) },
         ]}
         punch={
-          <>The per-platform <em>×3</em> happens at <strong>build</strong> time for C++ but <strong>run</strong> time for Java —
-          <em> recompile everywhere</em> vs. <em>write once, run anywhere</em>.</>
+          <>C++ repeats the per-platform <em>×3</em> at <strong>build</strong> time. Java repeats it at <strong>run</strong> time, with one JVM per OS.</>
         }
       />
     </div>

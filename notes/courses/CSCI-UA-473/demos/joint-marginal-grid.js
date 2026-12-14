@@ -5,16 +5,12 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Lines, TeX, useReveal, us
 /* Joint, marginal and conditional on one grid (note 02).
 
    The lecture gives the definitions as formulas: p_X(x) = Σ_y p_XY(x,y), and
-   p_{Y|X} = p_XY / p_X. Both are operations on a table, and on a table they are
-   obvious — marginalizing is summing along a direction, conditioning is taking one
-   line and rescaling it so it sums to one. In Σ notation neither is obvious, which
-   is why "sum out the variable you don't want" is a thing people memorize instead
-   of see.
+   p_{Y|X} = p_XY / p_X. On a table both are simple: marginalizing is summing along a
+   direction, conditioning is taking one line and rescaling it so it sums to one.
 
-   Built rather than shown, because the whole point is the *direction* of the sum:
-   one row at a time slides into the margin column, then the columns drop into the
-   margin row, then the middle row is lifted out and rescaled. A still picture of
-   the finished table has the same numbers on it and shows none of that.
+   The figure is built step by step to show the direction of the sum: one row at a
+   time slides into the margin column, then the columns drop into the margin row,
+   then the middle row is lifted out and rescaled.
 
    The numbers are chosen so every margin is a round number and the conditional
    comes out exact; nothing here is estimated from data. */
@@ -25,9 +21,7 @@ const rowSum = r => r.reduce((a, b) => a + b, 0);
 const colSum = j => JOINT.reduce((a, r) => a + r[j], 0);
 const f2 = v => v.toFixed(2);
 
-/* One step per row sum, then the column sums together, then the conditional.
-   Summing the rows one at a time is the beat worth spending four steps on; the
-   column direction only has to be seen once to read as the same move sideways. */
+/* One step per row sum, then the column sums together, then the conditional. */
 const S_ROW = 1; // rows 0..2 land on steps 1, 2, 3
 const S_COL = S_ROW + JOINT.length; // 4
 const S_COND = S_COL + 1; // 5

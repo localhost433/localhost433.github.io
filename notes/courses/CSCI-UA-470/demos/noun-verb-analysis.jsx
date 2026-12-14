@@ -1,10 +1,10 @@
 import React from "react";
 import { CompareCaption } from "@course";
 
-/* note 15; finding the classes by reading the requirements as GRAMMAR. The
+/* Note 15: finding the classes by reading the requirements as grammar. The
    part-of-speech table from L15, plus a live sentence with each word tagged the
-   way the analysis would tag it. Rendered as HTML (not SVG) because it IS a
-   table; the sentence above it shows the rules firing on real text. */
+   way the analysis would tag it. Rendered as HTML (not SVG) because it is a
+   table. */
 
 const ROWS = [
   ["Proper noun", "instance (object)", "Alice, Ace of Hearts"],
@@ -39,7 +39,7 @@ const TAG_COLOR = {
 export default function NounVerbAnalysis() {
   return (
     <div className="mm-scene">
-      <div className="mm-scene__title" data-artifact-title>Natural-language analysis — nouns become classes, verbs become operations</div>
+      <div className="mm-scene__title" data-artifact-title>Natural-language analysis: nouns become classes, verbs become operations</div>
 
       <p className="nv-sentence">
         {SENTENCE.map((t, i) => {
@@ -57,7 +57,7 @@ export default function NounVerbAnalysis() {
       </p>
 
       <div style={{ overflowX: "auto" }}>
-        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 12.5, margin: "8px 0 4px" }}>
+        <table style={{ borderCollapse: "collapse", width: "100%", fontSize: 12, margin: "8px 0 4px" }}>
           <thead>
             <tr>
               {["Part of speech", "Model component", "Examples"].map((h) => (
@@ -83,7 +83,7 @@ export default function NounVerbAnalysis() {
       <CompareCaption
         cols={[
           { tag: "grammar", kind: "java", children: <>The first pass is mechanical: underline the nouns and verbs in the requirements and let the table sort them into classes, attributes, operations, and relationships.</> },
-          { tag: "CRC", kind: "int", children: <>The second pass is a walk-through with <strong>CRC cards</strong> — one card per candidate class, listing its <em>Responsibilities</em> and <em>Collaborators</em>. Re-walking the scenarios grows and prunes the cards.</> },
+          { tag: "CRC", kind: "int", children: <>The second pass is a walk-through with <strong>CRC cards</strong>, one card per candidate class, listing its <em>Responsibilities</em> and <em>Collaborators</em>. Re-walking the scenarios grows and prunes the cards.</> },
         ]}
         punch="Grammar proposes the classes; walking the scenarios disposes."
       />

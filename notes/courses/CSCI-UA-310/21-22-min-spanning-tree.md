@@ -5,7 +5,7 @@ date: 2026-04-13/15
 
 ## Roadmap
 
-These lectures introduce the **Minimum Spanning Tree (MST)** problem, the generic greedy framework underlying both classical algorithms, and present both Kruskal's and Prim's algorithms in full.
+These notes cover the **Minimum Spanning Tree (MST)** problem, the generic greedy framework underlying both classical algorithms, and Kruskal's and Prim's algorithms in full.
 
 1. **MST Problem**: Definition and motivation.
 2. **The Generic MST Algorithm**: Cuts, safe edges.

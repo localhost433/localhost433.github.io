@@ -2,11 +2,11 @@
 import React from "react";
 import { DiagramSvg, treeLayout, ClassTree, ab, cls, CodeBlock, CompareCaption } from "@course";
 
-/* note 16; OCP. The bad half is CODE, not a diagram: the type-switch getArea()
-   that must be EDITED for every new shape. The good half is the uml-v4 tree
-   from note 09, redrawn in its L16 role: abstract Shape, one override per
-   subclass, and Cylinder added purely by extension. Same figure, new argument —
-   v4 said "polymorphism dispatches"; L16 says "closed for modification". */
+/* Note 16; OCP. The bad half is code, not a diagram: the type-switch getArea() that
+   must be edited for every new shape. The good half is the uml-v4 tree from note 09,
+   redrawn in its L16 role: abstract Shape, one override per subclass, and Cylinder
+   added purely by extension. Same figure, new argument: v4 said "polymorphism
+   dispatches"; L16 says "closed for modification". */
 
 const BAD = `// inside class Shape, one method, every shape's formula
 double getArea() {
@@ -52,13 +52,13 @@ export default function SolidOcp() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Open\u2013Closed \u2014 extension over modification"), /*#__PURE__*/React.createElement(CodeBlock, {
+  }, "Open\u2013Closed"), /*#__PURE__*/React.createElement(CodeBlock, {
     code: BAD,
     lang: "java"
   }), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 748,
-    ariaLabel: "The Open-Closed fix: an abstract Shape with an abstract getArea() and four subclasses \u2014 Circle, Rectangle, Triangle, and a dashed newly-added Cylinder \u2014 each carrying its own getArea() override. Adding Cylinder touched no existing class."
+    ariaLabel: "The Open-Closed fix: an abstract Shape with an abstract getArea() and four subclasses (Circle, Rectangle, Triangle, and a dashed newly-added Cylinder), each carrying its own getArea() override. Adding Cylinder touched no existing class."
   }, /*#__PURE__*/React.createElement(ClassTree, {
     layout: L
   }), /*#__PURE__*/React.createElement("text", {
@@ -69,13 +69,13 @@ export default function SolidOcp() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "Cylinder arrives as a new subclass \u2014 nothing above it was reopened")), /*#__PURE__*/React.createElement(CompareCaption, {
+  }, "Cylinder arrives as a new subclass: nothing above it was reopened")), /*#__PURE__*/React.createElement(CompareCaption, {
     cols: [{
       tag: "closed",
       kind: "java",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "Existing classes are ", /*#__PURE__*/React.createElement("strong", null, "closed for modification"), ": no one edits ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "Shape"), " or its if-chain again, because there is no if-chain \u2014 each shape owns its formula.")
+      }, "Shape"), " or its if-chain again, because there is no if-chain: each shape owns its formula.")
     }, {
       tag: "open",
       kind: "int",
@@ -83,6 +83,6 @@ export default function SolidOcp() {
         className: "ui-ic"
       }, "virtual"), "/overriding already does.")
     }],
-    punch: "If adding a case means editing a method, the design is open in the wrong place."
+    punch: "If adding a case means editing an existing method, the design is not closed for modification."
   }));
 }

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /*
- * Pre-transpile artifact JSX → JS so the browser doesn't need to download or
+ * Pre-transpile artifact JSX → JS so the browser does not need to download or
  * run Babel at runtime. For each `*.jsx` under notes/artifacts/ and
  * notes/courses/<id>/demos/ this writes a sibling `*.js` (same Babel transform
  * the runtime host used to do). note.js prefers the `.js` and, when every piece
@@ -8,8 +8,8 @@
  *
  * Run:  npm install   (once, to get @babel/standalone)
  *       npm run build:artifacts
- * Commit the generated .js files. It's a no-op-safe optimisation: if the .js
- * are missing, the runtime falls back to fetching .jsx + Babel as before.
+ * The generated .js files are committed. If one is missing, the runtime falls
+ * back to fetching the .jsx and compiling it with Babel.
  */
 "use strict";
 

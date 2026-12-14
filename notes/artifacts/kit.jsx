@@ -156,8 +156,8 @@ export function DiagramSvg({ viewBox, ariaLabel, maxWidth = 640, children }) {
           <path d="M1,1 L8,4.5 L1,8 Z" style={{ fill: "var(--mm-muted)" }} />
         </marker>
         {/* UML relations: a hollow triangle (filled with the card bg so the line
-            stops at its base) pointing at the supertype. COLOUR encodes the
-            relation — extends (inheritance, indigo) vs implements (interface, teal);
+            stops at its base) pointing at the supertype. Colour encodes the
+            relation: extends (inheritance, indigo) vs implements (interface, teal);
             the boxes themselves stay neutral. */}
         <marker id="dia-extends" markerWidth="15" markerHeight="13" refX="12.5" refY="6.5"
           orient="auto" markerUnits="userSpaceOnUse">
@@ -169,8 +169,8 @@ export function DiagramSvg({ viewBox, ariaLabel, maxWidth = 640, children }) {
           <path d="M1,1 L12.5,6.5 L1,12 Z"
             style={{ fill: "var(--mm-cell-bg)", stroke: "var(--mm-ref)", strokeWidth: 1.4 }} />
         </marker>
-        {/* Use-case dependency arrowheads: an OPEN V (not filled) at the target,
-            coloured to name the relation — «include» (teal) vs «extend» (amber).
+        {/* Use-case dependency arrowheads: an open V (not filled) at the target,
+            coloured to name the relation: «include» (teal) vs «extend» (amber).
             The dashed dependency line meeting it is drawn in the same colour. */}
         <marker id="dia-open-inc" markerWidth="13" markerHeight="12" refX="9.5" refY="5.5"
           orient="auto" markerUnits="userSpaceOnUse">
@@ -180,8 +180,8 @@ export function DiagramSvg({ viewBox, ariaLabel, maxWidth = 640, children }) {
           orient="auto" markerUnits="userSpaceOnUse">
           <path d="M1.5,1 L9.5,5.5 L1.5,10" style={{ fill: "none", stroke: "var(--mm-hl)", strokeWidth: 1.5 }} />
         </marker>
-        {/* Class-diagram whole/part diamonds. These sit at the SOURCE end (the
-            "whole"), not the target — hollow for aggregation (the part can outlive
+        {/* Class-diagram whole/part diamonds. These sit at the source end (the
+            "whole"), not the target; hollow for aggregation (the part can outlive
             the whole), filled for composition (the part dies with it). refX=0 so
             the diamond's tip lands on the line's start point. */}
         <marker id="dia-diamond-hollow" markerWidth="16" markerHeight="11" refX="0" refY="5.5"
@@ -435,7 +435,7 @@ export function Mcq({ questions: rawQuestions = [] }) {
   const n = questions.length;
   const pick = picks[cur];
   const answered = pick != null;
-  // MathJax doesn't re-typeset on its own when React repaints the stem/choices
+  // MathJax does not re-typeset on its own when React repaints the stem/choices
   // for a new question or an answer reveal. `window.typesetMath` only exists
   // when this artifact opted into the `math` fence flag; `?.()` is a no-op
   // otherwise, so this is harmless for any Mcq instance without TeX in it.

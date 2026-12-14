@@ -1,8 +1,8 @@
 import { sizes } from "@course";
 
 /* Builds on the L01 data-type sizes (char 1, int 4, double 8): how those
-   bytes actually pack into an object. Scalars align to their own size, and
-   the struct's size rounds up to its largest member — so field ORDER changes
+   bytes pack into an object. Scalars align to their own size, and
+   the struct's size rounds up to its largest member, so field order changes
    sizeof because of padding. */
 
 export default sizes({

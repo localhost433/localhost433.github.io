@@ -10,7 +10,7 @@ date: 2025-11-20
 - Are names processed differently from other nouns?
 
 **Background**
-- Throughout the course we’ve seen names behave like ordinary words:
+- Names behave like ordinary words in several respects:
   - **Phonology**: They follow sound patterns and constraints.
   - **Morphology**: They can be built from pieces, respond to blending, truncation, etc.
   - **Sociolinguistics**: They encode class, ethnicity, fashion, and change over time.
@@ -123,16 +123,3 @@ date: 2025-11-20
   - **Labels** (category words with rich semantic networks).
 - Pure names rely more on a direct link from **concept → arbitrary sound pattern**, which may be more fragile.
 
----
-
-## Summary
-
-- Names are processed both as **ordinary linguistic objects** and as **special self-related cues**.
-- Psycholinguistic evidence shows:
-  - We show **preferences** for our own names and their letters,
-  - Our names attract **attention** (cocktail party effect, infant studies),
-  - Proper names are especially prone to **retrieval difficulty** (TOT).
-- These patterns help explain why names feel:
-  - Emotionally powerful,
-  - Sometimes frustratingly hard to recall,
-  - And central to our sense of identity.

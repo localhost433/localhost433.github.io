@@ -5,7 +5,7 @@ date: 2026-04-06/08
 
 ## Roadmap
 
-These lectures cover the **Single-Source Shortest Paths (SSSP)** problem. We develop Dijkstra's algorithm for graphs with non-negative edge weights, then extend to Bellman-Ford for negative weights and negative cycle detection, and finally show a fast $O(V+E)$ algorithm for DAGs.
+These notes cover the **Single-Source Shortest Paths (SSSP)** problem. We develop Dijkstra's algorithm for graphs with non-negative edge weights, then extend to Bellman-Ford for negative weights and negative cycle detection, and finally show a fast $O(V+E)$ algorithm for DAGs.
 
 1. **SSSP Problem**: Definitions and properties.
 2. **Relaxation**: The key operation.

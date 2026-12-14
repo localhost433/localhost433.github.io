@@ -1,7 +1,7 @@
 /* AUTO-GENERATED from mem-copy.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, stack, heap } from "@course";
 
-/* Shallow vs deep copy of a class that OWNS heap memory (note 04's Circle with
+/* Shallow vs deep copy of a class that owns heap memory (note 04's Circle with
    `int* radius`). A shallow (default) copy duplicates the pointer, so two objects
    share one heap int -> double free. A deep copy allocates a fresh int per object. */
 
@@ -61,16 +61,16 @@ const steps = [{
   line: 19,
   cells: [circle("a", "ra"), circle("b", "ra", true), RA()],
   caption: {
-    cpp: "`Circle b = a;` — **alternate timeline**: pretend the copy ctor (lines 9–12 in the listing) isn't defined, so the compiler's **default** copy runs: members are copied memberwise.",
-    asm: "Just two movs: `mov rax, [a.radius]` then `mov [b.radius], rax` — the **pointer value** is copied, no new allocation.",
-    intuition: "A shallow copy duplicates the **pointer**, so both `a` and `b` share **one** heap block. `color` is copied by value either way — only the owned `radius` pointer is the problem."
+    cpp: "`Circle b = a;`: **alternate timeline**. Pretend the copy ctor (lines 9–12 in the listing) isn't defined, so the compiler's **default** copy runs: members are copied memberwise.",
+    asm: "Just two movs: `mov rax, [a.radius]` then `mov [b.radius], rax`: the **pointer value** is copied, no new allocation.",
+    intuition: "A shallow copy duplicates the **pointer**, so both `a` and `b` share **one** heap block. `color` is copied by value either way; only the owned `radius` pointer is the problem."
   }
 }, {
   line: 14,
   cells: [circle("a", "ra", true), RA(true)],
   caption: {
     cpp: "Still in the shallow timeline: `delete radius;` in `~Circle` runs (in reverse order): `~b` fires first, then `~a` deletes the **same** address.",
-    asm: "`mov rdi, [radius]` loads the shared address; `call operator delete` frees it — with a shared pointer this happens **twice**.",
+    asm: "`mov rdi, [radius]` loads the shared address; `call operator delete` frees it, and with a shared pointer this happens **twice**.",
     intuition: "Shared ownership leads to a **double free** (undefined behaviour)."
   }
 }, {
@@ -79,7 +79,7 @@ const steps = [{
   caption: {
     cpp: "**Rewind to line 19, real code this time**: `Circle b = a;` invokes the user-defined copy ctor, whose `radius = new int(*o.radius)` gives `b` its **own** heap int.",
     asm: "`call operator new` gives `b` a **separate** block; `b.radius` now holds a **different** address from `a.radius`.",
-    intuition: "A deep copy means two allocations, so `~b` and `~a` free **different** blocks — no double free (Rule of Three). `color` is copied by value either way — only the owned `radius` pointer is the problem."
+    intuition: "A deep copy means two allocations, so `~b` and `~a` free **different** blocks, so no double free (Rule of Three). `color` is copied by value either way; only the owned `radius` pointer is the problem."
   }
 }];
 
@@ -104,7 +104,7 @@ Circle::Circle(const Circle&):
   call operator new
 … epilogue elided`;
 
-// source line -> asm line numbers (1-based, NON-elision targets only)
+// source line -> asm line numbers (1-based, non-elision targets only)
 const asmMap = {
   7: [3],
   // radius = new int(0)  -> default ctor: call operator new
@@ -118,7 +118,7 @@ const asmMap = {
 };
 const asmLabel = "x86-64 · Intel (idealized)";
 export default scene({
-  title: "Shallow vs deep copy: one heap allocation, or two?",
+  title: "Shallow vs deep copy of an owned heap int",
   code,
   steps,
   asm,

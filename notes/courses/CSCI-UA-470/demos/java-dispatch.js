@@ -1,12 +1,12 @@
 /* AUTO-GENERATED from java-dispatch.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, obj, glob, text } from "@course";
 
-/* The Java analog of vtable-internals. A method table is an ARRAY of slots, one
+/* The Java analog of vtable-internals. A method table is an array of slots, one
    per virtual method, in a fixed order shared by a class and its subclasses.
    `Circle` overrides `draw` only: its table swaps the `draw` slot to Circle.draw
    while the `area` slot keeps the base's Shape.area entry. The heap object's
    class pointer selects the table; `invokevirtual` names a method, the JVM
-   resolves it to a fixed slot. (Slots are named draw/area — not #0/#1 — because a
+   resolves it to a fixed slot. (Slots are named draw/area, not #0/#1, because a
    real table front-loads Object's methods, so a numeric index here would lie.) */
 
 const code = `class Shape {
@@ -117,7 +117,7 @@ const steps = [{
   cells: [SHAPE_MT(true), SHAPE_DRAW(), SHAPE_AREA()],
   caption: {
     java: "`Shape` declares two methods, `draw()` and `area()`.",
-    jvm: "Each class gets a **method table** — an array with one slot per virtual method, in a **fixed order**. `Shape`'s table holds a `draw` slot and an `area` slot, each pointing at a body in the Code segment.",
+    jvm: "Each class gets a **method table**, an array with one slot per virtual method, in a **fixed order**. `Shape`'s table holds a `draw` slot and an `area` slot, each pointing at a body in the Code segment.",
     intuition: "A method table is a **constant array of method entries**, one table per class."
   }
 }, {
@@ -125,32 +125,32 @@ const steps = [{
   cells: [SHAPE_MT(), SHAPE_DRAW(), SHAPE_AREA(), CIRCLE_MT(true), CIRCLE_DRAW()],
   caption: {
     java: "`Circle extends Shape` and overrides `draw()`, but **inherits** `area()`.",
-    jvm: "`Circle`'s table reuses the **same slot order**: the `draw` slot now holds **`Circle.draw`** (the override); the `area` slot still holds **`Shape.area`** (inherited — the very same entry).",
+    jvm: "`Circle`'s table reuses the **same slot order**: the `draw` slot now holds **`Circle.draw`** (the override); the `area` slot still holds **`Shape.area`** (inherited, the very same entry).",
     intuition: "Overriding swaps **one slot**; a slot you don't override keeps the **base's entry**."
   }
 }, {
   line: 9,
   cells: [SHAPE_MT(), SHAPE_DRAW(), SHAPE_AREA(), CIRCLE_MT(), CIRCLE_DRAW(), OBJ(true)],
   caption: {
-    java: "`Shape s = new Circle();` — `s` is declared `Shape`, but the object is a `Circle`.",
+    java: "`Shape s = new Circle();`: `s` is declared `Shape`, but the object is a `Circle`.",
     jvm: "`new #7` allocates a raw `Circle` on the heap and `dup`s the reference so one copy survives the constructor call; `invokespecial #9` runs `Circle.<init>`, and `astore_1` stores the reference in local slot 1. The object's header carries a **class pointer**, set here, pointing at **`Circle`'s table**. The static type of `s` never changes it.",
-    intuition: "The object carries its class; the **declared type** doesn't decide which table."
+    intuition: "The object carries its class, and that class picks the table."
   }
 }, {
   line: 10,
   cells: [SHAPE_MT(), SHAPE_DRAW(), SHAPE_AREA(), CIRCLE_MT(true), CIRCLE_DRAW(true), OBJ(true)],
   caption: {
-    java: "`s.draw()` runs **`Circle.draw`** — the override, chosen by the object's class.",
-    jvm: "`invokevirtual #10` — and the constant pool says `// Method Shape.draw:()V`. The bytecode names **`Shape`**, not `Circle`, even though the object *is* a `Circle`: `javac` only knew the **declared** type. The JVM resolves that to a fixed `draw` **slot**, follows the receiver's class pointer to **`Circle`'s table**, and runs the override. (The JIT may inline this once it knows the class, the slot is the dispatch *model*, not a guaranteed lookup.)",
+    java: "`s.draw()` runs **`Circle.draw`**, the override, chosen by the object's class.",
+    jvm: "`invokevirtual #10`, and the constant pool says `// Method Shape.draw:()V`. The bytecode names **`Shape`**, not `Circle`, even though the object *is* a `Circle`: `javac` only knew the **declared** type. The JVM resolves that to a fixed `draw` **slot**, follows the receiver's class pointer to **`Circle`'s table**, and runs the override. (The JIT may inline this once it knows the class, the slot is the dispatch model, and the JVM need not perform an actual lookup.)",
     intuition: "The **slot index** is fixed; the **class pointer** picks the table."
   }
 }, {
   line: 11,
   cells: [SHAPE_MT(), SHAPE_DRAW(), SHAPE_AREA(true), CIRCLE_MT(true), CIRCLE_DRAW(), OBJ(true)],
   caption: {
-    java: "`s.area()` runs **`Shape.area`** — inherited, because `Circle` never overrode it.",
-    jvm: "`invokevirtual #15` — a **different constant-pool entry** (`// Method Shape.area:()D`) resolving to the **`area` slot** of the same `Circle` table, which still holds **`Shape.area`**. The trailing `pop2` discards the returned `double`, which occupies two stack slots. A different slot index → a different method.",
-    intuition: "Same object, **different slot** → different method. The **slot is the method**; the **class pointer is the object**."
+    java: "`s.area()` runs **`Shape.area`**, inherited, because `Circle` never overrode it.",
+    jvm: "`invokevirtual #15`, a **different constant-pool entry** (`// Method Shape.area:()D`) resolving to the **`area` slot** of the same `Circle` table, which still holds **`Shape.area`**. The trailing `pop2` discards the returned `double`, which occupies two stack slots. A different slot index → a different method.",
+    intuition: "Same object, **different slot** → different method."
   }
 }];
 export default scene({

@@ -1,10 +1,10 @@
 import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
-/* L2 derives proj_a(x) from the fact that the residual is orthogonal to a, and says
-   outright that it will be back. It comes back in L5 as least squares: the fitted
-   values are the projection of y onto the column space of X, and the normal equations
-   are this same orthogonality read one column at a time. Drag either vector. */
+/* L2 derives proj_a(x) from the fact that the residual is orthogonal to a. It returns
+   in L5 as least squares: the fitted values are the projection of y onto the column
+   space of X, and the normal equations are this same orthogonality read one column at
+   a time. Either vector can be dragged. */
 
 const W = 380, H = 380, R = 5;
 

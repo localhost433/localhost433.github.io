@@ -8,8 +8,8 @@ import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic
    x = 2 is shared, y0 belongs to core 0, y1 and z1 to core 1; caches are
    write-back and both protocols are write-invalidate. Four cores are drawn
    although only two touch x: with two, a broadcast to everyone and a message to
-   the one sharer look identical, and that difference is the whole reason the
-   directory scales. The states and messages come from coherenceWalk in
+   the one sharer look identical, and the directory exists to avoid that
+   broadcast. The states and messages come from coherenceWalk in
    _logic.mjs, which the tests pin (z1 = 8 without a protocol, 28 with either). */
 
 const MODE_LABEL = {

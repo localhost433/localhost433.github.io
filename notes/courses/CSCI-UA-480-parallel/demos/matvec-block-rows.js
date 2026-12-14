@@ -8,7 +8,7 @@ import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, useWidth, useSteps,
    Scattered (A by block rows, x by blocks), x is Allgathered so every process holds all of it,
    and each process multiplies its own rows. The logic below is pure; the product it gives,
    y = 31 31 26 36 26 31, is checked against a serial multiply for p = 1, 2, 3 and 6 in a node
-   script before the figure is trusted. */
+   script. */
 
 /*LOGIC*/
 const N = 6;

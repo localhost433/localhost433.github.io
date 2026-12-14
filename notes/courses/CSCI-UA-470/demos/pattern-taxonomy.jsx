@@ -1,19 +1,17 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, DiagramCard, DiagramEdge, diagramCardHeight } from "@course";
 
-/* notes 19–21, the opener; L18's roadmap slide turned into the map the three
-   pattern notes share. The deck draws OOP → SOLID → Design patterns and then splits
-   the last one three ways; the useful addition is the QUESTION each category
-   answers, because that is what actually tells them apart on an exam. The card for
-   each category also lists its members, so the map doubles as a checklist of what
-   the three lectures cover. */
+/* Notes 19-21, the opener: L18's roadmap as the map the three pattern notes share.
+   The roadmap draws OOP -> SOLID -> Design patterns and splits the last three ways;
+   this adds the question each category answers. The card for each category also lists
+   its members, so the map doubles as a checklist of what the three lectures cover. */
 
 const CATS = [
-  { title: "Creational", q: "how objects get MADE",
+  { title: "Creational", q: "how objects get made",
     rows: ["Singleton", "Factory", "Abstract Factory"] },
-  { title: "Structural", q: "how objects are COMPOSED",
+  { title: "Structural", q: "how objects are composed",
     rows: ["Adapter", "Composition", "Flyweight", "Proxy", "Facade", "Bridge", "Decorator"] },
-  { title: "Behavioral", q: "how objects TALK",
+  { title: "Behavioral", q: "how objects talk",
     rows: ["Template Method", "Strategy", "State", "Command",
       "Mediator", "Observer", "Chain of Resp.", "Iterator"] },
 ];
@@ -31,7 +29,7 @@ export default function PatternTaxonomy() {
     <div className="mm-scene">
       <div className="mm-scene__title" data-artifact-title>The catalog, in three questions</div>
       <DiagramSvg viewBox={`0 0 ${W} ${H}`} maxWidth={760}
-        ariaLabel="Design patterns split into three categories. Creational — how objects get made: Singleton, Factory, Abstract Factory. Structural — how objects are composed: Adapter, Composition, Flyweight, Proxy, Facade, Bridge, Decorator. Behavioral — how objects talk: Template Method, Strategy, State, Command, Mediator, Observer, Chain of Responsibilities, Iterator.">
+        ariaLabel="Design patterns split into three categories. Creational, how objects get made: Singleton, Factory, Abstract Factory. Structural, how objects are composed: Adapter, Composition, Flyweight, Proxy, Facade, Bridge, Decorator. Behavioral, how objects talk: Template Method, Strategy, State, Command, Mediator, Observer, Chain of Responsibilities, Iterator.">
         <DiagramBox cx={hubCx} cy={hubCy} w={210} h={TOP_H} label="Design patterns" note="named, reusable designs" sub={0} />
         {specs.map((s, i) => {
           const x = PAD + i * (CARD_W + GAP);
@@ -44,7 +42,7 @@ export default function PatternTaxonomy() {
         })}
       </DiagramSvg>
       <p className="mm-scene__caption">
-        The three categories are not a filing convenience — they are three different
+        The three categories correspond to three different
         questions. Ask <strong>how does this object get created</strong> and you are in the
         creational column; <strong>how are these objects wired together</strong> and you are in
         the structural one; <strong>who calls whom, and when</strong> and you are in the

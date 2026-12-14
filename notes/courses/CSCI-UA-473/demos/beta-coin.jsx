@@ -69,7 +69,7 @@ class CoinPlot extends Plot {
     this.grid({ yTicks: 4, edges: false }).axes({ y: false });
     const N = NH + NT;
     // Posterior first, then the broken lines over it: with a flat prior the posterior
-    // IS the rescaled likelihood, and with no flips it IS the prior, and a solid curve
+    // equals the rescaled likelihood, and with no flips it equals the prior, so a solid curve
     // drawn last would hide the curve it coincides with.
     this.curve(betaShape(r.pa, r.pb), { color: C.acc, width: 2.5, samples: 600 });
     if (N > 0) this.curve(betaShape(NH + 1, NT + 1), { color: C.neg, width: 1.75, dash: [2, 3], samples: 400 });

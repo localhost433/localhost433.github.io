@@ -3,11 +3,11 @@ import { DiagramSvg, CodeBlock, CompareCaption } from "@course";
 import { Button } from "@kit";
 
 /* L10 - Java final restrictions.
-   Interactive stepper built from the SHARED lecture components so the code pane
-   and the Reset/Back/Next controls match every other artifact: a syntax-
-   highlighted CodeBlock plus the standard mm-scene nav (Button + step dots).
+   Interactive stepper built from the shared lecture components (a syntax-
+   highlighted CodeBlock plus the standard mm-scene nav: Button + step dots), so
+   the code pane and the Reset/Back/Next controls match the other artifacts.
    The diagram's highlighted scenario changes by step. The three meanings of
-   final are deliberately parallel:
+   final are parallel:
      1. final variable/reference -> no reassignment of that variable after init
      2. final method             -> no overriding of that inherited method
      3. final class              -> no subclass may extend that class
@@ -47,7 +47,7 @@ const steps = [
     key: "variable", label: "variable", lines: [2, 3, 4],
     caption: {
       java: "`final Circle c` means the variable `c` receives one reference value. Mutating the reachable `Circle` object may still be legal; assigning a different reference to `c` is not.",
-      intuition: "The frozen thing is the arrow stored in the variable, not the fields inside the object at the arrow's target.",
+      intuition: "The frozen thing is the arrow stored in the variable. The fields of the object it points to can still change.",
     },
   },
   {
@@ -61,7 +61,7 @@ const steps = [
     key: "class", label: "class", lines: [15, 16, 17],
     caption: {
       java: "`final class Utility` can be instantiated and used normally. The illegal operation is declaring a subclass with `extends Utility`.",
-      intuition: "The frozen thing is the inheritance edge below the class, not the use of the class itself.",
+      intuition: "The frozen thing is the inheritance edge below the class. Using the class is unaffected.",
     },
   },
 ];
@@ -73,8 +73,8 @@ const scenarios = [
 ];
 
 const capRows = [
-  ["java", "JAVA", "java"],
-  ["intuition", "INTUITION", "int"],
+  ["java", "Java", "java"],
+  ["intuition", "Intuition", "int"],
 ];
 
 const PW = 244, PX0 = 12, PSTEP = 256;
@@ -114,7 +114,7 @@ function pill(x, y, label, good) {
       <rect x={x} y={y} width={w} height={22} rx={7}
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1 }} />
       <text x={x + w / 2} y={y + 11} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 9.6, fontWeight: 900 }}>{label}</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 11, fontWeight: 700 }}>{label}</text>
     </g>
   );
 }
@@ -126,9 +126,9 @@ function outcomeRow(x, y, good, code, note) {
         style={{ fill: "var(--mm-cell-bg)", stroke: "var(--mm-cell-bd)", strokeWidth: 1 }} />
       {pill(x + 10, y + 12, good ? "OK" : "ERROR", good)}
       <text x={x + 78} y={y + 17} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 9.8, fontWeight: 850 }}>{code}</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 11, fontWeight: 850 }}>{code}</text>
       <text x={x + 78} y={y + 33} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-muted)", fontSize: 8.8 }}>{note}</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{note}</text>
     </g>
   );
 }
@@ -139,11 +139,11 @@ function miniClass(x, y, w, name, rows, seg = "stack", dashed = false) {
       <rect x={x} y={y} width={w} height={40 + rows.length * 17} rx={9}
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1.2, strokeDasharray: dashed ? "5 4" : "none" }} />
       <text x={x + w / 2} y={y + 17} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 11.8, fontWeight: 900 }}>{name}</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 12, fontWeight: 700 }}>{name}</text>
       <line x1={x} y1={y + 30} x2={x + w} y2={y + 30} style={{ stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1 }} />
       {rows.map((r, i) => (
         <text key={i} x={x + 9} y={y + 44 + i * 17} textAnchor="start" dominantBaseline="central"
-          style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 9.4, fontWeight: r.bold ? 900 : 600 }}>{r.text}</text>
+          style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 11, fontWeight: r.bold ? 900 : 600 }}>{r.text}</text>
       ))}
     </g>
   );
@@ -154,21 +154,21 @@ function VariableBody({ step, x }) {
   return (
     <g>
       <text x={x + 122} y={122} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 10.6, fontWeight: 800 }}>frozen: binding</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 800 }}>frozen: binding</text>
 
       <rect x={x + 22} y={142} width={74} height={48} rx={10}
         style={{ fill: "var(--seg-stack-bg)", stroke: selected ? "var(--mm-ptr)" : "var(--seg-stack-bd)", strokeWidth: selected ? 2 : 1.2 }} />
-      <text x={x + 59} y={160} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-stack-fg)", fontSize: 12.5, fontWeight: 900 }}>c</text>
-      <text x={x + 59} y={176} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-stack-fg)", fontSize: 9 }}>final ref</text>
+      <text x={x + 59} y={160} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-stack-fg)", fontSize: 12, fontWeight: 700 }}>c</text>
+      <text x={x + 59} y={176} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-stack-fg)", fontSize: 11 }}>final ref</text>
 
       <line x1={x + 96} y1={166} x2={x + 138} y2={166} markerEnd="url(#dia-arrow)"
         style={{ stroke: selected ? "var(--mm-ptr)" : "var(--mm-muted)", strokeWidth: selected ? 2.2 : 1.6 }} />
 
       <rect x={x + 144} y={132} width={84} height={68} rx={10}
         style={{ fill: "var(--seg-heap-bg)", stroke: "var(--seg-heap-bd)", strokeWidth: 1.2 }} />
-      <text x={x + 186} y={151} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-heap-fg)", fontSize: 11.2, fontWeight: 900 }}>Circle</text>
+      <text x={x + 186} y={151} textAnchor="middle" dominantBaseline="central" style={{ fill: "var(--seg-heap-fg)", fontSize: 11, fontWeight: 700 }}>Circle</text>
       <line x1={x + 156} y1={166} x2={x + 216} y2={166} style={{ stroke: "var(--seg-heap-bd)", strokeWidth: 1 }} />
-      <text x={x + 158} y={185} style={{ fill: "var(--seg-heap-fg)", fontSize: 9.8 }}>radius = 10</text>
+      <text x={x + 158} y={185} style={{ fill: "var(--seg-heap-fg)", fontSize: 11 }}>radius = 10</text>
 
       {outcomeRow(x + 14, 222, true, "c.radius = 10", "object state may mutate")}
       {outcomeRow(x + 14, 278, false, "c = new Circle()", "binding cannot change")}
@@ -181,7 +181,7 @@ function MethodBody({ step, x }) {
   return (
     <g>
       <text x={x + 122} y={122} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 10.6, fontWeight: 800 }}>frozen: override</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 800 }}>frozen: override</text>
 
       {miniClass(x + 24, 138, 88, "Shape", [{ text: "final id()", bold: true }], "global")}
       <line x1={x + 114} y1={169} x2={x + 140} y2={169} markerEnd="url(#dia-arrow)"
@@ -199,7 +199,7 @@ function ClassBody({ step, x }) {
   return (
     <g>
       <text x={x + 122} y={122} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 10.6, fontWeight: 800 }}>frozen: subclassing</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 800 }}>frozen: subclassing</text>
 
       {miniClass(x + 67, 138, 110, "Utility", [{ text: "final class", bold: true }], "code")}
       <rect x={x + 62} y={134} width={120} height={72} rx={12}
@@ -222,9 +222,9 @@ function scenarioPanel(step, s, x) {
       <rect x={x} y={42} width={PW} height={56} rx={16}
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1.1 }} />
       <text x={x + PW / 2} y={64} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 15, fontWeight: 900 }}>{s.title}</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 14, fontWeight: 700 }}>{s.title}</text>
       <text x={x + PW / 2} y={85} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 10, opacity: 0.8 }}>{s.subtitle}</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 11, opacity: 0.8 }}>{s.subtitle}</text>
       {s.key === "variable" ? <VariableBody step={step} x={x} /> : s.key === "method" ? <MethodBody step={step} x={x} /> : <ClassBody step={step} x={x} />}
     </g>
   );
@@ -235,11 +235,11 @@ function FinalDiagram({ step }) {
     <DiagramSvg viewBox="0 0 780 384" maxWidth={780}
       ariaLabel="Three parallel Java final scenarios: final variable, final method, and final class.">
       <text x={390} y={24} textAnchor="middle"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 16, fontWeight: 900 }}>same keyword, three different forbidden operations</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 700 }}>Three uses of final</text>
       {scenarios.map((s, i) => scenarioPanel(step, s, PX0 + i * PSTEP))}
       <line x1="12" y1="362" x2="768" y2="362" style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1 }} />
-      <text x={390} y={378} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.6 }}>
-        final restricts one relation; immutability is separate.
+      <text x={390} y={378} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
+        final restricts one relation and does not imply immutability.
       </text>
     </DiagramSvg>
   );
@@ -255,7 +255,7 @@ export default function JavaFinalRestrictions() {
 
   return (
     <div className="mm-scene">
-      <div className="mm-scene__title" data-artifact-title>Java final - three restrictions, three separate meanings</div>
+      <div className="mm-scene__title" data-artifact-title>Java final: three restrictions</div>
       <FinalDiagram step={step} />
 
       <CodeBlock
@@ -287,7 +287,7 @@ export default function JavaFinalRestrictions() {
           { tag: "method", kind: "cpp", children: <>A final method is inherited, but subclasses cannot override that same method signature.</> },
           { tag: "class", kind: "asm", children: <>A final class can be instantiated and used normally, but no class can extend it.</> },
         ]}
-        punch="The common trap is to confuse a final reference with an immutable object."
+        punch="A final reference does not make the object it points to immutable."
       />
     </div>
   );

@@ -1,11 +1,11 @@
 import { scene, part, ladder } from "@course";
 
-/* Traces code/lectures/L06/main.cpp: the diamond with VIRTUAL inheritance
+/* Traces code/lectures/L06/main.cpp: the diamond with virtual inheritance
    (teacher & student : virtual person; TA : teacher, student). Real run:
      Person / Teacher / Student / TA constructor called
      ==============================
      TA / Student / Teacher / Person destructor called
-   Key: Person is constructed ONCE, first, by the most-derived class (TA). */
+   Person is constructed once, first, by the most-derived class (TA). */
 
 const code =
 `class person {
@@ -65,7 +65,7 @@ const steps = [
   { line: [9, 10], cells: [PP(), TP(true)], outputs: out(2),
     caption: {
       cpp: "Next the `teacher` sub-object is constructed.",
-      intuition: "After the virtual base, branches build in **base-list order** — `teacher` comes before `student`.",
+      intuition: "After the virtual base, branches build in **base-list order**: `teacher` comes before `student`.",
     },
   },
   { line: [15, 16], cells: [PP(), TP(), SP(true)], outputs: out(3),
@@ -77,7 +77,7 @@ const steps = [
   { line: [21, 22], cells: [PP(), TP(), SP(), AP(true)], outputs: out(4),
     caption: {
       cpp: "Finally `TA`'s own part is constructed, completing the object.",
-      intuition: "With one shared `person`, `ta.name` is **unambiguous** — no diamond ambiguity.",
+      intuition: "With one shared `person`, `ta.name` is **unambiguous**, with no diamond ambiguity.",
     },
   },
   { line: 28, cells: [PP(), TP(), SP(), AP()], outputs: out(5),
@@ -95,7 +95,7 @@ const steps = [
   { line: 17, cells: [PP(), TP(), SP(true, true), AP(false, true)], outputs: out(7),
     caption: {
       cpp: "Then `~student()` runs.",
-      intuition: "Branches are destroyed in **reverse** base-list order — `student` before `teacher`.",
+      intuition: "Branches are destroyed in **reverse** base-list order: `student` before `teacher`.",
     },
   },
   { line: 11, cells: [PP(), TP(true, true), SP(false, true), AP(false, true)], outputs: out(8),
@@ -106,10 +106,10 @@ const steps = [
   },
   { line: 5, cells: [PP(true, true), TP(false, true), SP(false, true), AP(false, true)], outputs: out(9),
     caption: {
-      cpp: "The shared `person` base is destroyed **last**, exactly once.",
-      intuition: "The virtual base dies **last** — a perfect mirror of being constructed **first**, just once.",
+      cpp: "The shared `person` base is destroyed **last**, once.",
+      intuition: "The virtual base dies **last**, the reverse of being constructed **first**, and it happens once.",
     },
   },
 ];
 
-export default scene({ title: "L06 — virtual-inheritance diamond: order of construction & destruction", code, steps });
+export default scene({ title: "L06 virtual-inheritance diamond: order of construction & destruction", code, steps });

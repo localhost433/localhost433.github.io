@@ -28,7 +28,7 @@ function validateExam(data) {
   return { ok: true };
 }
 
-// Serialize to JSON, then neutralize any literal "</script>" so inlining can't
+// Serialize to JSON and escape any literal "</script>" so inlining cannot
 // close the host <script> tag early.
 function jsonForScript(value) {
   return JSON.stringify(value).replace(/<\/script>/gi, "<\\/script>");

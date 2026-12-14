@@ -140,10 +140,9 @@ class UCurvePlot extends Plot {
   }
 }
 
-/* The curve the slider is actually talking about. The U-curve is a summary — one
-   number per degree — and a summary of an overfit is not the same experience as
-   looking at one. Side by side, moving the slider does two things at once: the
-   vertical marker walks along the U, and the wiggle appears. */
+/* The fit at the slider's degree. The U-curve gives one number per degree; this shows
+   the fitted curve itself. Moving the slider moves the vertical marker along the U
+   and makes the wiggle appear. */
 class FitPanel extends Plot {
   constructor(canvas, colors) {
     super(canvas, {

@@ -1,15 +1,15 @@
 // notes/courses/CSCI-UA-470/demos/practice-13-sequence-admit.jsx
 import { sequenceOrder } from "@course";
 
-/* note 13 practice (2 of 3), a second, shorter interaction to order: admitting a
-   patient. The message `Admit(patientID, roomType)` is the one named in the note's
-   Messages table; here the student sees where it sits in a whole conversation. The
-   twist versus the coffee-shop drill is the SELF-CALL: admissions validates the
-   record itself before it commits a bed, so a self-message nests inside its own
-   activation. Direction is given; the sole task is time order. */
+/* Note 13 practice (2 of 3): a second, shorter interaction to order, admitting a
+   patient. The message `Admit(patientID, roomType)` is the one in the note's Messages
+   table; here the student sees where it sits in a whole conversation. Unlike the
+   coffee-shop drill it has a self-call: admissions validates the record before it
+   commits a bed, so a self-message nests inside its own activation. Direction is
+   given; the task is time order. */
 
 export default sequenceOrder({
-  prompt: "Order the messages that admit a patient. One of them is a self-call — an object messaging itself.",
+  prompt: "Order the messages that admit a patient. One of them is a self-call: an object messaging itself.",
   participants: [
     { id: "clerk", label: "Clerk", kind: "actor" },
     { id: "adm", label: "Admissions" },
@@ -17,7 +17,7 @@ export default sequenceOrder({
   ],
   messages: [
     { id: "admit", from: "clerk", to: "adm", label: "Admit(patientID, roomType)", kind: "sync",
-      why: "The clerk starts the admission — this is the first call into the system." },
+      why: "The clerk starts the admission; this is the first call into the system." },
     { id: "validate", from: "adm", to: "adm", label: "validateInsurance(patientID)", kind: "sync", self: true,
       why: "A self-call: admissions checks the patient's own record before it commits a bed." },
     { id: "reserve", from: "adm", to: "ward", label: "reserveBed(roomType)", kind: "sync",

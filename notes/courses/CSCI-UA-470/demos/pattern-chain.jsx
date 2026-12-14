@@ -1,14 +1,13 @@
 import React from "react";
 import { patternFigure, patternTree, SvgCode, svgCodeSize, ab } from "@course";
 
-/* note 21; Chain of Responsibilities. The deck's payoff is three DIFFERENT
-   escalation orders built from the SAME four handler classes (Secretary, Chair,
-   Dean, Assistant — a student request climbing the ladder), so the figure's job is
-   to make `nextHandler` conspicuous: it is a Handler field on Handler, which is the
-   self-reference that turns a hierarchy into a chain.
+/* Note 21; Chain of Responsibilities. Three different escalation orders built
+   from the same four handler classes (Secretary, Chair, Dean, Assistant; a student
+   request climbing the ladder). The figure makes `nextHandler` conspicuous: it is a
+   Handler field on Handler, the self-reference that turns a hierarchy into a chain.
 
-   The client half shows the deck's three wirings, because a single wiring looks
-   like an ordinary delegation and hides the entire point. */
+   The client half shows three wirings, since a single wiring looks like an
+   ordinary delegation. */
 
 const BODY = ["// can I deal with this?", "if (canHandle(a))", "    approve(a);", "else if (nextHandler != null)", "    nextHandler.handle(a);"];
 
@@ -23,7 +22,7 @@ const T = patternTree({
     title: t, sections: [{ rows: ["+ handle(a)"] }],
   })),
   cardW: 138, gap: 16,
-  note: "nextHandler is a Handler — that self-reference is what makes a chain",
+  note: "nextHandler is a Handler; that self-reference is what makes a chain",
 });
 
 const body = svgCodeSize(BODY, "Handler.handle(a)");
@@ -31,7 +30,7 @@ const W = Math.round(Math.max(T.width, 14 + body.w + 14));
 const H = Math.round(T.height + body.h + 6);
 
 export default patternFigure({
-  title: "Chain of Responsibilities — the same four, rewired",
+  title: "Chain of Responsibilities",
   intent: "[Avoid coupling between request & receiver · enables adding and removing receivers freely]",
   bad: {
     lang: "java",
@@ -43,7 +42,7 @@ if (!chair.handle(a)) if (!dean.handle(a)) assistant.handle(a);
 
 // urgent case, skips two rungs
 if (!dean.handle(a)) assistant.handle(a);`,
-    note: "Three hard-coded ladders for three kinds of student request, and a fourth kind means a fourth ladder. The sender has to know every possible receiver **and** the order they come in — which is precisely the coupling the pattern exists to remove.",
+    note: "Three hard-coded ladders for three kinds of student request, and a fourth kind means a fourth ladder. The sender has to know every possible receiver **and** the order they come in, which is the coupling the pattern removes.",
   },
   good: {
     width: W, height: H, viewBox: `0 0 ${W} ${H}`, maxWidth: 780,
@@ -57,7 +56,7 @@ if (!dean.handle(a)) assistant.handle(a);`,
   },
   client: {
     lang: "java",
-    label: "client code — three chains, same four classes",
+    label: "client code: three chains, same four classes",
     code: `Handler s = new Secretary(), c = new Chair(),
         d = new Dean(),      A = new Assistant();
 
@@ -70,13 +69,13 @@ s.handle(a);           // same classes, new order, nothing recompiled
 c.nextHandler = d;  d.nextHandler = A;  A.nextHandler = s;
 s.nextHandler = null;  // still pointing at d from above: that would be a loop
 c.handle(a);           // starts mid-ladder; the secretary is last resort`,
-    note: "Not one class changed between the three blocks — only `nextHandler` assignments. The chain is **data**, so it can come from a config file, differ per request type, or be rebuilt while the program runs.",
+    note: "No class changes between the three blocks. Only the `nextHandler` assignments differ. The chain is **data**, so it can come from a config file, differ per request type, or be rebuilt while the program runs.",
   },
   caption: {
     cols: [
       { tag: "sender", kind: "cpp", children: <>Knows <strong>one</strong> handler and nothing about the rest. It does not know who will answer, how many were asked, or whether anyone did.</> },
-      { tag: "chain", kind: "int", children: <>Each handler knows only its <strong>successor</strong>. Insert, remove, or reorder by assigning a field — no class is edited and no subclass is added.</> },
+      { tag: "chain", kind: "int", children: <>Each handler knows only its <strong>successor</strong>. Insert, remove, or reorder by assigning a field; no class is edited and no subclass is added.</> },
     ],
-    punch: "The exam tell is a field whose type is the class's own abstract parent, plus a method that ends by calling that field's version of itself. If the request can be passed on, it is a chain; if it is always handled where it lands, it is not.",
+    punch: "A chain shows up as a field whose type is the class's own abstract parent, plus a method that ends by calling that field's version of itself. If the request can be passed on, it is a chain; if it is always handled where it lands, it is not.",
   },
 });

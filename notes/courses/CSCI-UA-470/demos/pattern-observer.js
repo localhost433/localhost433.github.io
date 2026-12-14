@@ -2,14 +2,14 @@
 import React from "react";
 import { patternFigure, patternTree, SvgCode, svgCodeSize, ab } from "@course";
 
-/* note 21; Observer, drawn as the deliberate near-twin of pattern-mediator. The
-   two structural differences worth pointing at, and both are visible in this figure:
-   `subscribe` / `unsubscribe` (observers opt in and out at run time; colleagues are
-   registered by whoever builds the room) and a notify loop with NO sender check.
+/* Note 21: Observer, the near-twin of pattern-mediator. Two structural differences
+   show in this figure: `subscribe` / `unsubscribe` (observers opt in and out at run
+   time; colleagues are registered by whoever builds the room) and a notify loop with
+   no sender check.
 
-   The direction is the real distinction, and it is in the caption: a Subject pushes
-   OUT to whoever asked, one-to-many. A Mediator relays BETWEEN peers, many-to-many
-   collapsed to a hub. */
+   Direction is the real distinction, covered in the caption: a Subject pushes out to
+   whoever asked (one-to-many); a Mediator relays between peers (many-to-many
+   collapsed to a hub). */
 
 const BODY = ["for (s : subscribers)", "    s.getNotification(msg);"];
 const T = patternTree({
@@ -46,7 +46,7 @@ const body = svgCodeSize(BODY, "Subject.broadcast(msg)");
 const W = Math.round(Math.max(T.width, 14 + body.w + 14));
 const H = Math.round(T.height + body.h + 6);
 export default patternFigure({
-  title: "Observer — one announcement, however many listeners",
+  title: "Observer",
   intent: "[Many objects need to receive an update]",
   bad: {
     lang: "java",
@@ -59,7 +59,7 @@ export default patternFigure({
         chart.redraw();  alerts.check(p);  log.write(p);  // and the next one?
     }
 }`,
-    note: "The subject names every listener, so a new listener edits the subject — and the subject now depends on three unrelated classes it has no business knowing. Turning a listener off means editing this method, not the listener."
+    note: "The subject names every listener, so a new listener edits the subject, and the subject now depends on three unrelated classes it has no business knowing. Turning a listener off means editing this method, not the listener."
   },
   good: {
     width: W,
@@ -84,7 +84,7 @@ stock.subscribe(alerts);
 stock.broadcast("AAPL 214.30");   // both hear it
 
 stock.unsubscribe(alerts);        // and now only the chart does`,
-    note: "The **listeners** decide whether they are listening, and can stop at any moment. That is the half the rejected version cannot express at all: unsubscribing there means editing `setPrice`."
+    note: "The **listeners** decide whether they are listening, and can stop at any moment. The rejected version cannot express this: unsubscribing there means editing `setPrice`."
   },
   caption: {
     cols: [{

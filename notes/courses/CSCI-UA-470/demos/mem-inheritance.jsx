@@ -1,10 +1,10 @@
 import { scene, derived, stack } from "@course";
 
-/* Based on code/lectures/L06 (person -> student): what inheritance looks like
-   in memory. A derived object embeds the WHOLE base subobject inline at
-   offset 0, then appends its own members — so a base pointer and a derived
-   pointer to the same object hold the SAME address. Upcasting is free; it
-   only changes how much of the object is visible, not where it lives. */
+/* Based on code/lectures/L06 (person -> student): what inheritance looks like in
+   memory. A derived object embeds the whole base subobject inline at offset 0, then
+   appends its own members, so a base pointer and a derived pointer to the same
+   object hold the same address. Upcasting changes how much of the object is
+   visible, not where it lives. */
 
 const code =
 `class person {
@@ -23,7 +23,7 @@ int main() {
     student* sp = &s;
 }`;
 
-// one student object, its bytes colour-grouped by the class that declared them
+// one student object, bytes colour-grouped by declaring class
 const studentObj = derived([
   { cls: "person",  vptr: true, fields: [{ name: "name", type: "string", size: 32 }] },
   { cls: "student",            fields: [{ name: "age",  type: "int" }] },
@@ -45,7 +45,7 @@ const steps = [
     line: [1, 3, 4],
     cells: [S(true)],
     caption: {
-      cpp: "The blue slots form a **complete** `person`, laid out exactly as a standalone `person` would be, sitting at **offset 0**.",
+      cpp: "The blue slots form a **complete** `person`, laid out as a standalone `person` would be, sitting at **offset 0**.",
       intuition: "Inheritance under the hood is just the base struct embedded at the front, with the derived members tacked on after.",
     },
   },
@@ -54,7 +54,7 @@ const steps = [
     cells: [S(), PP(true)],
     caption: {
       cpp: "`person* pp = &s;` takes `&s`; since the `person` part is at **offset 0**, that address **is** the start of the object, so `pp` views `s` as a `person` (reaching `name`, not `age`).",
-      asm: "upcast `student*` -> `person*` is a **no-op** — the `person` base sits at offset **+0** (contrast `mem-multi`, where a second base needs a **+8** adjustment).",
+      asm: "upcast `student*` -> `person*` is a **no-op**: the `person` base sits at offset **+0** (contrast `mem-multi`, where a second base needs a **+8** adjustment).",
       intuition: "No bytes are copied or moved; upcasting only narrows the view, it never changes the address.",
     },
   },
@@ -63,7 +63,7 @@ const steps = [
     cells: [S(), PP(), SP(true)],
     caption: {
       cpp: "`student* sp = &s;` holds the **same address** as `pp`, but its `student*` static type lets it also reach `age`.",
-      intuition: "A pointer's static type decides which members are reachable, not **where** it points — that identical address is exactly why a `person*` can safely refer to a `student`.",
+      intuition: "A pointer's static type decides which members are reachable, and both pointers hold the same address; that is why a `person*` can safely refer to a `student`.",
     },
   },
 ];

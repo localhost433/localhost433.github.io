@@ -29,7 +29,7 @@ const fmt = (v) => v.toLocaleString("en-US");
 const dim = (v) => (v < 10000 ? String(v) : fmt(v));
 const label = (s) => `${dim(s.m)} × ${dim(s.n)}`;
 
-/* The lines of y worth drawing: all of y when it is tiny, the start of y with one
+/* The lines of y to draw: all of y when it is tiny, the start of y with one
    thread, otherwise the two lines around each boundary between threads. */
 function windows(r) {
   const { m, threads, per, lineOfY } = r;

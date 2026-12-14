@@ -2,18 +2,17 @@
    holds only what is specific to this course: the class-label palette and a
    Python tokenizer. See ../../../artifacts/kit.jsx for the shared exports.
 
-   Mcq used to be reimplemented here with inline styles, because .mm-* had no
-   styles outside CSCI-UA-470. Its styles now live in theme.css as the .ui-*
-   tier, so this course shares 470's component and its look. */
+   Mcq styles live in theme.css as the .ui-* tier, so this course shares 470's
+   component and look. */
 import React from "react";
 import { registerLang, renderCaption, tokenize, useTheme } from "@kit";
 
-/* NOT re-exported from @kit: DiagramSvg and diagramPalette. Both resolve CSS
+/* Not re-exported from @kit: DiagramSvg and diagramPalette. Both resolve CSS
    custom properties (--mm-muted, --mm-cell-bg, --seg-*-bg) that are defined only
-   in CSCI-UA-470/demos/_shared.css. note.js injects theme.css plus *this course's*
-   _shared.css into the artifact iframe, and ours deliberately defines no .mm-*
-   tier, so those var() lookups resolve to nothing: an invalid `fill` falls back to
-   inherited black in both themes. FigureSvg below is the 473 replacement, with its
+   in CSCI-UA-470/demos/_shared.css. note.js injects theme.css plus this course's
+   _shared.css into the artifact iframe, and ours defines no .mm-* tier, so those
+   var() lookups resolve to nothing: an invalid `fill` falls back to inherited
+   black in both themes. FigureSvg below is the 473 replacement, with its
    arrowheads coloured from useClassColors() like every other mark in this course. */
 export { KnobBar, CompareCaption, CodeBlock,
          Mcq, McqFigure, mcq, renderCaption } from "@kit";
@@ -21,8 +20,8 @@ export { KnobBar, CompareCaption, CodeBlock,
 /* Semantic colours for class labels. These are not arbitrary series colours, so
    they stay named rather than folding into diagramPalette. `acc` is the site's
    link blue. Light values clear 4.5:1 on the page (#f9f9f9) and dark values 7:1
-   on #0e0e0e, above the WCAG 1.4.11 bar of 3:1 for graphical objects. Still draw
-   text in `fg`, so no label depends on telling the hues apart. */
+   on #0e0e0e, above the WCAG 1.4.11 bar of 3:1 for graphical objects. Text is
+   drawn in `fg`, so no label depends on telling the hues apart. */
 /* `mid` is the midpoint of the pos<->neg diverging scale. Interpolating straight
    from green to orange passes through olive, which reads as a third category
    rather than as "no signal"; routing through a neutral gray says undecided and
@@ -30,16 +29,15 @@ export { KnobBar, CompareCaption, CodeBlock,
 const LIGHT = { pos: "#2e7d5b", neg: "#b8502c", acc: "#0055aa", mid: "#6b6b6b" };
 const DARK  = { pos: "#5cc49a", neg: "#f08a5d", acc: "#88aaff", mid: "#737373" };
 
-/* Canvas silently ignores a colour it cannot parse, and it cannot parse
-   `hsl(var(--token))`: assigning one leaves strokeStyle/fillStyle at its PREVIOUS
-   value. These four used to be returned in exactly that form, so every canvas figure
-   in this course drew its grid, axes, labels and halos in whatever colour happened to
-   be current - which is why label halos came out rimmed in the last bar's orange and
-   grids came out black instead of grey. SVG resolves var() fine, which is why the
-   Boolean-cube figure was never affected and the bug stayed hidden.
+/* Canvas ignores a colour it cannot parse, and it cannot parse `hsl(var(--token))`:
+   assigning one leaves strokeStyle/fillStyle at its previous value. These four used
+   to be returned in that form, so every canvas figure in this course drew its grid,
+   axes, labels and halos in whatever colour happened to be current (label halos
+   rimmed in the last bar's orange, grids black instead of grey). SVG resolves var()
+   fine, so the Boolean-cube figure was never affected.
 
    Resolved to literals here, once per theme change. The fallbacks match theme.css so
-   a figure still renders correctly if it is ever drawn before the stylesheet lands. */
+   a figure still renders correctly if it is drawn before the stylesheet lands. */
 const FALLBACK = {
   light: { fg: "#333333", muted: "#666666", border: "#dddddd", bg: "#f9f9f9" },
   dark:  { fg: "#cccccc", muted: "#999999", border: "#333333", bg: "#0e0e0e" },
@@ -101,13 +99,11 @@ registerLang("python", (line) => tokenize(line, PY_RE, (m) =>
 
 /* ---- Plot: the shared drawing surface for this course's figures ----
 
-   Every figure used to carry its own X()/Y() transform, its own grid weights and its
-   own label handling, so the visual vocabulary drifted file by file: grids as heavy
-   as axes, status rings indistinguishable from emphasis rings, labels that merged
-   where points clustered. Encapsulating the coordinate system and the chrome makes
-   the house style the default instead of something each file re-types.
+   Plot owns the coordinate system and the chrome (grid, axes, labels), so figures
+   share one visual style instead of each re-typing its own X()/Y() transform, grid
+   weights and label handling.
 
-   Responsibilities are split deliberately:
+   Responsibilities are split:
      _logic.mjs  the maths, pure and testable, no DOM
      Plot        rendering and coordinates, no React, no domain knowledge
      component   state and controls
@@ -148,14 +144,12 @@ export class Plot {
   }
 
   // ---- chrome ----
-  /* Grid is scaffolding and axes are information, so they never share a weight.
-     Getting this wrong is what made the earlier figures read as graph paper. */
+  /* Grid is scaffolding and axes are information, so they never share a weight. */
   grid({ xTicks = 0, yTicks = 4, edges = true } = {}) {
     const g = this.g;
     /* `edges: false` drops the first and last line of each family. A panel whose
        canvas is narrower than the card it sits in otherwise closes into a faint
-       rectangle, and that rectangle reads as a second background colour rather
-       than as the edge of a plot. */
+       rectangle that reads as a second background colour, not the edge of a plot. */
     const first = edges ? 0 : 1;
     g.strokeStyle = this.C.border; g.lineWidth = 1; g.globalAlpha = 0.5;
     g.beginPath();
@@ -172,8 +166,8 @@ export class Plot {
   }
 
   /* `x` and `y` select which axes get drawn. An axis line with no scale behind it is
-     decoration, and decoration at the same weight as real structure is what made these
-     figures read as boxes rather than as plots. */
+     decoration, and decoration at the same weight as real structure makes figures
+     read as boxes rather than plots. */
   axes({ atY = null, atX = null, x = true, y = true } = {}) {
     const g = this.g;
     g.strokeStyle = this.C.muted; g.lineWidth = 1.25; g.beginPath();
@@ -191,8 +185,7 @@ export class Plot {
 
   // ---- marks ----
   /* Clipping is on by default: an overfit degree-9 curve leaves the panel by a mile,
-     and letting it paint over the axes makes the figure look broken rather than
-     making the point. */
+     and painting over the axes makes the figure look broken. */
   curve(fn, { color, width = 2, dash = null, samples = 300, clip = true } = {}) {
     const g = this.g;
     if (clip) { g.save(); g.beginPath(); g.rect(this.left, this.top, this.right - this.left, this.bottom - this.top); g.clip(); }
@@ -311,12 +304,12 @@ export class HistogramPlot extends Plot {
    ----------------------------------------------------------------------------
    The interactive demos in this course are canvas plots driven by state. The
    figures added for notes 00-05 are the other kind: a fixed picture that redraws a
-   figure the lecturer draws, with no knobs. They still need a shared vocabulary,
-   or each one re-invents boxes, arrowheads and table cells and the set drifts.
+   figure the lecturer draws, with no knobs. They share a vocabulary of boxes,
+   arrowheads and table cells so the set does not drift.
 
    Same three-layer split the Plot block above documents:
      _logic.mjs   the maths, pure and testable
-     this layer   drawing primitives — SVG components and the Scene3D class
+     this layer   drawing primitives (SVG components and the Scene3D class)
      the demo     a data spec, and nothing else where that is possible
 
    Two surfaces, chosen by what the figure is made of:
@@ -327,18 +320,15 @@ export class HistogramPlot extends Plot {
    ========================================================================== */
 
 /* A figure that is "static" in the note (```artifact ... static) is not
-   necessarily still: the lecturer builds the components diagram one
-   box per click, and replaying that build is the figure's whole pedagogical
-   point. What `static` rules out is controls, not motion.
+   necessarily still: the components diagram is built one box per click. What
+   `static` rules out is controls, not motion.
 
-   Motion is gated on visibility for two independent reasons. The honest one is
-   that an animation which has already finished by the time you scroll to it has
-   communicated nothing. The mechanical one is in artifact-host.html: an
-   off-screen iframe may never paint, so rAF never fires there — the host had to
-   grow runAfterPaint() for exactly that. IntersectionObserver is the signal that
-   actually tracks "on screen", so it drives both the step reveals (setInterval,
-   which does run off-screen and would otherwise burn through the whole sequence
-   unseen) and the 3D spin (rAF, which would silently stall). */
+   Motion is gated on visibility for two reasons. An animation that has finished by
+   the time the reader scrolls to it has communicated nothing. And in artifact-host.html
+   an off-screen iframe may never paint, so rAF never fires there (the host needed
+   runAfterPaint() for this). IntersectionObserver tracks "on screen", so it drives both
+   the step reveals (setInterval, which runs off-screen and would otherwise burn through
+   the whole sequence unseen) and the 3D spin (rAF, which would stall). */
 const reducedMotion = () =>
   typeof matchMedia !== "undefined" && matchMedia("(prefers-reduced-motion: reduce)").matches;
 
@@ -381,8 +371,7 @@ export function useWidth(ref, initial = 760) {
 
 /* Returns the index of the currently revealed step, 0 .. steps-1. Under reduced
    motion it returns the final step immediately: the figure is complete, just not
-   animated, which is the correct fallback for a diagram (unlike a carousel,
-   nothing is lost by showing the end state). */
+   animated; nothing is lost by showing the end state. */
 export function useReveal(ref, steps, { ms = 900 } = {}) {
   const visible = useVisible(ref, { once: true });
   const [step, setStep] = React.useState(0);
@@ -410,17 +399,16 @@ const FADE = { transition: "opacity .45s ease" };
    These two pieces let a figure do the same.
 
    useSteps + StepNav: a figure built one click at a time. Unlike useReveal, which
-   runs on a timer, the reader decides when the next piece appears, so a step can
-   leave a question open for as long as they like. The forward button's text is
-   exactly "Next" (the screenshot script clicks it by text), and "Show all" jumps
-   to the end: nothing is locked behind the clicking, for a reader who is revising.
+   runs on a timer, the reader decides when the next piece appears. The forward
+   button's text is exactly "Next" (the screenshot script clicks it by text), and
+   "Show all" jumps to the end, so nothing is locked behind the clicking.
 
    Predict: one question and a few choices, answered before the figure shows the
    result. One pick commits (no changing it after, as with the 470 builders);
    "Skip, show me" reveals without a pick. `onReveal(k)` fires once with the pick's
    index, or -1 for a skip, so the figure can move itself to the answer. Choices
-   are shown in the given order, so keep the correct one's length in line with
-   the others. */
+   are shown in the given order, and the correct one's length should match the
+   others. */
 export function useSteps(n) {
   const [i, setI] = React.useState(0);
   const set = (k) => setI(Math.max(0, Math.min(n - 1, k)));
@@ -538,22 +526,20 @@ export function FigureSvg({ viewBox, ariaLabel, maxWidth = 680, children }) {
 
 /* ---- real TeX inside a figure --------------------------------------------
 
-   The Unicode route only ever got close: ℍ, 𝕏 and 𝒜 come from three Unicode
-   blocks and resolve from three fallback fonts, subscripts are worse, and
-   anything with a fraction or a sum over i=1..N is simply not expressible. The
-   artifact host can load MathJax per artifact (the `math` flag on the fence), so
-   a figure that needs real notation asks for it and gets the same typesetting as
-   the surrounding note.
+   Unicode notation falls short: ℍ, 𝕏 and 𝒜 come from three Unicode blocks and
+   resolve from three fallback fonts, subscripts are worse, and anything with a
+   fraction or a sum over i=1..N is not expressible. The artifact host can load
+   MathJax per artifact (the `math` flag on the fence), giving the same typesetting
+   as the surrounding note.
 
-   The bundle is tex-mml-chtml, so the output is HTML, not SVG — there is no
-   tex2svg to call. HTML goes inside an <svg> through <foreignObject>, whose
-   contents live in user units and therefore scale with the viewBox like every
-   other mark. React switches namespace correctly for foreignObject children, and
-   MathJax's DOM walk reaches them.
+   The bundle is tex-mml-chtml, so the output is HTML, not SVG (there is no tex2svg
+   to call). HTML goes inside an <svg> through <foreignObject>, whose contents live in
+   user units and scale with the viewBox like every other mark. React switches
+   namespace correctly for foreignObject children, and MathJax's DOM walk reaches them.
 
    Positioning: foreignObject has no text anchor, so the box is placed by hand and
-   the div inside it is aligned with text-align. Boxes are generously sized because
-   a foreignObject clips, and a clipped equation is worse than a loose one. */
+   the div inside it is aligned with text-align. Boxes are oversized because a
+   foreignObject clips, and a clipped equation is worse than a loose one. */
 export function useTypeset(deps = []) {
   React.useEffect(() => {
     // Defined by artifact-host.html only for math-flagged artifacts; a figure that
@@ -585,8 +571,8 @@ export function TeX({ x, y, tex, size = 13, fill, anchor = "start", w = 300, h, 
 
 /* A tone names the semantic role of a mark, not a colour: `acc` is "the thing
    under discussion", `pos`/`neg` are the two classes, `solid` is the one filled
-   shape the lecture uses for the learning algorithm. Keeping the mapping in one
-   place is what stops figure N+1 from inventing a sixth shade of purple. */
+   shape the lecture uses for the learning algorithm. The mapping lives in one
+   place so figures share the same shades. */
 export function toneOf(C, name = "plain") {
   const tinted = (c) => ({ stroke: c, fill: c, fillOpacity: 0.14, text: C.fg, marker: c });
   switch (name) {
@@ -614,12 +600,12 @@ const MATH = '"STIX Two Math", "Cambria Math", "Latin Modern Math", Georgia, ser
 
 /* Sub- and superscripts, written "E_{out}(h)" or "2e^{-2ε²N}".
 
-   The Unicode subscript letters are spread across three blocks — ₒ and ₜ live in
-   Subscripts and Superscripts, ᵤ in Phonetic Extensions — and a sans-serif stack
+   The Unicode subscript letters are spread across three blocks (ₒ and ₜ live in
+   Subscripts and Superscripts, ᵤ in Phonetic Extensions), and a sans-serif stack
    resolves them from different fallback fonts, so "Eₒᵤₜ" renders with the u
-   sitting visibly higher than the o and t next to it. Real tspans instead, which
-   also means the shift is proportional to the font size rather than baked into a
-   glyph. dy accumulates in SVG, so every shifted run is undone by the next. */
+   sitting visibly higher than the o and t next to it. Real tspans are used instead,
+   so the shift is proportional to the font size rather than baked into a glyph.
+   dy accumulates in SVG, so every shifted run is undone by the next. */
 const SYM_RE = /_\{([^}]*)\}|\^\{([^}]*)\}|_(\S)|\^(\S)/g;
 
 export function symRuns(text, size = 12) {
@@ -692,7 +678,7 @@ export function Lines({ x, y, lines, size = 12.5, lh = 1.35, fill, anchor = "sta
   /* One <text> per line rather than one <text> of dy-stacked tspans: symRuns
      emits tspans that shift the baseline for sub- and superscripts, and nesting
      those inside a tspan that also carries the line's dy made the two shifts
-     interact — a line ending in markup drew on top of the line above it. */
+     interact (a line ending in markup drew on top of the line above it). */
   return (
     <g style={{ ...FADE, opacity: atStep(step, at) }}>
       {lines.map((t, i) => (
@@ -731,7 +717,7 @@ export function Bracket({ x, y, h, w = 7, side = "left", C, at, step }) {
 }
 
 /* A grid of cells with optional headers. Covers the design matrix, the two cost
-   matrices and the joint-probability table — three figures that would otherwise
+   matrices and the joint-probability table: three figures that would otherwise
    each hand-roll <rect> loops with subtly different padding. */
 export function TableGrid({
   x, y, cw = 52, ch = 30, cells, colHead, rowHead, corner, C,
@@ -740,8 +726,8 @@ export function TableGrid({
   const rows = cells.length, cols = cells[0].length;
   const hx = rowHead ? cw : 0, hy = colHead ? ch : 0;
   const font = mono ? MONO : undefined;
-  /* Headers are the part of a table that carries notation — p_X(x), \hat y, the
-     column of ones — so they can opt into real TeX while the cells stay plain
+  /* Headers are the part of a table that carries notation (p_X(x), \hat y, the
+     column of ones), so they can opt into real TeX while the cells stay plain
      numbers in the mono face. */
   const head = (t, hxp, hyp, anchor, key) => (texHead
     ? <TeX key={key} x={hxp} y={hyp} anchor={anchor} w={cw * 2} size={headSize}
@@ -775,15 +761,14 @@ export function TableGrid({
 }
 
 /* ---- Scene3D: the camera, promoted out of bias-absorption-3d ---------------
-   That demo grew a private proj/poly/seg/arrow set for the lifted-input picture.
-   The projection figure in note 05 needs exactly the same camera, so the maths
-   moves here and the demo keeps only its scene. Same transform as before, so the
-   refactor changes no pixels: rotate about the vertical by `yaw`, then tilt by
-   `pitch`. A point is [x1, x2, z] — the horizontal plane first, height last,
-   which is the order the lifted-input scene reads in.
+   That demo had a private proj/poly/seg/arrow set for the lifted-input picture.
+   The projection figure in note 05 needs the same camera, so the maths moved here
+   and the demo keeps only its scene. Transform unchanged: rotate about the
+   vertical by `yaw`, then tilt by `pitch`. A point is [x1, x2, z]: the horizontal
+   plane first, height last, which is the order the lifted-input scene reads in.
 
    Depth is painter order, not a z-buffer: these scenes are a plane and a handful
-   of vectors, and sorting faces would buy nothing over calling them in order. */
+   of vectors, so sorting faces would gain nothing over drawing them in order. */
 export class Scene3D {
   constructor(canvas, opts = {}) {
     const { height = 320, yaw = -1.05, pitch = 0.5, scale, colors, center = null } = opts;
@@ -795,8 +780,8 @@ export class Scene3D {
     this.yaw = yaw; this.pitch = pitch;
     this.C = colors;
     /* Scene-space point to put at the centre of the canvas. Without it a scene
-       whose interesting region is not centred on its own origin — a plane drawn
-       from the origin outwards, say — sits in one corner with the rest of the
+       whose interesting region is not centred on its own origin (a plane drawn
+       from the origin outwards, say) sits in one corner with the rest of the
        canvas empty. */
     this.center = center;
     this.cam = { cx: opts.cx ?? w / 2, cy: opts.cy ?? height * 0.56,
@@ -897,14 +882,14 @@ export class Scene3D {
 /* ---- TeX labels over a canvas --------------------------------------------
 
    foreignObject gets real notation into the SVG figures, but a canvas has no DOM
-   to hang it on. The labels therefore live in a layer above the canvas, absolutely
-   positioned, and are moved by writing to style.transform — MathJax typesets each
-   one once, and a moving label after that is a transform, not a re-typeset. That
-   matters for the 3D figures, whose labels have to track their vectors through
-   every frame of the sway.
+   to hang it on. The labels live in a layer above the canvas, absolutely
+   positioned, and are moved by writing to style.transform: MathJax typesets each
+   one once, and moving a label afterwards is a transform, not a re-typeset. This
+   matters for the 3D figures, whose labels track their vectors every frame of the
+   sway.
 
-   Positions come back from the same projection the canvas drew with, so a label
-   and its mark cannot disagree. */
+   Positions come from the same projection the canvas drew with, so a label and its
+   mark cannot disagree. */
 export function TexLayer({ labels, refs, C }) {
   return (
     <>
@@ -985,11 +970,9 @@ export function Canvas3D({
     return () => ro.disconnect();
   });
 
-  /* Two kinds of motion, because they answer different questions. `spin` is a
-     turntable, for a scene you want to see all the way round. `sway` is a small
-     oscillation about the given pose, which is what a still 3D figure actually
-     needs: enough parallax to read which vector is in front, without the reader
-     ever losing the canonical view or waiting for it to come back. */
+  /* Two kinds of motion. `spin` is a turntable, for a scene to see all the way
+     round. `sway` is a small oscillation about the given pose: enough parallax to
+     read which vector is in front, without losing the canonical view. */
   React.useEffect(() => {
     if ((!spin && !sway) || !visible || reducedMotion()) return undefined;
     let raf = 0, t0 = 0, last = 0;

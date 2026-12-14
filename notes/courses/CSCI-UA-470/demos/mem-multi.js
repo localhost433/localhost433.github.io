@@ -3,8 +3,8 @@ import { scene } from "@course";
 
 /* Multiple inheritance and the "this-pointer adjustment" surprise.
    A C : public A, public B object is laid out [A][B][C]. A C* and an A*
-   point at offset 0, but a B* must point at the B subobject — which starts
-   at offset sizeof(A). So (B*)&obj is NOT the same address as &obj. */
+   point at offset 0, but a B* must point at the B subobject, which starts
+   at offset sizeof(A). So (B*)&obj is not the same address as &obj. */
 
 const code = `struct A { int a1; int a2; };
 struct B { int b1; };
@@ -47,8 +47,8 @@ const steps = [{
     slots
   },
   caption: {
-    cpp: "`C obj;` creates a `C`, laid out `[A][B][C]` — the whole `A` subobject first, then `B`, then `C`'s own fields.",
-    asm: "No init code is emitted — all members are POD; the compiler reserves 16 bytes on the stack but emits no stores.",
+    cpp: "`C obj;` creates a `C`, laid out `[A][B][C]`: the whole `A` subobject first, then `B`, then `C`'s own fields.",
+    asm: "No init code is emitted: all members are POD; the compiler reserves 16 bytes on the stack but emits no stores.",
     intuition: "Bases are embedded in declaration order; the layout is determined at compile time."
   }
 }, {
@@ -66,7 +66,7 @@ const steps = [{
   },
   caption: {
     cpp: "`A* pa = &obj;` points at the object's `A` base, which lives at the very start of `C`.",
-    asm: "`lea rax, [obj]` loads the object's address with no adjustment — offset **+0**; `C*` and `A*` share the same address.",
+    asm: "`lea rax, [obj]` loads the object's address with no adjustment: offset **+0**; `C*` and `A*` share the same address.",
     intuition: "Upcasting to the **first** base is free: the address never changes."
   }
 }, {
@@ -81,8 +81,8 @@ const steps = [{
   },
   caption: {
     cpp: "`B* pb = &obj;` points at the `B` base, which starts **8 bytes into** the `C` object (`= sizeof(A)`).",
-    asm: "`lea rax, [obj+8]` — the address is adjusted by **+8** (`= sizeof(A)`); `pb != &obj`.",
-    intuition: "A `B*` into a `C` must skip past `A`, so the compiler silently adjusts `this` — that's **this-pointer adjustment**."
+    asm: "`lea rax, [obj+8]`: the address is adjusted by **+8** (`= sizeof(A)`); `pb != &obj`.",
+    intuition: "A `B*` into a `C` must skip past `A`, so the compiler silently adjusts `this`: that's **this-pointer adjustment**."
   }
 }];
 

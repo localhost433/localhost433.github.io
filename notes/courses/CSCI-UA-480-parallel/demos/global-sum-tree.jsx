@@ -4,9 +4,9 @@ import { treeSum, naiveSum, masterWork } from "@course/logic";
 
 /* The global sum from lecture 1 (note 01), with the lecture's numbers. Two ways to collect eight partial sums at core 0: every core sends to
    core 0, which adds them one after another; or the tree. Both are drawn at the
-   same vertical scale, so the naive version is visibly taller, and height is the
-   point: it is the chain of additions core 0 has to wait through (the critical
-   path), not the total number of additions, which is 7 either way. In the tree the
+   same vertical scale, so the naive version is taller. Height is the chain of
+   additions core 0 has to wait through (the critical path), not the total number
+   of additions, which is 7 either way. In the tree the
    other additions happen in parallel with core 0's; at 1000 cores the master's chain
    is p - 1 = 999 steps naively against ceil(log2 p) = 10 in the tree. */
 

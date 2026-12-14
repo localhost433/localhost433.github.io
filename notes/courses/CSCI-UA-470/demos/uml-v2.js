@@ -4,9 +4,9 @@ import { DiagramSvg, DiagramEdge, treeLayout, ClassTree } from "@course";
 
 /* v2 (note 09), a Shape hierarchy with a `type` tag, as a vertical UML tree
    (note 03 cards + note 08 fork). Shape carries an `int type` field and one
-   generic draw(); the subclasses are DATA ONLY (empty method compartments). An
+   generic draw(); the subclasses are data only (empty method compartments). An
    external if/else switch comparing `type` against named constants chooses how
-   to draw — the smell (same story as draw-dispatch.jsx). Boxes are neutral;
+   to draw: the smell (same story as draw-dispatch.jsx). Boxes are neutral;
    colour is reserved for the relation (extends, link blue). */
 
 const shape = {
@@ -17,7 +17,7 @@ const shape = {
     rows: ["+ draw()"]
   }]
 };
-// subclasses: their own data, but an EMPTY method compartment (no own draw)
+// subclasses: their own data, but an empty method compartment (no own draw)
 const dataOnly = (title, attrs) => ({
   title,
   sections: [{
@@ -46,7 +46,7 @@ export default function UmlV2() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 660,
-    ariaLabel: "Version 2 UML: a Shape base class with color, x, y and an int type field plus one generic draw method; Circle, Rectangle and Triangle extend Shape but hold only their own data with empty method compartments. Beside Shape, an external if/else switch comparing the type field against named constants points into draw() and decides how to draw \u2014 the smell."
+    ariaLabel: "Version 2 UML: a Shape base class with color, x, y and an int type field plus one generic draw method; Circle, Rectangle and Triangle extend Shape but hold only their own data with empty method compartments. Beside Shape, an external if/else switch comparing the type field against named constants points into draw() and decides how to draw, which is the smell."
   }, /*#__PURE__*/React.createElement("text", {
     x: 14,
     y: drawY - 26,
@@ -62,7 +62,7 @@ export default function UmlV2() {
     style: {
       fill: "var(--tok-com)",
       fontSize: 11,
-      fontFamily: 'ui-monospace, "JetBrains Mono", Menlo, monospace'
+      fontFamily: "var(--font-code)"
     }
   }, ln)), /*#__PURE__*/React.createElement(DiagramEdge, {
     from: {

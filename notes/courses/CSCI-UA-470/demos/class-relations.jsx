@@ -2,7 +2,7 @@ import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge } from "@course";
 
 /* "The map of class relations" (note 05): the full inheritance taxonomy as a 2x2
-   grid — {single | multiple} bases x {single-level | multi-level} depth. Derived
+   grid: {single | multiple} bases x {single-level | multi-level} depth. Derived
    -> base "is-a" arrows, sibling of diamond-chart. Bases use sub 0/1, derived use
    sub 2/3. The bottom-right cell trends toward the diamond, so it is captioned as
    a pointer to note 06 / diamond-chart rather than fully derived. */
@@ -29,20 +29,20 @@ export default function ClassRelations() {
 
   return (
     <DiagramSvg viewBox="0 0 640 520" maxWidth={620}
-      ariaLabel="Inheritance taxonomy as a 2x2 grid: single base single-level (B is-a A); multiple bases single-level (C is-a A and B); single base multi-level (C is-a B is-a A); multiple bases multi-level (D is-a B and C, where B is-a A and C is-a A) forming a true diamond — the diamond problem.">
+      ariaLabel="Inheritance taxonomy as a 2x2 grid: single base single-level (B is-a A); multiple bases single-level (C is-a A and B); single base multi-level (C is-a B is-a A); multiple bases multi-level (D is-a B and C, where B is-a A and C is-a A) forming a true diamond, the diamond problem.">
       <line x1="320" y1="14" x2="320" y2="506"
         style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1, strokeDasharray: "3 4" }} />
       <line x1="14" y1="260" x2="626" y2="260"
         style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1, strokeDasharray: "3 4" }} />
 
-      {/* TOP-LEFT — single base, single-level: B -> A */}
+      {/* top left: single base, single-level: B -> A */}
       <PanelTitle x={160} y={28} label="single · single-level" />
       <DiagramEdge {...up(TL.b, TL.a, "is-a")} />
       <DiagramBox cx={TL.a.cx} cy={TL.a.cy} label="A" note="base" sub={0} />
       <DiagramBox cx={TL.b.cx} cy={TL.b.cy} label="B" note="derived" sub={2} />
       <Cap x={160} y={240} label="B is-a A" />
 
-      {/* TOP-RIGHT — multiple bases, single-level: C -> A, B */}
+      {/* top right: multiple bases, single-level: C -> A, B */}
       <PanelTitle x={480} y={28} label="multiple · single-level" />
       <DiagramEdge {...up(TR.c, TR.a, "is-a")} />
       <DiagramEdge {...up(TR.c, TR.b)} />
@@ -51,7 +51,7 @@ export default function ClassRelations() {
       <DiagramBox cx={TR.c.cx} cy={TR.c.cy} label="C" note="derived" sub={2} />
       <Cap x={480} y={240} label="C is-a A and is-a B" />
 
-      {/* BOTTOM-LEFT — single base, multi-level: C -> B -> A (chain) */}
+      {/* bottom left: single base, multi-level: C -> B -> A (chain) */}
       <PanelTitle x={160} y={288} label="single · multi-level" />
       <DiagramEdge {...up(BL.b, BL.a, "is-a")} />
       <DiagramEdge {...up(BL.c, BL.b)} />
@@ -60,7 +60,7 @@ export default function ClassRelations() {
       <DiagramBox cx={BL.c.cx} cy={BL.c.cy} label="C" note="derived" sub={2} />
       <Cap x={160} y={502} label="C is-a B is-a A" />
 
-      {/* BOTTOM-RIGHT — multiple bases, multi-level: D -> B, C where B -> A */}
+      {/* bottom right: multiple bases, multi-level: D -> B, C where B -> A */}
       <PanelTitle x={480} y={288} label="multiple · multi-level" />
       <DiagramEdge {...up(BR.b, BR.a, "is-a")} />
       <DiagramEdge {...up(BR.c, BR.a)} />

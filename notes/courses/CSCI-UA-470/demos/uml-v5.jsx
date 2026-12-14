@@ -1,9 +1,9 @@
 import React from "react";
 import { DiagramSvg, treeLayout, ClassTree, ab, cls } from "@course";
 
-/* v5 (note 09); designing the hierarchy. THREE separate trees, each with its
+/* v5 (note 09); designing the hierarchy. three separate trees, each with its
    own abstract base (italic title) and a link-blue `extends` fork. Grouping is by
-   genuine is-a: a Car is not a Shape, so Vehicle gets its own tree; a Student is
+   is-a: a Car is not a Shape, so Vehicle gets its own tree; a Student is
    a Person, not a Shape, so Person gets its own. Shared behaviour (draw / move /
    speak) is declared abstract on each base; the leaves implement it. Boxes are
    neutral; colour is reserved for the relation. */

@@ -3,7 +3,7 @@ import React from "react";
 import { DiagramSvg, DiagramBox, CompareCaption } from "@course";
 
 /* L11 - JVM architecture map.
-   The map keeps JVM pieces in their proper roles. Class loading reads .class
+   The map separates JVM pieces by role. Class loading reads .class
    files and creates class metadata. Runtime data areas are abstract JVM storage
    areas: method area and heap are shared, while JVM stacks, PC registers, and
    native method stacks are per-thread. The execution engine interprets or JITs
@@ -32,8 +32,8 @@ function group(x, y, w, h, title, note) {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 12.8,
-      fontWeight: 900
+      fontSize: 13,
+      fontWeight: 700
     }
   }, title), note ? /*#__PURE__*/React.createElement("text", {
     x: x + w / 2,
@@ -41,7 +41,7 @@ function group(x, y, w, h, title, note) {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10
+      fontSize: 11
     }
   }, note) : null);
 }
@@ -63,7 +63,7 @@ function arrow(x1, y1, x2, y2, label, dashed = false) {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, label) : null);
@@ -87,7 +87,7 @@ export default function JvmArchitectureMap() {
     style: {
       display: "none"
     }
-  }, "JVM architecture - class loading, runtime data areas, execution engine, JNI"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "JVM architecture: class loading, runtime data areas, execution engine, JNI"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: "0 0 780 548",
     maxWidth: 780,
     ariaLabel: "JVM architecture map showing class files, the class loader subsystem, runtime data areas, execution engine, JNI, native libraries, and host OS or CPU."
@@ -97,8 +97,8 @@ export default function JvmArchitectureMap() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, "JVM architecture map"), /*#__PURE__*/React.createElement(DiagramBox, {
     cx: 72,
@@ -125,16 +125,16 @@ export default function JvmArchitectureMap() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 12.5,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
-  }, "inside one JVM process"), group(164, 100, 178, 320, "Class loader", "load → link → init"), mini(253, 158, 150, "Loading", ".class → Class", 0), arrow(253, 210, 253, 226), mini(253, 226, 150, "Linking", "verify·prepare·resolve", 0), arrow(253, 278, 253, 294), mini(253, 294, 150, "Init", "static init, first use", 0), group(358, 100, 238, 320, "Runtime data areas", "JVM-defined storage"), /*#__PURE__*/React.createElement("text", {
+  }, "Inside one JVM process"), group(164, 100, 178, 320, "Class loader", "load → link → init"), mini(253, 158, 150, "Loading", ".class → Class", 0), arrow(253, 210, 253, 226), mini(253, 226, 150, "Linking", "verify·prepare·resolve", 0), arrow(253, 278, 253, 294), mini(253, 294, 150, "Init", "static init, first use", 0), group(358, 100, 238, 320, "Runtime data areas", "JVM-defined storage"), /*#__PURE__*/React.createElement("text", {
     x: 376,
     y: 166,
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "shared by all threads"), mini(434, 174, 116, "Method Area", "class data", 1), mini(548, 174, 84, "Heap", "objects", 1), /*#__PURE__*/React.createElement("text", {
@@ -143,7 +143,7 @@ export default function JvmArchitectureMap() {
     textAnchor: "start",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "one set per thread"), mini(434, 264, 116, "JVM Stack", "frames", 1), mini(548, 264, 84, "PC Reg", "cur. instr", 1), mini(477, 342, 140, "Native Stack", "native calls", 1), group(610, 100, 142, 320, "Execution engine", "runs bytecode"), mini(681, 174, 124, "Interpreter", "stepwise", 2), mini(681, 244, 124, "JIT", "hot code → native", 2), mini(681, 314, 124, "GC", "heap cleanup", 2), arrow(342, 192, 358, 192, "loads"), arrow(610, 200, 596, 200, "uses"), /*#__PURE__*/React.createElement(DiagramBox, {
@@ -185,7 +185,7 @@ export default function JvmArchitectureMap() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "native call"), arrow(354, 500, 393, 500), arrow(545, 500, 604, 500)), /*#__PURE__*/React.createElement(CompareCaption, {

@@ -40,8 +40,8 @@ marked.setOptions({
 const headingData = [];
 
 /* Math spans are handed to MathJax verbatim; markdown must not touch them first.
-   The three rules, and why each is needed, live in js/markdown-math.js — the blog
-   renderer has the identical problem and now shares the identical repair. */
+   The three rules, and why each is needed, live in js/markdown-math.js; the blog
+   renderer has the same problem and shares the repair. */
 MarkdownMath.install(marked);
 
 const artifactStore = [];
@@ -101,7 +101,7 @@ fetch(`/notes/courses/${course}/${noteSlug}.md`)
 
         // Footnotes: `[^label]: text` definitions and `[^label]` references. Labels
         // may be words (`[^stringsize]`); they are numbered in definition order. Only
-        // DEFINED labels are replaced, so regex-like `[^...]` inside code is left alone,
+        // defined labels are replaced, so regex-like `[^...]` inside code is left alone,
         // and a plain link reference definition (`[foo]: url`, no caret) is not taken.
         const footnotes = [];
         const fnIndex = new Map();
@@ -403,9 +403,9 @@ async function setupArtifact(mount, course) {
 }
 
 /* Warm up the CDN origins the artifact iframes pull from (Babel on jsdelivr,
-   React on esm.sh) as soon as we know a note has artifacts — this overlaps the
+   React on esm.sh) as soon as a note is known to have artifacts. This overlaps the
    DNS/TLS handshake with the rest of the page so the first iframe's downloads
-   start sooner. (Resource hints aren't subject to the page CSP.) */
+   start sooner. (Resource hints are not subject to the page CSP.) */
 let cdnsWarmed = false;
 function warmArtifactCDNs() {
   if (cdnsWarmed) return;
@@ -445,9 +445,9 @@ function hydrateArtifacts(root, course) {
 }
 
 /* Re-theme live artifacts whenever the page's dark-mode class changes.
-   Watching the <html> class directly is robust regardless of how the theme
-   toggle is wired (it doesn't depend on the window.onThemeChange chain, and
-   so leaves the page's own hljs theme handler untouched). */
+   Watches the <html> class directly, so it works however the theme toggle is
+   wired and does not depend on the window.onThemeChange chain (the page's own
+   hljs theme handler is left untouched). */
 function postThemeToFrames(theme) {
   liveArtifactFrames.forEach(f => {
     if (f.iframe.contentWindow) {
@@ -461,11 +461,11 @@ new MutationObserver(() => {
   if (t !== lastArtifactTheme) { lastArtifactTheme = t; postThemeToFrames(t); }
 }).observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 
-/* NOTE: there used to be a `marked.use({ tokenizer: { em, strong } })` override here,
-   meant to stop `_underscores_` from italicizing. It never did anything: marked merged
-   those two tokenizers into a single `emStrong` back in v2, so the override silently
-   matched no hook. Once marked v12 added strict validation of `use()`, the same dead
-   code started THROWING ("tokenizer 'em' does not exist"), which killed this module
-   before the artifact mounts were wired — every demo on every note went blank. Removed.
+/* A `marked.use({ tokenizer: { em, strong } })` override was removed here. It was meant
+   to stop `_underscores_` from italicizing but never did anything: marked merged those
+   two tokenizers into a single `emStrong` in v2, so the override matched no hook.
+   Once marked v12 added strict validation of `use()`, the dead code threw
+   ("tokenizer 'em' does not exist"), which stopped this module before the artifact
+   mounts were wired and left every demo on every note blank.
    Underscores are already safe without it: CommonMark forbids intra-word `_` emphasis,
    so `foo_bar` and `__init__` render literally. */

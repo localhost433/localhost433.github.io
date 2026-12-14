@@ -5,14 +5,13 @@ date: 2025-12-04/09
 
 ## Overview
 
-This recitation covers larger digital logic components built from gates and adders:
+This note covers larger digital logic components built from gates and adders:
 
 - N-bit adder/subtractor circuits.
 - Binary multiplier circuits.
 - Decoders.
 - Multiplexers.
 - Multi-bit ALU design.
-- Practice examples tying them together.
 
 ## N-bit adder/subtractor
 
@@ -76,7 +75,7 @@ Binary multiplication is similar to decimal:
 - Each bit of the multiplier selects either 0 or the multiplicand.
 - Partial products are shifted and added.
 
-Example: $5 times 3$:
+Example: $5 \times 3$:
 
 - $5 = 101_2$, $3 = 011_2$.
 - Generate partial products based on bits of the multiplier and add them.
@@ -251,11 +250,3 @@ Given $A = 1100_2$ and $B = 0101_2$:
 - OR: $1100 \lor 0101 = 1101$.
 - ADD: $1100 + 0101 = 10001_2$ (5-bit result, overflow if only 4 bits kept).
 - SUB: $A - B = 1100 + (\lnot 0101) + 1 = 1100 + 1010 + 1 = 0111$.
-
-## Summary
-
-- Adder/subtractor: uses XOR with a mode bit and an initial carry to unify addition and subtraction.
-- Binary multiplier: uses partial products (AND gates) and adders; result width doubles.
-- Decoder: N inputs → $2^N$ outputs with one-hot behavior, used for selection and addressing.
-- Multiplexer: $2^N$ inputs → 1 output, with N select bits; can implement arbitrary Boolean functions.
-- Multi-bit ALU: built from 1-bit slices, performs arithmetic and logical operations and sets flags for the CPU.

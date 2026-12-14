@@ -35,7 +35,7 @@ The same stages end to end, from source through preprocess, compile, assemble, a
 
 > Gotcha: C++ does not check that a value-returning function actually returns one. Falling off the end of a non-`void`, non-`main` function is undefined behavior, and you get whatever happens to be in the return register. `main` is the special case: the standard defines reaching its closing brace as `return 0;`, so `int main()` with no `return` is well-defined and exits with status `0`.
 
-> **Beyond the lecture.** The lecture says "C++ will happily leave whatever happens to be in `EAX` as the return code," implying `main` too leaks the register (`EAX` is the x86 return register). That is what a non-`main` value-returning function does; the caller reads whatever garbage is left in the return register. `main` is genuinely special. Falling off its end is defined to return `0`, so its exit status is `0`, not leftover register contents.
+> **Beyond the lecture.** It is tempting to think `main` also leaks whatever is left in `EAX` (the x86 return register) as its return code. That is what a non-`main` value-returning function does: the caller reads the garbage in the return register. `main` is special. Falling off its end is defined to return `0`, so its exit status is `0`.
 
 ## The preprocessor
 
@@ -49,7 +49,7 @@ The same stages end to end, from source through preprocess, compile, assemble, a
 - `#define` performs plain text substitution, for constants and for function-like macros.
 - `#ifdef` / `#undef` / `#endif` conditionally compile sections of code.
 
-> Gotcha from the real L01 code: the sample writes `#ifdef ABS(X)` / `#undef ABS(X)`. `#ifdef` takes a bare identifier, so it matches `ABS`, and the `#undef` then removes the macro. The later `ABS(-5)` then fails to compile (`use of undeclared identifier 'ABS'`). It should just be `#ifdef ABS`.
+> Gotcha: the sample program writes `#ifdef ABS(X)` / `#undef ABS(X)`. `#ifdef` takes a bare identifier, so it matches `ABS`, and the `#undef` then removes the macro. The later `ABS(-5)` then fails to compile (`use of undeclared identifier 'ABS'`). It should just be `#ifdef ABS`.
 
 ## Namespaces
 
@@ -72,7 +72,7 @@ using namespace students;   // now `age` means students::age
 
 `using namespace std;` is why you can write `cout` instead of `std::cout`; the `string` class is `std::string`, and so on.
 
-The in-class program (`code/lectures/L01`) uses two namespaces, a couple of macros, and five `cout`s. Step through what the compiled program prints and why:
+Take a program with two namespaces, a couple of macros, and five `cout`s. Step through what it prints and why:
 
 ```artifact src=demos/trace-l01.jsx
 ```
@@ -112,7 +112,7 @@ Typical sizes (use `sizeof(x)` to check on your machine):
 | `int` | 4 bytes | $-2{,}147{,}483{,}648 \dots 2{,}147{,}483{,}647$ |
 | `long long` | 8 bytes | $\approx -9.2 \times 10^{18} \dots 9.2 \times 10^{18}$ |
 
-Those are the sizes you will typically see, but the C++ standard only guarantees a minimum width for each integer type, and the exact width is chosen by the platform and compiler. This matters for how code actually runs: the same source can wrap around at a different value on a different target.
+Those are the sizes you will typically see, but the C++ standard only guarantees a minimum width for each integer type, and the platform and compiler choose the exact width. The same source can wrap around at a different value on a different target.
 
 | Type | Standard minimum | Typical (64-bit) |
 |---|---|---|
@@ -194,7 +194,7 @@ Single-character stream methods, for when `>>` and `getline` are too coarse:
 
 ## Practice
 
-Most of the traps in this note are the ones Java would catch at compile time but C++ accepts silently. Work through them:
+Most of the traps in this note are ones Java would catch at compile time but C++ accepts silently.
 
 ```artifact src=demos/practice-01-mcq.jsx
 ```

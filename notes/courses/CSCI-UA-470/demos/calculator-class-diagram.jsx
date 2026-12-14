@@ -1,14 +1,13 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, diagramCardHeight } from "@course";
 
-/* note 15, the structural end of the calculator chain: the participants of the
-   three sequence diagrams read off as classes. MainGUI carries the widgets
-   (every label, field, and button from the sketch) plus one handler per use
-   case; Mathematician carries one do_* operation per use case. The edge between
-   them is a DASHED DEPENDENCY, not an association — MainGUI constructs its
-   Mathematician inside the handler (`new()` in the sequence diagram) and lets
-   it go when the call returns. Sibling of converter-class-diagram, which drew
-   the same payoff for note 14. */
+/* Note 15: the structural end of the calculator chain, the participants of the three
+   sequence diagrams read off as classes. MainGUI carries the widgets (every label,
+   field, and button from the sketch) plus one handler per use case; Mathematician
+   carries one do_* operation per use case. The edge between them is a dashed
+   dependency, not an association: MainGUI constructs its Mathematician inside the
+   handler (`new()` in the sequence diagram) and lets it go when the call returns.
+   Sibling of converter-class-diagram (note 14). */
 
 const guiSections = [
   { rows: [
@@ -34,11 +33,11 @@ export default function CalculatorClassDiagram() {
       <UmlLink from={{ x: GUI.x + GUI.w, y: 160 }} to={{ x: MATH.x, y: 160 }} kind="depend" />
       <DiagramCard x={GUI.x} y={GUI.y} w={GUI.w} title="MainGUI" sections={guiSections} sub={0} />
       <DiagramCard x={MATH.x} y={MATH.y} w={MATH.w} title="Mathematician" sections={mathSections} sub={2} />
-      <text x={386} y={148} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic" }}>
+      <text x={386} y={148} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>
         uses temporarily
       </text>
       <text x={406} y={346} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
-        dashed, because the sequence diagram showed new() inside the handler — a local, not a field
+        dashed, because the sequence diagram showed new() inside the handler: a local, not a field
       </text>
     </DiagramSvg>
   );

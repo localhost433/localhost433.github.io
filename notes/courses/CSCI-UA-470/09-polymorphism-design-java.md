@@ -59,7 +59,7 @@ else                s = new Rectangle(/* ... */);
 s.draw();
 ```
 
-> The smell: that `if`/`else` ladder grows by one branch every time a shape is added. Code that must be edited whenever the data changes is fragile. Branching on `type` a second time to choose how to draw would give you a second ladder to maintain — the diagram and demo below show where that leads: the tag stored as an `int type` field on `Shape`, compared against named constants to drive a second ladder at draw time.
+> The smell: that `if`/`else` ladder grows by one branch every time a shape is added, and code that must be edited whenever the data changes is fragile. Branching on `type` a second time to choose how to draw gives a second ladder to maintain. The diagram and demo below show that version: the tag stored as an `int type` field on `Shape`, compared against named constants to drive a second ladder at draw time.
 
 ```artifact src=demos/uml-v2.jsx static
 ```
@@ -84,15 +84,13 @@ Shape s = /* some Circle, Rectangle, or Triangle */;
 s.draw();   // dispatches to the object's actual runtime type
 ```
 
-`s` is declared `Shape`, but at run time it is a `Circle` (or one of the others), so `s.draw()` runs `Circle.draw()`. To add a `Pentagon`, write a `Pentagon extends Shape` with its own `draw()`; the drawing loop stays exactly as it is. The behavior travels with the object, so the loop needs no `switch`.
+`s` is declared `Shape`, but at run time it is a `Circle` (or one of the others), so `s.draw()` runs `Circle.draw()`. To add a `Pentagon`, write a `Pentagon extends Shape` with its own `draw()`; the drawing loop stays as it is. The behavior travels with the object, so the loop needs no `switch`.
 
 ```artifact src=demos/uml-v3.jsx static
 ```
 
 ```artifact src=demos/draw-dispatch.jsx
 ```
-
-Two C++ contrasts:
 
 | | C++ | Java |
 |---|---|---|
@@ -130,7 +128,7 @@ Shape    s = new Shape();      // ERROR -- Shape is abstract
 Shape    s2 = new Cylinder();  // OK  -- base reference, concrete object
 ```
 
-Adding `Cylinder extends Shape` requires you to write `draw()`, or the compiler rejects it. The hierarchy enforces its own contract.
+Adding `Cylinder extends Shape` requires you to write `draw()`, or the compiler rejects it.
 
 ```artifact src=demos/uml-v4.jsx static
 ```
@@ -145,7 +143,7 @@ The next step past an abstract class, where every method is abstract, is an inte
 
 ## v5 -- designing the hierarchy
 
-Polymorphism is only as good as the tree you put the classes in. Making `Circle`, `Rectangle`, `Triangle`, `Car`, `Bike`, `Student`, and `Employee` all extend `Shape` produces a flat list of unrelated classes and wrongly claims a `Car` is a `Shape`.
+Polymorphism needs a sensible class tree. Making `Circle`, `Rectangle`, `Triangle`, `Car`, `Bike`, `Student`, and `Employee` all extend `Shape` produces a flat list of unrelated classes and wrongly claims a `Car` is a `Shape`.
 
 Group by genuine "is-a" relationships and introduce intermediate (often abstract) bases:
 
@@ -170,7 +168,7 @@ interface Movable  { void move(); }
 interface Flyable  { void fly();  }
 ```
 
-Now wire the existing trees to them. v6 also adds a `Flight` vehicle and an `Animal` tree to stress-test the rules, and it deliberately gives `Shape` a default `draw()` body (and drops `Vehicle`'s abstract `draw()`) — the point here is the interface wiring, not forced overrides. Solid arrows are `extends` (is-a); dashed arrows are `implements` (can-do):
+Now wire the existing trees to them. v6 also adds a `Flight` vehicle and an `Animal` tree to stress-test the rules, and it deliberately gives `Shape` a default `draw()` body (and drops `Vehicle`'s abstract `draw()`); the point here is the interface wiring, not forced overrides. Solid arrows are `extends` (is-a); dashed arrows are `implements` (can-do):
 
 ```java
 // Shape branch -- Shape implements Drawable, so every shape is Drawable
@@ -243,7 +241,7 @@ d = new Student();                                               // implements D
 //      nor Flight implements Drawable
 ```
 
-Through `m`, the only callable method (besides `Object`'s methods) is `m.move()`. The handle exposes exactly the interface's contract, regardless of the object's fuller runtime type. At run time the call still dispatches to the object's actual class body (a `Flight`'s `move()`, a `Car`'s `move()`), so an interface reference is one more form of polymorphic dispatch, narrowed to a single capability.
+Through `m`, the only callable method (besides `Object`'s methods) is `m.move()`. The handle exposes only the interface's contract, whatever the object's fuller runtime type. At run time the call still dispatches to the object's actual class body (a `Flight`'s `move()`, a `Car`'s `move()`), so an interface reference is one more form of polymorphic dispatch, narrowed to a single capability.
 
 ## Overloading vs. overriding
 

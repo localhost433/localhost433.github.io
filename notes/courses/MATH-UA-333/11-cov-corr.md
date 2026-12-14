@@ -15,7 +15,7 @@ $$
 \E[XY] = \E[X]\E[Y].
 $$
 
-The converse need not hold: we may have $\E[XY]=\E[X]\E[Y]$ without independence. This leads to **covariance** and **correlation** as measures of linear dependence.
+The converse need not hold: we may have $\E[XY]=\E[X]\E[Y]$ without independence. **Covariance** and **correlation** measure how strongly $X$ and $Y$ are linearly related.
 
 Example: let $X\sim\mathrm{Unif}(-1,1)$, and $Y=X^2$.
 

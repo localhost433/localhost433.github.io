@@ -5,7 +5,7 @@ date: 2026-04-27/29/05-04
 
 ## Roadmap
 
-These lectures ask two foundational questions: **which problems can computers solve at all?** and **which can be solved efficiently?** We define decidability and prove the Halting Problem is undecidable, then define the complexity classes P and NP, introduce polynomial-time reductions, prove that VC and IS are NP-complete via reduction from 3SAT, and discuss practical strategies for coping with NP-hard problems.
+These notes address two foundational questions: which problems can computers solve at all, and which can be solved efficiently. We define decidability and prove the Halting Problem is undecidable, then define the complexity classes P and NP, introduce polynomial-time reductions, prove that VC and IS are NP-complete via reduction from 3SAT, and discuss practical strategies for coping with NP-hard problems.
 
 1. **Decision Problems**: The formal setting.
 2. **Decidability**: What it means for a problem to be solvable.
@@ -138,7 +138,7 @@ More precisely: any semantic property of programs (one that cannot be determined
 - Wang Tiling (shown to be equivalent to a halting problem).
 - Deciding if a theorem in first-order logic is true.
 
-**TL;DR**: There are some problems that no algorithm can solve. Most natural computational problems are decidable, but a surprisingly rich class — especially those that reason about program behavior — are not.
+Undecidable problems are common among those that reason about program behavior.
 
 ---
 

@@ -126,7 +126,7 @@ Local variables and spilled registers are typically stored at negative offsets f
 
 Main memory (RAM) is much slower than the CPU. Cache memory is a small, fast buffer that keeps recently used data close to the processor.
 
-This section is intentionally a **primer**:
+This section is a primer; the details are in two other notes:
 
 - For detailed cache organization (direct-mapped vs set-associative), replacement/write policies, and AMAT equations, see **[10 - Cache Organization and Performance](https://robinc.vercel.app/note.html?course=CSCI-UA-201&note=10-cache-perf)**.
 - For the CPU instruction cycle and DRAM internals (destructive reads, refresh), see **[14 - Memory Hierarchy and CPU Architecture](https://robinc.vercel.app/note.html?course=CSCI-UA-201&note=14-mem-arch)**.

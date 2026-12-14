@@ -6,8 +6,7 @@ import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWi
 /* Eight processes combine their numbers (note 08). Three plans for the same sum: the tree MPI_Reduce uses to
    leave the total on process 0; that tree followed by the reversed tree (a
    broadcast back down); and the butterfly, where partners exchange and both add.
-   The question asked first is which of the last two is cheaper in messages and which
-   in rounds. Plans are built by plan() below and checked by the node script
+   Plans are built by plan() below and checked by the node script
    in the session scratchpad: reduce 7 messages / 3 rounds, reduce then broadcast 14 / 6,
    butterfly 24 / 3 (p log2 p). The numbers are the lecture's: 5, 2, -1, -3, 6, 5, -7, 2,
    which sum to 9. The per-plan counts of rounds and messages are in the Predict answer,

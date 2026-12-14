@@ -2,11 +2,11 @@
 import React from "react";
 import { DiagramSvg, treeLayout, ClassTree, cls, CodeBlock, CompareCaption } from "@course";
 
-/* note 16; LSP, via the lecture's two broken hierarchies. Vehicle promises
-   turnAcOn()/turnAcOff() to every child, and Bike cannot keep the promise;
-   Bird promises fly(), and Ostrich cannot. The diagrams LOOK legal — the
-   compiler accepts both — which is the point: substitutability is a semantic
-   contract, not a syntactic one. The code pane shows where it detonates. */
+/* Note 16; LSP, via the lecture's two broken hierarchies. Vehicle promises
+   turnAcOn()/turnAcOff() to every child, and Bike cannot keep the promise; Bird
+   promises fly(), and Ostrich cannot. The diagrams look legal (the compiler accepts
+   both); substitutability is a semantic contract, not a syntactic one. The code pane
+   shows where it fails. */
 
 const vehicle = cls("Vehicle", ["- color", "- model", "- year"], ["+ move()", "+ stop()", "+ turnAcOn()", "+ turnAcOff()"]);
 const LV = treeLayout({
@@ -50,10 +50,10 @@ export default function SolidLsp() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Liskov Substitution \u2014 every child must keep the parent's promises"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Liskov Substitution"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 1020 ${H}`,
     maxWidth: 760,
-    ariaLabel: "Two hierarchies that violate the Liskov Substitution Principle. Left: Vehicle declares move, stop, turnAcOn, turnAcOff; children Car and Truck are fine, but the dashed Bike cannot honour turnAcOn. Right: Bird declares fly, eat, move; Eagle and Parrot are fine, but the dashed Ostrich cannot fly. Both trees compile \u2014 the violation is semantic."
+    ariaLabel: "Two hierarchies that violate the Liskov Substitution Principle. Left: Vehicle declares move, stop, turnAcOn, turnAcOff; children Car and Truck are fine, but the dashed Bike cannot honour turnAcOn. Right: Bird declares fly, eat, move; Eagle and Parrot are fine, but the dashed Ostrich cannot fly. Both trees compile; the violation is semantic."
   }, /*#__PURE__*/React.createElement(ClassTree, {
     layout: LV
   }), /*#__PURE__*/React.createElement(ClassTree, {
@@ -97,6 +97,6 @@ export default function SolidLsp() {
         className: "ui-ic"
       }, "Bird"), " works, ", /*#__PURE__*/React.createElement("em", null, "any"), " subclass must work. If a child must stub, throw, or do nothing for an inherited method, the parent promised too much.")
     }],
-    punch: "If you have to ask which subclass you got, substitution has already failed."
+    punch: "A caller that has to check which subclass it received shows that substitution has failed."
   }));
 }

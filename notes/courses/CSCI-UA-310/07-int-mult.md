@@ -43,7 +43,7 @@ Sorting by MSD (Most Significant Digit) is intuitive (like alphabetizing words) 
 ## 2. Integer Multiplication
 
 **Problem**: Multiply two $n$-digit numbers $X$ and $Y$.
-Standard grade-school multiplication takes $O(n^2)$ operations. Can we do better?
+Standard grade-school multiplication takes $O(n^2)$ operations.
 
 ### 2.1 Divide and Conquer
 

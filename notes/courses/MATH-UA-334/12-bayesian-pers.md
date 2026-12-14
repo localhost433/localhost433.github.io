@@ -46,7 +46,7 @@ $$
 
 ## 3. Conjugate Priors
 
-A significant challenge in Bayesian statistics is calculating the denominator integral to properly normalize the posterior. However, if the prior distribution and the likelihood function are perfectly mathematically matched such that the posterior distribution belongs to the *same probability family* as the prior, we call the prior a **conjugate prior**. This structural harmony makes the math elegantly trackable.
+A significant challenge in Bayesian statistics is calculating the denominator integral to properly normalize the posterior. However, if the prior and the likelihood are matched so that the posterior belongs to the *same probability family* as the prior, we call the prior a **conjugate prior**. Then the posterior can be written down without doing the integral.
 
 ### 3.1 Example: Beta-Binomial Conjugacy
 
@@ -68,15 +68,15 @@ Suppose we want to estimate the unknown bias $\theta \in [0, 1]$ of a coin.
             &\propto \theta^{(X+1)-1} (1-\theta)^{(n-X+1)-1}
         \end{align*}
     $$
-    We immediately recognize this functional algebraic form as a Beta distribution. Therefore, the exact posterior distribution is:
+    This is the form of a Beta density, so the posterior is:
     $$
         \theta | X \sim \text{Beta}(X+1, n-X+1)
     $$
 
 > Beta distribution have the PDF $\frac {x^{\alpha -1}(1-x)^{\beta -1}}{\mathrm{B} (\alpha, \beta)}$ where the beta function $\mathrm{B}$ is a normalizing constant. And for $X \sim \text{Beta}(\alpha, \beta)$, $\E[X] = \frac{\alpha}{\alpha+\beta}$.
 
-From this comprehensive posterior distribution, we can readily derive specific point estimates.  
-**Claim**: Under a squared error loss function, the optimal Bayesian point estimator is simply the posterior mean:
+From the posterior we can read off point estimates.  
+**Claim**: Under squared error loss, the optimal Bayesian point estimator is the posterior mean:
 
 $$
     \hat{\theta}_\text{Bayes} = \E[\theta | X] = \E[\text{Beta}(X+1, n-X+1)] = \frac{X+1}{n+2}
@@ -112,17 +112,15 @@ $$
 > $$
 > This gives the optimal point estimator $\hat{\theta}_{\text{Bayes}} = \E[\theta \mid X]$ which is the posterior mean to minimize squared error.
 
-Notice how this slightly differs from the MLE ($\hat{\theta}_\text{MLE} = \frac{X}{n}$). The Bayesian estimator practically acts as if we saw "one imaginary head and one imaginary tail" prior to conducting any actual coin flipping. This built-in "pseudo-data" regularizes the estimate and inherently prevents extreme conclusions (such as claiming a coin is 100% heads simply because we flipped it once and got heads, $n=1, X=1$).
+This differs from the MLE ($\hat{\theta}_\text{MLE} = \frac{X}{n}$). The Bayesian estimator acts as if we had seen one imaginary head and one imaginary tail before any actual flips. This "pseudo-data" regularizes the estimate and prevents extreme conclusions, such as calling a coin 100% heads after one flip that landed heads ($n=1, X=1$).
 
 ---
 
 ## 4. Asymptotic Properties of the Posterior
 
-What practically happens when we collect a massive amount of data ($n \to \infty$)?
+As the sample size $n \to \infty$, the Likelihood function becomes sharply peaked around the true parameter and overwhelms the subjective Prior (provided the prior is not zero anywhere in the parameter space).
 
-As the total sample size grows immensely, the Likelihood function becomes incredibly sharp around the true parameter and completely overwhelms the subjective Prior distribution (provided the prior isn't strictly zero anywhere in the parameter space).
-
-By utilizing a Taylor expansion of the log-posterior directly around the MLE peak $\hat{\theta}_\text{MLE}$, we can mathematically demonstrate:
+A Taylor expansion of the log-posterior around the MLE peak $\hat{\theta}_\text{MLE}$ gives:
 $$
     \pi(\theta | X) \approx \exp\left( \ln \pi(\hat{\theta}_\text{MLE}) - \frac{n I(\hat{\theta}_\text{MLE})}{2} (\theta - \hat{\theta}_\text{MLE})^2 \right)
 $$
@@ -155,7 +153,7 @@ $$
 >     \pi(\theta | X) \approx \text{const} \cdot \exp\left( \ln \pi(\hat{\theta}_\text{MLE}) - \frac{n I(\hat{\theta}_\text{MLE})}{2} (\theta - \hat{\theta}_\text{MLE})^2 \right)
 > $$
 
-This rigorous expansion implies that for a sufficiently large $n$, the posterior distribution closely approximates a Normal distribution that is centered precisely at the Maximum Likelihood Estimator:
+So for large $n$ the posterior is close to a Normal distribution centered at the Maximum Likelihood Estimator:
 $$
     \theta | X \approx \mathcal{N}\left( \hat{\theta}_\text{MLE}, \frac{1}{n I(\hat{\theta}_\text{MLE})} \right)
 $$

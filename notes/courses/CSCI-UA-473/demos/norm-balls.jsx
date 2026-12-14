@@ -1,18 +1,16 @@
 import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
-/* The unit balls of the Lp norms L2 introduces. Worth a picture because the shapes,
-   not the formulas, are what later arguments rest on: L5's lasso gets its sparsity
-   from the corners of the p = 1 diamond, and nothing else about the penalty matters
-   for that conclusion.
+/* The unit balls of the Lp norms L2 introduces. The shapes, not the formulas, are what
+   later arguments rest on: L5's lasso gets its sparsity from the corners of the p = 1
+   diamond.
 
-   The slider runs all the way to p = ∞ rather than stopping at 6, because the square
-   is the other endpoint of the story the corners tell: p = 1 has corners on the axes
-   (a corner is a zero coefficient), p = 2 has none, p = ∞ has them off the axes,
-   where they buy nothing. Sweeping in p directly cannot reach ∞, so the control is
-   linear in 1/p instead — s = 0 is p = ∞, s = 1 is p = 1, s = 2 is p = 1/2 — which
-   also spaces the interesting range evenly instead of crushing p = 1 and p = 2 into
-   the first sixth of the track. */
+   The slider runs to p = ∞ because the square is the other endpoint: p = 1 has
+   corners on the axes (a corner is a zero coefficient), p = 2 has none, p = ∞ has
+   them off the axes, where they buy nothing. Sweeping in p cannot reach ∞, so the
+   control is linear in 1/p: s = 0 is p = ∞, s = 1 is p = 1, s = 2 is p = 1/2. This
+   also spaces the range evenly instead of crushing p = 1 and p = 2 into the first
+   sixth of the track. */
 
 const W = 420, R = 1.5;
 
@@ -29,9 +27,8 @@ class BallPlot extends Plot {
 
   /* |w1|^p + |w2|^p = 1, traced by sweeping the angle and solving for the radius.
      At p = ∞ that limit is max(|w1|, |w2|) = 1, the square, which the same sweep
-     gives as r = 1/max(|cos|, |sin|) — worth writing out rather than approximating
-     with a large finite p, where `Math.pow` underflows to zero and the curve
-     collapses onto the origin. */
+     gives as r = 1/max(|cos|, |sin|), instead of approximating with a large finite
+     p, where `Math.pow` underflows to zero and the curve collapses onto the origin. */
   ball(p, { color, width = 2, fill = 0 }) {
     const g = this.g;
     const pts = [];
@@ -58,9 +55,9 @@ class BallPlot extends Plot {
 
   render({ p }) {
     const C = this.C;
-    /* Interior lines only. The outermost grid line on each side used to close into a
-       rectangle, and a rectangle floating in a card that is wider than the canvas is
-       what read as an inconsistent background rather than as a plot. */
+    /* Interior lines only. The outermost grid line on each side closed into a
+       rectangle that, in a card wider than the canvas, read as an inconsistent
+       background rather than as a plot. */
     this.grid({ xTicks: 4, yTicks: 4, edges: false });
     this.axes({ atY: 0, atX: 0 });
     // the two taught cases stay on screen as reference while p sweeps between them

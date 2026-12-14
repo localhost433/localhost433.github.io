@@ -5,16 +5,13 @@ import { useClassColors, Figure, FigureSvg, Box, Lines, useWidth } from "@course
 /* The six learning paradigms, sorted by where the supervision comes from
    (note 03).
 
-   The lecture walks through them one at a time, and the
-   note's table lists them down a column. Neither arrangement shows the thing the
-   note says at the end of the section: the axis that actually separates these is
-   the SOURCE of the supervision signal, not how much data there is. Six cards with
-   that line first make the axis the organising fact, which is also the form the
-   standard MCQ takes — you are given a scenario and asked which one it is.
+   The note says the axis that separates them is the source of the supervision
+   signal, not how much data there is. Six cards put that line first, which is also
+   the form of the standard MCQ: a scenario is given and the question is which
+   paradigm it is.
 
-   Colour is deliberately not the code here: six categories would need six hues,
-   the palette has four, and inventing two more would imply relationships between
-   the cards that do not exist. */
+   Colour does not encode the paradigm: six categories would need six hues and the
+   palette has four. */
 
 const CARDS = [{
   t: "Supervised",

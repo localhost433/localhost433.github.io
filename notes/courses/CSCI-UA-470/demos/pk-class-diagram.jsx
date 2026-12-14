@@ -1,12 +1,11 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, diagramCardHeight } from "@course";
 
-/* password-keeper; L17's class diagram, read off the sequence diagrams. Notation
-   follows the slide itself, which writes `: void` out in full (note 14's convention
-   omits it; the note's prose flags the discrepancy). The two edges are the lesson:
-   a hollow diamond from MainGUI to Password (the list field), a dashed dependency
-   from MainGUI to FileManager (the method-local new). Sibling of
-   calculator-class-diagram, which drew the same payoff for L15. */
+/* password-keeper: L17's class diagram, read off the sequence diagrams. Notation
+   follows the lecture's figure, which writes `: void` out in full (note 14's convention
+   omits it; the note's prose flags the discrepancy). The two edges: a hollow diamond
+   from MainGUI to Password (the list field) and a dashed dependency from MainGUI to
+   FileManager (the method-local new). Sibling of calculator-class-diagram (L15). */
 
 const guiSections = [
   { rows: [
@@ -43,10 +42,10 @@ export default function PkClassDiagram() {
       <DiagramCard x={PWD.x} y={PWD.y} w={PWD.w} title="Password" sections={pwdSections} sub={2} />
       <DiagramCard x={FM.x} y={FM.y} w={FM.w} title="FileManager" sections={fmSections} sub={3} />
 
-      <text x={380} y={66} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic" }}>
+      <text x={380} y={66} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>
         holds the list of passwords
       </text>
-      <text x={380} y={202} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic" }}>
+      <text x={380} y={202} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>
         uses to read / save
       </text>
       <text x={370} y={H - 10} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11 }}>

@@ -5,8 +5,7 @@ import { useColors, useWidth, Figure, FigureSvg, Box, Arrow, Sym, Lines, port, F
 
 /* The histogram's first partition (note 04): one
    Find_bin task per data element, one increment task per bin. Redrawn with the
-   contended bin marked, because the figure's point is carried entirely by two
-   arrows meeting at one box, and that is easy to miss in a plain drawing. The caption
+   contended bin marked: two arrows meet at one box. The caption
    leaves the task definitions to the note's prose just above it. */
 
 export default function HistogramFirstPartition() {

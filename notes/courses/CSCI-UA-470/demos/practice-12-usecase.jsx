@@ -2,12 +2,12 @@
 import { useCaseBuild } from "@course";
 
 /* note 12 practice; assemble a small Library System use-case diagram. A trimmed
-   cut of the worked example (two actors, three use cases) so the moves stand out:
-   actors go OUTSIDE the boundary, use cases INSIDE it; the Member takes part in
-   borrowing and searching, the Librarian adds books; and Borrow Book is an optional
-   path off Search for book, so the line between them is «extend». Placement is by
-   zone and the diagram auto-lays-out — the only decisions are what goes where and
-   what connects to what. */
+   cut of the worked example (two actors, three use cases): actors go outside the
+   boundary, use cases inside it; the Member takes part in borrowing and searching,
+   the Librarian adds books; and Borrow Book is an optional path off Search for
+   book, so the line between them is «extend». Placement is by zone and the diagram
+   auto-lays-out, so the only decisions are what goes where and what connects to
+   what. */
 
 export default useCaseBuild({
   prompt: "Build the Library System diagram. First read the requirements and tag the actors and use cases; then drop each element inside or outside the boundary, and connect the actors to their use cases and Borrow Book to Search for book.",
@@ -25,15 +25,15 @@ export default useCaseBuild({
   },
   elements: [
     { id: "member", label: "Member", role: "actor",
-      whyZone: "The Member is a person the system serves — an actor OUTSIDE the boundary." },
+      whyZone: "The Member is a person the system serves, an actor outside the boundary." },
     { id: "librarian", label: "Librarian", role: "actor",
-      whyZone: "The Librarian is also an actor — outside the boundary, not a use case inside it." },
+      whyZone: "The Librarian is also an actor, outside the boundary." },
     { id: "borrow", label: "Borrow Book", role: "case",
-      whyZone: "Borrowing is a goal the system provides — a use-case oval INSIDE the boundary." },
+      whyZone: "Borrowing is a goal the system provides, a use-case oval inside the boundary." },
     { id: "search", label: "Search for book", role: "case",
-      whyZone: "Searching is a use case the system offers — inside the boundary." },
+      whyZone: "Searching is a use case the system offers, inside the boundary." },
     { id: "add", label: "Add book", role: "case",
-      whyZone: "Adding a book is a use case — inside the boundary." },
+      whyZone: "Adding a book is a use case, inside the boundary." },
   ],
   associations: [
     { actor: "member", cases: ["borrow", "search"] },
@@ -41,6 +41,6 @@ export default useCaseBuild({
   ],
   relations: [
     { from: "borrow", to: "search", kind: "extend",
-      why: "Borrow Book is an optional path off Search for book, so the line is «extend» — a dashed arrow from the extension to the base case." },
+      why: "Borrow Book is an optional path off Search for book, so the line is «extend», a dashed arrow from the extension to the base case." },
   ],
 });

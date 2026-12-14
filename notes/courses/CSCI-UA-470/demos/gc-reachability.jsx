@@ -2,12 +2,12 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L11 - garbage collection reachability.
-   The collector keeps what is REACHABLE from a GC root (live stack frames, static
+   The collector keeps what is reachable from a GC root (live stack frames, static
    fields), not merely what is "referenced". Objects D and E reference each other
    (a cycle), so neither has a zero reference count, yet the whole D-E-F island is
    unreachable from any root and is collected. The two curved arrows between D and
    E make that mutual reference explicit: reachability, not reference counting, is
-   the JVM's rule, which is exactly why a self-referential island is still
+   the JVM's rule, which is why a self-referential island is still
    garbage. Live objects are solid green; the unreachable island is dashed grey. */
 
 const ROOTS = [
@@ -61,9 +61,9 @@ function RootBox({ r }) {
       <rect x={r.cx - 62} y={r.cy - 24} width={124} height={48} rx={9}
         style={{ fill: "var(--seg-stack-bg)", stroke: "var(--seg-stack-bd)", strokeWidth: 1.6 }} />
       <text x={r.cx} y={r.cy - 6} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--seg-stack-fg)", fontSize: 12.5, fontWeight: 900 }}>{r.label}</text>
+        style={{ fill: "var(--seg-stack-fg)", fontSize: 12, fontWeight: 700 }}>{r.label}</text>
       <text x={r.cx} y={r.cy + 11} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--seg-stack-fg)", fontSize: 9.2, opacity: 0.82 }}>{r.note}</text>
+        style={{ fill: "var(--seg-stack-fg)", fontSize: 11, opacity: 0.82 }}>{r.note}</text>
     </g>
   );
 }
@@ -76,7 +76,7 @@ function ObjNode({ o }) {
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 2,
           strokeDasharray: o.live ? "none" : "5 4" }} />
       <text x={o.x} y={o.y} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 15, fontWeight: 900 }}>{o.id}</text>
+        style={{ fill: `var(--seg-${seg}-fg)`, fontSize: 14, fontWeight: 700 }}>{o.id}</text>
     </g>
   );
 }
@@ -88,7 +88,7 @@ function legendDot(x, y, seg, dashed, label) {
         style={{ fill: `var(--seg-${seg}-bg)`, stroke: `var(--seg-${seg}-bd)`, strokeWidth: 1.8,
           strokeDasharray: dashed ? "3 2" : "none" }} />
       <text x={x + 14} y={y} textAnchor="start" dominantBaseline="central"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 10.5, fontWeight: 700 }}>{label}</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 11, fontWeight: 700 }}>{label}</text>
     </g>
   );
 }
@@ -96,12 +96,12 @@ function legendDot(x, y, seg, dashed, label) {
 export default function GcReachability() {
   return (
     <div>
-      <span data-artifact-title style={{ display: "none" }}>Garbage collection - reachable from a root is live; an unreachable island is collected even if its objects reference each other</span>
+      <span data-artifact-title style={{ display: "none" }}>Garbage collection by reachability</span>
 
       <DiagramSvg viewBox="0 0 760 446" maxWidth={760}
-        ariaLabel="A garbage-collection reachability graph. Two GC roots, a main method stack frame and a static field, point into the heap. Object A is reached from the first root and points to B and C; C is also reached from the static field, so A, B and C are reachable and live. Separately, D and E point at each other through two curved arrows and E points at F, but no root reaches them, so the whole D-E-F island is unreachable and is collected, even though D and E still reference each other. The JVM collects by reachability, not reference counting, so a self-referential cycle of garbage is still garbage.">
+        ariaLabel="A garbage-collection reachability graph. Two GC roots, a main method stack frame and a static field, point into the heap. Object A is reached from the first root and points to B and C; C is also reached from the static field, so A, B and C are reachable and live. Separately, D and E point at each other through two curved arrows and E points at F, but no root reaches them, so the whole D-E-F island is unreachable and is collected, even though D and E still reference each other. The JVM collects by reachability, so a self-referential cycle of garbage is still garbage.">
         <text x={380} y={26} textAnchor="middle"
-          style={{ fill: "var(--mm-cell-fg)", fontSize: 16, fontWeight: 900 }}>reachable from a root = live; everything else is garbage</text>
+          style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 700 }}>Reachability from GC roots</text>
 
         {/* legend strip under the title */}
         {legendDot(286, 48, "heap", false, "live (reachable)")}
@@ -132,7 +132,7 @@ export default function GcReachability() {
               strokeDasharray: dead ? "5 4" : "none", opacity: dead ? 0.85 : 1 }} />;
         })}
 
-        {/* the D <-> E cycle: two clearly separate curved arrows */}
+        {/* the D <-> E cycle: two separate curved arrows */}
         {arc(OBJ.D, OBJ.E, -34, true)}
         {arc(OBJ.E, OBJ.D, -34, true)}
 
@@ -143,18 +143,18 @@ export default function GcReachability() {
         <rect x={326} y={306} width={400} height={96} rx={14}
           style={{ fill: "none", stroke: "var(--seg-code-bd)", strokeWidth: 1.6, strokeDasharray: "6 5", opacity: 0.9 }} />
         <text x={454} y={296} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 9.8, fontStyle: "italic" }}>D ↔ E still reference each other — still garbage</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>D ↔ E still reference each other, still garbage</text>
         <text x={526} y={392} textAnchor="middle"
-          style={{ fill: "var(--seg-code-fg)", fontSize: 10.5, fontWeight: 800 }}>unreachable island → collected</text>
+          style={{ fill: "var(--seg-code-fg)", fontSize: 11, fontWeight: 800 }}>unreachable island → collected</text>
       </DiagramSvg>
 
       <CompareCaption
         cols={[
-          { tag: "reachable", kind: "java", children: <>An object is <strong>live</strong> while a chain of references reaches it from a <strong>GC root</strong> — a live stack frame's locals or a static field. A, B and C qualify.</> },
-          { tag: "garbage", kind: "asm", children: <>D, E and F are <strong>unreachable</strong> from every root, so the collector reclaims them — even though D and E point at each other. <strong>Reachability</strong>, not reference counting, is the rule.</> },
-          { tag: "vs C++", kind: "cpp", children: <>C++ has no tracing GC: you <code className="ui-ic">delete</code> manually, and naive reference counting (e.g. <code className="ui-ic">shared_ptr</code> cycles) <em>leaks</em> exactly this island. The JVM does not.</> },
+          { tag: "reachable", kind: "java", children: <>An object is <strong>live</strong> while a chain of references reaches it from a <strong>GC root</strong>: a live stack frame's locals or a static field. A, B and C qualify.</> },
+          { tag: "garbage", kind: "asm", children: <>D, E and F are <strong>unreachable</strong> from every root, so the collector reclaims them, even though D and E point at each other. The collector decides by <strong>reachability</strong>.</> },
+          { tag: "vs C++", kind: "cpp", children: <>C++ has no tracing GC: you <code className="ui-ic">delete</code> manually, and naive reference counting (e.g. <code className="ui-ic">shared_ptr</code> cycles) <em>leaks</em> this island. The JVM does not.</> },
         ]}
-        punch={"\"No longer reachable\" — not \"no longer referenced\" — is what makes an object collectible."}
+        punch="An object becomes collectible when no root can reach it, even if other objects still reference it."
       />
     </div>
   );

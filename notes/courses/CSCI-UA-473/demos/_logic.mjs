@@ -58,9 +58,9 @@ export function generate(kind, rand) {
 }
 
 /* The same draw, plus `nTest` further points labelled by the same hidden separator.
-   PLA converges to zero training error on any separable sample, whatever the
-   initial w; the test set is what tells two such runs apart, and it has to come from
-   the same rule the training labels came from or the comparison means nothing. */
+   PLA reaches zero training error on any separable sample whatever the initial w, so the
+   test set is what tells two such runs apart; it must come from the same rule as the
+   training labels. */
 export function generateSplit(kind, rand, nTest = 40) {
   if (kind === "empty") return { pts: [], test: [] };
   const { pts, ws } = separableSample(rand);
@@ -161,16 +161,14 @@ export function clipHalfPlane(poly, f) {
 
 /* ---- Ridge vs. lasso constraint regions (note 05) ----
 
-   The lecture's closing ridge-vs-lasso picture draws the same elliptical error contours against two
-   feasible regions, an L1 diamond and an L2 circle, and asserts that the diamond's
-   corners are what produce exact zeros. These solve the constrained problem for real
-   so the claim can be checked rather than asserted.
+   The lecture's closing ridge-vs-lasso picture draws the same elliptical error contours
+   against an L1 diamond and an L2 circle; the diamond's corners produce exact zeros. These
+   functions solve the constrained problem numerically so that can be checked.
 
    Loss is the quadratic bowl around the unconstrained least-squares solution,
        loss(w) = (w - what)' A (w - what),
-   with A symmetric positive definite. That IS the RSS up to an additive constant:
-   expanding (y - Xw)'(y - Xw) around what = (X'X)^-1 X'y gives A = X'X. So the
-   picture is not a cartoon of regression, it is regression in two parameters. */
+   with A symmetric positive definite. This is the RSS up to an additive constant:
+   expanding (y - Xw)'(y - Xw) around what = (X'X)^-1 X'y gives A = X'X. */
 
 // loss(w) for the quadratic form A centred at what. A is [a11, a12, a22].
 export function ellipseLoss(A, what, w) {
@@ -213,9 +211,8 @@ export function lassoFit(A, what, t) {
 }
 
 /* Ridge: minimize loss subject to ||w||_2 <= t.
-   On the circle there is no corner to land on, so the boundary is scanned by angle and
-   then refined by golden section. The scan is deliberate: it makes the "never exactly
-   zero" property an observed outcome of the geometry rather than a special case. */
+   The circle has no corner to land on, so the boundary is scanned by angle and then refined
+   by golden section; "never exactly zero" then shows up as an outcome of the geometry. */
 export function ridgeFit(A, what, t, steps = 1440) {
   if (l2norm(what) <= t) return { w: what.slice(), active: false, zeros: 0 };
   const at = (th) => ellipseLoss(A, what, [t * Math.cos(th), t * Math.sin(th)]);
@@ -239,8 +236,7 @@ export function ridgeFit(A, what, t, steps = 1440) {
 }
 
 /* ---- Seeded randomness (notes 04) ----
-   Figures that sample must be reproducible: the prose cites what you see, and a
-   screenshot has to come back the same. Every draw runs through an injected
+   Figures that sample must be reproducible, so every draw goes through an injected
    generator, never Math.random. */
 
 export function rng(seed) {
@@ -355,10 +351,9 @@ export function outOfSample(w, grid = 200) {
 /* E_out as note 04 defines it: error against the distribution, which still contains
    the noise. With y = TARGET(x) + eps and eps independent of x,
      E[(h - y)^2] = E[(h - TARGET)^2] + sigma^2,
-   so the irreducible noise floor has to be added back. Without it E_out can come out
-   BELOW E_in - the fit beats the noisy sample it was trained on - and the U-curve's
-   generalization gap goes negative, which is an artefact of measuring against the
-   clean curve rather than a real effect. */
+   so the noise floor has to be added back. Without it E_out can come out below E_in
+   (the fit beats the noisy sample it was trained on) and the generalization gap goes
+   negative, an artefact of measuring against the clean curve. */
 export const eoutNoisy = (w, sigma, grid = 200) =>
   Math.sqrt(Math.pow(outOfSample(w, grid), 2) + sigma * sigma);
 
@@ -377,18 +372,16 @@ export const argmin = (arr) => arr.reduce((b, v, i) => (v < arr[b] ? i : b), 0);
 
 /* ---- Bias and variance (note 06) ----
    K datasets of N points each, all from the same target and noise. Fit degree M to
-   every one. gbar is the average fit; bias^2 measures how far gbar is from the
-   target, variance how far the individual fits scatter around gbar. Both are
-   averaged over a grid of x, against the noise-free target, so they are the
-   quantities in the decomposition and not a noisy estimate of them.
+   every one. gbar is the average fit; bias^2 is how far gbar is from the target, variance
+   how far the individual fits scatter around gbar. Both are averaged over a grid of x,
+   against the noise-free target.
 
    Two details that the E_in / E_out curves depend on:
-   - The design is the midpoint grid x_i = (i + 1/2) / N, not sineSample's
-     endpoint grid. E_out averages over [0, 1], and the midpoint grid averages a
-     sine the same way (the endpoint grid, which puts two of ten points on zeros
-     of the sine, does not), so E_in and E_out measure the same thing and the gap
-     E_out - E_in comes out positive, as the theory says it should in expectation.
-     With the endpoint grid it was negative at M = 1.
+   - The design is the midpoint grid x_i = (i + 1/2) / N, not sineSample's endpoint grid.
+     E_out averages over [0, 1], and the midpoint grid averages a sine the same way (the
+     endpoint grid, which puts two of ten points on zeros of the sine, does not), so E_in
+     and E_out measure the same thing and the gap E_out - E_in comes out positive in
+     expectation. With the endpoint grid it was negative at M = 1.
    - The fit is done in u = 2x - 1, on [-1, 1]. The degree-9 Vandermonde on [0, 1]
      is ill-conditioned enough that the interpolating fit missed its own points
      (E_in 0.004 instead of 0). `bvEval` evaluates a fit at x. */
@@ -497,8 +490,7 @@ export function ridgeSolve(X, y, lambda) {
 
 // Lasso has no closed form; this is coordinate descent on RSS + lambda * ||w||_1.
 // For coordinate j the objective is a parabola plus |w_j|, and its minimizer is the
-// soft threshold below - the operation that produces exact zeros, which is the whole
-// reason the lasso is taught.
+// soft threshold below, which produces exact zeros.
 export function lassoSolve(X, y, lambda, { iters = 300, w0 = null } = {}) {
   const N = X.length, d = X[0].length;
   const w = w0 ? w0.slice() : new Array(d).fill(0);
@@ -557,11 +549,10 @@ export function legendreAll(Q, x) {
   return p.slice(0, Q + 1);
 }
 
-/* The overfitting-experiment targets, built the way LFD builds them: a Legendre series of degree Q
+/* The overfitting-experiment targets, built as LFD builds them: a Legendre series of degree Q
    with Gaussian coefficients, rescaled so E_x[f^2] = 1 for x uniform on [-1, 1]. The
-   scaling uses E[P_q^2] = 1/(2q+1), so it is exact rather than estimated, and targets
-   of every complexity have the same size - otherwise "more complex" would also mean
-   "bigger", and the slider would be measuring two things. */
+   scaling uses E[P_q^2] = 1/(2q+1), so it is exact, and targets of every complexity have
+   the same size (otherwise "more complex" would also mean "bigger"). */
 export function legendreTarget(Q, rand) {
   const a = Array.from({ length: Q + 1 }, () => gauss(rand));
   const z = Math.sqrt(a.reduce((s, v, q) => s + (v * v) / (2 * q + 1), 0));
@@ -755,10 +746,9 @@ export function linesExperiment(N, { T = Math.round(600000 / N), grid = 100, kee
 }
 
 /* ---- Logistic regression and gradient descent (note 07) ----
-   One input plus the bias, so w = [w0, w1] and E_in is a surface over a plane the
-   figure can draw as contours. The labels are drawn from a logistic target, which
-   is the lecture's noisy-target story made literal: y = +1 with probability
-   sigma(wTrue . x). */
+   One input plus the bias, so w = [w0, w1] and E_in is a surface over a plane that the
+   figure draws as contours. Labels are drawn from a logistic target (the lecture's
+   noisy-target story): y = +1 with probability sigma(wTrue . x). */
 
 export const sigmoid = (s) => (s >= 0 ? 1 / (1 + Math.exp(-s)) : Math.exp(s) / (1 + Math.exp(s)));
 

@@ -163,11 +163,4 @@ size_t count = fread(arr, sizeof(int), 3, f);
 fclose(f);
 ```
 
-Binary I/O is useful when performance and exact byte layouts matter (for example saving arrays or structures).
-
-## Summary
-
-- Command-line arguments let the user supply filenames and options at runtime instead of hardcoding them.
-- `argc` and `argv` expose those arguments in `main`.
-- Text I/O uses character encodings and is human-friendly.
-- Binary I/O reads and writes raw memory representations and is space and time efficient but not human-readable.
+Binary I/O is useful when performance and exact byte layouts matter (for example saving arrays or structures). It is more compact and faster than text, but the file cannot be read by eye.

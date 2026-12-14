@@ -5,7 +5,7 @@ date: 2026-02-23
 
 ## Roadmap
 
-This lecture introduces **Binary Search Trees (BSTs)** as a data structure for dynamic ordered sets. We define the BST property, present the fundamental operations, and analyze their running time.
+A **Binary Search Tree (BST)** is a data structure for dynamic ordered sets. We define the BST property, present the fundamental operations, and analyze their running time.
 
 1. **BST Property**: Definition and representation.
 2. **Traversal**: In-order, pre-order, post-order.

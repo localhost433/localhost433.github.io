@@ -2,12 +2,12 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, diagramCardHeight } from "@course";
 
-/* note 14, the same system as a run-time SNAPSHOT rather than a blueprint. Every
-   box titles itself with an UNDERLINED `name : Class` (the object convention, and
+/* Note 14, the same system as a run-time snapshot rather than a blueprint. Every
+   box is titled with an underlined `name : Class` (the object convention, and
    the same notation a sequence-diagram participant uses), and the compartment holds
-   attribute VALUES, not declarations. What the class diagram cannot tell you but
-   this can: right now there are two dialog objects alive, and they share the single
-   `c : Converter` — one worker, two clients. */
+   attribute values, not declarations. It shows what the class diagram cannot:
+   two dialog objects are alive and share the single `c : Converter`, one worker
+   with two clients. */
 
 const mainRows = [{
   rows: ['b1 = "Kg → Lb"', 'b2 = "Cm → Inch"', 'b3 = "Quit"']
@@ -134,5 +134,5 @@ export default function ConverterObjectDiagram() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "instances at one instant \u2014 both dialogs share the single c : Converter"));
+  }, "instances at one instant: both dialogs share the single c : Converter"));
 }

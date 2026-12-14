@@ -2,11 +2,11 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { lassoFit, ridgeFit, ellipseLoss, l1norm, l2norm } from "@course/logic";
 
-/* The lecture's closing ridge-vs-lasso picture, made to move. Same elliptical error contours in both
-   panels, an L1 diamond on the left and an L2 circle on the right, and one budget
-   slider driving both. The claim to check by dragging: the diamond's corner captures
-   the solution over a whole range of budgets (w1 pinned at exactly 0), while the
-   circle only ever squeezes the solution toward the origin without reaching an axis. */
+/* The lecture's closing ridge-vs-lasso picture, interactive. Same elliptical error
+   contours in both panels, an L1 diamond on the left and an L2 circle on the right,
+   and one budget slider driving both. The diamond's corner captures the solution over
+   a whole range of budgets (w1 pinned at exactly 0), while the circle only squeezes
+   the solution toward the origin without reaching an axis. */
 
 const S = 320;          // canvas edge, CSS px
 const R = 2.6;          // half-width of the (w1, w2) window

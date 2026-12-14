@@ -43,7 +43,7 @@ const steps = [
     outputs: [{ expr: "operator>>", result: "Enter color and radius:", note: "(you type: green 4.5)" }],
     caption: {
       cpp: "`cin >> c3` calls the friend `operator>>`, reading input into c3's private color and radius.",
-      intuition: "It can't be a member because the left operand is the stream (`istream&`), not the Circle — being a **friend** lets it write c3's private members.",
+      intuition: "It can't be a member because the left operand is the stream (`istream&`), not the Circle; being a **friend** lets it write c3's private members.",
     },
   },
   { line: 6, cells: [c("c1", "red", 2.5), c("c2", "blue", 3.0), c("c3", "green", 4.5)],
@@ -58,4 +58,4 @@ const steps = [
   },
 ];
 
-export default scene({ title: "L04 — friend operator>> and operator<<", code, steps });
+export default scene({ title: "L04: friend operator>> and operator<<", code, steps });

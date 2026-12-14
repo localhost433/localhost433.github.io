@@ -63,7 +63,7 @@ The worst case occurs when the partitioning routine produces one subproblem with
 - This happens if the array is already sorted or reverse sorted (assuming pivot is last element).
 - Recurrence: $T(n) = T(n-1) + \Theta(n)$.
 - Summation: $\Theta(n^2)$.
-- This is no better than Insertion Sort!
+- This is the same bound as Insertion Sort.
 
 ### 3.2 Best-Case Analysis
 

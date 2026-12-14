@@ -106,7 +106,7 @@ test("this is the no-free-lunch result: labelling 7 vertices still ties the 8th"
   assert.strictEqual(vote[7], 0.5, "the unseen vertex is still a coin flip");
 });
 
-// The labelling matters. With all seven seen vertices +1 the tie SURVIVES the
+// The labelling matters. With all seven seen vertices +1 the tie survives the
 // restriction, because masks 127 and 255 are both threshold functions. This
 // labelling (only vertex 000 positive, vertex 011 hidden) is one where the two
 // completions split: "is x = 000" is linearly realisable, "x in {000, 011}" is
@@ -182,7 +182,7 @@ test("the lasso lands on a corner - an exactly zero coefficient - for a tight bu
   const hit = [];
   for (let t = 0.1; t <= 1.2; t += 0.1) if (L.lassoFit(A, WHAT, t).zeros > 0) hit.push(+t.toFixed(1));
   assert.ok(hit.length > 0, "expected some budget to zero a coefficient, got none");
-  // and it is a *range* of budgets, not a single lucky value - that is the point
+  // and it is a *range* of budgets, not a single lucky value
   assert.ok(hit.length >= 3, "expected a range of budgets to give sparsity, got " + hit.join(","));
 });
 

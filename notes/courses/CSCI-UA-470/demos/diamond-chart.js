@@ -3,8 +3,8 @@ import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge } from "@course";
 
 /* Static two-panel class diagram for the diamond problem (L06), built on the
-   shared @course diagram primitives. LEFT (non-virtual): two Person subobjects.
-   RIGHT (virtual): one shared Person. Node colours: Person=0, Teacher=1,
+   shared @course diagram primitives. Left (non-virtual): two Person subobjects.
+   Right (virtual): one shared Person. Node colours: Person=0, Teacher=1,
    Student=2, TA=3 (the segment palette). */
 
 const HALF = 18; // box half-height (matches DiagramBox default h=36)
@@ -136,7 +136,7 @@ export default function DiamondChart() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 12.5,
+      fontSize: 12,
       fontWeight: 700
     }
   }, "TA inherits 2 \xD7 Person"), /*#__PURE__*/React.createElement("text", {
@@ -178,7 +178,7 @@ export default function DiamondChart() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 12.5,
+      fontSize: 12,
       fontWeight: 700
     }
   }, "TA inherits 1 shared Person"), /*#__PURE__*/React.createElement("text", {

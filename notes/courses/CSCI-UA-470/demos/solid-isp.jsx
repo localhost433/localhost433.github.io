@@ -1,11 +1,11 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, CrossOut, diagramCardHeight, ab, cls } from "@course";
 
-/* note 16; ISP. Left, crossed out: one fat Movable interface with move() AND
-   jump(), realized by Vehicle, Person, and Bird — forcing Vehicle to stub
-   jump() with an empty body (the lecture's `{}` margin note). Right: the
-   interface split in two; every class now implements exactly the methods it
-   can honour. Dashed edges are realization, as in note 15. */
+/* Note 16; ISP. Left, crossed out: one fat Movable interface with move() and jump(),
+   realized by Vehicle, Person, and Bird, forcing Vehicle to stub jump() with an empty
+   body (the lecture's `{}` margin note). Right: the interface split in two; every
+   class implements exactly the methods it can honour. Dashed edges are realization,
+   as in note 15. */
 
 const iface = (title, methods) => ({
   title, abstract: true,
@@ -54,12 +54,12 @@ export default function SolidIsp() {
   ];
   return (
     <DiagramSvg viewBox="0 0 990 362" maxWidth={760}
-      ariaLabel="Interface Segregation Principle. Left, crossed out: a fat Movable interface declaring move and jump, realized by Vehicle, Person, and Bird — Vehicle is forced to stub jump with an empty body. Right: the split into Movable (move) and Jump-able (jump); Vehicle realizes only Movable, while Person and Bird realize both. All realization edges are dashed with hollow triangles.">
-      <text x={218} y={34} textAnchor="middle" style={{ fill: "var(--mm-hl)", fontSize: 15, fontWeight: 800 }}>
-        BEFORE — one fat interface
+      ariaLabel="Interface Segregation Principle. Left, crossed out: a fat Movable interface declaring move and jump, realized by Vehicle, Person, and Bird; Vehicle is forced to stub jump with an empty body. Right: the split into Movable (move) and Jump-able (jump); Vehicle realizes only Movable, while Person and Bird realize both. All realization edges are dashed with hollow triangles.">
+      <text x={218} y={34} textAnchor="middle" style={{ fill: "var(--mm-hl)", fontSize: 14, fontWeight: 800 }}>
+        Before: one fat interface
       </text>
-      <text x={768} y={34} textAnchor="middle" style={{ fill: "var(--mm-cell-fg)", fontSize: 15, fontWeight: 800 }}>
-        AFTER — two thin interfaces
+      <text x={768} y={34} textAnchor="middle" style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 800 }}>
+        After: two thin interfaces
       </text>
       {/* ---- bad half ---- */}
       {badKids.map((k, i) => (
@@ -71,17 +71,17 @@ export default function SolidIsp() {
       {badKids.map((k, i) => (
         <DiagramCard key={i} x={k.x} y={BROW} w={CW} title={k.spec.title} sections={k.spec.sections} sub={i} />
       ))}
-      {/* the fat interface is the mistake — it forces Vehicle's empty jump() stub */}
+      {/* the fat interface is the mistake: it forces Vehicle's empty jump() stub */}
       <CrossOut x={FAT.x} y={FAT.y} w={IW} h={FAT.h} size={FAT.h + 14} />
       <text x={218} y={348} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
-        vehicles don't jump — the fat interface forces the empty stub
+        vehicles don't jump; the fat interface forces the empty stub
       </text>
 
-      <text x={492} y={190} textAnchor="middle" style={{ fill: "var(--mm-cell-fg)", fontSize: 24, fontWeight: 800 }}>⇒</text>
+      <text x={492} y={190} textAnchor="middle" style={{ fill: "var(--mm-cell-fg)", fontSize: 26, fontWeight: 800 }}>⇒</text>
 
       {/* ---- good half ---- */}
-      {/* each edge gets its own start x and its own turn height: with one shared
-          bus you could not tell which class realizes which interface */}
+      {/* each edge gets its own start x and its own turn height; with one shared
+          bus, which class realizes which interface would be ambiguous */}
       {GOOD_EDGES.map(([fx, tx, my], i) => (
         <UmlLink key={i} orth elbow="vhv" midY={my}
           from={{ x: fx, y: GROW }} to={{ x: tx, y: TY }} kind="realize" />
@@ -92,7 +92,7 @@ export default function SolidIsp() {
         <DiagramCard key={i} x={k.x} y={GROW} w={CW} title={k.spec.title} sections={k.spec.sections} sub={i} />
       ))}
       <text x={770} y={348} textAnchor="middle" style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
-        two thin contracts — each class signs only what it can honour
+        two thin interfaces; each class implements what it can
       </text>
     </DiagramSvg>
   );

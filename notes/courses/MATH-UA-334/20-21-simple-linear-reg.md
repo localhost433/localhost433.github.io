@@ -5,45 +5,43 @@ date: 2026-04-08/13
 
 ## Roadmap
 
-This note develops simple linear regression from first principles. We derive the least squares estimators, establish their statistical properties (unbiasedness, variance), and estimate the error variance. We then cover hypothesis testing for coefficients. The second half assesses model fit via residual analysis and correlation, introduces the coefficient of determination $R^2$, and builds up the random vector machinery needed for multiple regression.
+This note develops simple linear regression from first principles. It derives the least squares estimators, their properties (unbiasedness, variance), an estimate of the error variance, and hypothesis tests for the coefficients. The second half assesses model fit with residuals and correlation, introduces the coefficient of determination $R^2$, and sets up the random vector tools needed for multiple regression.
 
 ---
 
 ## 1. Introduction to Simple Linear Regression
 
-In many statistical applications, our primary goal is **prediction**. We are given an independent (explanatory or predictor) variable $x$, and we wish to predict a dependent (response or outcome) variable $y$.
+A common goal is **prediction**. Given an independent (explanatory or predictor) variable $x$, we want to predict a dependent (response or outcome) variable $y$.
 
-Before formally introducing any probabilistic assumptions, we generally start with the foundational idea that $y$ can be approximated by some function of $x$:
+Before any probabilistic assumptions, the starting idea is that $y$ can be approximated by some function of $x$:
 $$
     y \approx f(x)
 $$
 
 ### 1.1 Parametric Modeling
 
-To operationalize this, we must guess the structural "shape" of the function $f$. This is known as parametric modeling. By visually inspecting a scatter plot of our data, we might propose various functional forms:
+To use this, we guess the "shape" of $f$, which is parametric modeling. A scatter plot of the data suggests candidate forms:
 
 - **Linear:** $f(x) = \beta_0 + \beta_1 x$
 - **Polynomial:** $f(x) = \sum_{k=0}^d a_k x^k$
 - **Exponential:** $f(x) = C_0 e^{C_1 x}$
 
-For this lecture, we will focus exclusively on the **Simple Linear Regression** model, where the relationship between the predictor and the response is assumed to be a straight line.
+This note covers only **Simple Linear Regression**, where the relationship between predictor and response is assumed to be a straight line.
 
 ---
 
 ## 2. Least Squares Estimation
 
-Given a dataset of $n$ observations $(x_1, y_1), \dots, (x_n, y_n)$, we need a rigorous mathematical method to find the optimal parameters $\beta_0$ (the intercept) and $\beta_1$ (the slope).
+Given a dataset of $n$ observations $(x_1, y_1), \dots, (x_n, y_n)$, we need a method to find the parameters $\beta_0$ (the intercept) and $\beta_1$ (the slope).
 
-The most common approach, dating back to Carl Friedrich Gauss, is the **Method of Least Squares**. We seek the parameters that explicitly minimize the sum of the squared vertical deviations between the observed responses and the fitted line.
-
-We define the objective function $Q(\beta_0, \beta_1)$ as:
+The usual approach, dating back to Carl Friedrich Gauss, is the **Method of Least Squares**: choose the parameters that minimize the sum of the squared vertical deviations between the observed responses and the fitted line. The objective function is:
 $$
     Q(\beta_0, \beta_1) = \sum_{i=1}^n (y_i - (\beta_0 + \beta_1 x_i))^2
 $$
 
 ### 2.1 Deriving the Estimators
 
-To find the minimum, we take the partial derivatives of $Q$ with respect to both parameters and perfectly set them to zero.
+To find the minimum, we set the partial derivatives of $Q$ with respect to both parameters to zero.
 
 **Step 1: Derivative with respect to $\beta_0$**
 $$
@@ -54,7 +52,7 @@ $$
         \bar{y} &= \beta_0 + \beta_1 \bar{x}
     \end{align*}
 $$
-This immediately gives us the estimator for the intercept:
+This gives the estimator for the intercept:
 $$
     \hat{\beta}_0 = \bar{y} - \hat{\beta}_1 \bar{x}
 $$
@@ -66,7 +64,7 @@ $$
         \sum_{i=1}^n x_i y_i &= \beta_0 \sum_{i=1}^n x_i + \beta_1 \sum_{i=1}^n x_i^2
     \end{align*}
 $$
-By substituting $\beta_0 = \bar{y} - \beta_1 \bar{x}$ into the equation and applying algebraic manipulations, we isolate $\hat{\beta}_1$:
+Substituting $\beta_0 = \bar{y} - \beta_1 \bar{x}$ and solving gives:
 $$
     \hat{\beta}_1 = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sum_{i=1}^n (x_i - \bar{x})^2}
 $$
@@ -75,19 +73,19 @@ $$
 
 ## 3. The Standard Statistical Model
 
-To evaluate the statistical properties of our estimators (like bias and variance), we must formalize the data-generating process. The standard simple linear regression model assumes:
+To study the bias and variance of the estimators, we need a model of how the data are generated. The standard simple linear regression model is:
 $$
     y_i = \beta_0 + \beta_1 x_i + e_i \quad \text{for } i = 1, \dots, n
 $$
 Where:
 
-- $x_i$ are strictly fixed, deterministic constants (not random variables).
+- $x_i$ are fixed constants (not random variables).
 - $\beta_0, \beta_1$ are the true, unknown population parameters.
 - $e_i$ are independent and identically distributed (i.i.d.) random error terms.
 
 **Error Assumptions:**
 
-1. $\E[e_i] = 0$ (The errors are perfectly centered at zero).
+1. $\E[e_i] = 0$ (The errors are centered at zero).
 2. $\Var{e_i} = \sigma^2$ (Homoscedasticity: the variance is constant across all $x_i$).
 3. Often, for exact inference, we further assume $e_i \sim \mathcal{N}(0, \sigma^2)$.
 
@@ -99,7 +97,7 @@ Because $y_i$ is a linear combination of a fixed constant and a random error $e_
 
 ### 4.1 Unbiasedness
 
-We can rigorously show that both estimators are unbiased.
+Both estimators are unbiased.
 
 For $\hat{\beta}_1$:
 $$
@@ -109,15 +107,15 @@ $$
         &= \frac{\sum_{i=1}^n (x_i - \bar{x}) (\beta_0 + \beta_1 x_i)}{\sum_{i=1}^n (x_i - \bar{x})^2}
     \end{align*}
 $$
-Because $\sum (x_i - \bar{x}) \beta_0 = \beta_0 \sum (x_i - \bar{x}) = 0$, the first term elegantly vanishes. We are left with:
+Because $\sum (x_i - \bar{x}) \beta_0 = \beta_0 \sum (x_i - \bar{x}) = 0$, the first term vanishes, leaving:
 $$
     \E[\hat{\beta}_1] = \frac{\beta_1 \sum_{i=1}^n (x_i - \bar{x}) x_i}{\sum_{i=1}^n (x_i - \bar{x})^2} = \beta_1
 $$
-Thus, $\hat{\beta}_1$ is an unbiased estimator of the true slope. Similarly, $\E[\hat{\beta}_0] = \E[\bar{y} - \hat{\beta}_1 \bar{x}] = \beta_0 + \beta_1 \bar{x} - \beta_1 \bar{x} = \beta_0$.
+So $\hat{\beta}_1$ is an unbiased estimator of the slope. Likewise, $\E[\hat{\beta}_0] = \E[\bar{y} - \hat{\beta}_1 \bar{x}] = \beta_0 + \beta_1 \bar{x} - \beta_1 \bar{x} = \beta_0$.
 
 ### 4.2 Variance and Covariance
 
-Using the independence of the $y_i$ observations, we calculate the variances:
+Since the $y_i$ are independent, the variances are:
 $$
     \Var{\hat{\beta}_1} = \frac{\sigma^2}{\sum_{i=1}^n (x_i - \bar{x})^2}
 $$
@@ -140,30 +138,30 @@ An unbiased estimator for $\sigma^2$ is the sample residual variance $S^2$:
 $$
     S^2 = \frac{1}{n-2} \sum_{i=1}^n (y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i)^2
 $$
-We strictly divide by $n-2$ instead of $n$ because we have consumed two degrees of freedom calculating the parameters $\hat{\beta}_0$ and $\hat{\beta}_1$.
+We divide by $n-2$ instead of $n$ because estimating $\hat{\beta}_0$ and $\hat{\beta}_1$ uses up two degrees of freedom.
 
 ---
 
 ## 6. Hypothesis Testing for Coefficients
 
-With $S^2$ calculated, we can formally construct hypothesis tests for our coefficients. The standard error of $\hat{\beta}_1$ is:
+With $S^2$ in hand, we can test hypotheses about the coefficients. The standard error of $\hat{\beta}_1$ is:
 $$
     S_{\hat{\beta}_1} = \frac{S}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2}}
 $$
-Under the strict assumption that $e_i \sim \mathcal{N}(0, \sigma^2)$, the standardized statistic dynamically follows a Student's t-distribution:
+If $e_i \sim \mathcal{N}(0, \sigma^2)$, the standardized statistic follows a Student's t-distribution:
 $$
     \frac{\hat{\beta}_1 - \beta_1}{S_{\hat{\beta}_1}} \sim t_{n-2}
 $$
-This forms the foundational basis for constructing confidence intervals and computing p-values to test if the slope $\beta_1$ is statistically significantly different from zero.
+This gives confidence intervals for $\beta_1$ and p-values for testing whether the slope differs from zero.
 
 ---
 
 ## 7. Assessing the Fit with Residuals
 
-Finding a line of best fit does not mathematically guarantee that a linear model is actually appropriate for the data. To rigorously assess the plausibility of the standard model, we must analyze the **residuals**.
+A best-fit line does not guarantee that a linear model suits the data. To check the standard model, we look at the **residuals**.
 
 **Definition (Residual):**
-The residual $\hat{e}_i$ for the $i$-th observation is the strictly vertical distance between the actual observed value and the fitted predicted value:
+The residual $\hat{e}_i$ for the $i$-th observation is the vertical distance between the observed value and the fitted value:
 $$
     \hat{e}_i = y_i - \hat{y}_i = y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i
 $$
@@ -171,7 +169,7 @@ $$
 
 ### 7.1 Properties of Residuals
 
-Under the standard regression assumptions, the mathematical expectation of any given residual is exactly zero:
+Under the standard regression assumptions, every residual has expectation zero:
 $$
     \begin{align*}
         \E[\hat{e}_i] &= \E[y_i - \hat{\beta}_0 - \hat{\beta}_1 x_i] \\
@@ -183,17 +181,17 @@ $$
 
 ### 7.2 Residual Plots
 
-Statisticians actively use diagnostic scatter plots of the residuals $\hat{e}_i$ against the predictor values $x_i$ to detect severe violations of the model assumptions:
+A scatter plot of the residuals $\hat{e}_i$ against the predictor values $x_i$ reveals violations of the model assumptions:
 
-1. **Good Picture:** The residuals appear as a completely uniform, random scatter centered perfectly around the horizontal zero line. This suggests the linear assumption and homoscedasticity assumption are valid.
-2. **Bad Picture (Non-linearity):** The residuals exhibit a clear curved or U-shaped trend. This strongly implies that $\E[\hat{e}_i] \neq 0$ for certain ranges of $x$, indicating that a polynomial or non-linear term is severely missing from the model.
-3. **Bad Picture (Heteroskedasticity):** The vertical spread (variance) of the residuals explicitly widens or narrows as $x$ increases (e.g., a "megaphone" shape). This aggressively violates the assumption that $\Var{e_i} = \sigma^2$ is constant.
+1. **Good Picture:** The residuals form a random scatter around the horizontal zero line. The linearity and homoscedasticity assumptions look valid.
+2. **Bad Picture (Non-linearity):** The residuals show a curved or U-shaped trend. Then $\E[\hat{e}_i] \neq 0$ for some ranges of $x$, so the model is missing a polynomial or non-linear term.
+3. **Bad Picture (Heteroskedasticity):** The vertical spread of the residuals widens or narrows as $x$ increases (e.g., a "megaphone" shape). This violates the assumption that $\Var{e_i} = \sigma^2$ is constant.
 
 ---
 
 ## 8. Correlation and the Coefficient of Determination
 
-While the slope $\hat{\beta}_1$ tells us the expected change in $y$ for a one-unit change in $x$, it does not intrinsically measure the *strength* of the linear association, because its mathematical magnitude depends entirely on the physical units of $x$ and $y$.
+The slope $\hat{\beta}_1$ gives the expected change in $y$ for a one-unit change in $x$, but it does not measure the *strength* of the linear association, because its size depends on the units of $x$ and $y$.
 
 ### 8.1 The Correlation Coefficient
 
@@ -201,11 +199,11 @@ The true population correlation coefficient $\rho$ is unitless and defined as:
 $$
     \rho = \Cor{X}{Y} = \frac{\text{Cov}(X, Y)}{\sqrt{\Var{X} \Var{Y}}}
 $$
-Given our sample data, we explicitly calculate the **sample correlation coefficient** $r$:
+From sample data we compute the **sample correlation coefficient** $r$:
 $$
     r = \frac{\sum_{i=1}^n (x_i - \bar{x})(y_i - \bar{y})}{\sqrt{\sum_{i=1}^n (x_i - \bar{x})^2 \sum_{i=1}^n (y_i - \bar{y})^2}}
 $$
-We can algebraically link the sample correlation $r$ directly to the estimated slope $\hat{\beta}_1$:
+The sample correlation $r$ is linked to the estimated slope $\hat{\beta}_1$ by:
 $$
     \hat{\beta}_1 = r \frac{S_y}{S_x}
 $$
@@ -213,39 +211,39 @@ where $S_x$ and $S_y$ are the sample standard deviations.
 
 ### 8.2 The Coefficient of Determination ($R^2$)
 
-To globally quantify how well our linear model fits the data, we utilize the Analysis of Variance (ANOVA) decomposition. We partition the total variability in the response variable into two distinct components:
+To measure how well the linear model fits, the Analysis of Variance (ANOVA) decomposition splits the total variability in the response into two parts:
 $$
     \text{SST} = \text{RSS} + \text{Explained SS}
 $$
 
 - **Total Sum of Squares (SST):** $\sum_{i=1}^n (y_i - \bar{y})^2$ (The baseline variability of $y$).
-- **Residual Sum of Squares (RSS):** $\sum_{i=1}^n \hat{e}_i^2$ (The variability strictly left unexplained by the model).
-- **Explained Sum of Squares:** $\sum_{i=1}^n (\hat{y}_i - \bar{y})^2$ (The variability successfully explained by the regression line).
+- **Residual Sum of Squares (RSS):** $\sum_{i=1}^n \hat{e}_i^2$ (The variability left unexplained by the model).
+- **Explained Sum of Squares:** $\sum_{i=1}^n (\hat{y}_i - \bar{y})^2$ (The variability explained by the regression line).
 
-The **Coefficient of Determination**, heavily denoted as $R^2$, represents the strict proportion of the total variance in $y$ that is predictably explained by $x$:
+The **Coefficient of Determination**, denoted $R^2$, is the proportion of the total variance in $y$ explained by $x$:
 $$
     R^2 = \frac{\text{Explained SS}}{\text{SST}} = 1 - \frac{\text{RSS}}{\text{SST}}
 $$
-In the specific case of simple linear regression, it is a profound mathematical fact that $R^2 = r^2$.
+In simple linear regression, $R^2 = r^2$.
 
 ---
 
 ## 9. Introduction to Random Vectors
 
-As we transition toward Multiple Linear Regression involving multiple predictors, scalar algebra becomes catastrophically tedious. We must heavily adopt linear algebra and **Random Vectors**.
+With several predictors (Multiple Linear Regression), scalar algebra becomes too tedious, so we switch to linear algebra and **Random Vectors**.
 
-A random vector $Z = (Z_1, \dots, Z_n)^T$ is simply a column vector where each element is a distinct random variable.
+A random vector $Z = (Z_1, \dots, Z_n)^T$ is a column vector whose entries are random variables.
 
 - **Expectation:** $\E[Z]$ is the vector of individual expectations.
 - **Covariance Matrix:** The covariance matrix $\Sigma_{ZZ}$ is an $n \times n$ matrix capturing all pairwise covariances:
     $$
         (\Sigma_{ZZ})_{ij} = \text{Cov}(Z_i, Z_j)
     $$
-    Thus, the diagonal elements rigidly represent the individual variances $\Var{Z_i}$. The matrix is mathematically symmetric and positive semi-definite.
+    The diagonal elements are the variances $\Var{Z_i}$. The matrix is symmetric and positive semi-definite.
 
 ### 9.1 Linear Transformations of Random Vectors
 
-If we apply a fixed, deterministic matrix transformation $A \in \mathbb{R}^{m \times n}$ to our random vector $Z$, such that $Y = AZ$, the statistical moments transform elegantly:
+For a fixed matrix $A \in \mathbb{R}^{m \times n}$ and $Y = AZ$, the moments transform as:
 $$
     \E[Y] = \E[AZ] = A\E[Z]
 $$
@@ -255,7 +253,7 @@ $$
 
 ### 9.2 The Trace Property
 
-The trace of a square matrix, denoted $\text{Tr}(A)$, is the sum of its diagonal elements. A highly useful statistical property relates the expected squared norm of a random vector to the trace of its covariance matrix.
+The trace of a square matrix, denoted $\text{Tr}(A)$, is the sum of its diagonal elements. The expected squared norm of a random vector is the trace of its covariance matrix.
 If $\E[Z] = 0$, then:
 $$
     \begin{align*}
@@ -266,7 +264,7 @@ $$
         &= \text{Tr}(\Sigma_{ZZ})
     \end{align*}
 $$
-This fundamental trace identity will be strictly required to calculate the expected residual error in multiple regression.
+This identity is used to compute the expected residual error in multiple regression.
 
 ---
 

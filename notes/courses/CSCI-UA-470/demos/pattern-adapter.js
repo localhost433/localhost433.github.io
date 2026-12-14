@@ -2,14 +2,12 @@
 import React from "react";
 import { patternFigure, DiagramSvg, DiagramCard, diagramCardHeight, treeLayout, ClassTree, UmlLink, SvgCode, svgCodeSize } from "@course";
 
-/* note 20; Adapter, on L19's own DB-connection cast. The tell is drawn rather than
-   said: three of the four children are ordinary subclasses, and the fourth carries
-   an extra field (`- s : SQLite`) pointing at a class that is NOT in the hierarchy
-   and never will be. The adapter's methods are not implementations; they are
-   translations, which is why the callout shows the body calling `s.command()` /
-   `s.loadData()` — SQLite's vocabulary, not DBCNN's.
-
-   The payoff lives in the client half: four blocks that differ by one word. */
+/* Note 20: Adapter, on L19's DB-connection cast. Three of the four children are
+   ordinary subclasses; the fourth carries an extra field (`- s : SQLite`) pointing
+   at a class that is not in the hierarchy. Its methods are translations, not
+   implementations, so the callout shows the body calling `s.command()` /
+   `s.loadData()` (SQLite's vocabulary, not DBCNN's). The client half is four
+   blocks that differ by one word. */
 
 const ops = ["+ read(q) : String", "+ write(q)"];
 const child = (title, attrs = []) => ({
@@ -100,7 +98,7 @@ const GOOD = {
   })))
 };
 export default patternFigure({
-  title: "Adapter — a translator wearing the family's interface",
+  title: "Adapter",
   intent: "[Extend the ability of existing class]",
   bad: {
     lang: "java",
@@ -113,19 +111,19 @@ String r = dbc.read(q);
 SQLite s = new SQLite();     // not a DBCNN, and cannot be assigned to one
 s.command(q);                // different method names
 Data d = s.loadData();       // different return type`,
-    note: "`SQLite` is a perfectly good class — it is simply not *shaped* like the others. Every client that wants to support it now needs a second code path, and the code path is the thing the hierarchy existed to remove."
+    note: "`SQLite` is a perfectly good class; its methods do not match the others. Every client that wants to support it now needs a second code path, which the hierarchy existed to remove."
   },
   good: GOOD,
   client: {
     lang: "java",
-    label: "client code — all four cases",
+    label: "client code, all four cases",
     code: `DBCNN dbc;
 
 dbc = new OracleCNN();     dbc.write(q);  results = dbc.read(q);
 dbc = new SQLServerCNN();  dbc.write(q);  results = dbc.read(q);
 dbc = new MySQLCNN();      dbc.write(q);  results = dbc.read(q);
 dbc = new SQLiteCNN();     dbc.write(q);  results = dbc.read(q);`,
-    note: "Four lines that differ by one word — and the fourth is the adapter. The client cannot tell which of these subclasses implements the work itself and which forwards it to a stranger, and that indistinguishability **is** the pattern."
+    note: "Four lines that differ by one word, and the fourth is the adapter. The client cannot tell which of these subclasses does the work itself and which forwards it to `SQLite`."
   },
   caption: {
     cols: [{
@@ -143,7 +141,7 @@ dbc = new SQLiteCNN();     dbc.write(q);  results = dbc.read(q);`,
       kind: "int",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "It also holds a ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "SQLite"), " and calls ", /*#__PURE__*/React.createElement("em", null, "its"), " methods. That is the half that faces the ", /*#__PURE__*/React.createElement("strong", null, "stranger"), ". An adapter always has both.")
+      }, "SQLite"), " and calls ", /*#__PURE__*/React.createElement("em", null, "its"), " methods. That is the half that faces ", /*#__PURE__*/React.createElement("strong", null, "SQLite"), ". An adapter always has both.")
     }],
     punch: "The lecture's intent line reads \"extend the ability of existing class\", which undersells it: an adapter adds no ability. It changes the shape of an ability that already existed, so an incompatible class can be used through an interface it was never written for."
   }

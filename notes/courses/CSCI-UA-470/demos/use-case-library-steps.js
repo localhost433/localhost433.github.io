@@ -6,7 +6,7 @@ import { useCaseWalkthrough, librarySystem, librarySteps } from "@course";
    diagram grows in place. Same `librarySystem` spec as the static figure. */
 
 export default useCaseWalkthrough({
-  title: "Library System — built step by step",
+  title: "Library System, built step by step",
   spec: librarySystem,
   steps: librarySteps
 });

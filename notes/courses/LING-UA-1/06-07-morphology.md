@@ -61,7 +61,6 @@ Sometimes, morphemes come in different forms, which is referred to as **allomorp
 ---
 
 ### Type of morphemes
-Not all morphemes are created equal.
 
 ---
 

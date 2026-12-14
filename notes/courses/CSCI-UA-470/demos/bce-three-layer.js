@@ -2,13 +2,12 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge, Actor } from "@course";
 
-/* note 15, the Boundary/Control/Entity picture from L15, drawn as the lecture
-   drew it: the system box between the user and the DBMS, sliced into three
-   layers. Boundary objects sit wherever the system touches the outside — the
-   input/output forms on the user edge AND the DB connection on the database
-   edge. One control object (the Handler) orchestrates in the middle, fanning
-   out to the entity objects that hold the domain data. Colour names the
-   stereotype, so the legend is part of the figure. */
+/* Note 15: the Boundary/Control/Entity picture from L15. The system box sits between
+   the user and the DBMS, sliced into three layers. Boundary objects are where the
+   system touches the outside (input/output forms on the user edge, the DB connection
+   on the database edge). One control object (the Handler) fans out to the entity
+   objects that hold the domain data. Colour names the stereotype; the legend is part
+   of the figure. */
 
 const SYS = {
   x: 150,
@@ -171,10 +170,10 @@ export default function BceThreeLayer() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
-  }, "entity objects \u2014 the data"), /*#__PURE__*/React.createElement(DiagramBox, {
+  }, "entity objects: the data"), /*#__PURE__*/React.createElement(DiagramBox, {
     cx: DBB.cx,
     cy: DBB.cy,
     w: 84,
@@ -258,7 +257,7 @@ export default function BceThreeLayer() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "boundary = every edge the system touches, including the database"));

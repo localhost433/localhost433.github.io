@@ -1,11 +1,10 @@
 import { sequenceDiagram } from "@course";
 
-/* note 15, the Add flow of the calculator, the middle diagram of the L15
-   traceability chain. The interesting move is the CREATE: MainGUI constructs
-   its Mathematician mid-scene (`new()`), so the participant's header floats at
-   the creation row (bornAt) instead of the top line. The lecture drew Sub and
-   Multiply too — both isomorphic to this one, only the do_* message renamed —
-   which is exactly the duplication argument note 14 made with the converter. */
+/* Note 15: the Add flow of the calculator, the middle diagram of the L15
+   traceability chain. MainGUI constructs its Mathematician mid-scene (`new()`),
+   so that participant's header sits at the creation row (bornAt) instead of the
+   top line. The lecture also drew Sub and Multiply; they match this one apart
+   from the do_* message name (the duplication note 14 showed with the converter). */
 
 export default sequenceDiagram({
   participants: [
@@ -26,5 +25,5 @@ export default sequenceDiagram({
     { p: "math", from: 2, to: 3 },
     { p: "gui", from: 4, to: 4, dx: 4 }, // nested self-call bar
   ],
-  caption: { text: "Sub and Multiply are this exact diagram with do_subtraction / do_multiply swapped in", color: "--mm-muted" },
+  caption: { text: "Sub and Multiply are this diagram with do_subtraction / do_multiply swapped in", color: "--mm-muted" },
 });

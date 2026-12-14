@@ -1,10 +1,10 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, diagramCardHeight } from "@course";
 
-/* password-keeper, the finished Swing window from the L17 slide, so every later
+/* password-keeper, the finished Swing window from L17, so every later
    diagram has a referent. Drawn in the converter-gui-walkthrough idiom (a DiagramCard
    whose rows imitate the widgets), with each widget annotated by the MainGUI field it
-   will become in the class diagram — the traceability spine of the whole note. */
+   will become in the class diagram. */
 
 const winSections = [
   { rows: ["[ yahoo     ]  [ 22        ]", "                  [ Add New ]"] },
@@ -21,7 +21,7 @@ const note = (y, lines) => (
       stroke="var(--mm-muted)" strokeWidth="1" opacity="0.5" />
     {lines.map((t, i) => (
       <text key={i} x={AX + 8} y={y + 4 + i * 14}
-        style={{ fill: "var(--mm-muted)", fontSize: 10.5 }}>{t}</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{t}</text>
     ))}
   </g>
 );
@@ -38,7 +38,7 @@ export default function PkGui() {
       {note(WIN.y + 178, ["btnDelete, btnExit : JButton"])}
       <text x={(WIN.x + 620) / 2} y={H - 8} textAnchor="middle"
         style={{ fill: "var(--mm-muted)", fontSize: 11 }}>
-        every widget is a MainGUI field — the class diagram is already visible in the window
+        every widget is a MainGUI field, so the window outlines the class diagram
       </text>
     </DiagramSvg>
   );

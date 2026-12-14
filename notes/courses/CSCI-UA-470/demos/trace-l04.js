@@ -56,7 +56,7 @@ const steps = [{
   }],
   caption: {
     cpp: "`cin >> c3` calls the friend `operator>>`, reading input into c3's private color and radius.",
-    intuition: "It can't be a member because the left operand is the stream (`istream&`), not the Circle — being a **friend** lets it write c3's private members."
+    intuition: "It can't be a member because the left operand is the stream (`istream&`), not the Circle; being a **friend** lets it write c3's private members."
   }
 }, {
   line: 6,
@@ -75,7 +75,7 @@ const steps = [{
   }
 }];
 export default scene({
-  title: "L04 — friend operator>> and operator<<",
+  title: "L04: friend operator>> and operator<<",
   code,
   steps
 });

@@ -2,13 +2,13 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, treeLayout, ClassTree, UmlLink, diagramCardHeight, ab, cls } from "@course";
 
-/* v6 (note 09); interface polymorphism. THREE trees (Shape / Vehicle / Animal,
+/* v6 (note 09); interface polymorphism. three trees (Shape / Vehicle / Animal,
    per the v6 code) plus the Drawable and Movable interface cards (italic titles,
    italic abstract method rows). Solid link-blue forks are `extends` (is-a); dashed
-   teal edges into the interfaces are `implements` (can-do) — the same colour
-   coding InheritFork uses. Shape's draw() row is NON-italic: v6 gives it a
-   default body. Animal has draw()/move() bodies but implements nothing — the
-   nominal-typing punchline. Boxes stay neutral; colour names the relation. */
+   teal edges into the interfaces are `implements` (can-do), the same colour
+   coding InheritFork uses. Shape's draw() row is non-italic: v6 gives it a
+   default body. Animal has draw()/move() bodies but implements nothing (nominal
+   typing). Boxes stay neutral; colour names the relation. */
 
 // interface card: italic (abstract) title + one italic abstract-method row
 const iface = (title, method) => ({
@@ -21,7 +21,7 @@ const iface = (title, method) => ({
 const drawable = iface("Drawable", "+ draw()");
 const movable = iface("Movable", "+ move()");
 
-// Tree 1; Shape (abstract) with a CONCRETE default draw() (non-italic row).
+// Tree 1; Shape (abstract) with a concrete default draw() (non-italic row).
 const shape = {
   title: "Shape",
   abstract: true,
@@ -59,7 +59,7 @@ const T2 = treeLayout({
   gap: 12
 });
 
-// Tree 3; Animal has draw()/move() BODIES but implements nothing.
+// Tree 3; Animal has draw()/move() bodies but implements nothing.
 const animal = {
   title: "Animal",
   abstract: true,
@@ -92,19 +92,19 @@ const H = Math.round(T3.bottom + M);
 const carCx = T2.children[0].cx,
   bikeCx = T2.children[1].cx;
 
-// the nominal-typing punchline, beside the Animal tree
+// nominal typing note, beside the Animal tree
 const punchLines = ["has draw()/move() bodies,", "implements nothing →", "not Drawable, not Movable"];
 export default function UmlV6() {
   return /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 720,
-    ariaLabel: "Version 6 UML: two interface cards, Drawable with an abstract draw method and Movable with an abstract move method, above three separate class trees. Left tree: abstract Shape with a concrete default draw body, extended by Circle, Rectangle and Triangle; a dashed implements edge runs from Shape up to Drawable, so every shape is Drawable. Right tree: abstract Vehicle declaring move, extended by Car and Bike (each adding draw and connected to Drawable by dashed implements edges) and Flight (adding fly). A dashed implements edge also runs from Vehicle up to Movable, so every vehicle is Movable. Bottom tree: abstract Animal with draw and move bodies, extended by Bird (adding fly) and Crawler \u2014 it implements nothing, so despite owning draw and move an Animal is neither Drawable nor Movable. Solid forks are extends (is-a); dashed edges are implements (can-do)."
+    ariaLabel: "Version 6 UML: two interface cards, Drawable with an abstract draw method and Movable with an abstract move method, above three separate class trees. Left tree: abstract Shape with a concrete default draw body, extended by Circle, Rectangle and Triangle; a dashed implements edge runs from Shape up to Drawable, so every shape is Drawable. Right tree: abstract Vehicle declaring move, extended by Car and Bike (each adding draw and connected to Drawable by dashed implements edges) and Flight (adding fly). A dashed implements edge also runs from Vehicle up to Movable, so every vehicle is Movable. Bottom tree: abstract Animal with draw and move bodies, extended by Bird (adding fly) and Crawler (it implements nothing), so despite owning draw and move an Animal is neither Drawable nor Movable. Solid forks are extends (is-a); dashed edges are implements (can-do)."
   }, /*#__PURE__*/React.createElement("text", {
     x: 14,
     y: 30,
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "solid = extends \xB7 dashed = implements"), /*#__PURE__*/React.createElement(DiagramCard, {

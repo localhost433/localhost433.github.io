@@ -5,7 +5,7 @@ date: 2026-03-23/25
 
 ## Roadmap
 
-**Greedy algorithms** build up a solution by making locally optimal choices at each step, without reconsidering past decisions. These lectures introduce greedy thinking and apply it to interval scheduling, fractional knapsack, interval partitioning on multiple machines, and Huffman coding.
+**Greedy algorithms** build up a solution by making locally optimal choices at each step, without reconsidering past decisions. These notes apply greedy thinking to interval scheduling, fractional knapsack, interval partitioning on multiple machines, and Huffman coding.
 
 1. **Greedy vs. DP**: When greediness works.
 2. **Interval Scheduling**: Maximizing non-overlapping intervals.

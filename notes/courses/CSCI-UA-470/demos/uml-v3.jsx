@@ -2,9 +2,9 @@ import React from "react";
 import { DiagramSvg, treeLayout, ClassTree } from "@course";
 
 /* v3 (note 09), the type-switch is gone. Shape is still concrete, but draw()
-   is now POLYMORPHIC: every subclass OVERRIDES it (own + draw() row), so the
-   external if/else dispatch disappears. A 4th DASHED placeholder hangs off the
-   same extends fork as a real extension point — a new shape drops in by adding
+   is now polymorphic: every subclass overrides it (own + draw() row), so the
+   external if/else dispatch disappears. A 4th dashed placeholder hangs off the
+   same extends fork as an extension point: a new shape drops in by adding
    one box, no loop to touch. Boxes neutral; colour is reserved for the relation
    (extends, link blue). */
 
@@ -15,7 +15,7 @@ const shape = {
     { rows: ["+ draw()"] },
   ],
 };
-// each subclass now OVERRIDES draw(): own data AND its own + draw() row
+// each subclass now overrides draw(): own data and its own + draw() row
 const override = (title, attrs) => ({ title, sections: [{ rows: attrs }, { rows: ["+ draw()"] }] });
 const circle = override("Circle", ["- radius : int"]);
 const rectangle = override("Rectangle", ["- width : int", "- length : int"]);
@@ -41,7 +41,7 @@ const annoY = L.busY - 6;         // above the horizontal fork bus
 export default function UmlV3() {
   return (
     <DiagramSvg viewBox={`0 0 ${W} ${H}`} maxWidth={700}
-      ariaLabel="Version 3 UML: a concrete Shape base class with color, x and y and a draw method; Circle, Rectangle and Triangle each extend Shape and now override draw() with their own implementation. A fourth dashed placeholder box, an empty extension point, hangs off the same extends fork with the note: add a new shape. The external type-switch is gone — behaviour moved into each subclass.">
+      ariaLabel="Version 3 UML: a concrete Shape base class with color, x and y and a draw method; Circle, Rectangle and Triangle each extend Shape and now override draw() with their own implementation. A fourth dashed placeholder box, an empty extension point, hangs off the same extends fork with the note: add a new shape. The external type-switch is gone; behaviour moved into each subclass.">
       <text x={annoX} y={annoY} textAnchor="end"
         style={{ fill: "var(--mm-muted)", fontSize: 11 }}>{"add a new shape"}</text>
 

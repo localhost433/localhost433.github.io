@@ -2,15 +2,14 @@
 import React from "react";
 import { patternFigure, DiagramCard, diagramCardHeight, UmlLink, SvgCode, svgCodeSize, st } from "@course";
 
-/* note 19; Singleton, L18's first creational pattern. The deck teaches it with no
-   domain dressing at all: the class is literally named `Singleton`, the clients are
-   s1/s2/s3, and the whole lesson is the two access marks plus one static door. Kept
-   faithful to that, because the exam will use exactly these names.
+/* Note 19: Singleton, L18's first creational pattern. The lecture uses no domain
+   dressing: the class is named `Singleton`, the clients are s1/s2/s3, and the
+   lesson is the two access marks plus one static door. The figure keeps those names.
 
-   The card is the course's first STATIC members drawn in UML — underlined, per note
-   14's notation table — and the pseudocode callout is the deck's own lazy init. The
-   `new Singleton()` line in the client half is the slide's red "KO": it is the one
-   thing a private constructor exists to forbid. */
+   The card is the course's first static members in UML (underlined, per note 14's
+   notation table), and the pseudocode callout shows lazy initialisation. The
+   `new Singleton()` line in the client half is the crossed-out client: the call a
+   private constructor forbids. */
 
 const CARD = {
   title: "Singleton",
@@ -63,7 +62,7 @@ const GOOD = {
   }))
 };
 export default patternFigure({
-  title: "Singleton — one instance, one door in",
+  title: "Singleton",
   intent: "[used when there is a need to create only one Instance of a class]",
   bad: {
     lang: "java",
@@ -74,7 +73,7 @@ export default patternFigure({
 Singleton s1 = new Singleton();   // one object
 Singleton s2 = new Singleton();   // a second
 Singleton s3 = new Singleton();   // a third, the rule is already broken`,
-    note: "Nothing here is *wrong* Java. That is the problem: an ordinary public constructor is an open invitation, and \"there should only ever be one\" is a comment nobody has to obey."
+    note: "This is valid Java, but an ordinary public constructor lets anyone create an object, and \"there should only ever be one\" is a comment nobody has to obey."
   },
   good: GOOD,
   client: {
@@ -94,7 +93,7 @@ s3 = Singleton.getInstance();     // still the same object`
     cols: [{
       tag: "private",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Both the field and the ", /*#__PURE__*/React.createElement("strong", null, "constructor"), " are private. That single mark is what makes the pattern enforceable rather than advisory \u2014 ", /*#__PURE__*/React.createElement("code", {
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Both the field and the ", /*#__PURE__*/React.createElement("strong", null, "constructor"), " are private. That single mark is what makes the pattern enforceable: ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "new Singleton()"), " stops compiling outside the class.")
     }, {
@@ -102,8 +101,8 @@ s3 = Singleton.getInstance();     // still the same object`
       kind: "java",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "The field and ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "getInstance()"), " are ", /*#__PURE__*/React.createElement("strong", null, "static"), ", so they belong to the class, not to an object \u2014 which they must, since there is no object to call the first one on.")
+      }, "getInstance()"), " are ", /*#__PURE__*/React.createElement("strong", null, "static"), ", so they belong to the class. They must, since there is no object to call the first one on.")
     }],
-    punch: "s1, s2, and s3 are three names for one object. The pattern does not make copying hard; it makes a second object impossible."
+    punch: "s1, s2, and s3 are three names for one object. The pattern makes a second object impossible."
   }
 });

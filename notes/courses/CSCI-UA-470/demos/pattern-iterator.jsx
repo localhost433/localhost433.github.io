@@ -1,13 +1,12 @@
 import React from "react";
 import { patternFigure, patternTree, ab } from "@course";
 
-/* note 21; Iterator, and the deck's rejected half is INTERFACE BLOAT rather than an
-   if-chain: a Collection that grew one traversal method per question anyone ever
-   asked of it. The fix moves the traversal out into its own hierarchy, so a new
-   order is a new class and `Collection` never reopens.
+/* Note 21: Iterator. The rejected half is interface bloat rather than an if-chain: a
+   Collection that grew one traversal method per question asked of it. The fix moves
+   traversal into its own hierarchy, so a new order is a new class and `Collection`
+   never reopens.
 
-   The Java tie is worth the note's space: this is `java.util.Iterator`, and the
-   for-each loop is sugar over exactly this pair of methods. */
+   This is `java.util.Iterator`; the for-each loop is sugar over this pair of methods. */
 
 const GOOD = patternTree({
   contextW: 218, gapX: 48, edge: "assoc", edgeLabel: "walks",
@@ -22,13 +21,13 @@ const GOOD = patternTree({
     title: t, sections: [{ rows: ["+ hasNext() : boolean", "+ getNext() : Item"] }],
   })),
   cardW: 176, gap: 16,
-  note: "a new traversal order is a new class — Collection is never reopened",
+  note: "a new traversal order is a new class; Collection is never reopened",
 });
 GOOD.ariaLabel = "A Collection class holding items and offering addItem is joined by an association labelled walks to an abstract Iterator declaring hasNext and getNext. SizeIterator, AgeIterator and HeightIterator each inherit from Iterator and implement both methods.";
 GOOD.maxWidth = 800;
 
 export default patternFigure({
-  title: "Iterator — traversal is a class, not a method",
+  title: "Iterator",
   intent: "[Get the next Item of a collection]",
   bad: {
     lang: "java",
@@ -42,7 +41,7 @@ export default patternFigure({
     boolean hasNextByAge()          { ... }
     // …and each one needs its own cursor field, too
 }`,
-    note: "Every question anyone ever asked of this collection became a method on it. The class now has two jobs — **hold** the items and **walk** them — and only one of them keeps growing.",
+    note: "Each traversal question became a method on this collection. The class now has two jobs (**hold** the items and **walk** them) and only one of them keeps growing.",
   },
   good: GOOD,
   client: {
@@ -58,12 +57,12 @@ Iterator i;
 i = new HeightIterator(c);
 
 while (i.hasNext()) process(i.getNext());`,
-    note: "The loop is written once, against the abstract `Iterator`. The commented lines are the whole flexibility: change which one is uncommented and the same loop walks the same collection in a different order.",
+    note: "The loop is written once, against the abstract `Iterator`. The commented lines are the alternatives: uncommenting a different one makes the same loop walk the same collection in a different order.",
   },
   caption: {
     cols: [
       { tag: "collection", kind: "cpp", children: <>Goes back to one job: <strong>holding</strong> the items. Note 16's Single Responsibility, arrived at from the traversal side.</> },
-      { tag: "iterator", kind: "int", children: <>Holds the <strong>cursor</strong> — which is why two iterators can walk the same collection at once, something a method on <code className="ui-ic">Collection</code> could never manage.</> },
+      { tag: "iterator", kind: "int", children: <>Holds the <strong>cursor</strong>, which is why two iterators can walk the same collection at once, which a method on <code className="ui-ic">Collection</code> cannot do.</> },
     ],
     punch: "This is the pattern you have already been using: the course's simplified java.util.Iterator view centers on hasNext() and next(), and a for-each loop is sugar that asks a collection for one and drives it. Everything the lecture rejects is what the Java Collections API deliberately does not do.",
   },

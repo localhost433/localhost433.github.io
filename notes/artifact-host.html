@@ -66,14 +66,12 @@
       function maybeTransform(src, precompiled) { return precompiled ? src : transform(src); }
       function blobUrl(code) { return URL.createObjectURL(new Blob([code], { type: "text/javascript" })); }
 
-      // MathJax is opt-in per artifact (payload.math), never loaded otherwise:
-      // 173 artifacts share this host and only one needs a math engine. The config
-      // comes from the parent page (note.js fetched /js/mathjax.js with the same
-      // macros/delimiters as the note page), so they stay in sync. We eval the
-      // config first, then load the CDN bundle — MathJax reads window.MathJax at
-      // load time. If the config is missing or eval throws, or the CDN fails to
-      // load, the artifact still mounts and renders with raw math notation. This
-      // makes failure non-fatal: a broken math setup does not break the whole demo.
+      // MathJax is opt-in per artifact (payload.math) and never loaded otherwise.
+      // The config comes from the parent page (note.js fetched /js/mathjax.js with
+      // the note page's macros and delimiters). It is evaluated before the CDN bundle
+      // loads, because MathJax reads window.MathJax at load time. If the config is
+      // missing, eval throws, or the CDN fails, the artifact still mounts and shows
+      // raw math notation.
       var MATHJAX_CDN_URL = "https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-mml-chtml.js";
       var mathJaxReady = null;
       function loadMathJax(mathConfig) {

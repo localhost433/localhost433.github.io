@@ -2,14 +2,13 @@
 import React from "react";
 import { MemoryModel, CodeBlock, stack, heap } from "@course";
 
-/* L08; object placement: where does an object actually live?
-   C++ gives a choice: `Person p1(...)` builds the whole object ON THE STACK (its
-   fields inline in the frame); `new Person(...)` builds one on the HEAP, reached
-   through a pointer you must later `delete`. Java removes the choice — there are
-   no stack objects: every `new` allocates on the heap and the variable holds only
-   a REFERENCE; even a `String` field is a reference to another heap object, and
-   the garbage collector (not `delete`) reclaims it. Two memory-model panels side
-   by side; the asymmetry is the lesson. */
+/* L08; object placement: where does an object live?
+   C++ gives a choice: `Person p1(...)` builds the whole object on the stack (its
+   fields inline in the frame); `new Person(...)` builds one on the heap, reached
+   through a pointer that must later be `delete`d. Java has no stack objects: every
+   `new` allocates on the heap and the variable holds only a reference; even a
+   `String` field is a reference to another heap object, and the garbage collector
+   (not `delete`) reclaims it. Two memory-model panels side by side. */
 
 // --- C++ : one stack object, one heap object reached by a pointer ---
 const cppCells = [stack("p1", "Person", "", {
@@ -43,7 +42,7 @@ const cppCells = [stack("p1", "Person", "", {
 })];
 
 // --- Java : two references on the stack, every object on the heap ---
-// each Person is a heap object (header + int + a String REFERENCE); the String it
+// each Person is a heap object (header + int + a String reference); the String it
 // names is itself a separate heap object. Heap order pairs each Person with its
 // String so the reference arrows stay short.
 const javaPerson = (id, age, strId) => heap("", "Person", "", {
@@ -99,7 +98,7 @@ function Panel({
     }
   }, /*#__PURE__*/React.createElement("div", {
     style: {
-      fontSize: ".82rem",
+      fontSize: "var(--fs-code)",
       margin: "0 0 .4rem"
     }
   }, /*#__PURE__*/React.createElement("span", {
@@ -129,7 +128,7 @@ export default function MemStackVsHeap() {
     style: {
       display: "none"
     }
-  }, "Object placement \u2014 C++ (stack or heap) vs Java (always the heap)"), /*#__PURE__*/React.createElement("div", {
+  }, "Object placement in C++ (stack or heap) vs Java (always the heap)"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
@@ -140,7 +139,7 @@ export default function MemStackVsHeap() {
     lang: "cpp",
     tag: "cpp",
     title: "C++",
-    sub: "stack or heap \u2014 your choice",
+    sub: "stack or heap, your choice",
     flex: "0 1 322px",
     code: cppCode,
     cells: cppCells
@@ -165,7 +164,7 @@ export default function MemStackVsHeap() {
     className: "mm-cap-txt"
   }, "An object lives ", /*#__PURE__*/React.createElement("strong", null, "on the stack"), " (", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
-  }, "Person p1"), " \u2014 fields inline in the frame) or ", /*#__PURE__*/React.createElement("strong", null, "on the heap"), " (", /*#__PURE__*/React.createElement("code", {
+  }, "Person p1"), ", fields inline in the frame) or ", /*#__PURE__*/React.createElement("strong", null, "on the heap"), " (", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"
   }, "new Person"), ", via a", " ", /*#__PURE__*/React.createElement("code", {
     className: "ui-ic"

@@ -1,11 +1,9 @@
 /* AUTO-GENERATED from calculator-use-case.jsx by `npm run build:artifacts`. Do not edit. */
 import { useCaseDiagram } from "@course";
 
-/* note 15, the calculator's requirements view, the first diagram of the L15
-   worked example. One actor, three goals. Deliberately the same shape as the
-   unit converter of note 14 before its refactor: three same-shaped ovals whose
-   only difference is the operation — the duplication the sequence diagrams
-   will make visible next. */
+/* Note 15: the calculator's requirements view, the first diagram of the L15 worked
+   example. One actor, three goals; same shape as the note 14 unit converter before
+   its refactor, with three same-shaped ovals that differ only in the operation. */
 
 export default useCaseDiagram({
   system: "Calculator",
@@ -36,7 +34,7 @@ export default useCaseDiagram({
     cases: ["add", "sub", "mul"]
   }],
   caption: {
-    text: "three goals that differ only in the operation — remember the converter",
+    text: "three goals that differ only in the operation; remember the converter",
     color: "--mm-muted"
   }
 });

@@ -16,8 +16,8 @@
     const t = String(info || "").trim();
     if (t !== "artifact" && !t.startsWith("artifact ")) return { isArtifact: false, src: null };
     const m = /\bsrc\s*=\s*(?:"([^"]+)"|'([^']+)'|([^\s]+))/.exec(t);
-    // flags = whatever's left after dropping `artifact` and any `src=...` value,
-    // so a filename containing "static"/"math" can't be mistaken for the flag.
+    // flags = whatever is left after dropping `artifact` and any `src=...` value,
+    // so a filename containing "static"/"math" cannot be mistaken for a flag.
     const flags = t.replace(/^artifact\b/, "")
       .replace(/\bsrc\s*=\s*(?:"[^"]+"|'[^']+'|[^\s]+)/, " ")
       .trim().split(/\s+/).filter(Boolean);

@@ -12,16 +12,14 @@ import { issueSchedule, ISSUE_TECHNIQUES } from "@course/logic";
    instructions at a time, an occasional one-cycle dependency stall, and one
    six-cycle miss to main memory.
 
-   Second pass: the point of the figure is that there are two kinds of unused slot
-   and the schemes differ in which kind they remove. A whole empty cycle (grey) means
+   Second pass: there are two kinds of unused slot, and the schemes differ in which
+   kind they remove. A whole empty cycle (grey) means
    every thread the core could draw on was stalled; a slot left over in a busy cycle
    (outlined) means the thread that issued had fewer independent instructions ready
    than the core has slots. Hardware texts call these vertical and horizontal waste;
-   the lecture and Pacheco and Malensek's book do not use the terms. A first version
-   drew both kinds the same way and printed one percentage, so a reader had to count
-   cells to find that fine-grained multithreading *adds* leftover slots (12 to 22)
-   while removing empty cycles, and that only SMT shrinks both. Now the two kinds are
-   drawn differently and tallied in a bar per scheme.
+   the lecture and Pacheco and Malensek's book do not use the terms. The two kinds
+   are drawn differently and tallied in a bar per scheme: fine-grained multithreading
+   adds leftover slots (12 to 22) while removing empty cycles, and only SMT shrinks both.
 
    Fine-grained and coarse-grained multithreading only ever fill empty cycles; in this
    run both even add outlines, because the threads they switch in rarely have four
@@ -31,7 +29,7 @@ import { issueSchedule, ISSUE_TECHNIQUES } from "@course/logic";
    only says switching "will also cause delays". With one thread all four grids are
    the same grid.
 
-   Third pass (polish): panel labels cut to name and gloss (IPC moved into the tally,
+   Third pass: panel labels cut to name and gloss (IPC moved into the tally,
    threads per cycle is visible in the grid), switch marks muted, the tally aligned
    as columns, a narrow layout with labels above each grid, and the long caption
    moved up here. */

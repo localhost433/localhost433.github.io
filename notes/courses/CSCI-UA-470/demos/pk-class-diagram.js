@@ -2,12 +2,11 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, diagramCardHeight } from "@course";
 
-/* password-keeper; L17's class diagram, read off the sequence diagrams. Notation
-   follows the slide itself, which writes `: void` out in full (note 14's convention
-   omits it; the note's prose flags the discrepancy). The two edges are the lesson:
-   a hollow diamond from MainGUI to Password (the list field), a dashed dependency
-   from MainGUI to FileManager (the method-local new). Sibling of
-   calculator-class-diagram, which drew the same payoff for L15. */
+/* password-keeper: L17's class diagram, read off the sequence diagrams. Notation
+   follows the lecture's figure, which writes `: void` out in full (note 14's convention
+   omits it; the note's prose flags the discrepancy). The two edges: a hollow diamond
+   from MainGUI to Password (the list field) and a dashed dependency from MainGUI to
+   FileManager (the method-local new). Sibling of calculator-class-diagram (L15). */
 
 const guiSections = [{
   rows: ["- btnAdd : JButton", "- btnDelete : JButton", "- btnExit : JButton", "- lblTitle : JLabel", "- txtTitle : JTextField", "- txtPassCode : JTextField", "- gui_list : JList", "- lstPasswords : DefaultListModel", "- contentPane : JPanel"]
@@ -93,7 +92,7 @@ export default function PkClassDiagram() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "holds the list of passwords"), /*#__PURE__*/React.createElement("text", {
@@ -102,7 +101,7 @@ export default function PkClassDiagram() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "uses to read / save"), /*#__PURE__*/React.createElement("text", {

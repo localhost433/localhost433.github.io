@@ -15,7 +15,7 @@ export default mcq({
     }, {
       text: "Getter, setter, and constructor"
     }],
-    why: "A class that manages a resource (owns a heap allocation) needs a **destructor** to free it, a **copy constructor** and **copy assignment operator** to copy it deeply — otherwise the compiler's shallow defaults cause double-frees."
+    why: "A class that manages a resource (owns a heap allocation) needs a **destructor** to free it, a **copy constructor** and **copy assignment operator** to copy it deeply; otherwise the compiler's shallow defaults cause double-frees."
   }, {
     stem: "If you write no special members, which does the compiler generate for you?",
     choices: [{
@@ -24,11 +24,11 @@ export default mcq({
     }, {
       text: "Only a default constructor"
     }, {
-      text: "Nothing — you must write them all"
+      text: "Nothing: you must write them all"
     }, {
       text: "Only a destructor"
     }],
-    why: "The compiler synthesizes a default constructor (if you declare no constructor), plus a copy constructor, copy assignment operator, and destructor — all **memberwise / shallow**, which is exactly why owning classes must define their own."
+    why: "The compiler synthesizes a default constructor (if you declare no constructor), plus a copy constructor, copy assignment operator, and destructor, all **memberwise / shallow**, which is why owning classes must define their own."
   }, {
     stem: "What's the difference between the copy constructor and the copy assignment operator?",
     figure: {
@@ -47,13 +47,13 @@ export default mcq({
     }],
     why: "Line (1) **initializes** a brand-new object → the **copy constructor**. Line (2) **assigns** to an already-existing `c` → the **copy assignment operator**, which must also release `c`'s old resource first."
   }, {
-    stem: "True or false: dereferencing a pointer after `delete` (a dangling pointer) is well-defined and simply returns the old value.",
+    stem: "True or false: dereferencing a pointer after `delete` (a dangling pointer) is well-defined and returns the old value.",
     choices: [{
       text: "True"
     }, {
       text: "False",
       correct: true
     }],
-    why: "Using a pointer after `delete` is **undefined behavior** — the memory may be reused or unmapped. It might appear to \"work,\" crash, or corrupt data; none of it is guaranteed."
+    why: "Using a pointer after `delete` is **undefined behavior**: the memory may be reused or unmapped. It might appear to \"work,\" crash, or corrupt data; none of it is guaranteed."
   }]
 });

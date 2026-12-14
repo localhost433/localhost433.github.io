@@ -42,7 +42,7 @@ Bouba/kiki mappings: round sounds (e.g., /b, m, l, o, u/) → round shapes; shar
 
 ---
 
-### Evidence from studies highlighted in class
+### Evidence from studies
 
 **Baseball player names (1920–2017)**  
 “League-registered” first names show measurable correlations between phonology and player size proxies:
@@ -55,7 +55,7 @@ Correlations between name phonology and character **size/power**:
 - Fewer sonorants / different place features track with evolutionary stage.
 - In Japanese data, more **labial** consonants associate with *smaller/cuter* items (mirrors broader Japanese branding tendencies).
 
-### In-class activities
+### Exercises
 
 1. **Bouba/Kiki on Names**  
 Given pairs like *Milo* vs. *Kai*, *Noelle* vs. *Tia*, decide: round vs. sharp, and match to shapes. Explain which segments drove your judgment.
@@ -70,12 +70,9 @@ Report which features differ by group and whether they match the tendencies abov
 
 ---
 
-### Takeaways
+### How to treat the effects
 
-- Sound symbolism provides **probabilistic** mappings from form → meaning (size, shape, emotion, social categories).
-- These mappings appear in **names** because names are curated social signals.
-- Effects are cross-linguistic but **not universal** and are mediated by culture, phonotactics, and orthography.
-- Good practice: treat them as testable hypotheses, not rules.
+The mappings are **probabilistic** and are **not universal**: culture, phonotactics, and orthography mediate them. Names show them clearly because names are curated social signals. Each mapping is a testable hypothesis about a group of names, and the mini corpus test above is one way to test it.
 
 ---
 

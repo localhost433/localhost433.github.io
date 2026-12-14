@@ -5,7 +5,7 @@ date: "2026-06-10/15"
 
 ## Compilation model
 
-This is the headline difference between the two languages.
+The biggest difference between the two languages is what the compiler produces.
 
 | | C++ | Java |
 |---|---|---|
@@ -93,10 +93,10 @@ int[][]    a = { {10, 20, 30}, {40, 50, 60} };
 
 ### Special methods
 
-- **Constructors** — with parameters, without parameters, and the copy constructor (by convention only — Java never generates or implicitly calls one).
+- **Constructors**: with parameters, without parameters, and the copy constructor (by convention only; Java never generates or implicitly calls one).
 - **Getters and setters**.
-- **`toString()`** — returns a string representation of the object.
-- **No destructor** — unlike C++, Java has none; the garbage collector reclaims memory.
+- **`toString()`**: returns a string representation of the object.
+- **No destructor**: unlike C++, Java has none; the garbage collector reclaims memory.
 
 ### Statics
 
@@ -237,13 +237,13 @@ Step through why the naive reference swap is a no-op and the field swap works:
 
 Inheritance comes in four shapes (single, multi-level, multiple, and multi-level + multiple, the diamond), and the last two are ruled out for Java: both multiple inheritance and the diamond are forbidden for classes.
 
-Java forbids multiple class inheritance precisely to avoid the diamond problem. Instead a class may implement multiple interfaces.
+Java forbids multiple class inheritance to avoid the diamond problem. A class may implement multiple interfaces instead.
 
 The one-line C++ to Java mapping: a C++ class with a pure virtual method corresponds to an `abstract` class in Java, and a C++ class with all methods pure virtual corresponds to an `interface`. The full concrete/abstract/interface comparison is laid out in [OOP: The Four Pillars](note.html?course=CSCI-UA-470&note=18-oop-pillars-roadmap#concrete-vs-abstract-vs-interface).
 
 ## Practice
 
-The contrasts that trip people up are Java's reference-by-value semantics and the object/inheritance model. Work through them:
+Java's reference-by-value semantics and the object and inheritance model:
 
 ```artifact src=demos/practice-08-mcq.jsx
 ```

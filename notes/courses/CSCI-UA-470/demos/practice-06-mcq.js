@@ -13,14 +13,14 @@ export default mcq({
       lang: "cpp"
     },
     choices: [{
-      text: "\"student\" — `virtual` dispatches to actual type",
+      text: "\"student\": `virtual` dispatches to actual type",
       correct: true
     }, {
-      text: "\"person\" — pointer's static type decides"
+      text: "\"person\": pointer's static type decides"
     }, {
-      text: "Compile error — cannot override virtual"
+      text: "Compile error: cannot override virtual"
     }, {
-      text: "\"personstudent\" — both run sequentially"
+      text: "\"personstudent\": both run sequentially"
     }],
     why: "Marking the method `virtual` switches from early to **late (dynamic) binding**: the call is resolved at **run time** from the object the pointer actually references. `ptr` points at a `Student`, so `Student::intro` runs. This is the one change that makes polymorphism work."
   }, {
@@ -52,22 +52,22 @@ export default mcq({
     }, {
       text: "No constructor; only compiler can instantiate"
     }],
-    why: "A **pure virtual** method — `virtual void intro() = 0;` — has no body and makes its class **abstract**. `Person p;` is an error, but `Person* p;` and `Person& r = ...;` are fine. Abstraction: the base defines the interface, subclasses supply the bodies."
+    why: "A **pure virtual** method (`virtual void intro() = 0;`) has no body and makes its class **abstract**. `Person p;` is an error, but `Person* p;` and `Person& r = ...;` are fine. Abstraction: the base defines the interface, subclasses supply the bodies."
   }, {
     stem: "`Student` inherits a pure virtual `intro() = 0` from `Person` but never gives it a body. Can you write `Student s;`?",
     choices: [{
-      text: "No — `Student` abstract; must implement pure virtuals",
+      text: "No: `Student` abstract; must implement pure virtuals",
       correct: true
     }, {
-      text: "Yes — any subclass of abstract becomes concrete"
+      text: "Yes: any subclass of abstract becomes concrete"
     }, {
-      text: "Yes — `Student` inherits empty implementation"
+      text: "Yes: `Student` inherits empty implementation"
     }, {
-      text: "No — no subclass of abstract can be instantiated"
+      text: "No: no subclass of abstract can be instantiated"
     }],
-    why: "A subclass is concrete only once it **implements every** inherited pure virtual. `Student`, having left `intro()` unimplemented, is **still abstract** — `Student s;` is an error, though `Student* t;` is fine. A subclass can also *re-declare* the method `= 0` to stay abstract on purpose."
+    why: "A subclass is concrete only once it **implements every** inherited pure virtual. `Student`, having left `intro()` unimplemented, is **still abstract**: `Student s;` is an error, though `Student* t;` is fine. A subclass can also *re-declare* the method `= 0` to stay abstract on purpose."
   }, {
-    stem: "In a plain (non-virtual) diamond — `TA : Teacher, Student`, both deriving from `Person` — why does `t.name` fail to compile?",
+    stem: "In a plain (non-virtual) diamond (`TA : Teacher, Student`, both deriving from `Person`), why does `t.name` fail to compile?",
     figure: {
       code: "struct Person  { string name; };\nstruct Teacher : Person {};\nstruct Student : Person {};\nstruct TA : Teacher, Student {};\nTA t;\nt.name;   // ?",
       lang: "cpp"
@@ -82,7 +82,7 @@ export default mcq({
     }, {
       text: "It compiles; reads the Teacher copy"
     }],
-    why: "Plain multiple inheritance gives each branch its **own** `Person`, so a `TA` holds **two** `Person` subobjects — two `name`s. An unqualified `t.name` cannot say which, so it is **ambiguous**. Even upcasting `Person* p = &t;` is ambiguous. Qualifying (`t.Teacher::name`) silences the error but keeps two copies — usually a bug."
+    why: "Plain multiple inheritance gives each branch its **own** `Person`, so a `TA` holds **two** `Person` subobjects and therefore two `name`s. An unqualified `t.name` cannot say which, so it is **ambiguous**. Even upcasting `Person* p = &t;` is ambiguous. Qualifying (`t.Teacher::name`) silences the error but keeps two copies, which is usually a bug."
   }, {
     stem: "Which repair actually gives the `TA` a **single, shared** `Person` subobject?",
     choices: [{
@@ -95,6 +95,6 @@ export default mcq({
     }, {
       text: "Making `name` `public` in `Person`"
     }],
-    why: "Only **virtual inheritance** removes the *cause* — the duplicated base. With `virtual public Person`, `TA` carries **one** shared `Person`, relocated to the end of the object; each branch finds it via a `vbptr` storing a **run-time** offset (it depends on the complete object). Qualifying and redefining only treat the name-clash symptom while two `Person`s remain."
+    why: "Only **virtual inheritance** removes the *cause*, the duplicated base. With `virtual public Person`, `TA` carries **one** shared `Person`, relocated to the end of the object; each branch finds it via a `vbptr` storing a **run-time** offset (it depends on the complete object). Qualifying and redefining only treat the name-clash symptom while two `Person`s remain."
   }]
 });

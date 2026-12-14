@@ -5,7 +5,7 @@ date: 2026-02-16/18
 
 ## Roadmap
 
-These lectures introduce **hash tables**, the primary data structure for implementing dynamic sets with fast average-case operations. We motivate the design through direct-address tables, introduce hash functions and collision resolution via chaining, then cover **open addressing** and **universal hashing** for provable worst-case guarantees.
+These notes introduce **hash tables**, the primary data structure for implementing dynamic sets with fast average-case operations. We motivate the design through direct-address tables, introduce hash functions and collision resolution via chaining, then cover **open addressing** and **universal hashing** for provable worst-case guarantees.
 
 1. **The Dictionary Problem**: Operations and motivation.
 2. **Direct-Address Tables**: A simple starting point.

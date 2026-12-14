@@ -3,17 +3,15 @@ import { useClassColors, Figure, FigureSvg, Lines, TeX, Arrow, useTypeset } from
 
 /* The regularized ERM objective, part by part (note 00).
 
-   Note 00 is the supplement written in Cho's notation — M, M⋆, Δ, C(M), ℋ — while
-   every lecture note is in the lectures' — h, f, ℓ, ℍ, E_in. The note opens by saying
-   to translate before mixing them, and then gives the objective as three display
-   equations built up in sequence. This is that build as one labelled object, with
-   the translation attached to each piece rather than left as a table the reader has
-   to apply in their head.
+   Note 00 is the supplement written in Cho's notation (M, M⋆, Δ, C(M), ℋ), while
+   every lecture note uses the lectures' (h, f, ℓ, ℍ, E_in). The note says to translate
+   before mixing them, then builds the objective as three display equations in
+   sequence. This figure is that build as one labelled object, with the translation
+   attached to each piece.
 
-   Typeset with MathJax (the fence carries `math`), so the objective here is set the
-   same way as the display equations it summarises. Each term is its own TeX box at
-   a known centre, because the leader lines have to point at specific terms and
-   foreignObject gives no way to measure one. */
+   Typeset with MathJax (the fence carries `math`), like the display equations it
+   summarises. Each term is its own TeX box at a known centre, because the leader
+   lines point at specific terms and foreignObject cannot measure one. */
 
 const TERMS = [
   { ax: 46, tone: "mid",

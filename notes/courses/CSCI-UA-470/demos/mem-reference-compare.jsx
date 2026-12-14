@@ -1,10 +1,9 @@
 import { compare, stack } from "@course";
 
-/* The three declarations, read side by side. The point lives in the HIGHLIGHT:
-   it marks the storage *introduced* at each stage — so the reference (stage 2)
-   lights up nothing (it reuses x's slot), while the pointer (stage 3) grows a
-   real cell of its own. Stage 3 keeps the un-highlighted `x · r` cell so the
-   pointer has a target to arrow into. */
+/* The three declarations, read side by side. The highlight marks the storage
+   introduced at each stage: the reference (stage 2) lights up nothing (it reuses
+   x's slot), while the pointer (stage 3) grows a cell of its own. Stage 3 keeps
+   the un-highlighted `x · r` cell so the pointer has a target to arrow into. */
 
 const X = (label, hl) => stack(label, "int", "5", { id: "x", hl });
 const P = (hl) => stack("p", "int*", "&x", { id: "p", to: "x", hl });
@@ -16,13 +15,13 @@ export default compare({
       code: "int  x = 5;",
       cells: [X("x", true)],
       tag: { text: "4 bytes", kind: "cpp" },
-      note: "A real variable — the compiler reserves a 4-byte slot.",
+      note: "A real variable: the compiler reserves a 4-byte slot.",
     },
     {
       code: "int& r = x;",
       cells: [X("x · r")],
       tag: { text: "+0 bytes", kind: "int" },
-      note: "`r` is another name for `x`'s slot — `&r == &x`, **no new object**.",
+      note: "`r` is another name for `x`'s slot: `&r == &x`, **no new object**.",
     },
     {
       code: "int* p = &x;",

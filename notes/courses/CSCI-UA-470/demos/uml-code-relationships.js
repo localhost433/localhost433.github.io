@@ -3,13 +3,13 @@ import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, CodeBlock, diagramCardHeight, cls } from "@course";
 import { Button } from "@kit";
 
-/* note 15, the heart of L15: each class-diagram relationship IS a line of Java.
+/* note 15, the core of L15: each class-diagram relationship is a line of Java.
    One step per relationship, the UML edge on the left and the code it compiles
    to on the right. The two ends of every step use the lecture's own examples
    (Person/Employee, Drawable/Shape, Person/Address, Manager/Worker, Person/Hand,
    LotteryTicket/Random) so the note's prose can point at them by name.
-   Dependency deliberately shows BOTH code forms — the local `new` and the
-   parameter — because that is the exam trap. */
+   Dependency shows both code forms (the local `new` and the
+   parameter) because that is the exam trap. */
 
 const steps = [{
   key: "generalization",
@@ -18,7 +18,7 @@ const steps = [{
   top: cls("Person", [], []),
   bottom: cls("Employee", [], []),
   code: "class Person {\n    ...\n}\nclass Employee extends Person {\n    ...\n}",
-  caption: "An is-a between two classes: solid line, hollow triangle at the parent. It's the triangle — not where the boxes sit — that names the parent, so the layout is free: stacked here, side-by-side below, the meaning is identical. In code it is exactly `extends` — the child inherits the parent's whole interface."
+  caption: "An is-a between two classes: solid line, hollow triangle at the parent. The triangle marks the parent, so the layout is free: stacked here, side-by-side below, the meaning is identical. In code it is `extends`: the child inherits the parent's whole interface."
 }, {
   key: "realization",
   label: "realization",
@@ -32,7 +32,7 @@ const steps = [{
   },
   bottom: cls("Shape", [], []),
   code: "interface Drawable {\n    ...\n}\nclass Shape implements Drawable {\n    ...\n}",
-  caption: "The same hollow triangle but a DASHED line, and the parent is an «interface». In code the keyword changes with the line style: `implements`, not `extends`."
+  caption: "The same hollow triangle but a dashed line, and the parent is an «interface». In code the keyword changes with the line style: the dashed line is `implements`."
 }, {
   key: "association",
   label: "association",
@@ -41,7 +41,7 @@ const steps = [{
   top: cls("Person", [], []),
   bottom: cls("Address", [], []),
   code: "class Address {\n    ...\n}\nclass Person {\n    Address a;   // knows-about\n}",
-  caption: "A plain line: Person knows about Address. In code, an association is a FIELD whose type is the other class. The object lives on independently of who refers to it."
+  caption: "A plain line: Person knows about Address. In code, an association is a field whose type is the other class. The object lives on independently of who refers to it."
 }, {
   key: "aggregation",
   label: "aggregation",
@@ -50,7 +50,7 @@ const steps = [{
   top: cls("Manager", [], []),
   bottom: cls("Worker", [], []),
   code: "class Worker {\n    ...\n}\nclass Manager {\n    List<Worker> workers;  // has-a\n}",
-  caption: "The HOLLOW diamond sits at the whole (Manager). In code it is still a field — typically a collection — but the parts are constructed elsewhere and OUTLIVE the whole: fire the manager, keep the workers."
+  caption: "The hollow diamond sits at the whole (Manager). In code it is still a field (typically a collection), but the parts are constructed elsewhere and outlive the whole: the workers remain if the manager is removed."
 }, {
   key: "composition",
   label: "composition",
@@ -59,7 +59,7 @@ const steps = [{
   top: cls("Person", [], []),
   bottom: cls("Hand", [], []),
   code: "class Person {\n    class Hand {     // part declared inside the whole\n        ...\n    }\n    List<Hand> hands;\n}",
-  caption: "The FILLED diamond: the parts are entirely made of the whole and die with it. The lecture's code form makes that literal — `Hand` is declared INSIDE `Person`, so no hand exists without its person."
+  caption: "The filled diamond: the parts are entirely made of the whole and die with it. The lecture's code form makes that literal: `Hand` is declared inside `Person`, so no hand exists without its person."
 }, {
   key: "dependency",
   label: "dependency",
@@ -68,7 +68,7 @@ const steps = [{
   top: cls("LotteryTicket", ["+ num : int"], ["+ someMethod()"]),
   bottom: cls("Random", [], []),
   code: "class LotteryTicket {\n    int num;\n    void someMethod() {\n        Random r = new Random(); // form 1: local\n        num = r.nextInt();\n    }\n}\n// OR\nclass LotteryTicket {\n    void someMethod(Random r) { // form 2: parameter\n        ...\n    }\n}",
-  caption: "Dashed open arrow: uses TEMPORARILY. No field at all — the other class appears only inside a method, either as a local `new` or as a parameter. When the method returns, the relationship is over."
+  caption: "Dashed open arrow: uses temporarily. No field at all: the other class appears only inside a method, either as a local `new` or as a parameter. When the method returns, the relationship is over."
 }];
 const CARD_W = 190;
 function StepDiagram({
@@ -171,7 +171,7 @@ export default function UmlCodeRelationships() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Six relationships, six shapes of Java"), /*#__PURE__*/React.createElement(StepDiagram, {
+  }, "Six UML relationships and their Java code"), /*#__PURE__*/React.createElement(StepDiagram, {
     step: step
   }), /*#__PURE__*/React.createElement(CodeBlock, {
     code: step.code,
@@ -182,7 +182,7 @@ export default function UmlCodeRelationships() {
     className: "mm-cap-row"
   }, /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-tag mm-cap-tag--java"
-  }, step.label.toUpperCase()), /*#__PURE__*/React.createElement("span", {
+  }, step.label), /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-txt"
   }, renderInline(step.caption)))), /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__nav"

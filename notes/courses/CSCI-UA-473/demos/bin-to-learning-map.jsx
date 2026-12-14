@@ -4,15 +4,11 @@ import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, useTypeset, 
 /* The bin-to-learning dictionary (note 04).
 
    The lecture relabels one picture: a bin of marbles becomes the input space, a red
-   marble becomes h(x) ≠ f(x), μ and ν become E_out and E_in. Note 04 carries that
-   as running prose, which is the one form where a correspondence is hard to read —
-   you have to hold both columns in your head at once. Drawn, it is a table with the
-   picture still attached, so the symbol you are being handed still has the marble
-   behind it.
+   marble becomes h(x) ≠ f(x), μ and ν become E_out and E_in. This figure draws that
+   correspondence as a table, with the marble picture attached to each symbol.
 
-   The marble pattern is fixed, not sampled: this figure is a legend, and a legend
-   that reshuffles on every load makes two readings disagree for no reason. The
-   hoeffding-bin demo above it is where the sampling actually varies. */
+   The marble pattern is fixed, not sampled, so every load shows the same figure. The
+   hoeffding-bin demo above it is where the sampling varies. */
 
 const COLS = 9, ROWS = 6, GAP = 25, R = 8.5;
 const BIN_RED = new Set([0, 15, 20, 30, 38, 46, 52]);      // 7 of 54

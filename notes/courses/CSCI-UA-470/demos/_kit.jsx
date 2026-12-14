@@ -21,7 +21,7 @@ const whyText = (w) => (typeof w === "string" ? renderCaption(w) : w);
    Reused across lecture notes; each note feeds it its own steps.
    ============================================================ */
 
-// x86-64 (Intel-syntax) mnemonics and registers we tokenize in curated asm.
+// x86-64 (Intel-syntax) mnemonics and registers tokenized in curated asm.
 const ASM_MNEMONICS = new Set(["mov", "movabs", "lea", "push", "pop", "call",
   "ret", "leave", "jmp", "je", "jne", "jl", "jg", "jle", "jge", "cmp", "test",
   "add", "sub", "imul", "mul", "xor", "and", "or", "shl", "shr", "sar", "inc",
@@ -48,7 +48,7 @@ function highlightAsm(line) {
   });
 }
 
-// JVM bytecode mnemonics we tokenize in `javap -c` output. Prefixed forms
+// JVM bytecode mnemonics tokenized in `javap -c` output. Prefixed forms
 // (iload_1, aload_0, …) are matched by stripping the trailing _N, so this set
 // stays small.
 const BYTECODE_OPS = new Set(["aload", "astore", "iload", "istore", "lload", "dload",
@@ -200,7 +200,7 @@ const TYPE_SIZE = {
   long: 8, double: 8, "long long": 8, pointer: 8, ptr: 8, ref: 8, reference: 8,
 };
 
-// A memory cell's width reflects its DERIVED sizeof. Order of preference:
+// A memory cell's width reflects its derived sizeof. Order of preference:
 //   1. explicit `size`
 //   2. `fields` -> sizeLayout(...).total  (proper alignment + padding, +vptr/header)
 //   3. a pointer/reference type -> 8, or a primitive from the table above
@@ -387,7 +387,7 @@ export function MemoryModel({ cells = [], axis = true, regions = null, legend = 
         cx: r.left + r.width / 2 - W.left, cy: r.top + r.height / 2 - W.top, h: r.height, w: r.width,
       });
       // route from source to target along cell/block edges (out of the interiors).
-      // When N>=2 links share one target, `idx`/`count` fan the TARGET-SIDE anchor
+      // When N>=2 links share one target, `idx`/`count` fan the target-side anchor
       // apart so the arrows stay visually distinct (single-link calls pass neither
       // -> idx 0, count 1 -> zero offset -> identical to before).
       const geom = (A, B, idx = 0, count = 1) => {
@@ -421,7 +421,7 @@ export function MemoryModel({ cells = [], axis = true, regions = null, legend = 
       const next = [];
       const reclaimedIds = new Set(cells.filter((c) => c.reclaimed).map((c) => c.id));
       // collect link requests first; geometry is computed after grouping by target
-      // so we know how many arrows share a target and can fan them apart.
+      // so the number of arrows per target is known and they can be fanned apart.
       const reqs = [];
       const add = (id, srcEl, tgtId, link) => {
         const t = refs.current[tgtId];
@@ -491,7 +491,7 @@ export function MemoryModel({ cells = [], axis = true, regions = null, legend = 
     }
     return out;
   };
-  // Reveal the cell's full identity on hover, always, even when the text isn't
+  // Reveal the cell's full identity on hover, always, even when the text is not
   // clipped, so the inspect-on-hover affordance is consistent across every cell.
   const showTip = (cell, e) => {
     const wrap = wrapRef.current;
@@ -501,7 +501,7 @@ export function MemoryModel({ cells = [], axis = true, regions = null, legend = 
     const el = e.currentTarget;
     const W = wrap.getBoundingClientRect();
     const r = el.getBoundingClientRect();
-    const above = r.top - W.top > 64;   // flip below near the canvas top so it isn't clipped
+    const above = r.top - W.top > 64;   // flip below near the canvas top so it is not clipped
     setTip({
       left: r.left - W.left + r.width / 2,
       top: above ? r.top - W.top - 6 : r.bottom - W.top + 6,
@@ -644,7 +644,7 @@ export function MemoryModel({ cells = [], axis = true, regions = null, legend = 
    A horizontal byte strip with an *aligned* offset ruler and class brackets
    beneath it (every row is byte-proportional via flex-grow + flex-basis:0, so
    columns line up with no measurement). Pointer markers sit above the strip,
-   each aligned to the byte offset it targets — making "this-pointer
+   each aligned to the byte offset it targets, making "this-pointer
    adjustment" and "shared base at +N" literally visible.
      slots:    [{ name, size|type, value, origin, kind, anchor, hl }]
      pointers: [{ name, at: <byte offset>, link }]  (rendered above the strip) */
@@ -660,7 +660,7 @@ export function ObjectLayout({ title, slots = [], pointers = [], note }) {
   });
   // exactly-proportional, drift-proof columns: fr tracks sized by byte count,
   // minmax(0,…) so content can never floor a track. Strip, ruler and brackets
-  // all derive their tracks from the SAME byte sizes, so they cannot misalign.
+  // all derive their tracks from the same byte sizes, so they cannot misalign.
   const track = (n) => "minmax(0," + (n || 0.0001) + "fr)";
   const stripCols = blocks.map((b) => track(b.size)).join(" ");
   const brkCols = groups.map((g) => track(g.size)).join(" ");
@@ -728,7 +728,7 @@ export function ObjectLayout({ title, slots = [], pointers = [], note }) {
 
 
 // Dev-time guard: warn (never throw) if an asmMap entry points at a missing or
-// elided asm line, so maps stay honest as the asm is edited.
+// elided asm line, so maps stay valid as the asm is edited.
 function validateAsmMap(asm, asmMap) {
   if (!asm || !asmMap) return;
   const lines = String(asm).split("\n");
@@ -845,9 +845,9 @@ export function Verdict({ predict, pick }) {
 }
 
 /* Why: annotated-callout hotspots for a static SVG figure. WhyDot is a numbered
-   marker drawn INSIDE the figure's <DiagramSvg>; WhyNotes is the caption panel
-   placed BELOW it. The host demo owns the open-state (a single useState) so the
-   two stay in sync. Purely additive — the figure reads fine with nothing tapped. */
+   marker drawn inside the figure's <DiagramSvg>; WhyNotes is the caption panel
+   placed below it. The host demo owns the open-state (a single useState) so the
+   two stay in sync. Purely additive: the figure reads fine with nothing tapped. */
 export function WhyDot({ n, x, y, active, onToggle, label }) {
   const fire = () => onToggle(n);
   return (
@@ -954,7 +954,7 @@ export function MemoryScene({ title, code, steps, lang = "cpp", asm, asmMap, asm
   const i2 = Math.min(i, resolved.length - 1);
   const step = resolved[i2];
   // the state to keep visible as context while a predict is unanswered: the
-  // previously-confirmed step. The learner reasons about the NEXT state from the
+  // previously-confirmed step. The learner reasons about the next state from the
   // current one, so we never blank the memory view behind the question.
   const prevStep = i2 > 0 ? resolved[i2 - 1] : null;
 
@@ -987,7 +987,7 @@ export function MemoryScene({ title, code, steps, lang = "cpp", asm, asmMap, asm
   return (
     <div className="mm-scene">
       {/* The collapsible bar (in the note, outside this iframe) shows this title,
-          so it's hidden here via CSS — kept in the DOM for the host to read. */}
+          so it is hidden here via CSS but kept in the DOM for the host to read. */}
       {title ? <div className="mm-scene__title" data-artifact-title>{title}</div> : null}
 
       {knobs && knobs.length ? <KnobBar knobs={knobs} value={knob} onChange={setKnobVal} /> : null}
@@ -997,7 +997,7 @@ export function MemoryScene({ title, code, steps, lang = "cpp", asm, asmMap, asm
           <div className="mm-predict-wrap">
             {prevStep ? (
               <div className="mm-predict-ctx">
-                <span className="mm-predict-ctx__tag">state now — predict what changes</span>
+                <span className="mm-predict-ctx__tag">State now, predict what changes</span>
                 {prevStep.layout ? <ObjectLayout {...prevStep.layout} /> : <MemoryModel cells={prevStep.cells} segments={segments} active={prevStep.active} axis={axis} lang={lang} />}
               </div>
             ) : null}
@@ -1119,9 +1119,9 @@ function DualColumn({ side, step }) {
 
 /* MemoryDualScene: two MemoryScene-style columns sharing one stepper, so step n
    on the left lines up with step n on the right. Each side stacks memory + C++ +
-   asm VERTICALLY (the narrow column forces the code/asm pane to one column via
+   asm vertically (the narrow column forces the code/asm pane to one column via
    CSS). The shorter side holds on its last step. One Reset/Back/Next/dots row
-   beneath both columns drives the MAX step count. */
+   beneath both columns drives the max step count. */
 export function MemoryDualScene({ title, left, right }) {
   const [i, setI] = React.useState(0);
   const total = Math.max(left.steps.length, right.steps.length);
@@ -1165,7 +1165,7 @@ export function DiagramBox({ cx, cy, w = 96, h = 36, label, note, sub = 0, neutr
         style={{ fill: `var(${c.fg})`, fontSize: 14, fontWeight: 700 }}>{label}</text>
       {note ? (
         <text x={cx} y={cy + 11} textAnchor="middle" dominantBaseline="central"
-          style={{ fill: `var(${c.fg})`, fontSize: 10, opacity: 0.8 }}>{note}</text>
+          style={{ fill: `var(${c.fg})`, fontSize: 11, opacity: 0.8 }}>{note}</text>
       ) : null}
     </g>
   );
@@ -1180,7 +1180,7 @@ export function DiagramEdge({ from, to, label, dashed }) {
         markerEnd="url(#dia-arrow)" />
       {label ? (
         <text x={(from.x + to.x) / 2} y={(from.y + to.y) / 2 - 4} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 10, fontStyle: "italic" }}>{label}</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>{label}</text>
       ) : null}
     </g>
   );
@@ -1211,7 +1211,7 @@ export function Pipeline({ steps = [], maxWidth = 400, ariaLabel }) {
           <rect x={6.75} y={bandTop(i) + 4.75} width={W - 13.5} height={BAND - 9.5} rx={8.5}
             style={{ fill: "none", stroke: "var(--mm-gap-bd)", strokeWidth: 1, strokeDasharray: "3 4", opacity: 0.7 }} />
           <text x={16} y={bandTop(i) + 17} textAnchor="start"
-            style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700, letterSpacing: 0.2 }}>{s.zone}</text>
+            style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>{s.zone}</text>
         </g>
       ))}
       {/* flow arrows between consecutive artifact boxes (cross any box-less band) */}
@@ -1251,9 +1251,9 @@ export const cppBuildPipeline = [
 ];
 
 /* ---- DiagramCard (shared): a titled, UML-style class/instance card ----
-   A rounded card anchored at its TOP-LEFT (x,y) with width w, built in the
+   A rounded card anchored at its top-left (x,y) with width w, built in the
    exact style of DiagramBox (rx 7, theme vars, palette via diagramPalette(sub)).
-   Body = one or more horizontal SECTIONS, each a list of left-aligned monospace
+   Body = one or more horizontal sections, each a list of left-aligned monospace
    rows; a divider line is drawn between adjacent sections. The title is centred
    and bold; the card computes its own total height from the rows so callers can
    lay out around it deterministically via diagramCardHeight(...).
@@ -1265,7 +1265,7 @@ export const cppBuildPipeline = [
      TITLE_H 26  ·  ROW_H 18  ·  SECT_PAD 6 (top+bottom inside a section)  ·  PAD_X 11
    Height = TITLE_H + Σ sections (2*SECT_PAD + rows.length*ROW_H).
    An empty section (no rows) still reserves one ROW_H so its divider reads.
-   Width: rows are NOT measured/clipped — size `w` to fit the widest row
+   Width: rows are not measured or clipped; size `w` to fit the widest row
    (≈ 2*PAD_X + chars*6.6px at fontSize 11), as DiagramBox also expects. */
 const DCARD = { TITLE_H: 26, ROW_H: 18, SECT_PAD: 6, PAD_X: 11 };
 
@@ -1288,10 +1288,10 @@ export const cls = (title, attrs, methods) => ({
 
 // `neutral` = a colourless card (--mm-cell-*). `abstract` = UML italic title.
 // `dashed` = a dashed border (e.g. a placeholder "shape to be added"). A row may
-// be a string OR { text, italic, underline }; italic marks a UML abstract method,
+// be a string or { text, italic, underline }; italic marks a UML abstract method,
 // underline marks a static member (note 14's notation; first drawn by Singleton's
 // `instance` field and `getInstance()` in note 19).
-// `underline` = the UML OBJECT convention: an instance box titles itself with an
+// `underline` = the UML object convention: an instance box titles itself with an
 // underlined `name : Class`, which is what separates an object diagram from a class one.
 export function DiagramCard({ x, y, w = 150, title, sections = [], sub = 0, neutral, abstract, dashed, underline }) {
   const c = neutral
@@ -1308,7 +1308,7 @@ export function DiagramCard({ x, y, w = 150, title, sections = [], sub = 0, neut
       {title != null ? (
         <>
           <text x={x + w / 2} y={y + titleH / 2 + 0.5} textAnchor="middle" dominantBaseline="central"
-            style={{ fill: `var(${c.fg})`, fontSize: 13.5, fontWeight: 700,
+            style={{ fill: `var(${c.fg})`, fontSize: 13, fontWeight: 700,
               fontStyle: abstract ? "italic" : "normal",
               textDecoration: underline ? "underline" : "none" }}>{title}</text>
           <line x1={x} y1={y + titleH} x2={x + w} y2={y + titleH}
@@ -1334,7 +1334,7 @@ export function DiagramCard({ x, y, w = 150, title, sections = [], sub = 0, neut
                   textAnchor="start" dominantBaseline="central"
                   style={{ fill: `var(${c.fg})`, fontSize: 11, fontStyle: ital ? "italic" : "normal",
                     textDecoration: und ? "underline" : "none",
-                    fontFamily: 'ui-monospace, "JetBrains Mono", Menlo, monospace' }}>{txt}</text>
+                    fontFamily: "var(--font-code)" }}>{txt}</text>
               );
             })}
           </g>
@@ -1344,14 +1344,12 @@ export function DiagramCard({ x, y, w = 150, title, sections = [], sub = 0, neut
   );
 }
 
-/* A "this design is wrong" mark: the refined red X on the before half of the
-   SOLID before/after figures (note 16). Draw it OVER the region it rejects:
-   the whole bad block (SRP god-class, ISP fat interface) or a single bad
-   relationship (DIP's concrete dependency, centred on the arrow). The two
-   strokes are EQUAL-ARMED (perpendicular, ±45°) and round-capped so it reads as
-   a deliberate rejection stamp, never two stray diagonals — `size` fixes the arm
-   span (defaults to the region's shorter side) so a wide block still gets a
-   square X rather than a stretched one. */
+/* A "this design is wrong" red X on the before half of the SOLID before/after
+   figures (note 16). Drawn over the region it rejects: the whole bad block (SRP
+   god-class, ISP fat interface) or a single bad relationship (DIP's concrete
+   dependency, centred on the arrow). The two strokes are equal-armed (perpendicular,
+   ±45°) and round-capped. `size` fixes the arm span (defaults to the region's
+   shorter side) so a wide block still gets a square X. */
 export function CrossOut({ x, y, w, h, size, strokeWidth = 4, opacity = 0.9 }) {
   const cx = x + w / 2, cy = y + h / 2;
   const r = (size != null ? size : Math.min(w, h)) / 2;
@@ -1431,23 +1429,23 @@ export function ClassTree({ layout, relation = "extends" }) {
   );
 }
 
-/* ---- design-pattern figures (notes 19–21) ----------------------------------
+/* ---- design-pattern figures (notes 19-21) ----------------------------------
    The three pattern decks draw every pattern the same way: a bracketed one-line
-   INTENT, a rejected naive design, the pattern's UML, and client code that is
-   deliberately IDENTICAL before and after. These two exports are that shape.
+   intent, a rejected naive design, the pattern's UML, and client code that is
+   identical before and after. These two exports are that shape.
 
    `patternTree` lays out the picture almost every pattern in the decks reduces to:
-   a CONTEXT card (ShapeFactory, Team, Subject, Phone — the class that holds, makes,
-   or wraps the others) joined by ONE UML edge to an abstract PARENT that forks into
-   its concrete CHILDREN. The joining edge is always horizontal, so nothing reads
+   a context card (ShapeFactory, Team, Subject, Phone: the class that holds, makes,
+   or wraps the others) joined by one UML edge to an abstract parent that forks into
+   its concrete children. The joining edge is always horizontal, so nothing reads
    diagonal (note 12's rule). It returns `{ node, viewBox, width, height, layout }`,
-   so a caller can drop `node` into a DiagramSvg — or hand the whole object to
+   so a caller can drop `node` into a DiagramSvg, or hand the whole object to
    `patternFigure` as one of its halves.
 
    `patternFigure` is the chrome around it: title, intent, the rejected half (a code
    block, or a diagram stamped with CrossOut), the pattern half, the client code, and
-   the caption. A figure the decks draw only once — Facade's subsystem, Bridge's two
-   hierarchies, Decorator's wrapper chain — skips `patternTree` and passes its own
+   the caption. A figure the decks draw only once (Facade's subsystem, Bridge's two
+   hierarchies, Decorator's wrapper chain) skips `patternTree` and passes its own
    `{ node, viewBox }` instead; the chrome is the same either way. ---- */
 
 const PAT_PAD = 14;
@@ -1478,9 +1476,9 @@ export function patternTree({
   const parentH = diagramCardHeight(parent.sections, { title: true });
   const above = !!context && place === "above";
 
-  // "left": centre the context on the PARENT card so their joining edge is horizontal.
+  // "left": centre the context on the parent card so their joining edge is horizontal.
   // "above": stack it over the parent, the inheritance fork enters the parent's
-  // BOTTOM edge, so its top is free for the incoming edge. Cheaper in width, which
+  // bottom edge, so its top is free for the incoming edge. Cheaper in width, which
   // is what a five-subclass hierarchy needs.
   const axis = context && !above ? PAT_PAD + Math.max(ctxH, parentH) / 2 : 0;
   const ctxY = above ? PAT_PAD : axis - ctxH / 2;
@@ -1522,8 +1520,8 @@ export function patternTree({
 }
 
 /* One half of a pattern figure: either a code block or a diagram. `cross` stamps
-   the shared CrossOut over a diagram half — the decks' red X on the naive design.
-   A CODE half is never crossed out (note 16's OCP figure set that precedent: the
+   the shared CrossOut over a diagram half (the decks' red X on the naive design).
+   A code half is never crossed out (note 16's OCP figure set that precedent: the
    rejected if-chain is marked by its tag and its comment, not by an overlay). */
 function PatternHalf({ half, tag, tagKind, cross, maxWidth }) {
   if (!half) return null;
@@ -1568,9 +1566,9 @@ export function PatternFigure({
 export function patternFigure(cfg) { return function App() { return React.createElement(PatternFigure, cfg); }; }
 
 /* The decks' other recurring mark: a handwritten pseudocode callout parked beside
-   the card that owns it — the few lines that live INSIDE a method (Singleton's lazy
+   the card that owns it: the few lines that live inside a method (Singleton's lazy
    init, Flyweight's cache-or-create, Proxy's guard, Mediator's notify loop). Size it
-   with `svgCodeSize` first when you need to place it; both use the same metrics. */
+   with `svgCodeSize` first to place it; both use the same metrics. */
 const SVGC = { PAD: 9, LINE_H: 15, TITLE_H: 17, CH: 6.7, FS: 11 };
 
 export function svgCodeSize(lines = [], title) {
@@ -1588,7 +1586,7 @@ export function SvgCode({ x, y, lines = [], title, w }) {
         style={{ fill: "var(--mm-code-bg)", stroke: "var(--mm-panel-bd)", strokeWidth: 1 }} />
       {title ? (
         <text x={x + SVGC.PAD} y={y + SVGC.PAD + 8} dominantBaseline="central"
-          style={{ fill: "var(--mm-muted)", fontSize: 10, fontWeight: 700, letterSpacing: ".04em",
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700,
             fontFamily: "var(--ui-font)" }}>{title}</text>
       ) : null}
       {lines.map((l, i) => (
@@ -1596,7 +1594,7 @@ export function SvgCode({ x, y, lines = [], title, w }) {
           y={y + SVGC.PAD + (title ? SVGC.TITLE_H : 0) + SVGC.LINE_H * (i + 0.5)}
           dominantBaseline="central"
           style={{ fill: "var(--mm-code-fg)", fontSize: SVGC.FS, whiteSpace: "pre",
-            fontFamily: 'ui-monospace, "JetBrains Mono", Menlo, monospace' }}>{l}</text>
+            fontFamily: "var(--font-code)" }}>{l}</text>
       ))}
     </g>
   );
@@ -1605,9 +1603,9 @@ export function SvgCode({ x, y, lines = [], title, w }) {
 /* ---- UML use-case primitives (note 12). The vocabulary of a use-case diagram:
    an Actor (stick figure), a UseCaseOval (an ellipse behaviour), a SystemBoundary
    (the box around what the system offers), and UmlLink (the four relation kinds).
-   COLOUR names the relation, exactly as the class-diagram primitives do:
+   colour names the relation, exactly as the class-diagram primitives do:
      association  neutral solid line, no head   (actor ⟷ use case)
-     generalize   link-blue solid, hollow triangle (child → parent — reuses «extends»)
+     generalize   link-blue solid, hollow triangle (child → parent, reuses «extends»)
      «include»    teal dashed, open arrow       (base → always-run step)
      «extend»     amber dashed, open arrow       (optional step → complete base)
    Shapes stay neutral so the relation reads at a glance. ---- */
@@ -1673,7 +1671,7 @@ export function SystemBoundary({ x, y, w, h, label }) {
         style={{ fill: "var(--mm-panel-bg)", fillOpacity: 0.35, stroke: "var(--mm-muted)", strokeWidth: 1.4 }} />
       {label ? (
         <text x={x + w / 2} y={y + 17} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 12, fontWeight: 700, letterSpacing: 0.3 }}>{label}</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 12, fontWeight: 700 }}>{label}</text>
       ) : null}
     </g>
   );
@@ -1682,7 +1680,7 @@ export function SystemBoundary({ x, y, w, h, label }) {
 // The four use-case relation kinds. `from`/`to` are {x,y} endpoints (use ovalEdge
 // to land on a rim). `kind` selects colour + line style + arrowhead + default label;
 // pass `label` to override (e.g. a named association) or "" to suppress.
-// `startMarker` (aggregate/compose only) rides the SOURCE end: the whole/part
+// `startMarker` (aggregate/compose only) rides the source end: the whole/part
 // diamond belongs on the whole, while every other kind marks only its target.
 const UML_LINK = {
   assoc:      { color: "--mm-muted", dashed: false, marker: null,           label: null },
@@ -1694,8 +1692,8 @@ const UML_LINK = {
   aggregate:  { color: "--mm-muted", dashed: false, marker: null, startMarker: "dia-diamond-hollow", label: null },
   compose:    { color: "--mm-muted", dashed: false, marker: null, startMarker: "dia-diamond-filled", label: null },
 };
-// `orth` routes an ELBOW (only horizontal + vertical segments) when the endpoints
-// aren't already axis-aligned, so every arrow reads as H or V, never diagonal.
+// `orth` routes an elbow (only horizontal + vertical segments) when the endpoints
+// are not already axis-aligned, so every arrow reads as H or V, never diagonal.
 // `elbow`: "hvh" exits horizontally (default), "vhv" exits vertically.
 export function UmlLink({ from, to, kind = "assoc", label, labelDy = -5, labelDx = 0, orth, elbow = "hvh", midY }) {
   const k = UML_LINK[kind] || UML_LINK.assoc;
@@ -1735,7 +1733,7 @@ export function UmlLink({ from, to, kind = "assoc", label, labelDy = -5, labelDx
           <rect x={lx + labelDx - labW / 2} y={ly + labelDy - 10.5} width={labW} height={14} rx={2}
             style={{ fill: "var(--mm-panel-bg)" }} />
           <text x={lx + labelDx} y={ly + labelDy} textAnchor="middle"
-            style={{ fill: `var(${k.color})`, fontSize: 10.5, fontWeight: 600, fontStyle: "italic",
+            style={{ fill: `var(${k.color})`, fontSize: 11, fontWeight: 600, fontStyle: "italic",
               fontFamily: "var(--ui-font)" }}>{lab}</text>
         </g>
       ) : null}
@@ -1744,12 +1742,12 @@ export function UmlLink({ from, to, kind = "assoc", label, labelDy = -5, labelDx
 }
 
 /* ---- auto-sizing + declarative composers ----
-   The primitives above are the reusable shapes; these compose them from DATA so a
+   The primitives above are the reusable shapes; these compose them from data so a
    demo is a spec, not hand-placed coordinates. A running bounding box measures
    every shape (and its label + the caption) and derives the viewBox with uniform
-   padding — so a figure can never clip or overflow, whatever it contains. ---- */
+   padding, so a figure can never clip or overflow, whatever it contains. ---- */
 
-const MONO_CH = 7.2, UI_CH = 6.2;   // approx px per character at the sizes we render
+const MONO_CH = 7.2, UI_CH = 6.2;   // approx px per character at the rendered sizes
 const estHalf = (text, ch) => (String(text == null ? "" : text).length * ch) / 2;
 
 // Auto oval radius: wide enough for the longest label line (+ padding), floored.
@@ -1802,8 +1800,8 @@ const onEnterOrSpace = (fn) => (e) => { if (e.key === "Enter" || e.key === " ") 
        cases:  ["Open Account", { label: "Deposit Funds" }, …],
        associations: [{ actor: "cust", cases: ["*"] }],   // omit → each actor ↔ all
        caption, showRoles })
-   `showRoles` (single actor + single case) tags the three parts — actor /
-   association / use case — for the teaching figure. */
+   `showRoles` (single actor + single case) tags the three parts (actor /
+   association / use case) for the teaching figure. */
 export function UseCaseDiagram({ system, actors = [], cases = [], associations,
   relations = [], caption, showRoles, maxWidth, visible, ry = 26, rowGap = 66,
   onPick, pickedId }) {
@@ -1841,7 +1839,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
   const stackTop = bTop + padTop + ry;   // first row for actors that link to nothing yet
   const acts = actors.map((a, i) => {
     // No `associations` prop at all → legacy shorthand: each actor ↔ every case.
-    // When the prop IS provided, an actor absent from it links to NOTHING (only an
+    // When the prop is provided, an actor absent from it links to nothing (only an
     // explicit ["*"] links to all), so a live preview with no connections yet, or a
     // partial set, draws exactly the associations that were actually authored.
     const linkAll = associations == null;
@@ -1854,7 +1852,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
       : stackTop + i * rowGap;   // no linked cases yet, stack down the gutter (live preview)
     return { ...a, ax, midY, linked };
   });
-  // De-overlap actors that resolved to the SAME vertical point. This only bites in
+  // De-overlap actors that resolved to the same vertical point. This only bites in
   // a live preview before associations are drawn, every actor links to every case,
   // so all midYs collapse to the same mean. Authored diagrams give actors distinct
   // rows, so their (rounded-distinct) midYs form singleton groups and never move.
@@ -1866,15 +1864,15 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
     g.forEach((a, k) => { a.midY = c + (k - (g.length - 1) / 2) * rowGap; });
   });
 
-  // A case reached by more than one actor is SHARED: its incoming lines must not
+  // A case reached by more than one actor is shared: its incoming lines must not
   // land on the same rim point or they overlap into one doubled line. Count the
   // actors per case so shared ones can fan their rim contacts apart.
   const shareCount = {};
   acts.forEach((a) => a.linked.forEach((c) => { shareCount[c.id] = (shareCount[c.id] || 0) + 1; }));
   const SHARE_DY = 10;   // vertical spread of a shared case's two line endings
 
-  // Associations BRANCH from each actor: a horizontal main arm runs from the actor
-  // to a PERPENDICULAR distribution line (a vertical spine); each use case then
+  // Associations branch from each actor: a horizontal main arm runs from the actor
+  // to a perpendicular distribution line (a vertical spine); each use case then
   // branches off it at a right angle, a plain line to the case's rim. The spine
   // sits a fixed gap in from the nearest oval rim, the same gap for every actor in
   // every diagram, so the split point is consistent (a visible line just inside the
@@ -1898,7 +1896,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
     });
     return { actor: a.id, armX, midY: a.midY, spineX, branches, single: a.linked.length <= 1 };
   });
-  // inter-case relations are STRAIGHT lines: perfectly vertical when the two cases
+  // inter-case relations are straight lines: perfectly vertical when the two cases
   // are stacked, perfectly horizontal when they share a row, a straight diagonal
   // otherwise. Never an elbow.
   const rels = relations.map((r, i) => {
@@ -1920,7 +1918,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
       labelDx: r.labelDx, labelDy: r.labelDy, from, to };
   });
 
-  // visibility (for the stepper): render-only filter; bounds still span the FULL
+  // visibility (for the stepper): render-only filter; bounds still span the full
   // diagram so the frame never moves between steps.
   const has = (arr, id) => !arr || arr.indexOf(id) >= 0;
   const vAct = (id) => !visible || has(visible.actors, id);
@@ -1947,7 +1945,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
   if (caption) { capY = b.y1 + 24; b.text(boundCX, capY, estHalf(caption.text || caption, UI_CH)); }
 
   const aria = `Use-case diagram${system ? " for " + system : ""}: `
-    + acts.map((a) => joinLabel(a.label)).join(", ") + (acts.length ? " — " : "")
+    + acts.map((a) => joinLabel(a.label)).join(", ") + (acts.length ? ": " : "")
     + cs.map((c) => joinLabel(c.label)).join(", ") + ".";
 
   // Wrap an actor/oval in a focusable, clickable group so the diagram itself is a
@@ -2012,7 +2010,7 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
       })}
       {roles ? roles.map((r, i) => (
         <text key={"rl" + i} x={r.x} y={r.y} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{r.t}</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{r.t}</text>
       )) : null}
       {caption ? <FigureCaption x={boundCX} y={capY} text={caption.text || caption} color={caption.color} /> : null}
     </DiagramSvg>
@@ -2021,8 +2019,8 @@ export function UseCaseDiagram({ system, actors = [], cases = [], associations,
 
 /* UseCaseRelation: the three use-case-to-use-case relationships as one data
    shape: a `focal` case and its `satellites`, wired by `kind`. The focal sits on
-   the LEFT; the satellites stack on the RIGHT, each joined to the focal by a
-   STRAIGHT line running right → left (child→parent, base→included, extension→base).
+   the left; the satellites stack on the right, each joined to the focal by a
+   straight line running right → left (child→parent, base→included, extension→base).
    A single satellite sits on the focal's row (a horizontal arrow); two or more
    fan in as straight diagonals that meet the focal without crossing anything.
    Every oval shares one width. */
@@ -2066,7 +2064,7 @@ export function UseCaseRelation({ focal, satellites = [], kind = "generalize",
 
 /* UseCaseWalkthrough: a stepped reveal of a UseCaseDiagram spec. Each step names
    which actors / cases / relations are visible; the frame is fixed (bounds come
-   from the FULL spec) so nothing jumps as pieces appear. Caption + Reset/Back/Next
+   from the full spec) so nothing jumps as pieces appear. Caption + Reset/Back/Next
    chrome mirror MemoryScene. */
 export function UseCaseWalkthrough({ title, spec, steps, maxWidth }) {
   const [i, setI] = React.useState(0);
@@ -2093,9 +2091,8 @@ export function UseCaseWalkthrough({ title, spec, steps, maxWidth }) {
   );
 }
 
-/* The Library System worked example (note 12): the richest use-case diagram in
-   the course: two actors flanking the boundary, columns of use cases, a shared
-   case reached by both, and «extend» relations between cases. ONE spec drives
+/* The Library System worked example (note 12): two actors flanking the
+   boundary, columns of use cases, a shared case reached by both, and «extend» relations between cases. One spec drives
    both the stepped walkthrough and the static reference figure. */
 export const librarySystem = {
   system: "Library System",
@@ -2132,20 +2129,20 @@ const ALL_CASES = librarySystem.cases.map((c) => c.id);
 const BASE_CASES = ["search", "list", "add", "remove", "update", "organize"];
 const BOTH = ["borrower", "librarian"];
 export const librarySteps = [
-  { caption: "**Actors.** Two actors sit *outside* the system: the **Borrower (Member)** and the **Librarian**. Neither is part of the software — they are who it serves.",
+  { caption: "**Actors.** Two actors sit *outside* the system: the **Borrower (Member)** and the **Librarian**. Neither is part of the software; they are who it serves.",
     show: { actors: BOTH, cases: [], relations: [] } },
-  { caption: "**The Borrower's goal.** A member's core interaction goes *inside* the boundary as a use-case oval — `Search for book`, joined to the Borrower by a plain association. Borrowing and returning arrive later, as refinements.",
+  { caption: "**The Borrower's goal.** A member's core interaction goes *inside* the boundary as a use-case oval (`Search for book`), joined to the Borrower by a plain association. Borrowing and returning arrive later, as refinements.",
     show: { actors: BOTH, cases: ["search"], relations: [] } },
   { caption: "**The Librarian's goals.** The librarian manages the catalogue from the same boundary: `Add book`, `Remove Book`, `Update Book`, `Organize Books`.",
     show: { actors: BOTH, cases: ["search", "add", "remove", "update", "organize"], relations: [] } },
-  { caption: "**A shared use case.** `List all Borrowings` is reached by **both** actors — one behaviour, two associations. A shared case is why both actors and all the use cases live in one diagram rather than two.",
+  { caption: "**A shared use case.** `List all Borrowings` is reached by **both** actors: one behaviour, two associations. A shared case is why both actors and all the use cases live in one diagram.",
     show: { actors: BOTH, cases: BASE_CASES, relations: [] } },
-  { caption: "**«extend» relations.** Finally the optional refinements, pulled into their own column on the right: `Borrow Book` **«extend»** `Search for book`, and `Return Book` **«extend»** `List all Borrowings` — optional behaviour layered onto an already-complete base.",
+  { caption: "**«extend» relations.** Finally the optional refinements, pulled into their own column on the right: `Borrow Book` **«extend»** `Search for book`, and `Return Book` **«extend»** `List all Borrowings`: optional behaviour layered onto an already-complete base.",
     show: { actors: BOTH, cases: ALL_CASES, relations: ["e-borrow", "e-return"] } },
 ];
 
 /* ---- The unit converter (note 14): the spec that drives the whole iterative
-   design story. The actor has two goals that differ ONLY in a unit, so the first
+   design story. The actor has two goals that differ only in a unit, so the first
    cut states the same shape twice; generalizing them under one parameterized
    `Convert` deletes that duplication, and the sequence + class diagrams downstream
    get simpler for free. Shared by converter-use-case-generalize (the walkthrough)
@@ -2168,14 +2165,14 @@ export const converterUseCase = {
 // Two steps, not three: a step whose figure is identical to the one before it is a
 // step that shows the reader nothing. Each step here changes the diagram.
 export const converterUseCaseSteps = [
-  { caption: "**The honest first draft.** One actor, one goal per thing the user can do: `Convert Kg → Lb` and `Convert Cm → Inch`, each joined to the `User` by a plain association. The two ovals differ only in a **unit** — the duplication that was visual in the GUI is now structural in the model.",
+  { caption: "**The first draft.** One actor, one goal per thing the user can do: `Convert Kg → Lb` and `Convert Cm → Inch`, each joined to the `User` by a plain association. The two ovals differ only in a **unit**: the duplication that was visual in the GUI is now structural in the model.",
     show: { actors: ["user"], cases: ["kglb", "cminch"], relations: [] } },
-  { caption: "**Generalize.** Make the unit *data* rather than *identity*: one parameterized `Convert(amount, targetUnit)` parent, with the two conversions as children under the hollow-triangle **generalization** arrow. The actor keeps the same power; the model stops saying the same thing twice.",
+  { caption: "**Generalize.** Treat the unit as *data*: one parameterized `Convert(amount, targetUnit)` parent, with the two conversions as children under the hollow-triangle **generalization** arrow. The actor keeps the same power; the model no longer repeats itself.",
     show: { actors: ["user"], cases: ["kglb", "cminch", "convert"], relations: ["g-kglb", "g-cminch"] } },
 ];
 
 /* The three sequence specs for the same story (note 14). The Kg→Lb and Cm→Inch
-   interactions are the SAME shape — they differ only in the dialog class and the
+   interactions are the same shape; they differ only in the dialog class and the
    worker's method name. Once `Converter` exposes one `convert(amount, targetUnit)`,
    the two collapse into a single interaction. Shared by converter-sequence-merge
    (the walkthrough) and converter-sequence-one (the merged figure). */
@@ -2189,8 +2186,8 @@ const convSeq = (dialog, click, call) => ({
   messages: [
     { from: "user", to: "b", label: click, kind: "sync" },                 // 0
     { from: "b", to: "k", label: "new / show()", kind: "sync" },           // 1
-    // A SELF message's label is excluded from the kit's column-gap sizing, so a long
-    // one overruns the next lifeline. Kept short deliberately; the note carries the
+    // A self message's label is excluded from the kit's column-gap sizing, so a long
+    // one overruns the next lifeline. Kept short; the note carries the
     // `getInput() → amount` detail in prose.
     { from: "k", to: "k", label: "getInput()", kind: "sync", self: true },  // 2
     { from: "k", to: "c", label: call, kind: "sync" },                     // 3
@@ -2209,9 +2206,9 @@ export const converterSeqCmInch = convSeq("k : CmInchGUI", "click Cm → Inch", 
 export const converterSeqMerged = convSeq("k : ConverterGUI", "click Convert", "convert(amount, targetUnit)");
 
 /* The Digital Sound Recorder worked example (note 12), refined form. Same
-   two-column shape as the Library figure: the User's cases — Record a file,
-   View Recordings, Edit settings — sit in a LEFT column; the three refinements
-   — Play, Delete, Edit recording — stack in a RIGHT column and «extend» the
+   two-column shape as the Library figure: the User's cases (Record a file,
+   View Recordings, Edit settings) sit in a left column; the three refinements
+   (Play, Delete, Edit recording) stack in a right column and «extend» the
    `View Recordings` hub, fanning in (horizontal for the middle one, diagonal for
    the top and bottom). */
 export const soundRecorder = {
@@ -2233,7 +2230,7 @@ export const soundRecorder = {
     { id: "x-delete",  from: "delete",  to: "view", kind: "extend", labelDy: -8 },
     { id: "x-editrec", from: "editrec", to: "view", kind: "extend", labelDy: 14 },
   ],
-  caption: { text: "the three refinements «extend» the View Recordings hub — each an optional add-on", color: "--mm-muted" },
+  caption: { text: "the three refinements «extend» the View Recordings hub, each an optional add-on", color: "--mm-muted" },
 };
 
 // entry points, a demo exports one of these with a pure data spec.
@@ -2241,17 +2238,17 @@ export function useCaseDiagram(cfg) { return function App() { return React.creat
 export function useCaseRelation(cfg) { return function App() { return React.createElement(UseCaseRelation, cfg); }; }
 export function useCaseWalkthrough(cfg) { return function App() { return React.createElement(UseCaseWalkthrough, cfg); }; }
 
-/* ---- UML SEQUENCE DIAGRAM (note 13): the Interaction-family diagram note 12
+/* ---- UML sequence diagram (note 13): the Interaction-family diagram note 12
    deferred. Participants (an Actor stick figure or an object :Class box) sit
-   across the TOP, each dropping a dashed LIFELINE; time flows DOWN, so every
+   across the top, each dropping a dashed lifeline; time flows down, so every
    message is a row. Message kinds:
-     sync    solid line, filled head   — a call that blocks until it returns
-     async   solid line, open head     — fire-and-forget, no wait
-     return  dashed line, open head     — control flowing back to the caller
-   An ACTIVATION bar (thin box on a lifeline) marks a method on the stack. A
-   COMBINED FRAGMENT (opt / alt / loop) frames a span of rows. Everything is
-   data-driven and the viewBox is measured from the shapes, exactly like the
-   use-case primitives above.
+     sync    solid line, filled head: a call that blocks until it returns
+     async   solid line, open head: fire-and-forget, no wait
+     return  dashed line, open head: control flowing back to the caller
+   An activation bar (thin box on a lifeline) marks a method on the stack. A
+   combined fragment (opt / alt / loop) frames a span of rows. Everything is
+   data-driven and the viewBox is measured from the shapes, like the use-case
+   primitives above.
      sequenceDiagram({
        participants: [{ id, label, kind:"object"|"actor", bornAt, diesAt }],
        messages:    [{ from, to, label, kind:"sync"|"async"|"return", self }],
@@ -2286,7 +2283,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
   const halfW = (p) => p.kind === "actor"
     ? Math.max(22, (String(p.label).length * MONO_CH) / 2)
     : Math.max(34, (String(p.label).length * MONO_CH + 22) / 2);
-  // lay participants left→right. Each gap is the LARGER of (a) a base gap that keeps
+  // lay participants left→right. Each gap is the larger of (a) a base gap that keeps
   // neighbouring headers apart and (b) the widest message label riding between that
   // adjacent pair, so a long call like place_order(order_details) is not clipped by
   // the two lifelines it sits between, while columns whose labels are short stay
@@ -2410,7 +2407,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
         );
       })}
 
-      {/* activation bars — from === to is a NESTED self-call bar: it spans the
+      {/* activation bars; from === to is a nested self-call bar: it spans the
           self-loop's height (±8, matching the loop path's ±7) instead of the
           usual ±2 trim, and rides `dx` so it sits half-atop its parent bar. */}
       {activations.map((a, i) => {
@@ -2433,7 +2430,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
           <g key={"ft" + i}>
             <path d={`M ${fx} ${y0} h ${tabW} l 0 12 l -8 8 h ${-(tabW - 8)} Z`}
               style={{ fill: "var(--mm-panel-bg)", stroke: "var(--mm-muted)", strokeWidth: 1.3 }} />
-            <text x={fx + 6} y={y0 + 14} style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontWeight: 700 }}>{f.kind}</text>
+            <text x={fx + 6} y={y0 + 14} style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>{f.kind}</text>
           </g>
         );
       })}
@@ -2449,13 +2446,13 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
                 style={lineFor(m.kind || "sync")} />
               {m.label ? (
                 <text x={sx + w + 7} y={y} dominantBaseline="central"
-                  style={{ ...SEQ_LABEL_HALO, fill: "var(--mm-cell-fg)", fontSize: 11, fontFamily: 'ui-monospace, Menlo, monospace' }}>{m.label}</text>
+                  style={{ ...SEQ_LABEL_HALO, fill: "var(--mm-cell-fg)", fontSize: 11, fontFamily: "var(--font-code)" }}>{m.label}</text>
               ) : null}
             </g>
           );
         }
         const kind = m.kind || "sync", right = B.cx > A.cx;
-        // a CREATE message (its row is the target's bornAt) points at the edge of
+        // a create message (its row is the target's bornAt) points at the edge of
         // the floating header box, per UML, not at the lifeline underneath it.
         const sx = edge(A, i, right ? 1 : -1);
         const tx = B.bornAt === i
@@ -2466,7 +2463,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
             <line x1={sx} y1={y} x2={tx} y2={y} markerEnd={headFor(kind)} style={lineFor(kind)} />
             {m.label ? (
               <text x={(sx + tx) / 2} y={y - 6} textAnchor="middle"
-                style={{ ...SEQ_LABEL_HALO, fill: "var(--mm-cell-fg)", fontSize: 11, fontFamily: 'ui-monospace, Menlo, monospace' }}>{m.label}</text>
+                style={{ ...SEQ_LABEL_HALO, fill: "var(--mm-cell-fg)", fontSize: 11, fontFamily: "var(--font-code)" }}>{m.label}</text>
             ) : null}
           </g>
         );
@@ -2493,7 +2490,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
           {a.to ? <line x1={a.x} y1={a.y + (a.to.y > a.y ? 3 : -9)} x2={a.to.x} y2={a.to.y}
             style={{ stroke: "var(--mm-muted)", strokeWidth: 1, strokeDasharray: "2 3" }} /> : null}
           <text x={a.x} y={a.y} textAnchor={a.anchor || "middle"}
-            style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{a.t}</text>
+            style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic", fontFamily: "var(--ui-font)" }}>{a.t}</text>
         </g>
       ))}
       {/* guard labels last, on a chip, so they read over lifelines + activation bars */}
@@ -2501,7 +2498,7 @@ export function SequenceDiagram({ participants = [], messages = [], activations 
         const fx = minX - 30, tabW = 34 + (f.kind === "loop" ? 4 : 0);
         const items = [];
         // start the tab-side guard clear of the leftmost lifeline/activation bar
-        // (which runs down inside the frame) so `[balance >= amount]` isn't jammed
+        // (which runs down inside the frame) so `[balance >= amount]` is not jammed
         // against it; the `[else]` guard sits in the left tab margin as usual.
         if (f.guard) items.push({ x: fx + tabW + 16, y: msgY(f.from) - SEQ.BAND - 6 + 14, t: `[${f.guard}]` });
         (f.dividers || []).forEach((d) => {
@@ -2529,7 +2526,7 @@ export function sequenceDiagram(cfg) { return function App() { return React.crea
 export function SequenceOrderBuilder({ prompt, participants = [], messages = [], activations = [] }) {
   const correctIds = messages.map((m) => m.id);
   const byId = React.useMemo(() => Object.fromEntries(messages.map((m) => [m.id, m])), [messages]);
-  // chips name endpoints by the participant's LABEL (its class part for an
+  // chips name endpoints by the participant's label (its class part for an
   // `name : Class` object), never the internal id, "Model", not "m" or "model".
   const pName = React.useMemo(() => Object.fromEntries(participants.map((p) => {
     const l = Array.isArray(p.label) ? p.label.join(" ") : String(p.label);
@@ -2571,10 +2568,10 @@ export function SequenceOrderBuilder({ prompt, participants = [], messages = [],
   const shownActivations = (revealed || complete) ? activations : [];
 
   const wrongCount = grades ? grades.filter((g) => !g.ok).length : 0;
-  const status = revealed ? "Revealed — reset to try again."
+  const status = revealed ? "Revealed. Reset to try again."
     : !checked ? `${placed.length} of ${N} placed`
-    : wrongCount === 0 ? "Correct — that's the interaction."
-    : `${wrongCount} out of place — reset to try again.`;
+    : wrongCount === 0 ? "Correct, that's the interaction."
+    : `${wrongCount} out of place. Reset to try again.`;
 
   const reset = () => { setPlaced([]); setChecked(false); setRevealed(false); };
   const reveal = () => { setPlaced(correctIds.slice()); setChecked(false); setRevealed(true); };
@@ -2628,9 +2625,9 @@ export function SequenceOrderBuilder({ prompt, participants = [], messages = [],
 export function sequenceOrder(cfg) { return function App() { return React.createElement(SequenceOrderBuilder, cfg); }; }
 
 /* Interactive (note 14): build a UML class box from scratch. The student stamps a
-   visibility mark (+ - # ~) on each member and drops a type AFTER the colon, then
+   visibility mark (+ - # ~) on each member and drops a type after the colon, then
    picks the relationship line joining this class to another. Three things the note
-   insists on and exams lose: the vis mark, that the TYPE comes after the colon (the
+   insists on and exams lose: the vis mark, that the type comes after the colon (the
    reverse of Java/C++ declaration order), and which of the five relationship lines
    fits. The editable box is HTML (a real three-compartment UML box, edited in
    place); the relationship + its two boxes render as a real SVG DiagramCard preview
@@ -2722,12 +2719,12 @@ export function ClassBoxBuilder({ prompt, className = "", abstract = false,
     return relOk ? "correct" : "wrong";
   };
 
-  const status = revealed ? "Revealed — reset to try again."
+  const status = revealed ? "Revealed. Reset to try again."
     : !checked ? (hasRel
-      ? "Stamp a visibility, drop a type after each colon, pick the relationship — then Check."
-      : "Stamp a visibility and drop a type after each colon — then Check.")
-    : correctCount === total ? "Correct — that's the class box."
-    : `${correctCount} of ${total} right — the red marks show what to fix.`;
+      ? "Stamp a visibility, drop a type after each colon, pick the relationship, then Check."
+      : "Stamp a visibility and drop a type after each colon, then Check.")
+    : correctCount === total ? "Correct, that's the class box."
+    : `${correctCount} of ${total} right; the red marks show what to fix.`;
 
   const reset = () => { setFills({}); setRel(null); setPicked(null); setChecked(false); setRevealed(false); };
   const reveal = () => {
@@ -2794,7 +2791,7 @@ export function ClassBoxBuilder({ prompt, className = "", abstract = false,
       ) : null}
 
       <div className="bex-cbx-wrap">
-        {/* left column — everything the student sets: the class card, then the line to the parent */}
+        {/* left column: the class card the student sets, then the line to the parent */}
         <div className="bex-cbx-build">
           <div className="bex-zone-label">Build the class box</div>
           <div className={"bex-cbx" + (abstract ? " bex-cbx--abstract" : "")} aria-label={`class box for ${className}`}>
@@ -2839,7 +2836,7 @@ export function ClassBoxBuilder({ prompt, className = "", abstract = false,
           ) : null}
         </div>
 
-        {/* right column — the live result: your Circle joined to the target Shape */}
+        {/* right column: the live result, the Circle joined to the target Shape */}
         <div className="bex-cbx-preview">
           <div className="bex-zone-label">Preview</div>
           <DiagramSvg viewBox={vb} maxWidth={Math.min(340, W + 28)}
@@ -2874,7 +2871,7 @@ export function classBuild(cfg) { return function App() { return React.createEle
    "which SOLID principle does this design violate?", but generic: options are stamp
    chips (reusable, not consumed), items carry a code snippet and/or a caption.
    The three wording slots default to note 16's ("Principles" / "violates" /
-   "principle"); notes 19–21's pattern matchers pass "Patterns" / "is a" / "pattern".
+   "principle"); notes 19-21's pattern matchers pass "Patterns" / "is a" / "pattern".
    One-shot grading: Check locks the board; Reset to retry (Reveal stays available). */
 export function MatchBuilder({ prompt, options = [], items = [],
   paletteLabel = "Principles", slotLabel = "violates", slotPlaceholder = "principle" }) {
@@ -2903,10 +2900,10 @@ export function MatchBuilder({ prompt, options = [], items = [],
   const chipStateAt = (i) => gradedChipState({ revealed, checked, filled: fills[i] != null, ok: okAt(i) });
   const labelOf = (v) => { const o = opts.find((x) => x.value === v); return o ? o.label : v; };
 
-  const status = revealed ? "Revealed — reset to try again."
+  const status = revealed ? "Revealed. Reset to try again."
     : !checked ? `${filledCount} of ${items.length} matched`
-    : correctCount === items.length ? "Correct — every scenario matched."
-    : `${correctCount} of ${items.length} right — reset to try again.`;
+    : correctCount === items.length ? "Correct, every scenario matched."
+    : `${correctCount} of ${items.length} right. Reset to try again.`;
 
   const reset = () => { setFills({}); setPicked(null); setChecked(false); setRevealed(false); };
   const reveal = () => {
@@ -2957,9 +2954,9 @@ export function MatchBuilder({ prompt, options = [], items = [],
 export function matchBuild(cfg) { return function App() { return React.createElement(MatchBuilder, cfg); }; }
 
 /* Interactive (note 12): assemble a use-case diagram from scratch. Two moves the
-   note insists on: put ACTORS outside the boundary and USE CASES inside it, then
-   join them — an actor to a case is a plain association, a case to a case is one of
-   «include» / «extend» / generalization. The student first drops each element into
+   note insists on: put actors outside the boundary and use cases inside it, then
+   join them (an actor to a case is a plain association, a case to a case is one of
+   «include» / «extend» / generalization). The student first drops each element into
    the actor gutter or the system box (graded: inside vs outside), then taps pairs
    to connect them (graded as sets). The real UseCaseDiagram redraws live from the
    current placement + connections. Ungraded: right/wrong + why on Check, Reset,
@@ -2974,10 +2971,10 @@ const UC_RELS = [
 const ucKey = (a, b) => a + "|" + b;
 const setEqual = (a, b) => a.size === b.size && [...a].every((x) => b.has(x));
 
-/* Reorder a list of case ids so cases joined by a relation end up ADJACENT, while
+/* Reorder a list of case ids so cases joined by a relation end up adjacent, while
    preserving input order for unrelated cases. Each connected component is walked
-   from a MINIMUM-degree node (a leaf when one exists), so a hub — e.g. a
-   generalization parent with two children — lands in the MIDDLE of its neighbours
+   from a minimum-degree node (a leaf when one exists), so a hub (e.g. a
+   generalization parent with two children) lands in the middle of its neighbours
    and every inter-case relation draws across one gap, never through another oval.
    `actorsOf` (optional, id -> array of actor ids) breaks the remaining tie: a new
    cluster starts from a leaf that shares an actor with the oval just placed, so one
@@ -2994,7 +2991,7 @@ function clusterByRelations(ids, relations, actorsOf = null) {
   const pos = Object.fromEntries(ids.map((id, i) => [id, i]));
   const deg = (id) => adj.get(id).length;
   const seen = new Set(), out = [];
-  // gather a component's nodes so we can pick its lowest-degree start
+  // gather a component's nodes to pick its lowest-degree start
   const component = (root) => {
     const nodes = [], stack = [root], mark = new Set([root]);
     while (stack.length) {
@@ -3038,7 +3035,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
 
   // Optional Identify stage: the requirements sentence as clickable spans. Each
   // token is a span the reader can tag; a bare string is a one-word span (answer
-  // "none"), an object { w, role, id?, why? } carries the hidden answer role. NO
+  // "none"), an object { w, role, id?, why? } carries the hidden answer role. No
   // span is styled to reveal whether it is an answer.
   const spans = React.useMemo(() => ((source && source.tokens) ? source.tokens.map((t, i) => {
     const o = typeof t === "string" ? { w: t } : t;
@@ -3060,7 +3057,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
   const [placeViaConnect, setPlaceViaConnect] = React.useState(false);
   const isRevealed = (st) => revealedSet.has(st);
   const unreveal = (...names) => setRevealedSet((s) => { const n = new Set(s); names.forEach((x) => n.delete(x)); return n; });
-  const revealed = isRevealed(stage);   // the CURRENT stage is locked / showing its answer
+  const revealed = isRevealed(stage);   // the current stage is locked / showing its answer
 
   const zoneOf = (id) => zone[id];
   const bank = shuffled.filter((id) => !(id in zone));
@@ -3086,10 +3083,10 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
   };
   const roleWord = (r) => (r === "case" ? "use case" : "actor");   // only called with a set tag
   const idWhy = (s) => s.why || (s.role === "actor"
-    ? `“${s.w}” is an actor — someone outside the system who uses it.`
+    ? `“${s.w}” is an actor: someone outside the system who uses it.`
     : s.role === "case"
-    ? `“${s.w}” is a use case — a goal the system carries out for an actor.`
-    : `“${s.w}” is neither an actor nor a use case here — leave it untagged.`);
+    ? `“${s.w}” is a use case: a goal the system carries out for an actor.`
+    : `“${s.w}” is neither an actor nor a use case here, so leave it untagged.`);
 
   // ---- connection (stage 2): tap two placed chips ----
   const connect = (id) => {
@@ -3148,16 +3145,16 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
   const stageInfo = stage === "identify"
     ? (() => { const right = spans.filter(spanRight).length;
         return { ok: right === spans.length,
-          okMsg: "Every actor and use case is tagged — move on to Place.",
-          partMsg: `${right} of ${spans.length} words right — see the notes below.` }; })()
+          okMsg: "Every actor and use case is tagged. Move on to Place.",
+          partMsg: `${right} of ${spans.length} words right; see the notes below.` }; })()
     : stage === "place"
     ? { ok: zonesRight === elements.length,
-        okMsg: "Everything is on the right side of the boundary — move on to Connect.",
-        partMsg: `${zonesRight} of ${elements.length} placed right — see the notes below.` }
+        okMsg: "Everything is on the right side of the boundary. Move on to Connect.",
+        partMsg: `${zonesRight} of ${elements.length} placed right; see the notes below.` }
     : (() => { const right = (assocOk ? 1 : 0) + (relsOk ? 1 : 0);
         return { ok: assocOk && relsOk,
-          okMsg: "Correct — that's the use-case diagram.",
-          partMsg: `${right} of 2 connection checks right — see the notes below.` }; })();
+          okMsg: "Correct, that's the use-case diagram.",
+          partMsg: `${right} of 2 connection checks right; see the notes below.` }; })();
 
   const chipState = (id) => {
     if (isRevealed("place")) return "correct";
@@ -3165,7 +3162,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
     return gradedChipState({ revealed: false, checked: checked && stage === "place", filled: id in zone, ok: zoneRight(byId[id]) });
   };
 
-  const status = revealed ? "Revealed — reset to try again."
+  const status = revealed ? "Revealed. Reset to try again."
     : !checked ? (stage === "identify"
       ? "Identify stage: click each word that names an actor or a use case; click again to change or clear it."
       : stage === "place"
@@ -3177,7 +3174,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
   // Reset the current stage only, staying put: the sibling stages keep their work,
   // mirroring how Check and Reveal already act per-stage. Connect's reveal fills the
   // placement as a side-effect (placeViaConnect); resetting Connect rolls that back
-  // too so an auto-completed Place doesn't linger.
+  // too so an auto-completed Place does not linger.
   const reset = () => {
     setPicked(null); setPendingRel(null); setChecked(false);
     if (stage === "identify") {
@@ -3191,7 +3188,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
     }
   };
   // Reveal the current stage's answer only. Connect also completes placement, since
-  // the connections can't be drawn without the elements sitting in their zones.
+  // the connections cannot be drawn without the elements sitting in their zones.
   const reveal = () => {
     if (stage === "identify") {
       const t = {}; spans.forEach((s) => { if (s.role !== "none") t[s.i] = s.role; });
@@ -3224,9 +3221,9 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
   const missingAssoc = checked ? [...authoredAssoc].filter((k) => !userAssoc.has(k)) : [];
   const extraAssoc = checked ? [...userAssoc].filter((k) => !authoredAssoc.has(k)) : [];
   const missingRels = checked ? relations.filter((r) => !userRels.has(ucKey(ucKey(r.from, r.to), r.kind))) : [];
-  // extra relations the diagram doesn't call for. Pairs already covered by a
+  // extra relations the diagram does not call for. Pairs already covered by a
   // missing line (same endpoints, wrong kind) are skipped, that line explains
-  // what the pair SHOULD be; these catch reversed arrows and stray links.
+  // what the pair should be; these catch reversed arrows and stray links.
   const missingPairs = new Set(missingRels.map((r) => ucKey(r.from, r.to)));
   const extraRels = checked
     ? rels.filter((r) => !authoredRels.has(ucKey(ucKey(r.from, r.to), r.kind)) && !missingPairs.has(ucKey(r.from, r.to)))
@@ -3316,7 +3313,7 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
             <div key={"id" + s.i} className="bex-why">{idWhy(s)}</div>
           )) : null}
           {stage === "place" ? wrongZoned.map((e) => (
-            <div key={e.id} className="bex-why">{joinLabel(e.label)}: {e.whyZone || whyZone[e.role] || (e.role === "actor" ? "An actor sits OUTSIDE the boundary." : "A use case sits INSIDE the boundary.")}</div>
+            <div key={e.id} className="bex-why">{joinLabel(e.label)}: {e.whyZone || whyZone[e.role] || (e.role === "actor" ? "An actor sits outside the boundary." : "A use case sits inside the boundary.")}</div>
           )) : null}
           {stage === "connect" ? (
             <>
@@ -3331,8 +3328,8 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
                 const reversed = relations.some((a) => a.from === r.to && a.to === r.from && a.kind === r.kind);
                 return (
                   <div key={"x" + i} className="bex-why">{byId[r.from].label} → {byId[r.to].label}: {reversed
-                    ? `right relation, wrong way round — the ${relName} arrow runs ${byId[r.to].label} → ${byId[r.from].label}.`
-                    : `this ${relName} is not part of the diagram — remove it.`}</div>
+                    ? `right relation, wrong way round: the ${relName} arrow runs ${byId[r.to].label} → ${byId[r.from].label}.`
+                    : `this ${relName} is not part of the diagram, so remove it.`}</div>
                 );
               })}
             </>
@@ -3351,21 +3348,21 @@ export function UseCaseBuilder({ prompt, system = "System", elements = [],
 
 export function useCaseBuild(cfg) { return function App() { return React.createElement(UseCaseBuilder, cfg); }; }
 
-/* (There is deliberately NO SequenceWalkthrough here. Two sequence diagrams that are
-   meant to look identical must be shown SIDE BY SIDE — stepping between them hides
-   the very sameness the reader is supposed to notice. See converter-sequence-merge,
-   which lays them out as columns with a compare caption.) */
+/* There is no SequenceWalkthrough here: two sequence diagrams meant to look
+   identical are shown side by side, since stepping between them hides the
+   sameness. See converter-sequence-merge, which lays them out as columns with a
+   compare caption. */
 
 /* ---- comparison captions (shared); tagged "A vs B" labels for any compare figure.
    Tags reuse the mm-cap-tag palette; pass any `kind` ("cpp" | "java" | "asm" | "int").
    Content is JSX so it can carry `<strong>`/`<em>`/`<code className="ui-ic">`. Nothing
-   is hardcoded — reused across compare demos (L08, L09, …).
+   is hardcoded and reused across compare demos (L08, L09, …).
 
-   CompareTitles — a compact header row of tagged one-liners, sits ABOVE a figure:
+   CompareTitles, a compact header row of tagged one-liners, sits above a figure:
      <CompareTitles cols={[{ tag: "C++",  kind: "cpp",  text: "recompile per platform" },
                            { tag: "Java", kind: "java", text: "compile once, run anywhere" }]} />
 
-   CompareCaption — a tagged multi-column summary (+ optional shared punchline) BELOW it:
+   CompareCaption, a tagged multi-column summary (+ optional shared closing line) below it:
      <CompareCaption
        cols={[{ tag: "C++",  kind: "cpp",  children: <>…</> },
               { tag: "Java", kind: "java", children: <>…</> }]}
@@ -3383,10 +3380,10 @@ export function CompareTitles({ cols = [] }) {
 }
 
 /* ---- MemoryCompare: a static, side-by-side reading of a few related stages.
-   Where MemoryScene gives ONE model you step through, this lays the stages out as
-   columns so the DELTA between them is visible at a glance: each column shows a
+   Where MemoryScene gives one model you step through, this lays the stages out as
+   columns so the delta between them is visible at a glance: each column shows a
    declaration, the stack after it runs, a byte-cost chip, and a one-line reading.
-   The cell HIGHLIGHT marks the storage *introduced* at that stage — so a stage
+   The cell highlight marks the storage *introduced* at that stage, so a stage
    that allocates nothing (a local reference) lights up nothing.
 
      compare({ title,
@@ -3419,7 +3416,7 @@ export function MemoryCompare({ title, stages = [], punch, hint, lang = "cpp" })
 }
 
 /* ---- artifact entry points ----
-   A demo is just DATA plus one default export — no JSX, no App wrapper, no
+   A demo is just data plus one default export: no JSX, no App wrapper, no
    `import React`. To create a new artifact:
 
      import { scene, obj, stack } from "@course";
@@ -3500,7 +3497,7 @@ int main() {
       cells: [P(), PVT(), PIN(), S(), SVT(), SIN(), PTR(true)],
       caption: {
         cpp: "`person* ptr = &s;` gives `ptr` the static type `person*` while it holds the address of the **student** object `s`.",
-        intuition: "The pointer's type doesn't change what `s` actually is — the object keeps its own vptr regardless of how you point at it.",
+        intuition: "The pointer's type doesn't change what `s` is: the object keeps its own vptr regardless of how you point at it.",
       },
     },
     {
@@ -3509,11 +3506,11 @@ int main() {
       cells: [P(), PVT(), PIN(), S(true), SVT(true), SIN(true), PTR(true)],
       caption: {
         cpp: "`ptr->intro();` dispatches dynamically along `ptr -> s -> s's vptr -> student::vtable -> student::intro`, running the **derived** override even through a `person*`.",
-        intuition: "Virtual dispatch follows the object's vptr, not the pointer type — a non-virtual call would instead use the static type and run `person::intro`.",
+        intuition: "Virtual dispatch follows the object's vptr, not the pointer type; a non-virtual call would instead use the static type and run `person::intro`.",
       },
     },
   ];
-  return { title: "L06 — virtual dispatch: vptr -> vtable -> function", code, steps };
+  return { title: "L06 virtual dispatch: vptr -> vtable -> function", code, steps };
 }
 
 /* Shared L02 dynamic-memory scene (new -> delete -> dangling). Defined once and
@@ -3532,19 +3529,19 @@ p = nullptr;`;
     { line: 1, cells: [P("0x…c0", true), H("0")],
       caption: {
         cpp: "`new int(0)` asks for memory on the **heap** and returns its address into `p`.",
-        asm: "`new` -> `call operator new` — heap allocation is a library call; the returned address is stored in `p`.",
+        asm: "`new` -> `call operator new`: heap allocation is a library call; the returned address is stored in `p`.",
         intuition: "The pointer `p` lives on the **stack**, but the `int` it owns lives on the **heap**.",
       },
     },
     { line: 2, cells: [P("0x…c0"), H("42")],
       caption: {
         cpp: "`*p = 42;` writes through the pointer into the heap object.",
-        intuition: "Stack variables are freed automatically, but this **heap** object is not — you must free it yourself.",
+        intuition: "Stack variables are freed automatically, but this **heap** object is not, so you must free it yourself.",
       },
     },
     { line: 3, ...(predict ? { predict } : {}), cells: [P("0x…c0", true), H("42", true)],
       caption: {
-        cpp: "`delete p;` releases the heap memory, but `p` still holds the old address — it is now a **dangling** pointer, and reading `*p` here is undefined behaviour.",
+        cpp: "`delete p;` releases the heap memory, but `p` still holds the old address, so it is now a **dangling** pointer, and reading `*p` here is undefined behaviour.",
         asm: "`delete p` -> `call operator delete` frees the block; `p` still holds the freed address (dangling).",
         intuition: "Freeing the **heap** bytes (greyed and struck through) does not change `p`, so its arrow now dangles (red and broken).",
       },

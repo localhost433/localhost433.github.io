@@ -143,9 +143,9 @@ A simplified view:
 
 The width of the address bus determines the maximum directly addressable memory.
 
-## Practice and examples
+## Calculations that come up
 
-The note includes worked examples on:
+Three kinds of calculation recur:
 
 1. **Base conversions:**
    - Binary ↔ decimal.

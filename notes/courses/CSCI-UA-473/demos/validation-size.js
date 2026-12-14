@@ -16,7 +16,7 @@ import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "
    other), and E_out(g) for the hypothesis retrained on all N after folding the
    validation set back in, which does not depend on K at all.
 
-   Read the band, not the curve. On the left it is wide because E_val averages few
+   The band is the informative part. On the left it is wide because E_val averages few
    points; on the right it widens again because g- itself, trained on few points, is
    different every time. The right panel is one of the thousand datasets at the
    current K.

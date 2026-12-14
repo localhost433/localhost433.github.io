@@ -2,18 +2,17 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, CrossOut, diagramCardHeight, ab, cls } from "@course";
 
-/* note 16; DIP. The L16 slide stops at the one-liner, so this figure supplies
-   the standard example the note flags as "beyond the slide". Bad: the
-   high-level NotificationService names the concrete EmailSender — swap email
-   for SMS and the high-level policy class gets edited. Good: both depend on a
-   MessageSender abstraction — the service points DOWN only to an interface,
-   and the concrete senders point UP into it (realization). The "inversion" is
-   that arrow flip: concretions depend on the abstraction, never the reverse.
+/* Note 16; DIP. The L16 lecture stops at the one-liner, so this figure supplies the
+   standard example the note flags as "beyond the lecture". Bad: the high-level
+   NotificationService names the concrete EmailSender, so swapping email for SMS edits
+   the high-level policy class. Good: both depend on a MessageSender abstraction; the
+   service points down only to an interface, and the concrete senders point up into it
+   (realization). The "inversion" is that arrow flip: concretions depend on the
+   abstraction, never the reverse.
 
-   The two designs sit side-by-side under BEFORE/AFTER headers so their headings
-   and relationship shapes compare at a glance. The classes are fine on the left;
-   what's wrong is the DEPENDENCY, so the red X strikes the arrow itself — the
-   two boxes stay clean and the crossed-out relationship reads in the middle. */
+   The two designs sit side by side under before/after headers so headings and
+   relationship shapes compare at a glance. The classes are fine on the left; the
+   dependency is what is wrong, so the red X strikes the arrow itself. */
 
 const svc = cls("NotificationService", [], ["+ notify(msg : String)"]);
 const email = cls("EmailSender", [], ["+ send(msg : String)"]);
@@ -77,10 +76,10 @@ export default function SolidDip() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-hl)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "BEFORE \u2014 policy depends on a detail"), /*#__PURE__*/React.createElement(UmlLink, {
+  }, "Before: policy depends on a detail"), /*#__PURE__*/React.createElement(UmlLink, {
     from: {
       x: B_SVC.right,
       y: B_ARROW_Y
@@ -124,10 +123,10 @@ export default function SolidDip() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 15,
+      fontSize: 14,
       fontWeight: 800
     }
-  }, "AFTER \u2014 both sides depend on the abstraction"), /*#__PURE__*/React.createElement(UmlLink, {
+  }, "After: both sides depend on the abstraction"), /*#__PURE__*/React.createElement(UmlLink, {
     from: {
       x: G_SVC.right,
       y: G_SVC.y + 30
@@ -198,5 +197,5 @@ export default function SolidDip() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "the arrows flipped: concretions point UP into the abstraction \u2014 that flip is the \"inversion\""));
+  }, "the arrows flipped: concretions point UP into the abstraction; that flip is the \"inversion\""));
 }

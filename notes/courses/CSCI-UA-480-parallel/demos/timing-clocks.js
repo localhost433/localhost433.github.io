@@ -7,8 +7,8 @@ import { timingRun } from "@course/logic";
 /* Three clocks on one threaded region (note 06).
    Each thread runs 2 s of its own code and 0.25 s in the kernel, on its own core.
    Toggle a 1.5 s wait on thread B (blocked on a message, asleep, off the CPU). The
-   readout is what a stopwatch, `time prog` and clock() would each report. The point
-   is the gap: clock() adds the threads' CPU time together, so it grows with the
+   readout is what a stopwatch, `time prog` and clock() would each report. The gap
+   between them: clock() adds the threads' CPU time together, so it grows with the
    thread count while the stopwatch does not, and it never sees time spent waiting.
    The readout sits beside the timeline (below it on a phone); the note's prose after
    the figure draws the conclusion (reported run-times are wall-clock times). */

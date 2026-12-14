@@ -3,7 +3,7 @@ title: "Polymorphism, Virtual Functions & the Diamond Problem"
 date: "2026-06-03/08"
 ---
 
-[Inheritance (L05)](note.html?course=CSCI-UA-470&note=05-inheritance) ended on early binding: the compiler resolving every call from declared types alone. This note is about what happens when that default is wrong — why a `Person*` pointing at a `Student` still runs `Person::intro()`, what `virtual` changes under the hood, and what multiple inheritance does to the object when two bases share an ancestor.
+[Inheritance (L05)](note.html?course=CSCI-UA-470&note=05-inheritance) ended on early binding: the compiler resolving every call from declared types alone. This note is about what happens when that default is wrong: why a `Person*` pointing at a `Student` still runs `Person::intro()`, what `virtual` changes under the hood, and what multiple inheritance does to the object when two bases share an ancestor.
 
 ## Early (static) binding
 
@@ -50,7 +50,7 @@ ptr->intro();          // "I am a student"  <- runtime type wins
 
 Mechanically, a class with virtual methods gets a hidden vtable, one per class, and each object stores a pointer to it. The call dereferences that pointer at runtime to find the right implementation.
 
-Step through the actual `L06/p1.cpp`. The dispatch follows object -> vptr -> vtable -> function, so a `person*` still runs `student::intro`:
+The dispatch follows object -> vptr -> vtable -> function, so a `person*` pointing at a student runs `student::intro`. Step through it:
 
 ```artifact src=demos/mem-vtable.jsx
 ```
@@ -67,8 +67,8 @@ The vptr costs space. The first virtual function adds a hidden pointer to every 
 
 ## Polymorphism
 
-- **Polymorphism** — the ability to hold objects of different types through a common base pointer, and call one method they all share, each running its own implementation.
-- **Overriding** — providing a different implementation for an inherited method. It is what lets each subclass supply its own version of the shared method above.
+- **Polymorphism**: the ability to hold objects of different types through a common base pointer, and call one method they all share, each running its own implementation.
+- **Overriding**: providing a different implementation for an inherited method. It is what lets each subclass supply its own version of the shared method above.
 
 ```cpp
 class Person   { public: virtual void intro() = 0; };
@@ -81,7 +81,7 @@ for (Person* p : people)
     p->intro();        // each prints its own message -- different impl per type
 ```
 
-`virtual` is what makes that loop work. It is written once against `Person*`, and every subclass runs its own implementation.
+The loop works because of `virtual`: it is written once against `Person*`, and every subclass runs its own implementation.
 
 ## Pure virtual methods and abstract classes
 
@@ -126,7 +126,7 @@ This is C++'s tool for abstraction: the base defines the interface, the subclass
 
 ## Resolving inherited members
 
-When two bases declare the same name, pick one with `using`, qualify each access (`t.Teacher::x`), or redefine the member in the derived class -- any of the three resolves the ambiguity. Method dispatch is unchanged by multiple inheritance: early-bound by default, `virtual` for late binding, exactly as in single inheritance.
+When two bases declare the same name, pick one with `using`, qualify each access (`t.Teacher::x`), or redefine the member in the derived class -- any of the three resolves the ambiguity. Method dispatch is unchanged by multiple inheritance: early-bound by default, `virtual` for late binding, as in single inheritance.
 
 ## The diamond problem
 
@@ -149,7 +149,7 @@ The name comes from the shape: `Teacher` and `Student` both derive from `Person`
 
 Each box is a class; arrows mean "inherits from." Node colours match the plain-diamond byte-layout demo below -- Person (blue), Teacher (green), Student (amber), TA (purple). (The virtual-diamond demo assigns its own colours.)
 
-Building a `TA` makes it "a Teacher" and "a Student", so it ends up with two copies of everything in `Person`. The consequence is ambiguity — there are two `name`s and the compiler cannot pick:
+Building a `TA` makes it "a Teacher" and "a Student", so it ends up with two copies of everything in `Person`. The consequence is ambiguity: there are two `name`s and the compiler cannot pick:
 
 ```cpp
 TA t;
@@ -191,11 +191,11 @@ That shared `Person` is relocated to the end of the object, and each branch find
 ```artifact src=demos/mem-diamond.jsx
 ```
 
-The offset has to be looked up at run time because it depends on the complete object: a standalone `Student` keeps its `Person` close by, but inside a `TA` the shared `Person` sits much further along. Same `this->name`, different offset.
+The offset has to be looked up at run time because it depends on the complete object: a standalone `Student` keeps its `Person` close by, but inside a `TA` the shared `Person` sits much further along, so the same `this->name` needs a different offset.
 
 `age` behaves differently from `name`. `t.name` is clean only because virtual inheritance leaves one shared `Person` for it to live in. `age` is declared separately in `Teacher` (`25`), `Student` (`20`), and `TA` (`27`), never in `Person`. So `t.age` is unambiguous for another reason: `TA::age` (`27`) hides the inherited `Teacher::age` and `Student::age`, and you reach the others with `t.Teacher::age` / `t.Student::age`. Had `age` instead lived in `Person`, virtual inheritance would again give one shared copy (fine), while a non-virtual diamond would give two `Person`s, making `t.age` ambiguous and forcing the same qualification you saw break `t.name` above.
 
-The L06 program (`code/lectures/L06/main.cpp`) prints from every constructor and destructor. Step through it to see the shared `Person` built once, first, by the most-derived class, and destroyed last:
+Printing from every constructor and destructor shows the shared `Person` built once, first, by the most-derived class, and destroyed last:
 
 ```artifact src=demos/trace-l06-diamond.jsx
 ```
@@ -216,12 +216,12 @@ Java does not allow a class to extend more than one class -- **precisely to dodg
 
 ## Practice
 
-First predict the dispatch itself. Step to the `ptr->intro()` call and, before revealing it, decide which body runs when a `person*` points at a `student`:
+Predict which body runs at the `ptr->intro()` call when a `person*` points at a `student`, then reveal it:
 
 ```artifact src=demos/practice-06-predict.jsx
 ```
 
-Then the conceptual round — virtual dispatch, abstract classes, and the diamond are the core of the C++ OOP material:
+Dispatch, abstract classes, and the diamond:
 
 ```artifact src=demos/practice-06-mcq.jsx
 ```

@@ -5,7 +5,7 @@ date: 2026-01-28
 
 ## 1. Introduction
 
-So far, we have looked at single random variables. In many applications, we are interested in the relationship between two or more random variables simultaneously (e.g., modeling height and weight). This lecture formalizes **Joint Distributions** for random vectors $(X, Y)$.
+So far, we have looked at single random variables. In many applications, we are interested in the relationship between two or more random variables simultaneously (e.g., modeling height and weight). Joint distributions describe random vectors $(X, Y)$.
 
 ---
 

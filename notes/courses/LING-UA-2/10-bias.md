@@ -7,7 +7,7 @@ date: 2025-11-06/11
 
 **Definition**
 - **Implicit bias**: behavior shaped by **unconscious** or **unintended** attitudes and stereotypes (Moss-Racusin et al. 2012).
-- Names make social categories (gender, race, ethnicity) **immediately visible** and thus become a site where implicit bias shows up.
+- Names make social categories (gender, race, ethnicity) **immediately visible**, so they become a site where implicit bias shows up.
 
 **Key idea**
 - By holding everything else constant (CV, resume, email) and only changing the **name**, we can detect how bias influences:
@@ -106,7 +106,7 @@ date: 2025-11-06/11
   - Other combinations (for example, **foreign education**), and mixed names (Anglo first + non-Anglo last).
 - Outcome: **callback rate** for interviews.
 
-**Key patterns (as summarized in class)**
+**Key patterns**
 - Resumes with **Anglo names + Canadian credentials** received the **highest callback rates**.
 - Holding credentials constant, adding a clearly **non-Anglo name** reduced callbacks.
 - An Anglo first name combined with a non-Anglo last name did **not fully remove** the penalty.
@@ -153,7 +153,7 @@ date: 2025-11-06/11
 **Connection to names**
 - A name may:
   - Raise expectations of a certain accent,
-  - Serve as a reason to treat someone as “other” or “less qualified”.
+  - Become a reason to treat someone as “other” or “less qualified”.
 
 ---
 
@@ -177,9 +177,3 @@ date: 2025-11-06/11
   - Monitoring response patterns and outcomes.
 - How do people **strategically choose** or **modify** names to navigate these biases?
 
----
-
-## Summary
-
-- Experimental designs that hold everything constant except the **name** reveal pervasive **implicit bias**.
-- Names are a major channel through which **social inequality** is reproduced, even when people believe they are acting “objectively”.

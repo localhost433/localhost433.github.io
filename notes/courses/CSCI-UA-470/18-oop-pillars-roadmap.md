@@ -21,8 +21,8 @@ The back half of the course introduces no fifth pillar. It deepens these four id
 - Java I/O and `final`: text files, binary files, serialization, and `final` are covered in [Java Files, Serialization & final](note.html?course=CSCI-UA-470&note=10-java-files-final).
 - JVM mechanics: bytecode, class loading, runtime areas, interpretation, JIT compilation, and garbage collection are covered in [JVM, Bytecode & Runtime Architecture](note.html?course=CSCI-UA-470&note=11-jvm-runtime).
 - Systematic Java/C++ comparison: the consolidated table of Java versus C++ rules is in [Java vs. C++: Systematic Comparison](note.html?course=CSCI-UA-470&note=17-java-cpp-systematic-comparison).
-- UML and design patterns: reusable notations and designs, built mostly from inheritance, abstraction, and polymorphism. UML is developed in [UML & Use Case Diagrams](note.html?course=CSCI-UA-470&note=12-uml-use-case-diagrams), and each class-diagram relationship is translated back into Java in [From Class Diagram to Code](note.html?course=CSCI-UA-470&note=15-uml-to-code). The pattern catalog splits three ways — how objects are made ([Creational](note.html?course=CSCI-UA-470&note=19-creational-patterns)), how they are composed ([Structural](note.html?course=CSCI-UA-470&note=20-structural-patterns)), and how they talk (Behavioral, split across [note 21](note.html?course=CSCI-UA-470&note=21-behavioral-patterns) and [note 22](note.html?course=CSCI-UA-470&note=22-behavioral-patterns-ii)) — and every one of the twenty is one of these four pillars applied to a recurring problem.
-- Design judgment: the five SOLID principles — rules for which designs survive change, built on all four pillars — are covered in [SOLID Principles](note.html?course=CSCI-UA-470&note=16-solid).
+- UML and design patterns: reusable notations and designs, built mostly from inheritance, abstraction, and polymorphism. UML is developed in [UML & Use Case Diagrams](note.html?course=CSCI-UA-470&note=12-uml-use-case-diagrams), and each class-diagram relationship is translated back into Java in [From Class Diagram to Code](note.html?course=CSCI-UA-470&note=15-uml-to-code). The pattern catalog splits three ways: how objects are made ([Creational](note.html?course=CSCI-UA-470&note=19-creational-patterns)), how they are composed ([Structural](note.html?course=CSCI-UA-470&note=20-structural-patterns)), and how they talk (Behavioral, split across [note 21](note.html?course=CSCI-UA-470&note=21-behavioral-patterns) and [note 22](note.html?course=CSCI-UA-470&note=22-behavioral-patterns-ii)), and every one of the twenty is one of these four pillars applied to a recurring problem.
+- Design judgment: the five SOLID principles (rules for which designs survive change, built on all four pillars) are covered in [SOLID Principles](note.html?course=CSCI-UA-470&note=16-solid).
 - The process around all of it: which phase of a development cycle each of the above belongs to, who owns it, and what a design skill is worth once a model can write the code, are in [The SDLC, the Roles & Design in the AI Era](note.html?course=CSCI-UA-470&note=23-design-in-the-ai-era). That note is the frame; this one is the map.
 
 ### Inheritance shapes, and who allows which
@@ -65,9 +65,7 @@ Read the C++ equivalent row top-to-bottom as a spectrum of implementation. A con
 
 > This row supersedes the brief equivalence note at the end of [C++ vs. Java](note.html?course=CSCI-UA-470&note=08-cpp-vs-java) and the abstract-method table in [note 09's v4](note.html?course=CSCI-UA-470&note=09-polymorphism-design-java). Both point here.
 
-### Why an interface isn't just "an abstract class with no fields"
-
-Two practical differences:
+### How an interface differs from an abstract class with no fields
 
 - Multiple implementation. A class extends at most one (abstract) class, but it can implement any number of interfaces. That is Java's controlled substitute for multiple inheritance.
 - Modern interfaces are not purely abstract. Since the contract-only days, Java has added `default` methods (a body the implementer inherits unless it overrides), `static` helpers, and `private` helpers. So "interface = all pure virtual" is the original picture; the C++ equivalence row captures that clean mental model, while real Java interfaces have grown a few concrete corners.
@@ -84,7 +82,7 @@ Two practical differences:
 
 ## Practice
 
-Tie the pillars together — the four-pillar taxonomy, the define-vs-create distinction, and the concrete/abstract/interface trio this note settles:
+Questions on the four-pillar taxonomy, the define-vs-create distinction, and the concrete/abstract/interface trio:
 
 ```artifact src=demos/practice-18-mcq.jsx
 ```

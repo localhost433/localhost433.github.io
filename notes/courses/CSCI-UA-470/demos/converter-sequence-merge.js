@@ -3,15 +3,13 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 import React from "react";
 import { SequenceDiagram, CompareCaption, converterSeqKgLb, converterSeqCmInch } from "@course";
 
-/* note 14, the duplication, one level in. Realizing each use case as a sequence
-   diagram gives two diagrams of the SAME shape, and the only honest way to show that
-   is to have BOTH on screen at once: stepping between them hides the very sameness
-   the reader is meant to notice. They are stacked (not columned) so each renders at
-   full width and the message labels stay legible — side-by-side halves the scale and
-   the mono text turns to mush. Read them one under the other: every participant,
-   message, activation bar and return matches, and exactly two things differ — the
-   dialog class and the worker's method. That is the cue to generalize;
-   converter-sequence-one shows what is left afterwards. */
+/* Note 14, the duplication, one level in. Realizing each use case as a sequence
+   diagram gives two diagrams of the same shape; both are on screen at once so the
+   match is visible. They are stacked (not columned) so each renders at full width
+   and the message labels stay legible. Every participant, message, activation bar
+   and return matches, and exactly two things differ: the dialog class and the
+   worker's method. That is the cue to generalize; converter-sequence-one shows
+   what is left afterwards. */
 
 const Panel = ({
   title,
@@ -32,13 +30,13 @@ const Panel = ({
   }
 }, /*#__PURE__*/React.createElement("div", {
   style: {
-    fontSize: 13.5,
-    fontWeight: 900,
+    fontSize: 13,
+    fontWeight: 700,
     color: "var(--mm-cell-fg)"
   }
 }, title), /*#__PURE__*/React.createElement("div", {
   style: {
-    fontSize: 10.5,
+    fontSize: 11,
     color: "var(--mm-muted)"
   }
 }, sub)), /*#__PURE__*/React.createElement(SequenceDiagram, _extends({}, spec, {
@@ -51,7 +49,7 @@ export default function ConverterSequenceMerge() {
     style: {
       display: "none"
     }
-  }, "The two conversions realized as sequence diagrams \u2014 the same shape twice"), /*#__PURE__*/React.createElement(Panel, {
+  }, "The two conversions realized as sequence diagrams, the same shape twice"), /*#__PURE__*/React.createElement(Panel, {
     title: "Convert Kg \u2192 Lb",
     sub: "use case 1",
     spec: converterSeqKgLb,
@@ -59,7 +57,7 @@ export default function ConverterSequenceMerge() {
   }), /*#__PURE__*/React.createElement(Panel, {
     rule: true,
     title: "Convert Cm \u2192 Inch",
-    sub: "use case 2 \u2014 the same diagram, twice over",
+    sub: "use case 2: the same diagram, twice over",
     spec: converterSeqCmInch,
     label: "Sequence diagram for Convert Cm to Inch: identical in every respect to the Kg to Lb diagram above, except that the dialog is CmInchGUI and the call is convertCmToInch(amount)."
   }), /*#__PURE__*/React.createElement(CompareCaption, {
@@ -84,7 +82,7 @@ export default function ConverterSequenceMerge() {
         className: "ui-ic"
       }, "convertCmToInch(amount)"), ".")
     }],
-    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "Two diagrams, one shape. The unit is doing the work of an ", /*#__PURE__*/React.createElement("em", null, "identity"), " when it should be doing the work of a ", /*#__PURE__*/React.createElement("em", null, "parameter"), " \u2014 so give ", /*#__PURE__*/React.createElement("code", {
+    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "The two diagrams have the same shape, and the unit is the only difference. Make it a ", /*#__PURE__*/React.createElement("em", null, "parameter"), ": give ", /*#__PURE__*/React.createElement("code", {
       className: "ui-ic"
     }, "Converter"), " a single ", /*#__PURE__*/React.createElement("code", {
       className: "ui-ic"

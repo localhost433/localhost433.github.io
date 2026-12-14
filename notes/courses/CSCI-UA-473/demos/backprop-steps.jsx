@@ -4,7 +4,7 @@ import { useClassColors, Figure, FigureSvg, useSteps, StepNav, useWidth } from "
 /* Backpropagation on a network small enough to do by hand (note 13).
 
    Two inputs, two sigmoid hidden units, one linear output, squared loss
-   E = (y - t)^2 / 2, biases left out so the picture stays readable. The numbers:
+   E = (y - t)^2 / 2, biases left out. The numbers:
 
      x = (1, 0.5), t = 1
      W1 = [[0.4, -0.2], [-0.5, 0.6]]   (row j = weights into hidden unit j)
@@ -15,8 +15,8 @@ import { useClassColors, Figure, FigureSvg, useSteps, StepNav, useWidth } from "
              delta_j = sigma'(a_j) W2_j delta_out = (-0.184, 0.108),
              dE/dW1[j][i] = delta_j x_i, dE/dW2[j] = delta_out z_j.
    The last step checks every gradient against a central finite difference
-   (E(w + h) - E(w - h)) / 2h with h = 1e-5, computed here from forward() alone;
-   they agree to about 1e-11 (verified in node before the figure was trusted).
+   (E(w + h) - E(w - h)) / 2h with h = 1e-5, computed from forward() alone; they
+   agree to about 1e-11.
 
    Six clicks, forward then backward. The step that shows delta_out leaves the
    hidden deltas blank, so the note's question (which hidden unit gets the larger

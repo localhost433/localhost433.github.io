@@ -1,13 +1,11 @@
 /* AUTO-GENERATED from pattern-flyweight-heap.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, stack, glob, obj } from "@course";
 
-/* note 20; Flyweight's payoff, in the heap. Four requests, two objects: the two
-   "hit" steps allocate nothing at all, and the repo's arrows show why — the second
-   red car request lands on the cell the first one created.
+/* Note 20: Flyweight's payoff in the heap. Four requests, two objects: the two "hit"
+   steps allocate nothing, and the repo's arrows show why (the second red car request
+   lands on the cell the first created).
 
-   Companion to pattern-flyweight, which shows the same story as a method body. The
-   pair is deliberate: the cache logic is easy to read and easy to nod along to, and
-   the memory picture is where "shared" stops being a word and becomes an address. */
+   Companion to pattern-flyweight, which shows the same story as a method body. */
 
 const code = `v = VehicleFactory.getVehicle(car,  red);    // miss
 v = VehicleFactory.getVehicle(car,  red);    // hit
@@ -68,13 +66,13 @@ const steps = [{
   cells: [V("car1", true), CAR(true), REPO([CAR_ENTRY], true)],
   caption: {
     java: "`repo` is empty, so this is a **miss**: `new Car(\"red\")` runs, the object is filed under `car·red`, and the reference is returned.",
-    intuition: "The first request for any (type, colour) pair costs exactly what it cost before the pattern."
+    intuition: "The first request for any (type, colour) pair costs what it cost before the pattern."
   }
 }, {
   line: 2,
   cells: [V("car1", true), CAR(true), REPO([CAR_ENTRY])],
   caption: {
-    java: "Same type, same colour — a **hit**. `repo.get(car, red)` returns the existing reference and `new` never runs.",
+    java: "Same type, same colour: a **hit**. `repo.get(car, red)` returns the existing reference and `new` never runs.",
     intuition: "Nothing appeared on the heap. `v` is now a second name for the object step 1 made."
   }
 }, {
@@ -82,14 +80,14 @@ const steps = [{
   cells: [V("bike1", true), CAR(), BIKE(true), REPO([CAR_ENTRY, BIKE_ENTRY], true)],
   caption: {
     java: "A pair the repo has not seen: **miss**. One more object, one more entry.",
-    intuition: "The heap grows once per **distinct** pair, not once per request — which is the whole trade."
+    intuition: "The heap grows once per **distinct** pair, so it stays smaller than the number of requests."
   }
 }, {
   line: 4,
   cells: [V("car1", true), CAR(true), BIKE(), REPO([CAR_ENTRY, BIKE_ENTRY])],
   caption: {
-    java: "Back to `car·red` — **hit** again. Four requests have now been served by two objects.",
-    intuition: "Scale that loop to a thousand frames and the number of requests keeps climbing while the heap stays at two objects. That gap is the pattern."
+    java: "Back to `car·red`: **hit** again. Four requests have now been served by two objects.",
+    intuition: "Scale that loop to a thousand frames and the number of requests keeps climbing while the heap stays at two objects. The gap between requests and objects is what Flyweight saves."
   }
 }];
 export default scene({

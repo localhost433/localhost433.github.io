@@ -2,17 +2,16 @@
 import React from "react";
 import { patternFigure, DiagramCard, ClassTree, treeLayout, SvgCode, svgCodeSize, ab } from "@course";
 
-/* note 20; "Composition" as L19 names it (Composite in the catalog; the note's
-   prose carries that aside, and the collision with note 14's composition EDGE).
+/* Note 20: "Composition" as L19 names it (Composite in the catalog; the note's prose
+   covers that and the collision with note 14's composition edge).
 
-   Two things have to be visible at once for the pattern to land: `Folder` holds a
-   list of the PARENT type, and `Folder.browse()` calls `browse()` on whatever is in
-   that list. That is the recursion, and it is why one `browse()` call on the top
-   folder prints an arbitrarily deep tree without the caller knowing the depth.
+   `Folder` holds a list of the parent type, and `Folder.browse()` calls `browse()` on
+   whatever is in that list. That recursion is why one `browse()` call on the top
+   folder prints a tree of any depth without the caller knowing the depth.
 
-   The self-composition edge is hand-routed (right, up, left) rather than left to
-   UmlLink's elbow, because the direct route would cut straight through the
-   inheritance fork. The filled diamond sits at Folder — the WHOLE end, per note 14. */
+   The self-composition edge is hand-routed (right, up, left) because UmlLink's elbow
+   would cut through the inheritance fork. The filled diamond sits at Folder, the
+   whole end, per note 14. */
 
 const PAD = 14,
   CARD_W = 168,
@@ -92,7 +91,7 @@ const GOOD = {
     textAnchor: "end",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "0..*"), /*#__PURE__*/React.createElement(SvgCode, {
@@ -108,7 +107,7 @@ const GOOD = {
   }))
 };
 export default patternFigure({
-  title: "Composition — one call, any depth",
+  title: "Composition",
   intent: "[ Define a common interface for all granularities and to treat group of objects similarly ]",
   bad: {
     lang: "java",
@@ -119,7 +118,7 @@ export default patternFigure({
         for (Object child : ((Folder) node).items)
             show(child);              // and the cast happens again, one level down
 }`,
-    note: "The caller carries the whole tree structure. Every level costs an `instanceof`, a cast, and a decision — and the moment a third node type appears (a shortcut, an archive), every one of these methods reopens."
+    note: "The caller carries the whole tree structure. Every level costs an `instanceof`, a cast, and a decision, and the moment a third node type appears (a shortcut, an archive), every one of these methods reopens."
   },
   good: GOOD,
   client: {
@@ -134,7 +133,7 @@ fldr1.items.add(f2);
 f1.browse();      // prints f1's content
 f2.browse();      // prints f2's content
 fldr1.browse();   // prints [ f1's content, f2's content ]`,
-    note: "The last three lines are the pattern. A leaf and a whole subtree are called **exactly the same way** — and `fldr1` could contain folders containing folders without one character of this changing."
+    note: "The last three lines are the pattern. A leaf and a whole subtree are called **the same way**, and `fldr1` could contain folders containing folders without any change to this code."
   },
   caption: {
     cols: [{
@@ -154,12 +153,12 @@ fldr1.browse();   // prints [ f1's content, f2's content ]`,
         className: "ui-ic"
       }, "Folder"), " holds ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "List<item>"), " \u2014 the ", /*#__PURE__*/React.createElement("strong", null, "parent"), " type, not ", /*#__PURE__*/React.createElement("code", {
+      }, "List<item>"), ", the ", /*#__PURE__*/React.createElement("strong", null, "parent"), " type, not ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "List<File>"), ". That one choice is what lets folders nest, and what makes ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
       }, "browse()"), " recurse.")
     }],
-    punch: "The test for this pattern is the self-reference: the composite holds a collection of the abstraction it itself implements. Take that away and you have an ordinary has-a, not a Composite."
+    punch: "The test for this pattern is the self-reference: the composite holds a collection of the abstraction it itself implements. Without it the relationship is an ordinary has-a."
   }
 });

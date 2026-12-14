@@ -93,7 +93,7 @@ A pointer holds a memory address. What it points *at* can live in different regi
 
 A pointer's size depends on the machine architecture (e.g., 8 bytes on a 64-bit CPU). The zero pointer is written `NULL` or, preferably, `nullptr` (the equivalent of Java's `null`).
 
-A pointer is just a variable holding an address -- and that address can sit in **any** of the four segments, including the code segment (a *function pointer*). Step through each case on the textbook memory model:
+A pointer is just a variable holding an address -- and that address can sit in **any** of the four segments, including the code segment (a *function pointer*). Step through each case on a memory diagram:
 
 ```artifact src=demos/mem-segments.jsx
 ```
@@ -140,19 +140,19 @@ delete p;
 p = nullptr;
 ```
 
-Walk the full lifecycle on the textbook memory model -- allocate on the heap, use it, free it, and see exactly when a pointer becomes *dangling*:
+Allocate on the heap, use it, free it, and watch the moment a pointer becomes *dangling*:
 
 ```artifact src=demos/mem-heap.jsx
 ```
 
 ## Practice
 
-First predict the dangling moment. Step to `delete p;` and, before it is revealed, decide what happens to `p` and the heap block:
+Predict what happens to `p` and the heap block at `delete p;` before the step reveals it:
 
 ```artifact src=demos/practice-02-predict.jsx
 ```
 
-Then the conceptual round — the pointer/reference model and its manual cleanup are the parts that differ most from Java:
+Pointers, references, and manual cleanup differ most from Java:
 
 ```artifact src=demos/practice-02-mcq.jsx
 ```

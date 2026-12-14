@@ -2,22 +2,21 @@
 import { classBuild } from "@course";
 
 /* note 14 practice; build the class box the note's notation section describes.
-   The marks exams lose are all here: the visibility symbol on the left, the type
-   AFTER the colon (the reverse of the Java/C++ order the course drilled for
-   thirteen notes), the void rule (`describe()` returns nothing, so it carries NO
-   return type — UML omits `: void`), and which of the five lines joins Circle to
-   Shape. `radius` is private data; `area()` and `describe()` are the public
-   interface; a Circle IS-A Shape, so the line is generalization (the hollow
+   Checks the visibility symbol on the left, the type after the colon (the
+   reverse of the Java/C++ order), the void rule (`describe()` returns nothing, so
+   it carries no return type; UML omits `: void`), and which of the five lines joins
+   Circle to Shape. `radius` is private data; `area()` and `describe()` are the
+   public interface; a Circle is-a Shape, so the line is generalization (the hollow
    triangle pointing at the parent), not aggregation or association. */
 
 export default classBuild({
-  prompt: "Build the UML class box for Circle: stamp each member's visibility and drop each type after its colon — note that describe() returns nothing, so it takes no return type at all — then pick the line to Shape.",
+  prompt: "Build the UML class box for Circle: stamp each member's visibility and drop each type after its colon. Note that describe() returns nothing, so it takes no return type at all. Then pick the line to Shape.",
   className: "Circle",
   abstract: false,
   attributes: [
     { vis: "-", name: "radius", type: "double",
-      whyVis: "`radius` is hidden data → `-` private, not `+` public.",
-      whyType: "The type goes AFTER the colon: `radius : double`, not `double radius` — the reverse of Java/C++." },
+      whyVis: "`radius` is hidden data, so it is `-` private.",
+      whyType: "The type goes **after** the colon: `radius : double`. Java and C++ write the type first; UML writes it second." },
   ],
   operations: [
     { vis: "+", name: "area()", ret: "double",
@@ -32,6 +31,6 @@ export default classBuild({
     kind: "generalize",
     parentAbstract: true,
     parentSections: [{ rows: [] }, { rows: [{ text: "+ area() : double", italic: true }] }],
-    why: "A Circle IS-A Shape, so the line is generalization — a hollow triangle pointing at the parent. Aggregation/composition (the diamonds) are has-a; association is a plain use link.",
+    why: "A Circle IS-A Shape, so the line is generalization, a hollow triangle pointing at the parent. Aggregation/composition (the diamonds) are has-a; association is a plain use link.",
   },
 });

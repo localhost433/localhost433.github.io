@@ -3,17 +3,14 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useR
 
 /* Ax as a linear combination of the columns of A (note 02).
 
-   The lecture gives the rule abstractly — y = Σ xᵢaᵢ — after
-   the concrete IT-spending example, and the note points out that these
-   are two readings of one operation. Drawn on the lecture's own numbers, the rule
-   stops being notation: the answer column is literally the first column scaled by
-   the desktop price plus the second scaled by the laptop price.
+   The lecture gives the rule abstractly (y = Σ xᵢaᵢ) after the concrete IT-spending
+   example, and the note points out that these are two readings of one operation. Drawn
+   on the lecture's numbers: the answer column is the first column scaled by the
+   desktop price plus the second scaled by the laptop price.
 
-   Revealed in that order, because the whole figure is an equality being derived:
-   each column is picked out, scaled by its own price, and only then added, so the
-   "linear combination" is something you watch happen rather than a caption under a
-   finished equation. One beat per operand — splitting the two scaled columns apart
-   is the difference between an animation and a diagram that fades in. */
+   Revealed in that order: each column is picked out, scaled by its own price, and only
+   then added. One beat per operand, with the two scaled columns split apart before
+   they are summed. */
 
 const A = [[2, 4], [1, 5], [3, 5], [2, 7]];
 const X = [1000, 3000];

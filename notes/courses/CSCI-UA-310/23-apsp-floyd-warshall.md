@@ -5,7 +5,7 @@ date: 2026-04-20
 
 ## Roadmap
 
-This lecture covers the **All-Pairs Shortest Paths (APSP)** problem. We motivate the problem, review naive approaches, and develop the **Floyd-Warshall** algorithm via dynamic programming.
+These notes cover the **All-Pairs Shortest Paths (APSP)** problem. We motivate the problem, review naive approaches, and develop the **Floyd-Warshall** algorithm via dynamic programming.
 
 1. **APSP Problem**: Definition and input format.
 2. **Naive Approaches**: Running Dijkstra/Bellman-Ford for each source.
@@ -19,8 +19,7 @@ This lecture covers the **All-Pairs Shortest Paths (APSP)** problem. We motivate
 
 **Why Dijkstra doesn't handle negative weights**:
 
-Even with no negative cycles, Dijkstra can give wrong answers. Example: $s \to b$ with weight 10, $s \to d$ with weight 100, $d \to c$ with weight $-200$, $c \to b$ with weight 1. Dijkstra returns $\delta(s,b) = 10$ but the true answer is $-99$ (path $s \to d \to c \to b$). The algorithm is "too greedy."
-
+Even with no negative cycles, Dijkstra can give wrong answers. Example: $s \to b$ with weight 10, $s \to d$ with weight 100, $d \to c$ with weight $-200$, $c \to b$ with weight 1. Dijkstra returns $\delta(s,b) = 10$ but the true answer is $-99$ (path $s \to d \to c \to b$).
 **Input**: Directed graph $G = (V, E)$ with weight function $w: E \to \mathbb{R}$, no negative cycles. Graph given as an $n \times n$ weight matrix:
 
 $$W[u,v] = \begin{cases} 0 & \text{if } u = v \\ w(u,v) & \text{if } (u,v) \in E \\ \infty & \text{if } (u,v) \notin E \end{cases}$$

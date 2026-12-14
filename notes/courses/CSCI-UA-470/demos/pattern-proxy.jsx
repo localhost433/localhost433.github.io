@@ -1,14 +1,13 @@
 import React from "react";
 import { patternFigure, DiagramCard, diagramCardHeight, UmlLink, SvgCode, svgCodeSize } from "@course";
 
-/* note 20; Proxy. Two cards and one edge; the whole pattern is that the LEFT card
-   keeps the name and the interface of the right one. The deck's punch is the
-   crossed-out `delete` in the client half: three query kinds go in, two come out,
-   and the client's code never said anything about it.
+/* Note 20; Proxy. Two cards and one edge: the left card keeps the name and the
+   interface of the right one. The crossed-out `delete` in the client half shows
+   three query kinds going in and two coming out, with no change in the client's code.
 
-   Drawn without a hierarchy on purpose — the deck doesn't give one, and the point
-   is not polymorphism, it is that the caller's `new DBCNN(...)` now hands back
-   something that stands in front of the real object. */
+   Drawn without a hierarchy, since the lecture does not give one; what matters is
+   that the caller's `new DBCNN(...)` now returns something that stands in front of
+   the real object. */
 
 const PAD = 14, CARD_W = 190, GAP = 200;
 
@@ -32,7 +31,7 @@ const W = Math.round(realX + CARD_W + PAD);
 const H = Math.round(axis + Math.max(ph, rh) / 2 + 22 + body.h + PAD);
 
 export default patternFigure({
-  title: "Proxy — same door, new doorman",
+  title: "Proxy",
   intent: "[ Control Access ]",
   bad: {
     lang: "java",
@@ -41,7 +40,7 @@ dbc.runQuery(q);        // q may be:  insert   select   delete
 
 // nothing in the type system, and nothing at the call site,
 // distinguishes a query that reads from one that destroys`,
-    note: "Every caller reaches the real connection directly, so every restriction has to be enforced at every call site — by convention, review, or hope. Miss one and the rule is not a rule.",
+    note: "Every caller reaches the real connection directly, so every restriction has to be enforced at every call site, by convention or review. One missed call site breaks the rule.",
   },
   good: {
     width: W, height: H, viewBox: `0 0 ${W} ${H}`, maxWidth: 700,
@@ -49,9 +48,9 @@ dbc.runQuery(q);        // q may be:  insert   select   delete
     node: (
       <g>
         <text x={PAD + CARD_W / 2} y={PAD + 8} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700, letterSpacing: ".05em" }}>PROXY</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>Proxy</text>
         <text x={realX + CARD_W / 2} y={PAD + 8} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700, letterSpacing: ".05em" }}>REAL SUBJECT</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>Real subject</text>
         <DiagramCard x={PAD} y={axis - ph / 2} w={CARD_W} title={PROXY.title} sections={PROXY.sections} sub={1} />
         <UmlLink from={{ x: PAD + CARD_W, y: axis }} to={{ x: realX, y: axis }} kind="assoc" label="forwards to" />
         <DiagramCard x={realX} y={axis - rh / 2} w={CARD_W} title={REAL.title} sections={REAL.sections} neutral />
@@ -61,10 +60,10 @@ dbc.runQuery(q);        // q may be:  insert   select   delete
   },
   client: {
     lang: "java",
-    label: "client code — unchanged",
+    label: "client code, unchanged",
     code: `DBCNN dbc = new DBCNN(db_name);
 dbc.runQuery(q);        //  insert  ✓    select  ✓    delete  ✗`,
-    note: "Character for character the same as before. The client did not opt in, cannot opt out, and has no way to reach past the proxy — which is the only way an access rule ever actually holds.",
+    note: "The client code is unchanged. The client did not opt in, cannot opt out, and cannot reach past the proxy, so the access rule always applies.",
   },
   caption: {
     cols: [

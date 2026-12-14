@@ -841,7 +841,7 @@ document.getElementById("exam-intro").innerHTML = window.EXAM.introHtml +
     '<div style="margin-top:12px"><button class="btn-primary" id="btn-resume">Resume</button> ' +
     '<button class="nbtn" id="btn-fresh">Start over</button></div></div></div>';
   document.getElementById("btn-resume").onclick = function(){
-    // Re-read and re-validate at click time so a race/edit can't slip a stale or
+    // Re-read and re-validate at click time so a race/edit cannot slip a stale or
     // incompatible state through.
     const raw2 = getProgress();
     const st2 = raw2 ? deserializeProgress(raw2) : null;

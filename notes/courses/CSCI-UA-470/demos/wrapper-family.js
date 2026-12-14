@@ -2,11 +2,11 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge } from "@course";
 
-/* note 20, the section that earns the note. Four of L19's seven patterns put an
-   object in front of another object, which is why they are the ones that get
-   confused. Two questions separate all four, and this is that decision tree.
+/* note 20, the decision tree for the four wrappers. Four of L19's seven patterns
+   put an object in front of another object, which is why they are the ones that
+   get confused. Two questions separate all four.
 
-   Q1 is about the CLIENT's view: does the call site still look the same?
+   Q1 is about the client's view: does the call site still look the same?
    Q2 splits each side by what the wrapper is for. Every "which pattern is this?"
    question about a wrapper is answerable by walking these two edges. */
 
@@ -22,7 +22,7 @@ const mid = [{
   note: "the call site changes"
 }, {
   cx: 570,
-  label: "the SAME interface",
+  label: "the same interface",
   note: "the call site does not"
 }];
 const leaves = [{
@@ -33,7 +33,7 @@ const leaves = [{
 }, {
   cx: 290,
   label: "Facade",
-  note: "many classes, one door",
+  note: "fronts many classes",
   sub: 3
 }, {
   cx: 480,
@@ -53,7 +53,7 @@ export default function WrapperFamily() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Which wrapper is it? Two questions"), /*#__PURE__*/React.createElement(DiagramSvg, {
+  }, "Choosing among four wrapper patterns"), /*#__PURE__*/React.createElement(DiagramSvg, {
     viewBox: `0 0 ${W} ${H}`,
     maxWidth: 760,
     ariaLabel: "A decision tree for the four wrapper patterns. Start from: this object wraps another. If the client sees a new interface, then one wrapped class means Adapter and a whole subsystem means Facade. If the client sees the same interface, then controlling the call means Proxy and adding behaviour that stacks means Decorator."
@@ -63,7 +63,7 @@ export default function WrapperFamily() {
     w: 330,
     h: 40,
     label: "an object wraps another object",
-    note: "what does the CLIENT see?",
+    note: "what does the client see?",
     sub: 0
   }), mid.map((m, i) => /*#__PURE__*/React.createElement(React.Fragment, {
     key: m.label
@@ -112,17 +112,17 @@ export default function WrapperFamily() {
     className: "mm-cap-tag mm-cap-tag--cpp"
   }, "Q1"), /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-txt"
-  }, /*#__PURE__*/React.createElement("strong", null, "Does the call site change?"), " Adapter and Facade give the client something it could not write before \u2014 a different method set, or a smaller one. Proxy and Decorator are invisible: the client's line is identical with or without them, which is why both can be slipped in after the fact.")), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("strong", null, "Does the call site change?"), " Adapter and Facade give the client something it could not write before: a different method set, or a smaller one. Proxy and Decorator are invisible: the client's line is identical with or without them, which is why both can be slipped in after the fact.")), /*#__PURE__*/React.createElement("p", {
     className: "mm-cap-row"
   }, /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-tag mm-cap-tag--int"
   }, "Q2"), /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-txt"
-  }, /*#__PURE__*/React.createElement("strong", null, "What is the wrapper for?"), " Adapter wraps ", /*#__PURE__*/React.createElement("em", null, "one"), " incompatible class; Facade fronts ", /*#__PURE__*/React.createElement("em", null, "several"), " collaborating ones. Proxy decides whether and when the call gets through; Decorator lets it through and adds to it \u2014 and, unlike the other three,", /*#__PURE__*/React.createElement("strong", null, " stacks"), ", because a decorator can wrap a decorator.")), /*#__PURE__*/React.createElement("p", {
+  }, /*#__PURE__*/React.createElement("strong", null, "What is the wrapper for?"), " Adapter wraps ", /*#__PURE__*/React.createElement("em", null, "one"), " incompatible class; Facade fronts ", /*#__PURE__*/React.createElement("em", null, "several"), " collaborating ones. Proxy decides whether and when the call gets through; Decorator lets it through and adds to it and, unlike the other three,", /*#__PURE__*/React.createElement("strong", null, " stacks"), ", because a decorator can wrap a decorator.")), /*#__PURE__*/React.createElement("p", {
     className: "mm-cap-row"
   }, /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-tag mm-cap-tag--java"
-  }, "tell"), /*#__PURE__*/React.createElement("span", {
+  }, "check"), /*#__PURE__*/React.createElement("span", {
     className: "mm-cap-txt"
   }, "When two of them still look plausible, ask whether wrapping the wrapper would make sense. Only Decorator is designed for it."))));
 }

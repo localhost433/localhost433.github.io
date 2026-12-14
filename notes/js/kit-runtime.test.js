@@ -151,10 +151,8 @@ test("Python tokenizer correctly tokenizes Python code", async () => {
   const keywordResult = CodeBlock({ code: "def foo():", lang: "python" });
   assert.ok(keywordResult, "CodeBlock must render Python keyword without throwing");
 
-  // To verify the tokenizer works correctly, we need to check that the highlight
-  // function produces the right token classes. We'll do this by examining the
-  // structure of what CodeBlock produces (it's a React tree with spans).
-  // The highlight function returns an array of React elements with className attributes.
+  // Check the highlight function's token classes by examining the structure
+  // CodeBlock produces: a React tree of spans with className attributes.
 
   // Get access to the highlight function through the kit
   const { highlight } = await import(pathToFileURL(kitPath));

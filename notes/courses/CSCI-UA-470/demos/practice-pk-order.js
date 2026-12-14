@@ -4,8 +4,8 @@ import { sequenceOrder } from "@course";
 
 /* password-keeper practice; rebuild the Add flow from L17. The ordering is pinned
    by two rules the note teaches: an object must be created (new) before it is used,
-   and persistence happens after the model changes. The trap is putting save before
-   new(FN) — you cannot ask a FileManager to save before one exists. */
+   and persistence happens after the model changes. The common mistake is putting
+   save before new(FN); a FileManager cannot save before one exists. */
 
 export default sequenceOrder({
   prompt: "The Add password flow, scrambled. The user has typed a title and passcode and clicked Add New. Order the five messages as L17's sequence diagram draws them.",
@@ -29,7 +29,7 @@ export default sequenceOrder({
     to: "mgr",
     label: "addNew(title, passcode)",
     kind: "sync",
-    why: "The button's ActionListener hands off to the control method — the boundary→control message that starts every flow. Nothing exists yet but the GUI itself."
+    why: "The button's ActionListener hands off to the control method: the boundary→control message that starts every flow. Nothing exists yet but the GUI itself."
   }, {
     id: "newp",
     from: "mgr",
@@ -43,14 +43,14 @@ export default sequenceOrder({
     to: "mgr",
     label: "add_to_list(p)",
     kind: "sync",
-    why: "A **self-call**: `addNew` invokes `add_to_list(p)` on the same object. `p` joins `lstPasswords` here — the moment the aggregation diamond is talking about."
+    why: "A **self-call**: `addNew` invokes `add_to_list(p)` on the same object. `p` joins `lstPasswords` here, which is the relationship the aggregation diamond shows."
   }, {
     id: "newf",
     from: "mgr",
     to: "f",
     label: "new(FN)",
     kind: "sync",
-    why: "Only now is a `FileManager` built — inside `add_to_list`, method-local, from the filename. Created fresh on every flow: that is the evidence for the **dashed dependency** edge."
+    why: "Only now is a `FileManager` built, inside `add_to_list`, method-local, from the filename. Created fresh on every flow: that is the evidence for the **dashed dependency** edge."
   }, {
     id: "save",
     from: "mgr",

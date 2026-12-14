@@ -5,7 +5,7 @@ date: 2025-10-21/11-04
 
 ## Overview
 
-This recitation connects “how the CPU runs instructions” with “why memory is slow,” and how caches hide that slowness:
+This note connects “how the CPU runs instructions” with “why memory is slow,” and how caches hide that slowness:
 
 - CPU components: **control unit** + **datapath**, and the role of **rip** (instruction pointer).
 - The **four-stage instruction cycle**: Fetch → Decode → Execute → Update.
@@ -73,8 +73,6 @@ Reading discharges/perturbs the capacitor, so the chip uses a **sense amplifier*
 Because charge leaks, the memory controller refreshes rows periodically
 (typical order-of-magnitude: every ~64 ms in the simplified discussion).
 
-**Big picture:** DRAM is dense and cheap, but slower and needs refresh overhead.
-
 ### DRAM vs SRAM (why caches use SRAM)
 
 - SRAM is faster, uses more transistors per bit, doesn’t need refresh.
@@ -96,7 +94,7 @@ The huge speed gap is why caches exist.
 Caches exploit this by fetching and storing **blocks (cache lines)** of adjacent bytes.
 For the full cache design details (tag/index/offset bits, direct-mapped vs set-associative vs fully associative, replacement, write policies), see **[10](https://robinc.vercel.app/note.html?course=CSCI-UA-201&note=10-cache-perf)**.
 
-## Cache math you should be able to do quickly
+## Cache math
 
 ### Index / offset / tag bits
 
@@ -123,14 +121,4 @@ A key mental model is the weighted average:
 Average Access Time = Hit Rate × Hit Time + Miss Rate × Miss Penalty
 ```
 
-This explains why even “rare” DRAM misses can dominate runtime.
-
-## Summary
-
-- `rip` tracks the next instruction; instructions cycle through fetch/decode/execute/update.
-- DRAM stores charge, reads are destructive, and refresh is required.
-- Caches hide DRAM latency by exploiting temporal and spatial locality.
-- Mapping and write policies trade off speed, cost, and miss behavior.
-- Always keep the average access time equation in mind when reasoning about performance.
-
-(Cache organization details are in **[10](https://robinc.vercel.app/note.html?course=CSCI-UA-201&note=10-cache-perf)**; this note focuses on instruction execution + DRAM and the big-picture hierarchy.)
+Because the miss penalty is so large, even “rare” DRAM misses can dominate runtime.

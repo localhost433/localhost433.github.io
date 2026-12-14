@@ -1,19 +1,19 @@
 /* AUTO-GENERATED from practice-21-mcq.jsx by `npm run build:artifacts`. Do not edit. */
 import { mcq } from "@course";
 
-/* note 21 practice, the graded pass over the six patterns that vary behaviour by
-   HOLDING an object. Weighted toward the two collisions the deck creates by drawing
-   patterns identically (the trio, and Mediator vs Observer), plus the through-line
-   the lecture teaches three times without naming: a String mode plus an if-chain
-   becomes a field of an abstract type plus one polymorphic call.
+/* Note 21 practice, the graded pass over the six patterns that vary behaviour by
+   holding an object. Weighted toward the two collisions the lecture creates by drawing
+   patterns identically (the trio, and Mediator vs Observer), plus the through-line the
+   lecture teaches three times without naming: a String mode plus an if-chain becomes a
+   field of an abstract type plus one polymorphic call.
 
    Chain and Iterator questions live in practice-22-mcq with their sections. */
 
 export default mcq({
   questions: [{
-    stem: "Strategy, State, and Command are drawn with the same UML in L20. What actually separates them?",
+    stem: "Strategy, State, and Command are drawn with the same UML in L20. What separates them?",
     choices: [{
-      text: "Intent — who chooses, and what the choice is for",
+      text: "Intent: who chooses, and what the choice is for",
       correct: true
     }, {
       text: "The number of concrete subclasses each allows"
@@ -35,20 +35,20 @@ export default mcq({
     }, {
       text: "The context has other fields besides the role"
     }],
-    why: "`Heating` swapping the thermostat to `Idle` is behaviour no strategy has: interchangeable algorithms do not know about each other, because each is a complete answer on its own. Reassignability proves nothing — a strategy chosen from a dropdown is reassigned too; what matters is whether the change comes from **inside** the lifecycle or **outside** as a preference."
+    why: "`Heating` swapping the thermostat to `Idle` is behaviour no strategy has: interchangeable algorithms do not know about each other, because each is a complete answer on its own. Reassignability proves nothing: a strategy chosen from a dropdown is reassigned too; what matters is whether the change comes from **inside** the lifecycle or **outside** as a preference."
   }, {
     stem: "A toolbar keeps executed actions in a list so the last few can be reversed. Which pattern, and what does the list tell you?",
     choices: [{
-      text: "Command — the request was made into a storable object",
+      text: "Command: the request was made into a storable object",
       correct: true
     }, {
-      text: "Strategy — the list holds interchangeable algorithms"
+      text: "Strategy: the list holds interchangeable algorithms"
     }, {
-      text: "State — the list records the sequence of states"
+      text: "State: the list records the sequence of states"
     }, {
-      text: "Template Method — the list holds the fixed steps"
+      text: "Template Method: the list holds the fixed steps"
     }],
-    why: "Strategy and State objects are held **one at a time** by a context; nobody collects them. Commands are collected on purpose — reifying the request is what makes queues, logs, macros, and undo possible. If a design stores its behaviour objects rather than swapping them, it is Command."
+    why: "Strategy and State objects are held **one at a time** by a context; nobody collects them. Commands are collected on purpose: reifying the request is what makes queues, logs, macros, and undo possible. If a design stores its behaviour objects rather than swapping them, it is Command."
   }, {
     stem: "Mediator and Observer are drawn almost identically. Which difference is real?",
     choices: [{
@@ -61,18 +61,18 @@ export default mcq({
     }, {
       text: "Observer's participants must be of the same class"
     }],
-    why: "Read the **direction**. Mediator collapses a many-to-many mesh: colleagues would otherwise talk to each other, so the hub relays — and skips the sender, because it was the one talking. Observer is one-to-many: a subject announces and the listeners hear it. Both keep a registration list, so the list itself does not tell them apart; what an observer adds is that it subscribes (and unsubscribes) **itself**."
+    why: "Read the **direction**. Mediator collapses a many-to-many mesh: colleagues would otherwise talk to each other, so the hub relays and skips the sender, because it was the one talking. Observer is one-to-many: a subject announces and the listeners hear it. Both keep a registration list, so the list itself does not tell them apart; what an observer adds is that it subscribes (and unsubscribes) **itself**."
   }, {
     stem: "Which is the odd one out among the six patterns in this note, and why?",
     choices: [{
-      text: "Template Method — it varies behaviour by inheritance",
+      text: "Template Method: it varies behaviour by inheritance",
       correct: true
     }, {
-      text: "Observer — it is the only one with an opt-in registry"
+      text: "Observer: it is the only one with an opt-in registry"
     }, {
-      text: "Mediator — it is the only one with a central object"
+      text: "Mediator: it is the only one with a central object"
     }, {
-      text: "Command — it is the only one that stores its objects"
+      text: "Command: it is the only one that stores its objects"
     }],
     why: "Every other pattern here puts a field of an abstract type on a context and delegates; Template Method fixes the algorithm in a parent and lets **subclasses** fill the holes. The practical consequence: a Strategy can be swapped at run time, while a Template Method subclass is decided the moment the object is constructed."
   }, {
@@ -87,6 +87,6 @@ export default mcq({
     }, {
       text: "Make the context class abstract and subclass it"
     }],
-    why: "The same move each time: a field of an abstract type plus one call — `strategy.run()`, `state.run()`, `command.run()`. It is note 09's v2→v3 step and note 16's Open–Closed fix in behavioral clothing. An enum switch is tidier but still a switch you reopen; moving the chain into a factory relocates it (that is Factory's job — L18) without removing the dispatch."
+    why: "The same move each time: a field of an abstract type plus one call: `strategy.run()`, `state.run()`, `command.run()`. It is note 09's v2→v3 step and note 16's Open–Closed fix applied to behavior. An enum switch is tidier but still a switch you reopen; moving the chain into a factory relocates it (that is Factory's job, L18) without removing the dispatch."
   }]
 });

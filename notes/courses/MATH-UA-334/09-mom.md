@@ -18,9 +18,9 @@ A parametric family is a collection of probability distributions indexed by a pa
 
 **Practical Examples:**
 
-- **Normal Distribution:** $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$. Here, the relevant parameter vector is exactly $\theta = (\mu, \sigma^2)$, accurately representing the center and the spread, both of which may be completely mathematically unknown.
-- **Poisson Distribution:** $X_1, \dots, X_n \sim \text{Poi}(\lambda)$. The single controlling parameter is exactly $\theta = \lambda$, robustly representing the rate of occurrence over time.
-- **Exponential Distribution:** $X_1, \dots, X_n \sim \text{Exp}(\lambda)$. The primary parameter is strictly $\theta = \lambda$, continuously governing the waiting time.
+- **Normal Distribution:** $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$. Here the parameter vector is $\theta = (\mu, \sigma^2)$: the center and the spread, both unknown.
+- **Poisson Distribution:** $X_1, \dots, X_n \sim \text{Poi}(\lambda)$. The one parameter is $\theta = \lambda$, the rate of occurrence over time.
+- **Exponential Distribution:** $X_1, \dots, X_n \sim \text{Exp}(\lambda)$. The one parameter is $\theta = \lambda$, the rate that sets the waiting time.
 
 **The Core Problem:** Given a sample dataset, how do we systematically construct a good estimator $\hat{\theta}$ to estimate the true, unknown parameter $\theta$?
 
@@ -46,7 +46,7 @@ The $k$-th empirical moment is the average of the $k$-th powers of the observed 
 $$
     \hat{m}_k = \frac{1}{n} \sum_{i=1}^n X_i^k
 $$
-Unlike the deterministic theoretical moment, the computed empirical moment is inherently a random variable, primarily because it is computed precisely from the random sample.
+Unlike the deterministic theoretical moment, the empirical moment is a random variable, because it is computed from the random sample.
 
 > The analogy here to me is $\mu$ vs. $\overline{X}_n$, "True Moment" vs. "Sample Moment".
 
@@ -82,7 +82,7 @@ Suppose $X_1, \dots, X_n \sim \mathcal{N}(\mu, \sigma^2)$. We need to estimate t
 $$
     \mu_1 = \E[X] = \mu
 $$
-Using the foundational computational formula for statistical variance $\Var{X} = \E[X^2] - (\E[X])^2$:
+Using the computational formula for variance $\Var{X} = \E[X^2] - (\E[X])^2$:
 
 $$
     \mu_2 = \E[X^2] = \Var{X} + (\E[X])^2 = \sigma^2 + \mu^2
@@ -114,7 +114,7 @@ $$
         \hat{\sigma}^2_\text{MoM} &= \frac{1}{n} \sum_{i=1}^n (X_i - \overline{X}_n)^2
     \end{align*}
 $$
-Thus, the MoM estimators for the Normal distribution match the standard sample mean and the (biased) sample variance. That is,
+The MoM estimators for the Normal distribution are the sample mean and the (biased) sample variance:
 $$
     \hat{\theta}_\text{MoM} = \left( \hat{\mu}, \hat{\sigma}^2 \right) = \left( \overline{X}_n, \frac{1}{n} \sum_{i=1}^n (X_i - \overline{X}_n)^2 \right)
 $$
@@ -168,8 +168,6 @@ $$
 
 A key statistical property of an estimator is **consistency**. While an estimator might be biased for small samples (like the MoM estimator for normal variance), consistency guarantees that as the sample size $n \to \infty$, the estimator converges in probability to the true parameter value.
 
-> With enough data, a consistent estimator will almost certainly be correct.
-
 The consistency of Method of Moments estimators relies on two fundamental theorems:
 
 1. **LLN:** Because empirical sample moments are simply averages of i.i.d. variables (e.g., the average of $X_i^k$), the LLN guarantees that as $n \to \infty$, the sample moment converges to the theoretical moment:
@@ -181,11 +179,11 @@ The consistency of Method of Moments estimators relies on two fundamental theore
         \hat{\theta}_\text{MoM}(\hat{m}_1, \dots, \hat{m}_k) \xrightarrow{p} \theta
     $$
 
-Therefore, Method of Moments estimators are generally consistent. Even if they are not always the most efficient (lowest variance) estimators available.
+So Method of Moments estimators are generally consistent, even though they are not always the most efficient (lowest variance) estimators available.
 
-> Questions: Why do we want the MoM estimator? Why do we use them if they are not the best?
+> Why use MoM estimators if they are not the best?
 >
-> 1. Simplicity and Intuition: MoM is incredibly easy to understand and apply.
+> 1. Simplicity and Intuition: MoM is easy to understand and apply.
 > 2. A Good Starting Point: Even when MoM estimators aren't the best possible estimators (like MLEs often are), they are usually "good enough" to get a rough estimate quickly.
 >    > In complex modern computational statistics, MoM estimates are often used as the initial starting values for more complicated algorithms.
 > 3. Consistency: Even if they are slightly biased for small samples, they are almost always consistent.

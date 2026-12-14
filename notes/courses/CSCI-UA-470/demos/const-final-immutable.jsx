@@ -2,14 +2,14 @@ import React from "react";
 import { DiagramSvg, CompareCaption } from "@course";
 
 /* L10 - C++ const vs Java final vs true immutability.
-   The axis is WHAT gets frozen, shown as a padlock on a shared
-   name -> reference -> object chain. C++ const is fine-grained: a lock can
-   sit on the pointer, the handle, or the value — you choose. Java final is
-   coarse: the lock sits on the BINDING (the link), so the object reached
-   through it stays mutable. Immutability locks the OBJECT itself. The classic
-   trap - `final Circle c` - is a lock on the link, not on the Circle.
+   The axis is what gets frozen, shown as a padlock on a shared
+   name -> reference -> object chain. C++ const is fine-grained: the lock can
+   sit on the pointer, the handle, or the value. Java final is coarse: the lock
+   sits on the binding (the link), so the object reached through it stays
+   mutable. Immutability locks the object itself. The classic trap, `final Circle c`,
+   locks the link, not the Circle.
 
-   Drawn at viewBox width 780 with maxWidth 780 so 1 unit ≈ 1 rendered px; the
+   Drawn at viewBox width 780 with maxWidth 780 so 1 unit ≈ 1 rendered px and the
    small chain labels (name / ref / field) stay legible. */
 
 const COLS = [
@@ -24,7 +24,7 @@ const COLS = [
     locks: ["link"], tag: "the binding only",
   },
   {
-    key: "immutable", title: "Immutable object", subtitle: "a design, not a keyword", sub: "code",
+    key: "immutable", title: "Immutable object", subtitle: "a design property", sub: "code",
     name: "s", obj: "String", field: "chars", lockObj: true,
     locks: ["obj"], tag: "the whole object",
   },
@@ -68,23 +68,23 @@ function Panel({ col, i }) {
       <rect x={x} y={PANEL.top} width={PANEL.w} height={50} rx={16}
         style={{ fill: `var(--seg-${sub}-bg)`, stroke: bd, strokeWidth: 1.2 }} />
       <text x={cx} y={PANEL.top + 20} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: fg, fontSize: 15, fontWeight: 900 }}>{col.title}</text>
+        style={{ fill: fg, fontSize: 14, fontWeight: 700 }}>{col.title}</text>
       <text x={cx} y={PANEL.top + 38} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: fg, fontSize: 10, opacity: 0.78 }}>{col.subtitle}</text>
+        style={{ fill: fg, fontSize: 11, opacity: 0.78 }}>{col.subtitle}</text>
 
       {/* the shared chain: name --reference--> object */}
       <rect x={nameBox.x} y={nameBox.y} width={nameBox.w} height={nameBox.h} rx={7}
         style={{ fill: "var(--mm-cell-bg)", stroke: bd, strokeWidth: 1.4 }} />
       <text x={nameBox.x + nameBox.w / 2} y={nameBox.y + 15} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 15, fontWeight: 800 }}>{col.name}</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 800 }}>{col.name}</text>
       <text x={nameBox.x + nameBox.w / 2} y={nameBox.y + 31} textAnchor="middle" dominantBaseline="central"
-        style={{ fill: "var(--mm-muted)", fontSize: 8.6 }}>name</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11 }}>name</text>
 
       {/* reference link */}
       <line x1={linkX1 + 2} y1={cyc} x2={linkX2 - 3} y2={cyc}
         style={{ stroke: "var(--mm-muted)", strokeWidth: 1.8 }} markerEnd="url(#dia-arrow)" />
       <text x={linkMid} y={cyc - 12} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 9, fontStyle: "italic" }}>ref</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>ref</text>
 
       {/* object (the heap value) */}
       <rect x={objBox.x} y={objBox.y} width={objBox.w} height={objBox.h} rx={8}
@@ -106,12 +106,12 @@ function Panel({ col, i }) {
       {col.locks.includes("obj") && <Lock cx={objBox.x + objBox.w - 7} cy={objBox.y - 6} color={fg} r={col.locks.length > 1 ? 0.95 : 1.18} faint={col.locks.length > 1} />}
       {col.locks.length > 1 && (
         <text x={cx} y={cyc + 44} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 9, fontStyle: "italic" }}>pick one, not all at once</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>choose one of the three</text>
       )}
 
       {/* one-line "what gets locked" tag */}
       <text x={cx} y={PANEL.top + PANEL.h - 28} textAnchor="middle"
-        style={{ fill: "var(--mm-muted)", fontSize: 9.4, fontWeight: 800, letterSpacing: 0.4 }}>LOCKS</text>
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>Locks</text>
       <text x={cx} y={PANEL.top + PANEL.h - 13} textAnchor="middle"
         style={{ fill: fg, fontSize: 12, fontWeight: 800 }}>{col.tag}</text>
     </g>
@@ -121,25 +121,25 @@ function Panel({ col, i }) {
 export default function ConstFinalImmutable() {
   return (
     <div>
-      <span data-artifact-title style={{ display: "none" }}>const vs final vs immutability - what exactly is frozen</span>
+      <span data-artifact-title style={{ display: "none" }}>const vs final vs immutability</span>
 
       <DiagramSvg viewBox="0 0 780 320" maxWidth={780}
         ariaLabel="Three columns comparing what is frozen on a shared name-to-reference-to-object chain. C++ const is fine-grained: a lock can sit on the pointer, the handle, or the value, so you choose what is constant. Java final is coarse: the lock sits on the binding link only, so the object reached through it stays mutable. Immutability locks the object itself, freezing the whole observable state, as in String. The trap is that a final reference to a mutable object is not an immutable object.">
         <text x={390} y={28} textAnchor="middle"
-          style={{ fill: "var(--mm-cell-fg)", fontSize: 16.5, fontWeight: 900 }}>what exactly gets frozen?</text>
+          style={{ fill: "var(--mm-cell-fg)", fontSize: 14, fontWeight: 700 }}>What const, final and immutability lock</text>
         <text x={390} y={50} textAnchor="middle"
-          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>put the padlock on the binding, the handle, or the whole object</text>
+          style={{ fill: "var(--mm-muted)", fontSize: 11, fontStyle: "italic" }}>A lock can sit on the binding, the handle, or the whole object</text>
 
         {COLS.map((col, i) => <Panel key={col.key} col={col} i={i} />)}
       </DiagramSvg>
 
       <CompareCaption
         cols={[
-          { tag: "C++ const", kind: "cpp", children: <>Fine-grained: you choose <em>what</em> is constant — the value, the pointee viewed through a handle (<code className="ui-ic">const T*</code>), the pointer itself (<code className="ui-ic">T* const</code>), or <code className="ui-ic">*this</code> in a <code className="ui-ic">const</code> member.</> },
-          { tag: "Java final", kind: "java", children: <>Coarse: the lock sits on a <strong>name or edge</strong> — a binding (<code className="ui-ic">final T x</code>), an override (<code className="ui-ic">final m()</code>), a subclass (<code className="ui-ic">final class</code>). It <strong>never</strong> freezes the object reached through a reference.</> },
-          { tag: "immutable", kind: "asm", children: <>A <strong>design property</strong>, not a keyword: all-final fields + no setters + defensive copies freeze the <strong>whole observable state</strong> (e.g. <code className="ui-ic">String</code>).</> },
+          { tag: "C++ const", kind: "cpp", children: <>Fine-grained: you choose <em>what</em> is constant: the value, the pointee viewed through a handle (<code className="ui-ic">const T*</code>), the pointer itself (<code className="ui-ic">T* const</code>), or <code className="ui-ic">*this</code> in a <code className="ui-ic">const</code> member.</> },
+          { tag: "Java final", kind: "java", children: <>Coarse: the lock sits on a <strong>name or edge</strong>: a binding (<code className="ui-ic">final T x</code>), an override (<code className="ui-ic">final m()</code>), a subclass (<code className="ui-ic">final class</code>). It <strong>never</strong> freezes the object reached through a reference.</> },
+          { tag: "immutable", kind: "asm", children: <>A <strong>design property</strong> with no keyword of its own: all-final fields + no setters + defensive copies freeze the <strong>whole observable state</strong> (e.g. <code className="ui-ic">String</code>).</> },
         ]}
-        punch="const/final lock a binding or a handle; immutability locks the object itself. A final reference to a mutable object is not immutable — final Circle c still allows c.radius = 10."
+        punch="const/final lock a binding or a handle; immutability locks the object itself. A final reference to a mutable object is not immutable: final Circle c still allows c.radius = 10."
       />
     </div>
   );

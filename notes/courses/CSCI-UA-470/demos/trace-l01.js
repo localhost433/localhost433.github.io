@@ -63,7 +63,7 @@ const steps = [{
   cells: hl(null),
   caption: {
     cpp: "Before `main` runs, both namespaces are laid out in static storage (G/S) and their functions in the Code segment.",
-    intuition: "`using namespace students;` brings students' names into scope — nothing has printed yet."
+    intuition: "`using namespace students;` brings students' names into scope; nothing has printed yet."
   }
 }, {
   line: 21,
@@ -79,7 +79,7 @@ const steps = [{
   outputs: O.slice(0, 2),
   caption: {
     cpp: "`teachers::age` is fully qualified with the `::` scope operator, so it reads the teachers version (30).",
-    intuition: "An explicit qualifier always wins — **no clash** with the using-directive."
+    intuition: "An explicit qualifier always wins, so **no clash** with the using-directive."
   }
 }, {
   line: 23,
@@ -94,7 +94,7 @@ const steps = [{
   cells: hl(null),
   outputs: O.slice(0, 4),
   caption: {
-    cpp: "`MESSAGE` is a `#define` — the preprocessor textually substitutes `\"Hello, World!\"` before compilation.",
+    cpp: "`MESSAGE` is a `#define`; the preprocessor textually substitutes `\"Hello, World!\"` before compilation.",
     intuition: "Macros are pure text replacement and have **no runtime storage**."
   }
 }, {
@@ -103,11 +103,11 @@ const steps = [{
   outputs: O.slice(0, 5),
   caption: {
     cpp: "`ABS(-5)` expands to `((-5) < 0 ? -(-5) : (-5))` = 5.",
-    intuition: "Unlike a real function, a function-like macro pastes its argument in **textually** — harmless for `ABS(-5)`, but `ABS(i++)` would evaluate the argument **twice**."
+    intuition: "Unlike a real function, a function-like macro pastes its argument in **textually**: harmless for `ABS(-5)`, but `ABS(i++)` would evaluate the argument **twice**."
   }
 }];
 export default scene({
-  title: "L01 — namespaces, macros & I/O: what does it print?",
+  title: "L01 namespaces, macros & I/O: what does it print?",
   code,
   steps
 });

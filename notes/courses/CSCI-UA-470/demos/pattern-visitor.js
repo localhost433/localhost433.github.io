@@ -2,21 +2,21 @@
 import React from "react";
 import { PatternFigure, KnobBar, treeLayout, ClassTree, DiagramCard, UmlLink, SvgCode, svgCodeSize, diagramCardHeight, ab } from "@course";
 
-/* note 22; Visitor, with a knob for the deck's two casts.
+/* Note 22; Visitor, with a knob for the two casts.
 
-   Like Bridge, this is TWO hierarchies with one link between them, so it skips
-   patternTree and places both trees itself. The rejected half is a DIAGRAM, which is
-   what earns the CrossOut PatternFigure stamps on it — the deck draws its red X over
+   Like Bridge, this is two hierarchies with one link between them, so it skips
+   patternTree and places both trees itself. The rejected half is a diagram, which
+   is why PatternFigure stamps a CrossOut on it; the lecture draws its red X over
    exactly this: the Shape hierarchy reopened to bolt rotate() and resize() on.
 
-   Two dashed dependency arrows run BOTH ways between the parents, and that mutual
-   dependency is the honest picture: Shape.accept takes a Visitor, Visitor.visit takes
-   a Shape. Neither can be compiled without the other, which is the price the pattern
-   charges and the reason a new Shape reopens every visitor.
+   Two dashed dependency arrows run both ways between the parents: Shape.accept
+   takes a Visitor, Visitor.visit takes a Shape. Neither can be compiled without
+   the other, which is the price of the pattern and the reason a new Shape reopens
+   every visitor.
 
-   The hospital cast is asymmetric on purpose — the deck really does draw a single
-   Patient there. The lesson survives it: the VISITOR side is the pattern, the element
-   side is whatever you already had, one class or ten. */
+   The hospital cast is asymmetric because the lecture draws a single Patient
+   there. The visitor side is the pattern; the element side is whatever already
+   existed, one class or ten. */
 
 const PAD = 14,
   CARD_W = 132,
@@ -70,7 +70,7 @@ const CASTS = {
       }]
     },
     badElements: [leaf("Circle", ["radius"], ["rotate()", "resize()"]), leaf("Rectangle", ["width", "length"], ["rotate()", "resize()"]), leaf("Triangle", ["base", "height"], ["rotate()", "resize()"])],
-    badNote: "Every new operation reopens the abstract class **and** all three subclasses — four edits for one feature, and the fourth shape makes it five. This is note 16's Open–Closed violation in its plainest form: the hierarchy is closed for extension in the direction the work actually keeps arriving from.",
+    badNote: "Every new operation reopens the abstract class **and** all three subclasses: four edits for one feature, and the fourth shape makes it five. This violates the Open–Closed principle from note 16: the hierarchy cannot be extended in the direction new work keeps coming from.",
     client: `Shape s = new Circle(5);
 Visitor v = new Rotator();
 
@@ -80,7 +80,7 @@ v = new Resizer();
 s.accept(v);           // same shape, a different operation
 
 // adding a Flipper touches no Shape class at all`,
-    clientNote: "`Shape` never gains a method. `accept` is the only thing it ever needs, and its body is one line long, forever.",
+    clientNote: "`Shape` never gains a method. It only needs `accept`, whose body is one line.",
     cols: [{
       tag: "elements",
       kind: "cpp",
@@ -128,7 +128,7 @@ s.accept(v);           // same shape, a different operation
       }]
     },
     badElements: [],
-    badNote: "One class made to know every profession that will ever walk into the room. A hospital hires a physiotherapist and `Patient` — a record of a person — has to be recompiled. The class grows along an axis that has nothing to do with what a patient *is*.",
+    badNote: "One class made to know every profession that will ever walk into the room. A hospital hires a physiotherapist and `Patient` (a record of a person) has to be recompiled. The class grows along an axis that has nothing to do with what a patient *is*.",
     client: `Patient p = new Patient("Ada", 34);
 Visitor v = new Surgeon();
 
@@ -138,17 +138,17 @@ v = new Nurse();
 p.accept(v);           // same patient, a different professional
 
 // hiring a physiotherapist touches no Patient code`,
-    clientNote: "The staff list can grow all week. `Patient` keeps exactly the one method it started with — which is the lecture's point in choosing a hospital: the *people who visit* change constantly, the *thing they visit* does not.",
+    clientNote: "The staff list can grow all week. `Patient` keeps the one method it started with. The *people who visit* change constantly, and the *thing they visit* stays the same.",
     cols: [{
       tag: "element",
       kind: "cpp",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "The ", /*#__PURE__*/React.createElement("code", {
         className: "ui-ic"
-      }, "Patient"), " record. Stable, and deliberately ignorant of who will be treating it.")
+      }, "Patient"), " record. Stable, and it does not know who will treat it.")
     }, {
       tag: "visitors",
       kind: "int",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The staff. Each profession is one class holding everything that profession does \u2014 and a new profession is a new class, not an edit.")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "The staff. Each profession is one class holding everything that profession does, and a new profession is a new class with no edit to existing ones.")
     }]
   }
 };
@@ -261,7 +261,7 @@ function goodHalf(c) {
   const acceptTitle = `${c.elementType}.accept(v : Visitor)`;
   const aSize = svgCodeSize(ACCEPT, acceptTitle);
 
-  // the callout belongs under the ELEMENT side, whose accept() body it is, not under
+  // the callout belongs under the element side, whose accept() body it is, not under
   // whichever of the two trees happens to be taller.
   const elementBottom = hasTree ? B.bottom + bDy : PAD + bDy + bH;
   const codeY = elementBottom + 20;
@@ -323,8 +323,8 @@ function goodHalf(c) {
         fill: "var(--mm-muted)",
         fontSize: 11
       }
-    }, "a new operation is a new class on the left \u2014 the right side is never reopened")),
-    note: "`accept` is one line, and it is the whole pattern. Handing the visitor `this` is what lets the visitor's code know **which** concrete element it received — a second dispatch, bought by hand, because the language only gives you one."
+    }, "a new operation is a new class on the left; the right side is never reopened")),
+    note: "`accept` is one line. Handing the visitor `this` lets the visitor's code know **which** concrete element it received. This is a second dispatch done by hand, since the language dispatches on only one object."
   };
 }
 export default function PatternVisitor() {
@@ -335,7 +335,7 @@ export default function PatternVisitor() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Visitor \u2014 the operation leaves the hierarchy"), /*#__PURE__*/React.createElement(KnobBar, {
+  }, "Visitor"), /*#__PURE__*/React.createElement(KnobBar, {
     knobs: KNOBS,
     value: {
       cast
@@ -353,7 +353,7 @@ export default function PatternVisitor() {
     },
     caption: {
       cols: c.cols,
-      punch: "Visitor buys Open–Closed for operations by spending it on types. A new visitor costs one class and touches nothing; a new element kind costs an edit in every visitor there is. Reach for it when the hierarchy is stable and the list of things you do to it is not."
+      punch: "Visitor makes new operations easy to add and new element types costly. A new visitor costs one class and touches nothing; a new element kind costs an edit in every visitor. Use it when the hierarchy is stable and the list of operations on it is not."
     }
   }));
 }

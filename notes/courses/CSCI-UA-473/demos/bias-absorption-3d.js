@@ -8,10 +8,8 @@ import { LIFT_POINTS, clipHalfPlane } from "@course/logic";
 /* Bias absorption in 3D: 2D inputs lifted onto the shelf x0 = 1, separated by a
    plane through the origin whose normal is w = [b, w1, w2].
 
-   The camera used to live here as a private proj/poly/seg/arrow set. It is now
-   Scene3D in the course kit, shared with the least-squares projection figure in
-   note 05 — same transform, so this draws exactly what it drew before. A point
-   is [x1, x2, z]; the shelf is the z = 1 plane. */
+   Camera: Scene3D in the course kit, shared with the least-squares projection
+   figure in note 05. A point is [x1, x2, z]; the shelf is the z = 1 plane. */
 
 const H = 340,
   SQ = 2;

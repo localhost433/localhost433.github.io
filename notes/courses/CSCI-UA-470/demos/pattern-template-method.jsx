@@ -1,14 +1,13 @@
 import React from "react";
 import { patternFigure, patternTree, SvgCode, svgCodeSize, ab } from "@course";
 
-/* note 21; Template Method, and the odd one out of the eight. Every other
-   behavioral pattern in L20 varies behaviour by HOLDING an object; this one varies
-   it by BEING a subclass. The figure keeps `run()` non-italic and the steps italic,
-   because that is the whole design: the skeleton is fixed and inherited, the steps
-   are the holes.
+/* Note 21; Template Method, the odd one out of the eight. Every other
+   behavioral pattern in L20 varies behaviour by holding an object; this one varies
+   it by being a subclass. The figure keeps `run()` non-italic and the steps italic:
+   the skeleton is fixed and inherited, the steps are the holes.
 
-   Approach-1 and Approach-2 override DIFFERENT steps on purpose — it is what shows
-   that a subclass fills the holes it cares about and inherits the rest. */
+   Approach-1 and Approach-2 override different steps, so a subclass fills the holes
+   it cares about and inherits the rest. */
 
 const BODY = ["this.step_1();", "this.step_2();", "this.step_3();", "this.step_4();"];
 
@@ -22,7 +21,7 @@ const T = patternTree({
     { title: "Approach-2", sections: [{ rows: ["- step_2()"] }] },
   ],
   cardW: 168, gap: 60,
-  note: "run() is inherited, never overridden — the steps are the only holes",
+  note: "run() is inherited, never overridden; the steps are the only holes",
 });
 
 const body = svgCodeSize(BODY, "Sorter.run()");
@@ -30,7 +29,7 @@ const bodyX = T.layout.parent.x + 168 + 46;
 const W = Math.round(Math.max(T.width, bodyX + body.w + 14));
 
 export default patternFigure({
-  title: "Template Method — a fixed skeleton with holes in it",
+  title: "Template Method",
   intent: "[Define a skeleton of an algorithm]",
   bad: {
     lang: "java",
@@ -43,7 +42,7 @@ class MergeSorter {
 
 // readInput and writeOutput are copied. Change the output format
 // and you edit both, and the third sorter somebody adds next month.`,
-    note: "The *sequence* is the same in every sorter; only a step or two differs. Copying the sequence into each subclass duplicates the part that never varies in order to vary the part that does.",
+    note: "The *sequence* is the same in every sorter; only a step or two differs. Copying the sequence into each subclass duplicates the part that never varies.",
   },
   good: {
     width: W, height: T.height, viewBox: `0 0 ${W} ${T.height}`, maxWidth: 720,
@@ -62,13 +61,13 @@ class MergeSorter {
 // s1 = new Approach-1();
 s1 = new Approach-2();
 s1.run();`,
-    note: "One call, and the commented-out line is the exercise: swapping it changes *which step* behaves differently while the order of the four stays exactly as `run()` fixed it.",
+    note: "Swapping the commented-out line changes *which step* behaves differently. The order of the four steps stays as `run()` fixes it.",
   },
   caption: {
     cols: [
-      { tag: "fixed", kind: "cpp", children: <><code className="ui-ic">run()</code> lives in the parent and is <strong>not</strong> overridden. The order of the steps is the thing being protected — a subclass cannot reorder or skip them.</> },
-      { tag: "variable", kind: "int", children: <>Each step is a hole. A subclass fills the ones it cares about and inherits the rest, so <code className="ui-ic">Approach-1</code> and <code className="ui-ic">Approach-2</code> differ by exactly one method each.</> },
+      { tag: "fixed", kind: "cpp", children: <><code className="ui-ic">run()</code> lives in the parent and is <strong>not</strong> overridden. The order of the steps is protected: a subclass cannot reorder or skip them.</> },
+      { tag: "variable", kind: "int", children: <>Each step is a hole. A subclass fills the ones it cares about and inherits the rest, so <code className="ui-ic">Approach-1</code> and <code className="ui-ic">Approach-2</code> differ by one method each.</> },
     ],
-    punch: "This is the only behavioral pattern in L20 that varies behaviour through inheritance. Every other one holds an object instead — which is why Strategy, its closest neighbour, can change its algorithm at run time and Template Method cannot.",
+    punch: "This is the only behavioral pattern in L20 that varies behaviour through inheritance. Every other one holds an object instead, which is why Strategy, its closest neighbour, can change its algorithm at run time and Template Method cannot.",
   },
 });

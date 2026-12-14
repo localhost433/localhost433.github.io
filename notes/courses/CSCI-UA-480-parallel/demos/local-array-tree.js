@@ -7,7 +7,7 @@ import { treeSum } from "@course/logic";
 /* Adding the local arrays (note 04): eight threads
    merge their loc_bin_cts arrays in a binary tree. The usual drawing of that tree,
    with the rounds labelled, plus one toggle: run note 01's global-sum numbers
-   through the same tree, so the partial sums show that each round really halves
+   through the same tree, so the partial sums show that each round halves
    the number of values still being combined. It is labelled as the scalar example:
    the histogram adds whole arrays, element by element, in the same pattern. */
 

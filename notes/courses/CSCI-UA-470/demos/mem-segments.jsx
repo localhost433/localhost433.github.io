@@ -1,8 +1,8 @@
 import { scene, stack, heap, glob, text } from "@course";
 
 /* L02 has no standalone source file in code/lectures, this mirrors the
-   L02-01 lecture slide: a pointer is just a variable holding an address, and
-   that address can live in ANY of the four memory segments. All four pointers
+   first L02 figure: a pointer is just a variable holding an address, and
+   that address can live in any of the four memory segments. All four pointers
    are shown in parallel (one program), each fanning into a different segment;
    the stepper just spotlights one case at a time. */
 
@@ -49,7 +49,7 @@ const steps = [
   {
     line: 8, cells: view("heap"),
     caption: {
-      cpp: "`new char(10)` allocates fresh memory on the **HEAP** and returns its address into `ph`. (This snippet deliberately omits the `delete` — the next section is about exactly that.)",
+      cpp: "`new char(10)` allocates fresh memory on the **HEAP** and returns its address into `ph`. (This snippet deliberately omits the `delete`; the next section is about exactly that.)",
       intuition: "The pointer is on the stack but the object it owns is on the heap (remember to `delete` it).",
     },
   },
@@ -57,7 +57,7 @@ const steps = [
     line: [2, 9], cells: view("code"),
     caption: {
       cpp: "`pf = &f` stores the address of function `f`, which lives in the read-only **CODE** segment.",
-      intuition: "Same idea every time — a pointer is just an address, and that address can sit in **any** of the four segments.",
+      intuition: "Same idea every time: a pointer is just an address, and that address can sit in **any** of the four segments.",
     },
   },
 ];

@@ -1,13 +1,13 @@
 /* AUTO-GENERATED from templates-mono.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, stack, text } from "@course";
 
-/* L07; monomorphization. A function template is a PATTERN, not code: the
+/* L07; monomorphization. A function template is a pattern, not code: the
    compiler emits nothing until a call fixes T. Each distinct type argument
    stamps out a separate concrete function in the Code segment (max<int>,
-   max<double>, max<string> — one copy each), all from one source. Re-calling
-   with a type already seen reuses its instantiation. Companion idea to the L06
-   vtable demos: templates resolve at COMPILE time (many functions), a virtual
-   call resolves at RUN time (one function, chosen by the object). */
+   max<double>, max<string>; one copy each), all from one source. Re-calling
+   with a type already seen reuses its instantiation. Companion to the L06
+   vtable demos: templates resolve at compile time (many functions), a virtual
+   call resolves at run time (one function, chosen by the object). */
 
 const code = `template <typename T>
 T max(T a, T b) {
@@ -70,22 +70,22 @@ const steps = [{
   line: [1, 2, 3, 4],
   cells: [],
   caption: {
-    cpp: "`template <typename T>` declares a **pattern**, not a function. The compiler parses it but emits **no machine code** — the Code segment is empty.",
-    intuition: "A template is a **recipe**. Nothing is generated until you call it with a concrete type."
+    cpp: "`template <typename T>` declares a **pattern**, not a function. The compiler parses it but emits **no machine code**, so the Code segment is empty.",
+    intuition: "A template generates no code until you call it with a concrete type."
   }
 }, {
   line: 7,
   cells: [MI(true), I(true)],
   caption: {
     cpp: "`max(3, 7)` deduces `T = int`, so the compiler **stamps out** `max<int>` into the Code segment (this happens at compile time, when the compiler first sees the call) and calls it; the result `7` lands in `i`.",
-    intuition: "The first use with `int` **instantiates** one concrete function — `max<int>` — real machine code for that type."
+    intuition: "The first use with `int` **instantiates** one concrete function, `max<int>`: real machine code for that type."
   }
 }, {
   line: 8,
   cells: [MI(), MD(true), I(), D(true)],
   caption: {
     cpp: "`max(2.5, 9.5)` deduces `T = double`, stamping out a **separate** function `max<double>`; `d` gets `9.5`.",
-    intuition: "A new type means a **new instantiation** — a second, independent function compiled beside the first."
+    intuition: "A new type means a **new instantiation**, a second, independent function compiled beside the first."
   }
 }, {
   line: [9, 10],
@@ -98,15 +98,15 @@ const steps = [{
   line: 11,
   cells: [MI(true), MD(), MS(), I(), D(), X(), Y(), S(), J(true)],
   caption: {
-    cpp: "`max(8, 2)` deduces `T = int` **again** — the compiler **reuses** the existing `max<int>`; no new function is generated. `j` gets `8`.",
-    intuition: "One instantiation **per distinct type**, not per call. The repeated `int` call reuses the same compiled `max<int>`."
+    cpp: "`max(8, 2)` deduces `T = int` **again**, and the compiler **reuses** the existing `max<int>`; no new function is generated. `j` gets `8`.",
+    intuition: "One instantiation is made **per distinct type**. The repeated `int` call reuses the same compiled `max<int>`."
   }
 }, {
   line: [1, 2, 3, 4],
   cells: [MI(true), MD(true), MS(true), I(), D(), X(), Y(), S(), J()],
   caption: {
-    cpp: "One template produced **three** concrete functions — `max<int>`, `max<double>`, `max<string>` — each resolved and type-checked at **compile time**.",
-    intuition: "Templates trade **code size** (one copy per type) for **speed and type-safety** — resolved at compile time, with no runtime dispatch like a virtual call."
+    cpp: "One template produced **three** concrete functions (`max<int>`, `max<double>`, `max<string>`), each resolved and type-checked at **compile time**.",
+    intuition: "Templates trade **code size** (one copy per type) for **speed and type-safety**, resolved at compile time, with no runtime dispatch like a virtual call."
   }
 }];
 export default scene({

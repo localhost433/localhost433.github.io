@@ -45,8 +45,8 @@ marked.setOptions({
   smartypants: false
 });
 marked.use({ renderer });
-/* Posts carry real TeX too — the MoE entries alone have 29 `\\` row breaks and 16
-   escaped braces inside math — so they need the same protection the notes do. */
+/* Posts contain TeX too (the MoE entries alone have 29 `\\` row breaks and 16
+   escaped braces inside math), so they need the same protection the notes get. */
 MarkdownMath.install(marked);
 
 fetch(`./posts/entries/${slug}.md`)
@@ -156,8 +156,8 @@ fetch(`./posts/entries/${slug}.md`)
     content.innerHTML = "<h2>Post not found</h2>";
   });
 
-/* NOTE: a `marked.use({ tokenizer: { em, strong } })` override lived here, meant to stop
-   `_underscores_` from italicizing. It never did anything — marked merged those hooks into
-   `emStrong` in v2 — and once marked v12 added strict `use()` validation the dead code
-   began THROWING ("tokenizer 'em' does not exist"), taking this module down with it.
-   Removed. CommonMark already forbids intra-word `_` emphasis, so `foo_bar` is safe. */
+/* A `marked.use({ tokenizer: { em, strong } })` override was removed here. It was meant
+   to stop `_underscores_` from italicizing but never did anything: marked merged those
+   hooks into `emStrong` in v2. Once marked v12 added strict `use()` validation, the dead
+   code threw ("tokenizer 'em' does not exist") and took this module down.
+   CommonMark already forbids intra-word `_` emphasis, so `foo_bar` is safe. */

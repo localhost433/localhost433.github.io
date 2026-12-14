@@ -24,7 +24,7 @@ The project uses a set of **standard descriptive categories** to code each speci
 
 ## Naming Examples: What Would You Call This Bird?
 
-**Elicitation examples from lecture**
+**Elicitation examples**
 
 1. **New World oriole (genus *Icterus*)**
    - Students asked to propose a name based on picture alone.
@@ -146,12 +146,12 @@ This suggests that naming conventions are also influenced by **regional traditio
 
 ## Future Directions
 
-The lecture ends with several research directions and resources:
+The project points to several research directions and resources:
 
 1. **Finer-grained trait coding**
    - Within “physical traits”, distinguish more detailed aspects:
      - Color terms, patterns, body parts (crest, tail, throat, etc.).
-   - The presentation's labeled bird diagram (“field marks”) suggests subcategories like crown, rump, upper-tail coverts, etc.
+   - A labeled bird diagram of “field marks” suggests subcategories like crown, rump, upper-tail coverts, etc.
 
 2. **Regional and multilingual comparisons**
    - Compare **English common names** with **non-English** common names:
@@ -170,14 +170,3 @@ The lecture ends with several research directions and resources:
      - Propose new analyses,
      - Potentially contribute additional coding or languages.
 
----
-
-## Key Takeaways
-
-- English bird common names overwhelmingly emphasize **physical traits**, but also reflect **behavior**, **habitat**, **geography**, and **human-centered** history (people, myths, local languages).
-- Systematically coding names reveals patterns in:
-  - **Descriptive focus** (appearance vs natural history vs human-centered),
-  - **Reuse of common descriptors** (“Black”, “Common”, “African”, etc.),
-  - **Reliability issues** in how we interpret names,
-  - **Phylogenetic** and **regional** clustering of naming styles.
-- AvianLexiconAtlas turns everyday bird names into a **quantitative dataset** for studying how people linguistically represent biodiversity.

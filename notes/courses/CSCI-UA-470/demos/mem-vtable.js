@@ -7,6 +7,6 @@ import { scene, l06VtableScene } from "@course";
    function bodies. A base pointer still reaches the override.
 
    The scene's cells + code live in the shared `l06VtableScene` factory (@course),
-   which the note-06 predict practice reuses — one definition, two artifacts. */
+   which the note-06 predict practice also uses. */
 
 export default scene(l06VtableScene());

@@ -4,11 +4,11 @@ import { DiagramSvg, CodeBlock, CompareCaption } from "@course";
 import { Button } from "@kit";
 
 /* L10 - Java final restrictions.
-   Interactive stepper built from the SHARED lecture components so the code pane
-   and the Reset/Back/Next controls match every other artifact: a syntax-
-   highlighted CodeBlock plus the standard mm-scene nav (Button + step dots).
+   Interactive stepper built from the shared lecture components (a syntax-
+   highlighted CodeBlock plus the standard mm-scene nav: Button + step dots), so
+   the code pane and the Reset/Back/Next controls match the other artifacts.
    The diagram's highlighted scenario changes by step. The three meanings of
-   final are deliberately parallel:
+   final are parallel:
      1. final variable/reference -> no reassignment of that variable after init
      2. final method             -> no overriding of that inherited method
      3. final class              -> no subclass may extend that class
@@ -31,7 +31,7 @@ const steps = [{
   lines: [2, 3, 4],
   caption: {
     java: "`final Circle c` means the variable `c` receives one reference value. Mutating the reachable `Circle` object may still be legal; assigning a different reference to `c` is not.",
-    intuition: "The frozen thing is the arrow stored in the variable, not the fields inside the object at the arrow's target."
+    intuition: "The frozen thing is the arrow stored in the variable. The fields of the object it points to can still change."
   }
 }, {
   key: "method",
@@ -47,7 +47,7 @@ const steps = [{
   lines: [15, 16, 17],
   caption: {
     java: "`final class Utility` can be instantiated and used normally. The illegal operation is declaring a subclass with `extends Utility`.",
-    intuition: "The frozen thing is the inheritance edge below the class, not the use of the class itself."
+    intuition: "The frozen thing is the inheritance edge below the class. Using the class is unaffected."
   }
 }];
 const scenarios = [{
@@ -66,7 +66,7 @@ const scenarios = [{
   subtitle: "freeze subclassing",
   sub: 3
 }];
-const capRows = [["java", "JAVA", "java"], ["intuition", "INTUITION", "int"]];
+const capRows = [["java", "Java", "java"], ["intuition", "Intuition", "int"]];
 const PW = 244,
   PX0 = 12,
   PSTEP = 256;
@@ -124,8 +124,8 @@ function pill(x, y, label, good) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 9.6,
-      fontWeight: 900
+      fontSize: 11,
+      fontWeight: 700
     }
   }, label));
 }
@@ -148,7 +148,7 @@ function outcomeRow(x, y, good, code, note) {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 9.8,
+      fontSize: 11,
       fontWeight: 850
     }
   }, code), /*#__PURE__*/React.createElement("text", {
@@ -158,7 +158,7 @@ function outcomeRow(x, y, good, code, note) {
     dominantBaseline: "central",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 8.8
+      fontSize: 11
     }
   }, note));
 }
@@ -182,8 +182,8 @@ function miniClass(x, y, w, name, rows, seg = "stack", dashed = false) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 11.8,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
   }, name), /*#__PURE__*/React.createElement("line", {
     x1: x,
@@ -202,7 +202,7 @@ function miniClass(x, y, w, name, rows, seg = "stack", dashed = false) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 9.4,
+      fontSize: 11,
       fontWeight: r.bold ? 900 : 600
     }
   }, r.text)));
@@ -218,7 +218,7 @@ function VariableBody({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.6,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "frozen: binding"), /*#__PURE__*/React.createElement("rect", {
@@ -239,8 +239,8 @@ function VariableBody({
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 12.5,
-      fontWeight: 900
+      fontSize: 12,
+      fontWeight: 700
     }
   }, "c"), /*#__PURE__*/React.createElement("text", {
     x: x + 59,
@@ -249,7 +249,7 @@ function VariableBody({
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-stack-fg)",
-      fontSize: 9
+      fontSize: 11
     }
   }, "final ref"), /*#__PURE__*/React.createElement("line", {
     x1: x + 96,
@@ -279,8 +279,8 @@ function VariableBody({
     dominantBaseline: "central",
     style: {
       fill: "var(--seg-heap-fg)",
-      fontSize: 11.2,
-      fontWeight: 900
+      fontSize: 11,
+      fontWeight: 700
     }
   }, "Circle"), /*#__PURE__*/React.createElement("line", {
     x1: x + 156,
@@ -296,7 +296,7 @@ function VariableBody({
     y: 185,
     style: {
       fill: "var(--seg-heap-fg)",
-      fontSize: 9.8
+      fontSize: 11
     }
   }, "radius = 10"), outcomeRow(x + 14, 222, true, "c.radius = 10", "object state may mutate"), outcomeRow(x + 14, 278, false, "c = new Circle()", "binding cannot change"));
 }
@@ -311,7 +311,7 @@ function MethodBody({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.6,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "frozen: override"), miniClass(x + 24, 138, 88, "Shape", [{
@@ -342,7 +342,7 @@ function ClassBody({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.6,
+      fontSize: 11,
       fontWeight: 800
     }
   }, "frozen: subclassing"), miniClass(x + 67, 138, 110, "Utility", [{
@@ -397,8 +397,8 @@ function scenarioPanel(step, s, x) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 15,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
   }, s.title), /*#__PURE__*/React.createElement("text", {
     x: x + PW / 2,
@@ -407,7 +407,7 @@ function scenarioPanel(step, s, x) {
     dominantBaseline: "central",
     style: {
       fill: `var(--seg-${seg}-fg)`,
-      fontSize: 10,
+      fontSize: 11,
       opacity: 0.8
     }
   }, s.subtitle), s.key === "variable" ? /*#__PURE__*/React.createElement(VariableBody, {
@@ -434,10 +434,10 @@ function FinalDiagram({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-cell-fg)",
-      fontSize: 16,
-      fontWeight: 900
+      fontSize: 14,
+      fontWeight: 700
     }
-  }, "same keyword, three different forbidden operations"), scenarios.map((s, i) => scenarioPanel(step, s, PX0 + i * PSTEP)), /*#__PURE__*/React.createElement("line", {
+  }, "Three uses of final"), scenarios.map((s, i) => scenarioPanel(step, s, PX0 + i * PSTEP)), /*#__PURE__*/React.createElement("line", {
     x1: "12",
     y1: "362",
     x2: "768",
@@ -452,9 +452,9 @@ function FinalDiagram({
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.6
+      fontSize: 11
     }
-  }, "final restricts one relation; immutability is separate."));
+  }, "final restricts one relation and does not imply immutability."));
 }
 export default function JavaFinalRestrictions() {
   const [i, setI] = React.useState(0);
@@ -470,7 +470,7 @@ export default function JavaFinalRestrictions() {
   }, /*#__PURE__*/React.createElement("div", {
     className: "mm-scene__title",
     "data-artifact-title": true
-  }, "Java final - three restrictions, three separate meanings"), /*#__PURE__*/React.createElement(FinalDiagram, {
+  }, "Java final: three restrictions"), /*#__PURE__*/React.createElement(FinalDiagram, {
     step: step
   }), /*#__PURE__*/React.createElement(CodeBlock, {
     code: codeLines.join("\n"),
@@ -523,6 +523,6 @@ export default function JavaFinalRestrictions() {
       kind: "asm",
       children: /*#__PURE__*/React.createElement(React.Fragment, null, "A final class can be instantiated and used normally, but no class can extend it.")
     }],
-    punch: "The common trap is to confuse a final reference with an immutable object."
+    punch: "A final reference does not make the object it points to immutable."
   }));
 }

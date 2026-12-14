@@ -6,16 +6,16 @@ import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic"
 
 /* Coefficient paths under ridge and lasso (note 05, after the ridge-vs-lasso figure).
 
-   The ridge-vs-lasso figure shows WHY the lasso zeroes a coefficient - the corner - in
-   two parameters. This one shows WHAT that does to a real coefficient vector as lambda
+   The ridge-vs-lasso figure shows why the lasso zeroes a coefficient (the corner) in
+   two parameters. This one shows what that does to a real coefficient vector as lambda
    grows: six slopes on sixty rows, the same data for both penalties, one lambda slider.
    Ridge shrinks every coefficient toward zero and never reaches it; the lasso reaches
    it, one coefficient at a time, in an order that tracks how much each feature earns.
 
-   Two of the six features are deliberately correlated (rho = 0.9) with the signal in
-   only one of them. Ridge shares the weight between the pair as lambda grows; the
-   lasso hands it to one and drops the other. Neither is "right" - the data cannot tell
-   the pair apart - but they fail differently, and the difference is the thing to see. */
+   Two of the six features are correlated (rho = 0.9) with the signal in only one of
+   them. Ridge shares the weight between the pair as lambda grows; the lasso hands it
+   to one and drops the other. The data cannot tell the pair apart, so neither is
+   right, but they fail differently. */
 
 const PW = 300,
   PH = 190,

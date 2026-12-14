@@ -7,7 +7,7 @@ date: 2025-11-11/18
 
 The CPU is much faster than main memory. To reduce waiting time, systems use several levels of cache between the CPU and RAM.
 
-The core problem: CPUs can execute instructions in sub-nanoseconds, but RAM can take 100+ CPU cycles to respond. Without cache, CPUs would spend most of their time stalled waiting for memory.
+A CPU can execute an instruction in under a nanosecond, but RAM can take 100+ CPU cycles to respond, so without cache the CPU would spend most of its time stalled waiting for memory.
 
 Approximate access costs:
 
@@ -147,7 +147,7 @@ Goal: minimize future cache misses, while making the decision quickly (replaceme
 
 ### Priority-based replacement policy (using `V`, `R`, `D`)
 
-In recitation, replacement is described as a strict priority order based on `V` (valid), `R` (reference / recently used), and `D` (dirty):
+One scheme is a strict priority order based on `V` (valid), `R` (reference / recently used), and `D` (dirty):
 
 1. **Invalid block (`V = 0`)**
    - best choice, overwrite with zero penalty (it is “garbage”)
@@ -239,12 +239,10 @@ $$
 
 Reducing miss rate, hit time, or miss penalty all help performance, but often trade off against each other and against hardware cost.
 
-Designing caches is about balancing:
+Cache design trades these off against each other for typical workloads:
 
 - size (capacity),
 - associativity,
 - block size,
 - replacement policy,
-- write policy,
-
-to get good performance on typical workloads.
+- write policy.

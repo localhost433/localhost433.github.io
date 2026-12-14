@@ -101,12 +101,10 @@ p2.age  = 25;                    // changing p1 has no effect on p2
 | Defined **once** | Instantiated **many** times |
 | Occupies no data memory | Has its own data |
 
-The figure shows one blueprint and two independent objects -- same layout, different data. (The figure switches to the course's running `circle` example instead of `Person`, but the idea is identical: one class, many independent instances.)
+The figure shows one blueprint and two independent objects -- same layout, different data. (The figure uses the `circle` example below instead of `Person`; the idea is the same.)
 
 ```artifact src=demos/class-blueprint.jsx static
 ```
-
-The rest of this note fleshes out a class -- its anatomy, encapsulation, constructors, and destructor.
 
 ## Anatomy of a class
 
@@ -142,7 +140,7 @@ public:
 };
 ```
 
-> **Watch out:** the in-class draft wrote the setter as `if (r < 0) { radius = 0; } radius = r;` -- the final `radius = r;` runs unconditionally, so it *always* overwrites the guard. Use `else` (above) so the validation actually holds. The in-class constructor drafts had the same bug; the versions below are written with the fix.
+> **Watch out:** a setter written as `if (r < 0) { radius = 0; } radius = r;` has a bug: the final `radius = r;` runs unconditionally, so it *always* overwrites the guard. Use `else` (above) so the validation holds. Constructors written the same way have the same bug; the versions below use the fix.
 
 ## Constructors
 
@@ -205,7 +203,7 @@ c3 = nullptr;
 
 ## Practice
 
-Class-vs-object, the private-by-default rule, and the constructor/destructor basics are the encapsulation foundation everything later builds on:
+Class versus object, the private-by-default rule, and constructors and destructors:
 
 ```artifact src=demos/practice-03-mcq.jsx
 ```

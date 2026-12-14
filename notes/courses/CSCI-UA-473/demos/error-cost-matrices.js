@@ -7,13 +7,11 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Lines, Arrow, useTypeset,
 
    The lecture builds this in three steps: the confusion structure, then the
    supermarket's costs, then the bank's. The note reproduces all three as markdown
-   tables, which renders the numbers accurately and the point invisibly — that the
-   two matrices are the same classifier with opposite fears. Shading each cell by
-   its cost puts the asymmetry where it belongs: in the picture, not in the reader's
-   arithmetic.
+   tables. Here each cell is shaded by its cost, so the two matrices read as the same
+   classifier with opposite fears.
 
-   The bottom row is the note's own addition and the thing the last two practice
-   questions ask about: which way the decision threshold moves relative to symmetric costs. */
+   The bottom row is the note's own addition and what the last two practice questions
+   ask about: which way the decision threshold moves relative to symmetric costs. */
 
 const CW = 104,
   CH = 42,
@@ -21,7 +19,7 @@ const CW = 104,
   CH2 = 40;
 
 // Cost -> tint. Linear in the cost would make the bank's 10 invisible next to its
-// 1000, so this is a rank tint: what matters is which cell you are afraid of.
+// 1000, so this is a rank tint: it orders the cells by cost.
 const shade = (c, max) => c === 0 ? 0 : 0.14 + 0.44 * (c / max);
 function costCells(C, m, max) {
   return m.map(row => row.map(c => ({

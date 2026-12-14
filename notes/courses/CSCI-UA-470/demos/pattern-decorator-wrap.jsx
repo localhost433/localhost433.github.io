@@ -1,9 +1,8 @@
 import { scene, stack, obj } from "@course";
 
-/* note 20, the Decorator onion, watched in memory. The line students misread is
-   `b1 = new Flower(b1, …)`: it looks like reassignment losing the old object, and it
-   is the opposite — the old object survives, held by the new one, and only the
-   NAME moves outward.
+/* Note 20, the Decorator onion, watched in memory. The line students misread is
+   `b1 = new Flower(b1, …)`: it looks like reassignment losing the old object, but
+   the old object survives, held by the new one, and only the name moves outward.
 
    Each step adds one heap cell whose `b` field points at the previous outermost
    object, so the arrows accumulate into the chain that `cost()` walks. */
@@ -48,14 +47,14 @@ const steps = [
     cells: [B1("bk", true), BK(true)],
     caption: {
       java: "An undecorated booking: a date and a base cost. `b1.cost()` returns `400`.",
-      intuition: "One object, one name. Everything after this is wrapping, never editing.",
+      intuition: "One object, one name. Every later step wraps this object and leaves it unedited.",
     },
   },
   {
     line: 2,
     cells: [B1("fl", true), BK(), FL(true)],
     caption: {
-      java: "`b1 = new Flower(b1, …)` — the **old value of `b1` is passed in first**, and only then does `b1` take the new object's address.",
+      java: "`b1 = new Flower(b1, …)`: the **old value of `b1` is passed in first**, and only then does `b1` take the new object's address.",
       intuition: "The base booking is not lost or replaced. It is now held by `Flower`, and reachable only through it.",
     },
   },
@@ -71,7 +70,7 @@ const steps = [
     line: 4,
     cells: [B1("mu", true), BK(), FL(), MU(true), CA()],
     caption: {
-      java: "Three decorators over one booking — assembled from three classes, not from a `FlowerCateringMusicBooking` class that somebody had to write.",
+      java: "Three decorators over one booking, assembled from three classes, with no `FlowerCateringMusicBooking` class needed.",
       intuition: "Four objects on the heap, one name on the stack, pointing at the **outermost** one.",
     },
   },
@@ -79,13 +78,13 @@ const steps = [
     line: 6,
     cells: [B1("mu", true), BK(true), FL(true), MU(true), CA(true)],
     caption: {
-      java: "`b1.cost()` runs `Music.cost()`, which adds its own and calls `b.cost()` — `Catering`, then `Flower`, then the base `Booking`, and the sums come back up the same chain.",
+      java: "`b1.cost()` runs `Music.cost()`, which adds its own and calls `b.cost()`: `Catering`, then `Flower`, then the base `Booking`, and the sums come back up the same chain.",
       intuition: "Follow the arrows: the call goes **outside-in**, the answer comes **inside-out**. Reordering lines 2–4 reorders the walk without changing a class.",
     },
   },
 ];
 
 export default scene({
-  title: "The onion: what `b1 = new Flower(b1, …)` actually does",
+  title: "What `b1 = new Flower(b1, …)` does in memory",
   code, steps, lang: "java",
 });

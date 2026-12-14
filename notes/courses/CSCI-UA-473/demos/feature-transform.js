@@ -8,17 +8,16 @@ import { rng } from "@course/logic";
    The same points twice. Left, in x-space, the classes are split by the circle
    x1^2 + x2^2 = 0.6 and no line separates them. Right, after z = Phi(x) =
    (1, x1^2, x2^2), the circle is the line z1 + z2 = 0.6 and a linear classifier
-   does the job. The weights are the same three numbers in both panels,
-   w~ = (-0.6, 1, 1): only the coordinates changed.
+   separates them. The weights are the same three numbers in both panels,
+   w~ = (-0.6, 1, 1); only the coordinates change.
 
    Points are sampled away from the boundary (|r^2 - 0.6| > 0.08), as in LFD's
-   figure, so the separation is visible at a glance. Crosses are +1 (outside), rings
-   are -1 (inside): shape carries the class as well as colour.
+   figure. Crosses are +1 (outside), rings are -1 (inside), so shape carries the
+   class as well as colour.
 
-   Built in four clicks, the order the note argues it: the points with one straight
-   line that fails, the circle that works, the same points after squaring, and the
-   line that the circle has become. The z panel stays blank until step 3 so the
-   question "is logistic regression stuck?" is still open while the reader looks. */
+   Four clicks: the points with one straight line that fails, the circle that
+   works, the same points after squaring, and the line that the circle has become.
+   The z panel stays blank until step 3. */
 
 // H - padTop - pad = W - pad - padRight in both panels, so one unit is as tall as it is
 // wide and the circle is drawn as a circle.

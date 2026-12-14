@@ -2,28 +2,28 @@
 import React from "react";
 import { DiagramSvg, DiagramBox, CompareTitles, CompareCaption } from "@course";
 
-/* L08; C++ vs Java compilation, compared STAGE BY STAGE (preprocessor and all) with
-   the per-platform fan-out drawn INSIDE each column as a clean FORK (trunk -> bus ->
+/* L08; C++ vs Java compilation, compared stage by stage (preprocessor and all) with
+   the per-platform fan-out drawn inside each column as a fork (trunk -> bus ->
    drops), not diagonal rays.
 
    Shared stage axis (top -> bottom):
      Source -> Preprocess -> Compile -> Assemble -> Link -> Run·JVM -> Machine·CPU
-   Structural comparison + the language-specific GAPS: C++ has Preprocess, Assemble and
+   Structural comparison + the language-specific gaps: C++ has Preprocess, Assemble and
    Link steps Java lacks; Java has a JVM step C++ lacks; both compile and both reach the CPU.
 
-   Each language's stages are grouped into labelled PHASE ZONES (large background blocks):
+   Each language's stages are grouped into labelled phase zones (large background blocks):
      C++  -> Compilation (Source..Link)            + Execution (CPU)
      Java -> Compilation (Source..Compile) + Interpretation / JIT (JVM) + Execution (CPU)
    The zones are per-column because the phases differ; faint per-stage bands nest inside.
 
-   Each column forks to the three platforms (macOS / Linux / Windows): C++ forks EARLY
-   at Link (main.o -> three native binaries). Java keeps ONE Main.class travelling
-   straight down and forks LATE, right at the JVM. The fork HEIGHT is the punchline —
+   Each column forks to the three platforms (macOS / Linux / Windows): C++ forks early
+   at Link (main.o -> three native binaries). Java keeps one Main.class travelling
+   straight down and forks late, right at the JVM. The fork height shows
    build-time vs run-time multiplication.
 
-   Colour = ROLE (source blue, native amber, bytecode purple, JVM green, machine neutral;
+   Colour = role (source blue, native amber, bytecode purple, JVM green, machine neutral;
    preprocess is a dashed pass-through). Highlighting a platform lights its whole route
-   down BOTH columns as one --mm-ptr path and dims the other branches. */
+   down both columns as one --mm-ptr path and dims the other branches. */
 
 const GAP = 76; // horizontal spacing between platform sub-lanes (also the hover-strip width)
 const PLATFORMS = [{
@@ -75,8 +75,8 @@ const sx = (col, dx) => COL[col] + dx;
 const topY = (y, b) => y - b.h / 2;
 const botY = (y, b) => y + b.h / 2;
 
-/* The two columns as data, so one Branch render covers both. C++ forks EARLY (its
-   binaries sit at the Link row), Java forks LATE (its JVMs at Run·JVM). `trunkFrom` is
+/* The two columns as data, so one Branch render covers both. C++ forks early (its
+   binaries sit at the Link row), Java forks late (its JVMs at Run·JVM). `trunkFrom` is
    the row of the last single (pre-fork) box, so the trunk drops from there to the bus;
    each fork's bus is derived to sit just above its row, so editing ROW keeps it in step. */
 const COLS = [{
@@ -140,7 +140,7 @@ const BAND_H = 56,
   BAND_HALF = 28,
   ZONE_PAD = 12,
   ZONE_HEADER = 22;
-const ARIA = "C++ versus Java compilation compared stage by stage, with each language's phases " + "grouped into labelled background blocks. Stages top to bottom: Source, Preprocess " + "(C++ only), Compile, Assemble (C++ only), Link (C++ only), Run on the JVM (Java only), " + "then Machine and CPU. C++'s Compilation phase runs main.cpp through the preprocessor, " + "the compiler to assembly main.s, the assembler to the native object main.o, and the " + "linker to an executable; its Execution phase runs that binary directly on the CPU. " + "Because assembly and object code are already architecture and OS specific, C++ recompiles " + "the source separately for each target — compile, assemble and link are redone per platform — " + "producing three native binaries: a.out for macOS, a.out for Linux, app.exe for Windows. " + "Java's Compilation phase runs javac from " + "Main.java to portable bytecode Main.class; its Interpretation / JIT phase is the JVM, one per " + "operating system, that runs that single Main.class; its Execution phase is the CPU. So " + "C++ multiplies its artifact at build time while Java keeps one file and multiplies only " + "the JVM at run time: recompile everywhere versus write once, run anywhere.";
+const ARIA = "C++ versus Java compilation compared stage by stage, with each language's phases " + "grouped into labelled background blocks. Stages top to bottom: Source, Preprocess " + "(C++ only), Compile, Assemble (C++ only), Link (C++ only), Run on the JVM (Java only), " + "then Machine and CPU. C++'s Compilation phase runs main.cpp through the preprocessor, " + "the compiler to assembly main.s, the assembler to the native object main.o, and the " + "linker to an executable; its Execution phase runs that binary directly on the CPU. " + "Because assembly and object code are already architecture and OS specific, C++ recompiles " + "the source separately for each target (compile, assemble and link are redone per platform) " + "producing three native binaries: a.out for macOS, a.out for Linux, app.exe for Windows. " + "Java's Compilation phase runs javac from " + "Main.java to portable bytecode Main.class; its Interpretation / JIT phase is the JVM, one per " + "operating system, that runs that single Main.class; its Execution phase is the CPU. So " + "C++ multiplies its artifact at build time while Java keeps one file and multiplies only " + "the JVM at run time: recompile everywhere versus write once, run anywhere.";
 
 // a flow line; `on` lights it as the highlighted route (--mm-ptr + matching arrowhead)
 const FlowEdge = ({
@@ -195,7 +195,7 @@ const MachineBox = ({
   dominantBaseline: "central",
   style: {
     fill: "var(--mm-muted)",
-    fontSize: 10
+    fontSize: 11
   }
 }, note));
 const StepChip = ({
@@ -233,11 +233,11 @@ const StepChip = ({
   dominantBaseline: "central",
   style: {
     fill: "var(--mm-muted)",
-    fontSize: 10
+    fontSize: 11
   }
 }, note));
 
-// stacked backing cards: signals "one of these PER TARGET", C++ compiles/assembles
+// stacked backing cards: signals "one of these per target", C++ compiles/assembles
 // the source separately for each platform, so main.s and main.o are not shared artifacts.
 const StackBacking = ({
   cx,
@@ -270,8 +270,7 @@ const StageLabel = ({
   style: {
     fill: "var(--mm-muted)",
     fontSize: 11,
-    fontWeight: 700,
-    letterSpacing: ".04em"
+    fontWeight: 700
   }
 }, label), sub ? /*#__PURE__*/React.createElement("text", {
   x: MID,
@@ -280,7 +279,7 @@ const StageLabel = ({
   dominantBaseline: "central",
   style: {
     fill: "var(--mm-muted)",
-    fontSize: 9,
+    fontSize: 11,
     fontStyle: "italic",
     opacity: 0.85
   }
@@ -297,7 +296,7 @@ const Via = ({
   dominantBaseline: "central",
   style: {
     fill: "var(--mm-muted)",
-    fontSize: 10,
+    fontSize: 11,
     fontStyle: "italic"
   }
 }, children);
@@ -387,7 +386,7 @@ export default function PlatformFanout() {
     style: {
       display: "none"
     }
-  }, "C++ vs Java \u2014 compilation, stage by stage across platforms"), /*#__PURE__*/React.createElement(CompareTitles, {
+  }, "C++ vs Java compilation, stage by stage"), /*#__PURE__*/React.createElement(CompareTitles, {
     cols: [{
       tag: "C++",
       kind: "cpp",
@@ -482,9 +481,8 @@ export default function PlatformFanout() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 11.5,
-      fontWeight: 800,
-      letterSpacing: ".05em"
+      fontSize: 11,
+      fontWeight: 700
     }
   }, ph.label))), /*#__PURE__*/React.createElement(StageLabel, {
     y: ROW.src,
@@ -640,7 +638,7 @@ export default function PlatformFanout() {
     cols: [{
       tag: "C++",
       kind: "cpp",
-      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Has a ", /*#__PURE__*/React.createElement("strong", null, "preprocessor"), ", ", /*#__PURE__*/React.createElement("strong", null, "assembler"), " and ", /*#__PURE__*/React.createElement("strong", null, "linker"), " Java lacks. Forks at ", /*#__PURE__*/React.createElement("strong", null, "build"), " time: because assembly and objects are already CPU/OS-specific, the source is ", /*#__PURE__*/React.createElement("strong", null, "recompiled per target"), " into", /*#__PURE__*/React.createElement("strong", null, " three native binaries"), ", each running directly on its OS (compile and assemble are also redone per target \u2014 the stacked cards).")
+      children: /*#__PURE__*/React.createElement(React.Fragment, null, "Has a ", /*#__PURE__*/React.createElement("strong", null, "preprocessor"), ", ", /*#__PURE__*/React.createElement("strong", null, "assembler"), " and ", /*#__PURE__*/React.createElement("strong", null, "linker"), " Java lacks. Forks at ", /*#__PURE__*/React.createElement("strong", null, "build"), " time: because assembly and objects are already CPU/OS-specific, the source is ", /*#__PURE__*/React.createElement("strong", null, "recompiled per target"), " into", /*#__PURE__*/React.createElement("strong", null, " three native binaries"), ", each running directly on its OS (compile and assemble are also redone per target, the stacked cards).")
     }, {
       tag: "Java",
       kind: "java",
@@ -648,6 +646,6 @@ export default function PlatformFanout() {
         className: "ui-ic"
       }, "Main.class"), ", and a ", /*#__PURE__*/React.createElement("strong", null, "JVM per OS"), " runs that same file.")
     }],
-    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "The per-platform ", /*#__PURE__*/React.createElement("em", null, "\xD73"), " happens at ", /*#__PURE__*/React.createElement("strong", null, "build"), " time for C++ but ", /*#__PURE__*/React.createElement("strong", null, "run"), " time for Java \u2014", /*#__PURE__*/React.createElement("em", null, " recompile everywhere"), " vs. ", /*#__PURE__*/React.createElement("em", null, "write once, run anywhere"), ".")
+    punch: /*#__PURE__*/React.createElement(React.Fragment, null, "C++ repeats the per-platform ", /*#__PURE__*/React.createElement("em", null, "\xD73"), " at ", /*#__PURE__*/React.createElement("strong", null, "build"), " time. Java repeats it at ", /*#__PURE__*/React.createElement("strong", null, "run"), " time, with one JVM per OS.")
   }));
 }

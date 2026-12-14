@@ -6,20 +6,17 @@ import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useSte
 /* The components-of-a-learning-system diagram (note 03).
 
    The lecture draws this figure six times, adding one box per click: target, data,
-   i.i.d. annotation, hypothesis set, algorithm, final hypothesis. That build order
-   IS the lesson — it is why the note calls the figure "built up incrementally" —
-   so this replays it rather than showing the end state. The note asks what the
-   bank's only window onto the target is before the figure answers, so the build is
-   a click stepper (useSteps) rather than a timer: the reader gets the pause the
-   lecturer's click gives, and Show all jumps to the finished chart.
+   i.i.d. annotation, hypothesis set, algorithm, final hypothesis. This replays that
+   build order (the note calls the figure "built up incrementally") instead of showing
+   the end state. The build is a click stepper (useSteps), not a timer, so the reader
+   gets the pause of the lecturer's click; Show all jumps to the finished chart.
 
-   One addition the lecture's chart does not make, and the note's prose does: a dashed
-   boundary around what 𝒜 actually sees. The lecturer says it out loud; nothing in
-   the picture shows that f sits outside the algorithm's world.
+   One addition to the lecture's chart, taken from the note's prose: a dashed boundary
+   around what 𝒜 sees, showing that f sits outside the algorithm's world.
 
-   Each node's symbol line is real TeX rather than Unicode: 𝕏, 𝕐, ℍ and 𝒜 come from
-   three different Unicode blocks and a sans-serif stack resolves them from three
-   different fallback fonts, which drew ℍ as a narrow "IH". */
+   Each node's symbol line is TeX rather than Unicode: 𝕏, 𝕐, ℍ and 𝒜 come from three
+   different Unicode blocks, and a sans-serif stack resolves them from three different
+   fallback fonts, which drew ℍ as a narrow "IH". */
 
 const N = {
   f: {

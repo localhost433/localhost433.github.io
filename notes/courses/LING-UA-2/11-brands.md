@@ -7,15 +7,7 @@ date: 2025-11-13/18
 
 ### Overview
 
-These notes bring together two class sessions on how **brand names** work in natural language. We look at:
-
-1. **Phonology** – how sounds and pronounceability shape perception.
-2. **Morphology** – how names are built from smaller pieces (blends, compounds, affixes).
-3. **Meaning** – connotation, metaphor, and metonymy in names.
-4. **Language change & ethics** – how social norms force names to change.
-5. **Drug naming** – why pharmaceutical brand names look and sound the way they do.
-
-The main idea: brand naming is not random. Sound patterns, word structure, and meaning all interact with culture, law, and marketing strategy.
+Brand naming is not random. Sound patterns, word structure, and meaning all interact with culture, law, and marketing strategy. The sections below cover how sounds and pronounceability shape perception (phonology), how names are built from blends, compounds, and affixes (morphology), connotation, metaphor, and metonymy (meaning), how social norms force names to change, and why pharmaceutical names look and sound the way they do.
 
 ---
 
@@ -71,7 +63,7 @@ The main idea: brand naming is not random. Sound patterns, word structure, and m
 
 - [ɪ] has associations like “small, light, crisp, cold”.
 - [ɑ] has associations like “large, heavy, warm, rich”.
-- They tested whether people perceive the ice cream differently (e.g. lighter vs. richer) depending on whether it’s called *Frish* vs. *Frosh*.
+- They tested whether people perceive the ice cream differently (e.g. lighter vs. richer) depending on whether it is called *Frish* vs. *Frosh*.
 
 **Takeaway**
 
@@ -397,7 +389,7 @@ Social awareness of racism, sexism, and other discrimination has pushed many org
 - Native American names and imagery:
   - Cleveland’s baseball team changed from a slur-based name to the **Guardians**.
   - Washington’s NFL team changed from a slur-based name to the **Commanders**.
-- Some teams still keep Native American references, generating ongoing debate.
+- Some teams still keep Native American references, and the use of those references is still contested.
 
 These cases show how **politics, activism, and public opinion** directly affect naming.
 
@@ -497,30 +489,3 @@ Drug brand names must satisfy several conditions:
 
 These associations are subtle but help make scientific names feel **approachable** and **positive**.
 
----
-
-### Big Picture Summary
-
-1. **Phonology**
-   - Vowel quality, consonant type, and pronounceability influence perceptions of:
-     - Size, weight, speed, sharpness, temperature.
-     - Risk and danger (especially for hard-to-pronounce names).
-   - Unconventional spellings (e.g. vowelless names) change personality impressions (competent vs. rugged).
-
-2. **Morphology**
-   - Blends, compounds, and affixes let brands pack multiple meanings into short names.
-   - “Techy” affixes and endings (-ify, -r, i-, e-) signal modern, online, or app-based products.
-
-3. **Meaning**
-   - Connotation, metaphor, and metonymy connect brands to:
-     - Value, geography, myth, and lifestyle.
-   - Some brands even become **generic names** for entire product categories.
-
-4. **Language change & ethics**
-   - Social and political shifts make some names unacceptable.
-   - Rebranding reflects changing norms about racism, sexism, and taboos.
-   - Cross-linguistic variation forces local adaptations.
-
-5. **Regulation (especially for drugs)**
-   - Drug names face strong constraints from safety and advertising law.
-   - This produces the distinctive “science-y” naming style with lots of non-obvious letter combinations.

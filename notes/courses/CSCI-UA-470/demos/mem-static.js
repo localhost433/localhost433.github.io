@@ -1,8 +1,8 @@
 /* AUTO-GENERATED from mem-static.jsx by `npm run build:artifacts`. Do not edit. */
 import { scene, obj, glob, text } from "@course";
 
-/* Where `static` actually lives. A static data member is one shared copy in
-   Global/Static — absent from every object's bytes; a static method is a plain
+/* Where `static` lives. A static data member is one shared copy in
+   Global/Static and is absent from every object's bytes; a static method is a plain
    Code-segment function with no `this`; a static local persists in Global/Static
    (constant-initialized before main even runs); a file-scope `static` has internal
    linkage but the same storage. Builds on the L03/L04 `Circle` (color + radius) and note 04's
@@ -69,32 +69,32 @@ const steps = [{
   cells: [A(true), B(true), COUNT(true)],
   caption: {
     cpp: "`Circle a, b;` constructs two `Circle` objects on the **stack**; each `Circle()` bumps the shared `counter`, so it reaches **2**.",
-    asm: "Each `call Circle::Circle` runs `add dword [Circle::counter], 1` — two constructions, so the one shared `counter` ends at **2**.",
-    intuition: "`Circle::counter` is **one shared copy** outside every object — `sizeof(Circle)` ignores it, yet every instance updates the same storage."
+    asm: "Each `call Circle::Circle` runs `add dword [Circle::counter], 1`; two constructions, so the one shared `counter` ends at **2**.",
+    intuition: "`Circle::counter` is **one shared copy** outside every object; `sizeof(Circle)` ignores it, yet every instance updates the same storage."
   }
 }, {
   line: 9,
   cells: [A(), B(), COUNT(), RESET(true)],
   caption: {
-    cpp: "`static void resetCounter()` is only **declared** here — a static method belonging to the class, not to any instance. `main` never calls it, so the counter stays **2**.",
-    asm: "Its body `mov dword [Circle::counter], 0` lives in the **Code** segment with **no `this`** in `rdi` — but no `call` ever targets it, so it never runs.",
+    cpp: "`static void resetCounter()` is only **declared** here: a static method belonging to the class, not to any instance. `main` never calls it, so the counter stays **2**.",
+    asm: "Its body `mov dword [Circle::counter], 0` lives in the **Code** segment with **no `this`** in `rdi`, but no `call` ever targets it, so it never runs.",
     intuition: "A static method is a plain Code-segment function (no object, no vtable). Declaring `resetCounter` does **not** reset anything; nothing here invokes it."
   }
 }, {
   line: [14, 15],
   cells: [A(), B(), COUNT(), RESET(), NLOCAL(true)],
   caption: {
-    cpp: "`static int n = 0;` inside `nextId()` is a function-local static that persists across calls — the two `nextId()` calls leave it at **2**.",
-    asm: "`nextId.n` lives at a global symbol; `= 0` is a **constant** initializer, so the storage is set before `main` even runs — no per-call setup at all.",
-    intuition: "The variable persists across calls and is initialized once — it is NOT on the stack."
+    cpp: "`static int n = 0;` inside `nextId()` is a function-local static that persists across calls; the two `nextId()` calls leave it at **2**.",
+    asm: "`nextId.n` lives at a global symbol; `= 0` is a **constant** initializer, so the storage is set before `main` even runs, with no per-call setup at all.",
+    intuition: "The variable persists across calls and is initialized once; it is not on the stack."
   }
 }, {
   line: 1,
   cells: [A(), B(), COUNT(), RESET(), NLOCAL(), FCOUNT(true)],
   caption: {
-    cpp: "`static int fileCounter` at file scope gives the variable **internal linkage** — invisible to other `.cpp` files.",
+    cpp: "`static int fileCounter` at file scope gives the variable **internal linkage**, invisible to other `.cpp` files.",
     asm: "`fileCounter:` is a global symbol with no `.globl` directive, so the linker cannot see it from other translation units.",
-    intuition: "Internal linkage hides the name from other files, but the storage is still Global/Static — not the stack."
+    intuition: "Internal linkage hides the name from other files, but the storage is still Global/Static, not the stack."
   }
 }];
 

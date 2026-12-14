@@ -2,22 +2,22 @@ import React from "react";
 import { DiagramSvg, DiagramCard, CodeBlock, KnobBar, diagramPalette } from "@course";
 import { Button } from "@kit";
 
-/* note 22, the double-dispatch tracer. The one thing in L21 a static diagram cannot
-   carry: `s.accept(v)` reaches one of NINE method bodies, and it takes three separate
-   language rules to get there — a virtual call, then an OVERLOAD chosen at compile
+/* note 22, the double-dispatch tracer. What a static diagram cannot carry in L21:
+   `s.accept(v)` reaches one of nine method bodies, and it takes three separate
+   language rules to get there: a virtual call, then an overload chosen at compile
    time, then a second virtual call.
 
-   The grid is the point. Columns are shapes and rows are visitors, and the two axes
-   are selected by DIFFERENT mechanisms:
+   Columns are shapes and rows are visitors, and the two axes
+   are selected by different mechanisms:
 
-     column  <- which `visit` OVERLOAD the compiler bound, from the STATIC type of
+     column  <- which `visit` overload the compiler bound, from the static type of
                 `this` inside accept (a Circle, because we are in Circle.accept)
-     row     <- which class's implementation runs, from the RUNTIME type of `visitor`
+     row     <- which class's implementation runs, from the runtime type of `visitor`
 
    Turn `accept` off and the three columns collapse into one: `v.visit(s)` binds
-   `visit(Shape)` because `s` is DECLARED Shape, and the concrete type has to be
+   `visit(Shape)` because `s` is declared Shape, and the concrete type has to be
    recovered by hand with instanceof. Nine cells become three, and note 06's
-   static-vs-dynamic binding is the whole explanation. */
+   static-vs-dynamic binding is the explanation. */
 
 const SHAPES = ["Circle", "Rectangle", "Triangle"];
 const VISITORS = ["Rotator", "Resizer", "Flipper"];
@@ -100,7 +100,7 @@ const acceptSteps = (shape, vis, si) => ([
     body: (
       <>
         Inside <code className="ui-ic">{shape}.accept</code>, <code className="ui-ic">this</code>
-        {" "}is statically a <code className="ui-ic">{shape}</code> — so the compiler picked
+        {" "}is statically a <code className="ui-ic">{shape}</code>, so the compiler picked
         {" "}<code className="ui-ic">visit({shape})</code> when it compiled this line, and no
         {" "}other overload can ever run from here. That fixes the <strong>column</strong>,
         {" "}and it is why every element class needs its own one-line{" "}
@@ -116,7 +116,7 @@ const acceptSteps = (shape, vis, si) => ([
     body: (
       <>
         That chosen overload is still a virtual call, now on{" "}
-        <code className="ui-ic">visitor</code> — whose run-time type is{" "}
+        <code className="ui-ic">visitor</code>, whose run-time type is{" "}
         <code className="ui-ic">{vis}</code>. That fixes the <strong>row</strong>. Two runtime
         types, consulted one at a time, land on one of nine bodies:{" "}
         <code className="ui-ic">{vis}.visit({shape})</code>.
@@ -134,7 +134,7 @@ const directSteps = (shape, vis) => ([
       <>
         <code className="ui-ic">s</code> is <em>declared</em>{" "}
         <code className="ui-ic">Shape</code>. Overload resolution is a compile-time rule, so it
-        can only use that declared type — it binds <code className="ui-ic">visit(Shape)</code>.
+        can only use that declared type, so it binds <code className="ui-ic">visit(Shape)</code>.
         {" "}That <code className="ui-ic">s</code> happens to hold a{" "}
         <code className="ui-ic">{shape}</code> is invisible here; only <em>receivers</em> get
         {" "}late binding in Java, never arguments.
@@ -148,7 +148,7 @@ const directSteps = (shape, vis) => ([
     body: (
       <>
         The single call dispatches on <code className="ui-ic">visitor</code> to{" "}
-        <code className="ui-ic">{vis}.visit(Shape)</code> — and now the method has to recover
+        <code className="ui-ic">{vis}.visit(Shape)</code>, and now the method has to recover
         by hand what the compiler discarded. Nine bodies have collapsed into three, each
         holding the <code className="ui-ic">instanceof</code> chain that Open–Closed exists
         {" "}to delete. This is the design Visitor is bought to avoid.
@@ -213,7 +213,7 @@ function Grid({ shape, visitor, step, accept }) {
         sections={[{ rows: ["declared: Visitor"] }]}
         neutral={lit.obj !== "both"} sub={1} />
 
-      {/* column headers — three overloads, or the single Shape one */}
+      {/* column headers: three overloads, or the single Shape one */}
       {accept ? SHAPES.map((s, i) => (
         <Box key={s} x={colX(i)} y={HDR_Y} w={CELL_W} h={HDR_H}
           label={`visit(${s})`} sub={0} dim={colOn && i !== si} strong={colOn && i === si} />
@@ -221,14 +221,14 @@ function Grid({ shape, visitor, step, accept }) {
         <Box x={COL0_X} y={HDR_Y} w={WIDE_W} h={HDR_H} label="visit(Shape)" sub={0} strong />
       )}
 
-      {/* row headers — the visitor classes */}
+      {/* row headers: the visitor classes */}
       {VISITORS.map((v, i) => (
         <Box key={v} x={GRID_X} y={rowY(i)} w={ROWH_W} h={CELL_H}
           label={v} sub={1} dim={rowOn && i !== vi} strong={rowOn && i === vi} />
       ))}
 
-      {/* look-up guides: down the chosen column, across the chosen row. Drawn BEFORE
-          the bodies so the cells paint over them — the dashes show in the gutters and
+      {/* look-up guides: down the chosen column, across the chosen row. Drawn before
+          the bodies so the cells paint over them; the dashes show in the gutters and
           never strike through a cell's label. */}
       {colOn && accept ? guide({ x1: colX(si) + CELL_W / 2, y1: HDR_Y + HDR_H,
         x2: colX(si) + CELL_W / 2, y2: rowY(2) + CELL_H }) : null}
@@ -253,16 +253,16 @@ function Grid({ shape, visitor, step, accept }) {
       ))}
 
       <text x={PAD} y={HDR_Y - 6}
-        style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontWeight: 700, letterSpacing: ".05em" }}>
-        THE OBJECTS
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>
+        The objects
       </text>
       <text x={COL0_X} y={HDR_Y - 6}
-        style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontWeight: 700, letterSpacing: ".05em" }}>
-        {accept ? "WHICH OVERLOAD  (compile time)" : "THE ONLY OVERLOAD  (compile time)"}
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>
+        {accept ? "Which overload (compile time)" : "The only overload (compile time)"}
       </text>
       <text x={GRID_X} y={H - 8}
-        style={{ fill: "var(--mm-muted)", fontSize: 10.5, fontWeight: 700, letterSpacing: ".05em" }}>
-        {accept ? "WHICH CLASS  (run time)" : "WHICH CLASS  (run time) — 9 bodies became 3"}
+        style={{ fill: "var(--mm-muted)", fontSize: 11, fontWeight: 700 }}>
+        {accept ? "Which class (run time)" : "Which class (run time): 9 bodies became 3"}
       </text>
     </g>
   );
@@ -291,7 +291,7 @@ export default function VisitorDoubleDispatch() {
   return (
     <div className="mm-scene">
       <div className="mm-scene__title" data-artifact-title>
-        Double dispatch — how s.accept(v) finds one of nine bodies
+        Double dispatch: how s.accept(v) finds one of nine bodies
       </div>
 
       <KnobBar knobs={KNOBS} value={{ shape, visitor, call }} onChange={onKnob} />
@@ -304,7 +304,7 @@ export default function VisitorDoubleDispatch() {
       <CodeBlock code={code} lang="java" activeLine={step.lines} />
 
       <p className="mm-scene__caption">
-        <strong>{step.title}</strong>{" — "}{step.body}
+        <strong>{step.title}</strong>{": "}{step.body}
       </p>
 
       <div className="mm-scene__nav">

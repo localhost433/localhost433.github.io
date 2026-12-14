@@ -91,12 +91,3 @@ In England, toponyms preserve **multiple settlement layers**:
 
 If you want a general framing of how surnames can function as historical evidence (and how they complement toponyms), see [Names Around the World](https://robinc.vercel.app/note.html?course=LING-UA-2&note=07-world).
 
----
-
-## Takeaways
-
-- Place names are **linguistic fossils**: they preserve traces of past languages, peoples, and power.
-- The combination of **specifier + generic**, their **languages**, and their **geographic clustering** gives evidence for:
-  - Who settled where.
-  - In what sequence.
-  - How later settlers layered new names on top of older ones.

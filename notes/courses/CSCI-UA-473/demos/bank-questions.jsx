@@ -3,16 +3,15 @@ import { useClassColors, Figure, FigureSvg, Sym, Lines, useWidth, useSteps, Step
 
 /* One signal, three questions (note 07, the opening of L7).
 
-   The lecture builds this one line at a time: the bank's first question and its
-   answer, the second and its answer, then "can we ask something in the middle?"
-   alone on screen before the third question appears. The figure keeps that
-   order and lets the reader click through it. Each card draws what its model does
-   to the signal s = w.x: sign(s) jumps between -1 and +1, s itself runs off both
-   ends, and the logistic sigma(s) is a smooth climb from 0 to 1. The third card
-   is a dashed blank for one step, so the question is open before it is answered.
+   Follows the lecture's order: the bank's first question and its answer, the second and
+   its answer, then "can we ask something in the middle?" alone on screen before the third
+   question appears; the reader clicks through. Each card draws what its model does to the
+   signal s = w.x: sign(s) jumps between -1 and +1, s itself runs off both ends, and the
+   logistic sigma(s) climbs smoothly from 0 to 1. The third card is a dashed blank for
+   one step.
 
-   Narrow screens stack the cards (useWidth), since three 210-unit cards shrunk to
-   a phone's width would put the text at about 6px. */
+   Narrow screens stack the cards (useWidth): three 210-unit cards shrunk to a phone's
+   width would put the text at about 6px. */
 
 const CW = 210, CH = 236, GAP = 25;
 

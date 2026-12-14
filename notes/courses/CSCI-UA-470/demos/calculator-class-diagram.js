@@ -2,14 +2,13 @@
 import React from "react";
 import { DiagramSvg, DiagramCard, UmlLink, diagramCardHeight } from "@course";
 
-/* note 15, the structural end of the calculator chain: the participants of the
-   three sequence diagrams read off as classes. MainGUI carries the widgets
-   (every label, field, and button from the sketch) plus one handler per use
-   case; Mathematician carries one do_* operation per use case. The edge between
-   them is a DASHED DEPENDENCY, not an association — MainGUI constructs its
-   Mathematician inside the handler (`new()` in the sequence diagram) and lets
-   it go when the call returns. Sibling of converter-class-diagram, which drew
-   the same payoff for note 14. */
+/* Note 15: the structural end of the calculator chain, the participants of the three
+   sequence diagrams read off as classes. MainGUI carries the widgets (every label,
+   field, and button from the sketch) plus one handler per use case; Mathematician
+   carries one do_* operation per use case. The edge between them is a dashed
+   dependency, not an association: MainGUI constructs its Mathematician inside the
+   handler (`new()` in the sequence diagram) and lets it go when the call returns.
+   Sibling of converter-class-diagram (note 14). */
 
 const guiSections = [{
   rows: ["- lblL : JLabel", "- lblR : JLabel", "- txtL : JTextField", "- txtR : JTextField", "- lblAnswer : JLabel", "- btnAdd : JButton", "- btnSub : JButton", "- btnM : JButton"]
@@ -68,7 +67,7 @@ export default function CalculatorClassDiagram() {
     textAnchor: "middle",
     style: {
       fill: "var(--mm-muted)",
-      fontSize: 10.5,
+      fontSize: 11,
       fontStyle: "italic"
     }
   }, "uses temporarily"), /*#__PURE__*/React.createElement("text", {
@@ -79,5 +78,5 @@ export default function CalculatorClassDiagram() {
       fill: "var(--mm-muted)",
       fontSize: 11
     }
-  }, "dashed, because the sequence diagram showed new() inside the handler \u2014 a local, not a field"));
+  }, "dashed, because the sequence diagram showed new() inside the handler: a local, not a field"));
 }

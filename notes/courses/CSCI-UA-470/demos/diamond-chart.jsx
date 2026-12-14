@@ -2,8 +2,8 @@ import React from "react";
 import { DiagramSvg, DiagramBox, DiagramEdge } from "@course";
 
 /* Static two-panel class diagram for the diamond problem (L06), built on the
-   shared @course diagram primitives. LEFT (non-virtual): two Person subobjects.
-   RIGHT (virtual): one shared Person. Node colours: Person=0, Teacher=1,
+   shared @course diagram primitives. Left (non-virtual): two Person subobjects.
+   Right (virtual): one shared Person. Node colours: Person=0, Teacher=1,
    Student=2, TA=3 (the segment palette). */
 
 const HALF = 18; // box half-height (matches DiagramBox default h=36)
@@ -39,7 +39,7 @@ export default function DiamondChart() {
       <line x1="300" y1="12" x2="300" y2="255"
         style={{ stroke: "var(--mm-gap-bd)", strokeWidth: 1, strokeDasharray: "3 4" }} />
 
-      {/* LEFT: non-virtual (two Persons) */}
+      {/* left: non-virtual (two Persons) */}
       <Title x={140} label="non-virtual" code=": public Person" />
       <DiagramEdge {...up(L.te, L.pa)} />
       <DiagramEdge {...up(L.st, L.pb)} />
@@ -51,11 +51,11 @@ export default function DiamondChart() {
       <DiagramBox cx={L.st.cx} cy={L.st.cy} label="Student" sub={2} />
       <DiagramBox cx={L.ta.cx} cy={L.ta.cy} label="TA" sub={3} />
       <text x={140} y={264} textAnchor="middle"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 12.5, fontWeight: 700 }}>TA inherits 2 × Person</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 12, fontWeight: 700 }}>TA inherits 2 × Person</text>
       <text x={140} y={282} textAnchor="middle"
         style={{ fill: "var(--mm-dangling)", fontSize: 12, fontWeight: 700 }}>t.name → ambiguous</text>
 
-      {/* RIGHT: virtual (one shared Person) */}
+      {/* right: virtual (one shared Person) */}
       <Title x={460} label="virtual (the fix)" code=": virtual public Person" />
       <DiagramEdge {...up(R.te, R.pe)} />
       <DiagramEdge {...up(R.st, R.pe)} />
@@ -66,7 +66,7 @@ export default function DiamondChart() {
       <DiagramBox cx={R.st.cx} cy={R.st.cy} label="Student" sub={2} />
       <DiagramBox cx={R.ta.cx} cy={R.ta.cy} label="TA" sub={3} />
       <text x={460} y={264} textAnchor="middle"
-        style={{ fill: "var(--mm-cell-fg)", fontSize: 12.5, fontWeight: 700 }}>TA inherits 1 shared Person</text>
+        style={{ fill: "var(--mm-cell-fg)", fontSize: 12, fontWeight: 700 }}>TA inherits 1 shared Person</text>
       <text x={460} y={282} textAnchor="middle"
         style={{ fill: "var(--seg-heap-fg)", fontSize: 12, fontWeight: 700 }}>t.name → OK</text>
     </DiagramSvg>

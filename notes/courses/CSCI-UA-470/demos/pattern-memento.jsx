@@ -1,17 +1,17 @@
 import React from "react";
 import { patternFigure, DiagramCard, UmlLink, SvgCode, svgCodeSize } from "@course";
 
-/* note 22; Memento. Three cards in a ROW, not a fork, so this skips patternTree and
+/* Note 22; Memento. Three cards in a row, not a fork, so this skips patternTree and
    places its own cards the way Facade and Bridge do.
 
-   The deck's own drawing is the source: Document (title/name/content) on the left, a
+   The lecture's drawing is the source: Document (title/name/content) on the left, a
    CareTaker holding `mementos : List<Memento>` in the middle with a dashed dependency
    back to Document, and Memento on the right joined by a hollow aggregation diamond
-   at the CareTaker end. The two handwritten fragments beside it are what make the LIFO
-   stack visible — save() copies three fields IN, undo() copies three fields OUT and
-   then drops the entry — so they are carried verbatim as SvgCode callouts.
+   at the CareTaker end. The two handwritten fragments beside it show the LIFO
+   stack (save() copies three fields in, undo() copies three fields out and
+   then drops the entry), so they are carried verbatim as SvgCode callouts.
 
-   The rejected half deliberately shows BOTH failures at once: the document keeping its
+   The rejected half shows both failures at once: the document keeping its
    own history (two jobs) and an if-chain over which field changed (the same smell L20
    rejects three times). */
 
@@ -64,7 +64,7 @@ const W = Math.round(Math.max(memX + MEM_W, undoX + undoSize.w) + PAD);
 const H = Math.round(CODE_Y + Math.max(saveSize.h, undoSize.h) + 20 + PAD);
 
 export default patternFigure({
-  title: "Memento — the past leaves the object that has it",
+  title: "Memento",
   intent: "[Restore Object to its previous state]",
   bad: {
     lang: "java",
@@ -86,7 +86,7 @@ export default patternFigure({
         // a fourth field means a fourth branch, and a setter you must remember to edit
     }
 }`,
-    note: "Two failures in one class. `Document` is now the text **and** the bookkeeping of every past version of the text, which change for different reasons. And `undo()` has become an if-chain over *which field moved* — so undo has to be taught every edit the document will ever support.",
+    note: "Two failures in one class. `Document` is now the text **and** the bookkeeping of every past version of the text, which change for different reasons. And `undo()` has become an if-chain over *which field moved*, so undo has to be taught every edit the document will ever support.",
   },
   good: {
     width: W, height: H, viewBox: `0 0 ${W} ${H}`, maxWidth: 860,
@@ -111,7 +111,7 @@ export default patternFigure({
         </text>
       </g>
     ),
-    note: "A `Memento` has the document's fields and no methods — it is a photograph, not a machine. Note the lecture's own loose end: `undo()` is drawn with no parameter yet its body writes into a `d`, so the CareTaker must already be holding the document. That is what the dashed dependency edge is recording.",
+    note: "A `Memento` has the document's fields and no methods; it only stores a snapshot. Note the lecture's own loose end: `undo()` is drawn with no parameter yet its body writes into a `d`, so the CareTaker must already be holding the document. That is what the dashed dependency edge is recording.",
   },
   client: {
     lang: "java",
@@ -133,6 +133,6 @@ c.undo();               // d.title is "draft" again
       { tag: "originator", kind: "cpp", children: <>The <code className="ui-ic">Document</code> holds the state and only that. It never learns that it is being snapshotted, so undo depth is not its problem.</> },
       { tag: "caretaker", kind: "int", children: <>The canonical <code className="ui-ic">CareTaker</code> stores the stack and does not interpret it. The lecture's simplified version exposes the snapshot fields and copies them directly in <code className="ui-ic">undo()</code>.</> },
     ],
-    punch: "The stack is LIFO, and that is the whole of ctrl+Z: save pushes, undo pops. Because depth is a property of the caretaker's list rather than of the document, a hundred levels of undo costs a hundred mementos and not one line of Document.",
+    punch: "The stack is LIFO, which is all ctrl+Z needs: save pushes, undo pops. Depth is a property of the caretaker's list, so a hundred levels of undo costs a hundred mementos and adds no lines to Document.",
   },
 });

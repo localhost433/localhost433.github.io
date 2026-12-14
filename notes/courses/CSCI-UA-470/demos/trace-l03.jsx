@@ -32,61 +32,61 @@ const out = (r, col) => ({ expr: "c1 " + (r === 5 ? "-" : r === 50 ? "*" : "/") 
 const steps = [
   { line: 1, cells: [c("c1", "no color", 0, true)],
     caption: {
-      cpp: "`circle c1;` — the default constructor builds `c1 = {no color, 0}` on the stack.",
+      cpp: "`circle c1;`: the default constructor builds `c1 = {no color, 0}` on the stack.",
       asm: "`lea rdi, [c1]` loads `c1`'s address as `this`; `call circle::circle` runs the default constructor.",
-      intuition: "Even a default constructor is a **function call** — `this` arrives in `rdi` just like any argument.",
+      intuition: "Even a default constructor is a **function call**: `this` arrives in `rdi` just like any argument.",
     },
   },
   { line: 2, cells: [c("c1", "no color", 0), c("c2", "no color", 0, true)],
     caption: {
-      cpp: "`circle c2;` — a second default circle, also `{no color, 0}`.",
+      cpp: "`circle c2;`: a second default circle, also `{no color, 0}`.",
       asm: "`lea rdi, [c2]` points `this` at `c2`'s slot; `call circle::circle` constructs it in place.",
-      intuition: "Each object gets its own `call` — the **address in `rdi`** is the only thing that changes.",
+      intuition: "Each object gets its own `call`; the **address in `rdi`** is the only thing that changes.",
     },
   },
   { line: [3, 4], cells: [c("c1", "red", 10, true), c("c2", "no color", 0)],
     caption: {
-      cpp: "`c1.set_radius(10)` then `c1.set_color(\"red\")` update c1 in place — result: `{red, 10}`.",
+      cpp: "`c1.set_radius(10)` then `c1.set_color(\"red\")` update c1 in place; result: `{red, 10}`.",
       asm: "`lea rdi, [c1]` sets `this = &c1`; `call circle::set_color` passes the string argument in `rsi` (set_radius is elided above).",
-      intuition: "A **member function call** is just `this` in `rdi` plus normal argument registers — no magic.",
+      intuition: "A **member function call** is just `this` in `rdi` plus the normal argument registers.",
     },
   },
   { line: [5, 6], cells: [c("c1", "red", 10), c("c2", "blue", 5, true)],
     caption: {
       cpp: "The same two setters give `c2 = {blue, 5}`.",
       asm: "`lea rdi, [c2]` switches `this` to `c2`; `call circle::set_color` writes the new color.",
-      intuition: "`this` is the only thing distinguishing `c1.set_color` from `c2.set_color` — **same function, different pointer**.",
+      intuition: "`this` is the only thing distinguishing `c1.set_color` from `c2.set_color`: **same function, different pointer**.",
     },
   },
   { line: 7, cells: [c("c1", "red", 10), c("c2", "blue", 5), c("c3", "no color", 0, true)],
     caption: {
-      cpp: "`circle c3;` — a third default circle, ready to receive operator results.",
+      cpp: "`circle c3;`: a third default circle, ready to receive operator results.",
       asm: "`lea rdi, [c3]` targets the new slot; `call circle::circle` default-constructs it.",
-      intuition: "Every local object on the stack gets its own constructor **call** — stack allocation is automatic, construction is not.",
+      intuition: "Every local object on the stack gets its own constructor **call**.",
     },
   },
   { line: 9, cells: [c("c1", "red", 10), c("c2", "blue", 5), c("c3", "No color", 5, true)],
     outputs: [out(5, "No color")],
     caption: {
       cpp: "`c3 = c1 - c2` is shorthand for `c3 = c1.operator-(c2)`: radius 10 − 5 = 5, color \"No color\"; a brand-new circle is returned by value.",
-      asm: "`lea rdi, [tmp]` passes the **hidden return slot**; `lea rsi, [c1]` is `this` (left operand); `lea rdx, [c2]` is the argument; then `call circle::operator-` — the temp is then assigned into `c3` by `operator=` (elided).",
+      asm: "`lea rdi, [tmp]` passes the **hidden return slot**; `lea rsi, [c1]` is `this` (left operand); `lea rdx, [c2]` is the argument; then `call circle::operator-`; the temp is then assigned into `c3` by `operator=` (elided).",
       intuition: "A binary operator is **three arguments**: a hidden return slot, `this` (left side), and the right-hand operand.",
     },
   },
   { line: 10, cells: [c("c1", "red", 10), c("c2", "blue", 5), c("c3", "No color", 50, true)],
     outputs: [out(5, "No color"), out(50, "No color")],
     caption: {
-      cpp: "`c3 = c1 * c2` — `operator*` multiplies the radii: 10 × 5 = 50.",
+      cpp: "`c3 = c1 * c2`: `operator*` multiplies the radii: 10 × 5 = 50.",
       asm: "The `lea` setup is the same pattern (hidden slot → `rdi`, `this` → `rsi`, arg → `rdx`); then `call circle::operator*`.",
-      intuition: "Every overloaded operator lowers to an **ordinary `call`** — the symbol is just syntactic sugar for the function name.",
+      intuition: "Every overloaded operator lowers to an **ordinary `call`**; the symbol is just syntactic sugar for the function name.",
     },
   },
   { line: 11, cells: [c("c1", "red", 10), c("c2", "blue", 5), c("c3", "white", 2, true)],
     outputs: [out(5, "No color"), out(50, "No color"), out(2, "white")],
     caption: {
-      cpp: "`c3 = c1 / c2` — `operator/` guards against zero radius, computes 10 / 5 = 2, and sets color to \"white\".",
+      cpp: "`c3 = c1 / c2`: `operator/` guards against zero radius, computes 10 / 5 = 2, and sets color to \"white\".",
       asm: "After the identical `lea` setup, `call circle::operator/` handles the guard and division logic in one function body.",
-      intuition: "Guard logic, arithmetic, and color assignment all live inside the **function body** — the call site is always just a `call`.",
+      intuition: "Guard logic, arithmetic, and color assignment all live inside the **function body**; the call site is always just a `call`.",
     },
   },
   { line: 12, cells: [c("c1", "blue", 5, true), c("c2", "blue", 5), c("c3", "white", 2)],
@@ -94,7 +94,7 @@ const steps = [
     caption: {
       cpp: "`c1 = c2` calls the assignment operator: `c2`'s members are copied into the already-existing `c1`, so c1 becomes `{blue, 5}`.",
       asm: "`lea rdi, [c1]` is `this` (destination); `lea rsi, [c2]` is the source argument; `call circle::operator=` does the copy.",
-      intuition: "`operator=` is a **member function** like any other — no hidden return slot because it returns `*this`, a reference, not a new object.",
+      intuition: "`operator=` is a **member function** like any other, with no hidden return slot because it returns `*this`, a reference to the existing object.",
     },
   },
 ];
@@ -147,4 +147,4 @@ const asmMap = {
 
 const asmLabel = "x86-64 · Intel (idealized)";
 
-export default scene({ title: "L03 — operator overloading on circle objects", code, steps, asm, asmMap, asmLabel });
+export default scene({ title: "L03: operator overloading on circle objects", code, steps, asm, asmMap, asmLabel });

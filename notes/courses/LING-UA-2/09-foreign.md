@@ -27,8 +27,7 @@ Examples (for “Iraq” in American English):
 - [aɪˈɹæk], [aɪˈɹɑk], [ɪˈɹæk], [ɪˈɹɑk] – “eye-rack”, “ee-rock”, etc.
 - Similar variation exists for **Pakistan**, **Afghanistan**, etc.
 
-The central idea:
-- Pronunciation choice can **index stance**:
+Pronunciation choice can **index stance**:
   - “More Americanized” vs. “more foreign-like” forms,
   - Perceptions of **authenticity, education, or political alignment**.
 
@@ -94,14 +93,3 @@ Interpretation:
   - **Entertainment media**,  
   helps entrench that variant as the **default** for many speakers.
 
----
-
-### Takeaways
-
-- Pronunciations of foreign place names are **not neutral**:
-  - They index **identity**, **ideology**, and **group membership**.
-- Even subtle differences (like the vowel in *Iraq*) can be statistically associated with **party affiliation**.
-- Bilingualism and local norms create **multiple “competing standards”**, and speakers navigate these based on:
-  - Audience,
-  - Context,
-  - And perceived social meaning of each variant.

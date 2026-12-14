@@ -1,11 +1,11 @@
 import React from "react";
 import { SequenceDiagram, KnobBar } from "@course";
 
-/* password-keeper; L17's three sequence diagrams behind one knob, in the slide's
+/* password-keeper; L17's three sequence diagrams behind one knob, in the lecture's
    own vocabulary: addNew / add_to_list / new(FN) / save(list_of_passwords),
    load_passwords / read() with its dashed List_of_passwords return, and
    delete / remove_from_list. One artifact instead of three because the three flows
-   share their cast — mgr : MainGUI up front, f : FileManager built fresh at the end
+   share their cast: mgr : MainGUI up front, f : FileManager built fresh at the end
    of every flow, which is the dependency-edge evidence the class diagram needs. */
 
 const FLOWS = {
@@ -29,7 +29,7 @@ const FLOWS = {
       { p: "mgr", from: 2, to: 2, dx: 4 },
       { p: "f", from: 4, to: 4 },
     ],
-    caption: { text: "p joins the list and stays; f is built, used once, and dropped — remember that difference", color: "--mm-muted" },
+    caption: { text: "p joins the list and stays; f is built, used once, and dropped", color: "--mm-muted" },
   },
   view: {
     label: "View passwords",
@@ -89,7 +89,7 @@ export default function PkSequences() {
   return (
     <div className="mm-scene">
       <div className="mm-scene__title" data-artifact-title>
-        The three use cases as interactions — {f.label}
+        The three use cases as interactions: {f.label}
       </div>
       <KnobBar knobs={KNOBS} value={{ flow }} onChange={(_, v) => setFlow(v)} />
       <SequenceDiagram

@@ -2,18 +2,17 @@
 // notes/courses/CSCI-UA-470/demos/practice-20-decorator-order.jsx
 import { sequenceOrder } from "@course";
 
-/* note 20 practice, the decorator chain as a sequence diagram, which is where the
-   two directions become impossible to confuse: the CALLS run outside-in (Music
-   first, because b1 points at the outermost wrapper) and the RETURNS come back
-   inside-out (Booking's 400 first, each layer adding on the way up).
+/* Note 20 practice, the decorator chain as a sequence diagram, which separates the two
+   directions: calls run outside-in (Music first, because b1 points at the outermost
+   wrapper) and returns come back inside-out (Booking's 400 first, each layer adding
+   on the way up).
 
-   The trap this drill is built around is starting the chain at `Booking` because it
-   is "the real one". b1 does not point at Booking — it points at Music, and the base
-   booking is the LAST thing reached. Note 13's ordering rules apply unchanged:
-   solid heads for calls, dashed for returns. */
+   The drill's trap is starting the chain at `Booking` because it is "the real one".
+   b1 points at Music, and the base booking is the last thing reached. Note 13's
+   ordering rules apply unchanged: solid heads for calls, dashed for returns. */
 
 export default sequenceOrder({
-  prompt: "A booking wrapped in Flower, then Catering, then Music. The client calls b1.cost(). Order the messages top-to-bottom as time. Ask yourself first: which object does b1 actually point at?",
+  prompt: "A booking wrapped in Flower, then Catering, then Music. The client calls b1.cost(). Order the messages top-to-bottom as time. First decide which object b1 points at.",
   participants: [{
     id: "client",
     label: "Client",
@@ -37,7 +36,7 @@ export default sequenceOrder({
     to: "music",
     label: "cost()",
     kind: "sync",
-    why: "`b1` holds the address of the **outermost** wrapper — the last one constructed, `Music`. The client's single call lands there, not on the base booking."
+    why: "`b1` holds the address of the **outermost** wrapper, the last one constructed, `Music`. The client's single call lands there, not on the base booking."
   }, {
     id: "toCat",
     from: "music",
@@ -58,7 +57,7 @@ export default sequenceOrder({
     to: "booking",
     label: "b.cost()",
     kind: "sync",
-    why: "`Flower` wraps the original `Booking` — the first object made and the **last** one reached. The call has now run all the way in without anyone computing a total."
+    why: "`Flower` wraps the original `Booking`, the first object made and the **last** one reached. The call has now run all the way in without anyone computing a total."
   }, {
     id: "base",
     from: "booking",
@@ -79,7 +78,7 @@ export default sequenceOrder({
     to: "music",
     label: "+ catering",
     kind: "return",
-    why: "The same addition, one layer out. Each return is strictly after the return it is built from — so the dashed arrows run in the exact reverse order of the solid ones."
+    why: "The same addition, one layer out. Each return is strictly after the return it is built from, so the dashed arrows run in the reverse order of the solid ones."
   }, {
     id: "rMusic",
     from: "music",

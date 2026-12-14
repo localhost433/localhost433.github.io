@@ -49,4 +49,4 @@ If a word has repeated letters, e.g. P,E,P,P,E,R, the number of distinct rearran
 
 ## Stars and bars: integer partitions
 
-To distribute $n$ identical candies among $r$ kids so each gets at least one, find the number of positive integer solutions to $x_1+\cdots+x_r=n$. Imagine placing $r-1$ dividers into $n-1$ slots to separate $n$ candies; there are ${n-1 \choose r-1}$ solutions. If zero candies are allowed, give each child one candy first and then distribute the remaining $n+r-1$ candies; the answer becomes ${n+r-1\choose r-1}$.
+To distribute $n$ identical candies among $r$ kids so each gets at least one, find the number of positive integer solutions to $x_1+\cdots+x_r=n$. Imagine placing $r-1$ dividers into $n-1$ slots to separate $n$ candies; there are ${n-1 \choose r-1}$ solutions. If zero candies are allowed, lend each child one extra candy: distributing $n+r$ candies with at least one each has ${n+r-1\choose r-1}$ solutions, and taking the extra candy back gives the answer.
