@@ -24,10 +24,6 @@ const CASES = [
 ];
 
 const have = (bin) => spawnSync(bin, ["-version"], { stdio: "ignore" }).status === 0;
-if (!have("javac") || !have("javap")) {
-  console.log("SKIP check:bytecode — no JDK on this machine (javac/javap not found).");
-  process.exit(0);
-}
 
 // "  9: invokevirtual #10        // Method Shape.draw:()V"
 //   -> "9: invokevirtual #10 // Method Shape.draw:()V"
@@ -165,11 +161,30 @@ const isElisionLine = (ln) => /^\s*…/.test(ln);
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), "javap-"));
 let failed = 0;
 
+// One javac and one javap for every case: each JVM start costs ~0.3-0.7 s.
+// javap prints one "Compiled from" section per class, in argument order. The
+// JDK probe runs only when this fails, since macOS ships stub javac/javap that
+// exist but exit non-zero.
+let sections, toolErr;
 try {
-  for (const c of CASES) {
+  execFileSync("javac", ["-d", tmp, ...CASES.map((c) => path.join(SRC, c.java))], { stdio: "pipe" });
+  const out = execFileSync("javap", ["-c", "-classpath", tmp, ...CASES.map((c) => c.cls)], { encoding: "utf8" });
+  sections = out.split(/^(?=Compiled from )/m).filter((s) => s.startsWith("Compiled from "));
+  if (sections.length !== CASES.length) throw new Error(`javap printed ${sections.length} classes, expected ${CASES.length}`);
+} catch (err) {
+  if (!have("javac") || !have("javap")) {
+    fs.rmSync(tmp, { recursive: true, force: true });
+    console.log("SKIP check:bytecode — no JDK on this machine (javac/javap not found).");
+    process.exit(0);
+  }
+  toolErr = err;
+}
+
+try {
+  for (const [i, c] of CASES.entries()) {
     try {
-      execFileSync("javac", ["-d", tmp, path.join(SRC, c.java)], { stdio: "pipe" });
-      const out = execFileSync("javap", ["-c", "-classpath", tmp, c.cls], { encoding: "utf8" });
+      if (toolErr) throw toolErr;
+      const out = sections[i];
 
       const jsxSrc = fs.readFileSync(path.join(DEMOS, c.jsx), "utf8");
       const real = realInstructions(out, c.method);
