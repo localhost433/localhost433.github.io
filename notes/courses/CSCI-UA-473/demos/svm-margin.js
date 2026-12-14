@@ -4,12 +4,12 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { svmFit, svmSummary, perceptronStep, rng, sampleGauss2 } from "@course/logic";
 
-/* The soft-margin SVM of slides 18-19 on three small data sets (note 11).
+/* The soft-margin SVM on three small data sets (note 11).
 
    The solid line is w.x + b = 0, the dashed lines are w.x + b = +1 and -1, and the
    band between them is the margin, 1/|w| on each side. Ringed points are support
    vectors (alpha > 0). A point that pays slack gets a segment to its own class's
-   margin line, the xi of slide 17's figure.
+   margin line, the xi of the lecture's soft-margin figure.
 
    The data are fixed so the note can quote what they do. "separable" reaches the
    hard margin (0.823) from about C = 0.8 on, with three support vectors; the

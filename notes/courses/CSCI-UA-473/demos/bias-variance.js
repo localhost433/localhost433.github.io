@@ -4,9 +4,9 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, useWidth } from "@course";
 import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
 
-/* High bias against high variance, on the complexity curve (note 06, L6 slides 25-28).
+/* High bias against high variance, on the complexity curve (note 06).
 
-   Right: slide 28's picture, measured rather than sketched. E_in (the mean training
+   Right: the lecture's sketched E_in / E_out curves, measured. E_in (the mean training
    error) falls with every degree added; E_out (bias^2 + variance + sigma^2) falls,
    flattens, then climbs. The dashed pair underneath is the decomposition of E_out's
    excess over the noise floor. The background says which side of the U each degree
@@ -22,7 +22,7 @@ import { rng, biasVariance, regimeOf, bvEval, TARGET } from "@course/logic";
    The table under the plots is the diagnostic reading of the same numbers: which
    symptoms tell the two failures apart, and what helps each. The ten x positions
    are fixed and only the noise is redrawn, so the variance is noise-driven.
-   Redrawing x as well (the deck's E_D) sends the M >= 7 variances past 10^3, which
+   Redrawing x as well (the lecture's E_D) sends the M >= 7 variances past 10^3, which
    forty samples cannot average into a readable curve. */
 
 const W = 360,

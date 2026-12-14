@@ -2,15 +2,14 @@
 import React from "react";
 import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset, useWidth } from "@course";
 
-/* The shapes in linear regression, once, before the algebra moves them (note 05,
-   L5 slides 8-14).
+/* The shapes in linear regression, once, before the algebra moves them (note 05).
 
-   Slide 12 answers a question note 02 left open — X is N by (d+1), rows are
+   The lecture answers a question note 02 left open — X is N by (d+1), rows are
    examples, the bias column is inside X — and it answers it in one line of prose.
    Every later formula in the lecture depends on having got that right: whether
    XᵀX is (d+1)×(d+1) or N×N, whether ŵ is a column of d+1 numbers, whether the
-   leading 1 belongs to the data or to the model. A reader who transposed X on
-   slide 12 can follow every subsequent derivation and be wrong about all of them,
+   leading 1 belongs to the data or to the model. A reader who transposed X
+   can follow every subsequent derivation and be wrong about all of them,
    which is why this is a picture and not a sentence.
 
    Drawn on the lecture's own credit-line example with N = 4 and d = 2, small

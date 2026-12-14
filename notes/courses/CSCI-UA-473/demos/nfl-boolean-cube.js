@@ -4,7 +4,7 @@ import React from "react";
 import { useClassColors, btn, labelStyle, Predict } from "@course";
 import { VERTICES, analyzeNFL } from "@course/logic";
 
-/* No free lunch on the Boolean cube (note 03, L3 slides 50-54).
+/* No free lunch on the Boolean cube (note 03).
 
    The first version of this figure opened empty: no labels, so every unseen vertex
    voted 0.50, "off-training error" read n/a, and both hypothesis sets reported the

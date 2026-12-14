@@ -3,9 +3,9 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 import React from "react";
 import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useSteps, StepNav, useTypeset, useWidth } from "@course";
 
-/* The components-of-a-learning-system diagram (note 03, L3 slides 7-13).
+/* The components-of-a-learning-system diagram (note 03).
 
-   The deck draws this figure six times, adding one box per click: target, data,
+   The lecture draws this figure six times, adding one box per click: target, data,
    i.i.d. annotation, hypothesis set, algorithm, final hypothesis. That build order
    IS the lesson — it is why the note calls the figure "built up incrementally" —
    so this replays it rather than showing the end state. The note asks what the
@@ -13,7 +13,7 @@ import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, port, useSte
    a click stepper (useSteps) rather than a timer: the reader gets the pause the
    lecturer's click gives, and Show all jumps to the finished chart.
 
-   One addition the slide does not make, and the note's prose does: a dashed
+   One addition the lecture's chart does not make, and the note's prose does: a dashed
    boundary around what 𝒜 actually sees. The lecturer says it out loud; nothing in
    the picture shows that f sits outside the algorithm's world.
 

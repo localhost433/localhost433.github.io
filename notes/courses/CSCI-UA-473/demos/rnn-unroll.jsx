@@ -99,8 +99,8 @@ const LABELS = [
 ];
 
 const CAPTIONS = [
-  "One recurrent unit. The box *f* combines the current input with the previous state, fed back around the loop, into the new state; the box *h* reads the output off that state. *f* has weights W1 and *h* has weights W2.",
-  "The same unit drawn once per word, every *f* box with the same weights W1 and every *h* box with W2. The loop has become a chain of states from h₀ to h₅, and the graph has no cycle: it is a feed-forward network five layers deep. Click a column to follow one step.",
+  "One recurrent unit. The box *f* combines the current input with the previous state, fed back around the loop, into the new state; the box *g* reads the output off that state. *f* has weights W1 and *g* has weights W2.",
+  "The same unit drawn once per word, every *f* box with the same weights W1 and every *g* box with W2. The loop has become a chain of states from h₀ to h₅, and the graph has no cycle: it is a feed-forward network five layers deep. Click a column to follow one step.",
   "The forward pass computes the states h₁ to h₅ in order. Each step reads the true previous word and predicts the next one, and its own loss scores that prediction; the sequence's loss is the sum of the five.",
   "The backward pass starts at the last step and runs right to left. The selected state receives two derivatives, drawn bold: one from its own loss and one from the state after it, which is why the steps are processed in reverse. The gradient for W1 or W2 is the sum over all five copies.",
 ];
@@ -130,7 +130,7 @@ export default function RnnUnroll() {
     body = (
       <g>
         <Box x={F.x} y={F.y} w={F.w} h={F.h} C={C} lines={[{ t: "f_{W1}", size: 15, math: true }]} />
-        <Box x={H.x} y={H.y} w={H.w} h={H.h} C={C} lines={[{ t: "h_{W2}", size: 15, math: true }]} />
+        <Box x={H.x} y={H.y} w={H.w} h={H.h} C={C} lines={[{ t: "g_{W2}", size: 15, math: true }]} />
         <Arrow from={narrow ? [xb[0] + 30, xb[1] - 4] : [xb[0], xb[1] - 16]}
           to={port(F, narrow ? "left" : "bottom")} C={C} tone="fg" />
         <Arrow from={port(F, narrow ? "right" : "top")} to={port(H, narrow ? "left" : "bottom")} C={C} tone="fg" />
@@ -159,7 +159,7 @@ export default function RnnUnroll() {
           <Box x={F.x} y={F.y} w={F.w} h={F.h} C={C} tone={k === sel ? "acc" : undefined}
             lines={[{ t: "f_{W1}", size: 14, math: true }]} />
           <Box x={H.x} y={H.y} w={H.w} h={H.h} C={C} tone={k === sel ? "acc" : undefined}
-            lines={[{ t: "h_{W2}", size: 14, math: true }]} />
+            lines={[{ t: "g_{W2}", size: 14, math: true }]} />
           <Arrow from={xEnd} to={fIn} C={C} tone={fwdTone} />
           <Arrow from={fOut} to={hIn} C={C} tone={fwdTone} />
           <Arrow from={hOut} to={yEnd} C={C} tone={fwdTone} />

@@ -1,15 +1,15 @@
 import React from "react";
 import { useClassColors, Figure, Canvas3D } from "@course";
 
-/* Least squares as an orthogonal projection (note 05, L5 slide 15; the figure is
-   ESL 3.2, which the deck reproduces flat).
+/* Least squares as an orthogonal projection (note 05; the figure is
+   after Elements of Statistical Learning, which draws it flat).
 
    Flat is the problem. The whole content of the picture is that the residual
    leaves the plane at a right angle, and a fixed 2D projection of a 3D right
    angle is exactly the thing a reader cannot verify by looking. Here it is drawn
    with the shared Scene3D camera and a slow sway: a few degrees of parallax, and
    which vector is in front of the plane stops being a guess. Reduced motion pins
-   it at the canonical pose, which is the slide's pose.
+   it at the canonical pose, which is the flat drawing's pose.
 
    It is also draggable, which the sway alone cannot replace. Parallax of a few
    degrees tells you the residual is in front of the plane; only turning the scene

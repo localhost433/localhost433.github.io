@@ -2,10 +2,10 @@
 import React from "react";
 import { useClassColors, Figure, PlotFigure } from "@course";
 
-/* The three losses the lecture names, drawn (note 04, L4 slide 33).
+/* The three losses the lecture names, drawn (note 04).
 
-   The slide lists them: binary 0-1, squared, cross-entropy. The note adds the
-   sentence the slide does not — that 0-1 has zero gradient almost everywhere,
+   The lecture lists them: binary 0-1, squared, cross-entropy. The note adds the
+   sentence the lecture does not — that 0-1 has zero gradient almost everywhere,
    which is WHY the list has three entries instead of one — and that sentence is a
    claim about a shape. A flat step next to a smooth surrogate settles it on sight.
 

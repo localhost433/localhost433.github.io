@@ -4,10 +4,10 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, sampleGauss2, gauss2Pdf, gaussNBFit, gaussNBLogOdds, zeroContour, chainSegments, ruleError } from "@course/logic";
 
-/* Gaussian naive Bayes on two features: slide 24's figure, live (note 10).
+/* Gaussian naive Bayes on two features: the lecture's figure, live (note 10).
 
    Each class's points are drawn from a 2D Gaussian. Naive Bayes fits, per class, one
-   1D Gaussian to x1 and another to x2 (the strips above and to the right: slide 24's
+   1D Gaussian to x1 and another to x2 (the strips above and to the right: the lecture's
    "estimation of first / second dimension"), and its model of the class is their
    product, an axis-aligned bell (the ellipses at 1 and 2 standard deviations). The
    shaded regions and solid line are its decisions; the dashed line is the best

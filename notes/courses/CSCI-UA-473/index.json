@@ -70,6 +70,41 @@
         "title": "15 - Deep Learning 3: Recurrent Neural Networks & Backpropagation Through Time",
         "date": "2026-10-29"
     },
+    {
+        "slug": "16-nonparametric-models",
+        "title": "16 - Non-Parametric Models: Nearest Neighbors & Decision Trees",
+        "date": "2026-11-05"
+    },
+    {
+        "slug": "17-bagging-random-forests",
+        "title": "17 - Bagging & Random Forests",
+        "date": "2026-11-10"
+    },
+    {
+        "slug": "18-ensembles-boosting",
+        "title": "18 - Ensemble Learning: AdaBoost & Gradient Boosting",
+        "date": "2026-11-17"
+    },
+    {
+        "slug": "19-dimensionality-reduction",
+        "title": "19 - Dimensionality Reduction: PCA, NMF & LDA",
+        "date": "2026-11-19"
+    },
+    {
+        "slug": "20-nonlinear-dimensionality-reduction",
+        "title": "20 - Non-Linear Dimensionality Reduction: MDS, t-SNE & Autoencoders",
+        "date": "2026-11-24"
+    },
+    {
+        "slug": "21-clustering",
+        "title": "21 - Clustering: k-means, Hierarchical Clustering & Gaussian Mixtures",
+        "date": "2026-12-01"
+    },
+    {
+        "slug": "23-self-supervised-learning",
+        "title": "23 - Self-Supervised Learning: Contrastive Learning, Pretext Tasks & Masked Prediction",
+        "date": "2026-12-08"
+    },
     { "group": "Supplements" },
     {
         "slug": "00",

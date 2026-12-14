@@ -144,7 +144,7 @@ function readout(i, k) {
   return [/*#__PURE__*/React.createElement(React.Fragment, null, "\u2202E/\u2202h", sub(t), " = W", sub("hy"), "\u1D40\u03B4", sub(t), /*#__PURE__*/React.createElement("sup", null, "o"), " (from L", sub(t), ")"), t < T ? /*#__PURE__*/React.createElement(React.Fragment, null, "+ W", sub("hh"), "\u1D40\u03B4", sub(t + 1), " (from step ", t + 1, ")") : /*#__PURE__*/React.createElement(React.Fragment, null, "+ 0 (no later step)"), t < T ? /*#__PURE__*/React.createElement(React.Fragment, null, "needs \u03B4", sub(t + 1), " first, so steps run 5 \u2192 1") : /*#__PURE__*/React.createElement(React.Fragment, null, "the backward pass starts here")];
 }
 const LABELS = ["The recurrent unit", "Unrolled over five words", "Forward pass: left to right", "Backward pass: right to left"];
-const CAPTIONS = ["One recurrent unit. The box *f* combines the current input with the previous state, fed back around the loop, into the new state; the box *h* reads the output off that state. *f* has weights W1 and *h* has weights W2.", "The same unit drawn once per word, every *f* box with the same weights W1 and every *h* box with W2. The loop has become a chain of states from h₀ to h₅, and the graph has no cycle: it is a feed-forward network five layers deep. Click a column to follow one step.", "The forward pass computes the states h₁ to h₅ in order. Each step reads the true previous word and predicts the next one, and its own loss scores that prediction; the sequence's loss is the sum of the five.", "The backward pass starts at the last step and runs right to left. The selected state receives two derivatives, drawn bold: one from its own loss and one from the state after it, which is why the steps are processed in reverse. The gradient for W1 or W2 is the sum over all five copies."];
+const CAPTIONS = ["One recurrent unit. The box *f* combines the current input with the previous state, fed back around the loop, into the new state; the box *g* reads the output off that state. *f* has weights W1 and *g* has weights W2.", "The same unit drawn once per word, every *f* box with the same weights W1 and every *g* box with W2. The loop has become a chain of states from h₀ to h₅, and the graph has no cycle: it is a feed-forward network five layers deep. Click a column to follow one step.", "The forward pass computes the states h₁ to h₅ in order. Each step reads the true previous word and predicts the next one, and its own loss scores that prediction; the sequence's loss is the sum of the five.", "The backward pass starts at the last step and runs right to left. The selected state receives two derivatives, drawn bold: one from its own loss and one from the state after it, which is why the steps are processed in reverse. The gradient for W1 or W2 is the sum over all five copies."];
 export default function RnnUnroll() {
   const C = useClassColors();
   const s = useSteps(4);
@@ -183,7 +183,7 @@ export default function RnnUnroll() {
       h: H.h,
       C: C,
       lines: [{
-        t: "h_{W2}",
+        t: "g_{W2}",
         size: 15,
         math: true
       }]
@@ -273,7 +273,7 @@ export default function RnnUnroll() {
         C: C,
         tone: k === sel ? "acc" : undefined,
         lines: [{
-          t: "h_{W2}",
+          t: "g_{W2}",
           size: 14,
           math: true
         }]

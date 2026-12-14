@@ -2,7 +2,7 @@
 import React from "react";
 import { useClassColors, useWidth, Figure, PlotFigure } from "@course";
 
-/* Slide 19's loss figure, extended with the log loss (note 11).
+/* The lecture's loss figure (0-1 and hinge), extended with the log loss (note 11).
 
    All three as functions of the functional margin m = y (w.x + b): the 0-1 step, the
    hinge max(0, 1 - m), and logistic regression's log(1 + e^-m) in natural log, the

@@ -2,7 +2,7 @@ import React from "react";
 import { useClassColors, Figure, PlotFigure, useSteps, StepNav } from "@course";
 import { rng } from "@course/logic";
 
-/* The circle that becomes a line (note 07, L7 slides 21-22, from LFD).
+/* The circle that becomes a line (note 07, after Learning from Data).
 
    The same points twice. Left, in x-space, the classes are split by the circle
    x1^2 + x2^2 = 0.6 and no line separates them. Right, after z = Phi(x) =

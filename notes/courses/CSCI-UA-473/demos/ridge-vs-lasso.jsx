@@ -2,7 +2,7 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { lassoFit, ridgeFit, ellipseLoss, l1norm, l2norm } from "@course/logic";
 
-/* The closing slide of FML05, made to move. Same elliptical error contours in both
+/* The lecture's closing ridge-vs-lasso picture, made to move. Same elliptical error contours in both
    panels, an L1 diamond on the left and an L2 circle on the right, and one budget
    slider driving both. The claim to check by dragging: the diamond's corner captures
    the solution over a whole range of budgets (w1 pinned at exactly 0), while the

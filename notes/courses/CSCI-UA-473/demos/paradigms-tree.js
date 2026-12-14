@@ -3,9 +3,9 @@ import React from "react";
 import { useClassColors, Figure, FigureSvg, Box, Lines, useWidth } from "@course";
 
 /* The six learning paradigms, sorted by where the supervision comes from
-   (note 03, L3 slides 55-67).
+   (note 03).
 
-   The deck spends thirteen slides walking through them one at a time, and the
+   The lecture walks through them one at a time, and the
    note's table lists them down a column. Neither arrangement shows the thing the
    note says at the end of the section: the axis that actually separates these is
    the SOURCE of the supervision signal, not how much data there is. Six cards with

@@ -5,7 +5,7 @@ date: "2026-09-03"
 
 ## What does it mean for a machine to learn?
 
-The lecture gives four definitions instead of committing to one:
+Four definitions are in common use, and none is canonical:
 
 - Arthur Samuel (1959): the field of study that gives computers the ability to learn
   without being explicitly programmed.
@@ -15,7 +15,7 @@ The lecture gives four definitions instead of committing to one:
 - Marc Deisenroth (2021): designing algorithms that automatically extract valuable
   information from data, with the emphasis on *automatic*.
 
-The lecture's synthesis: teaching computers to infer patterns from data without the need to
+Put together: teaching computers to infer patterns from data without the need to
 design an explicit program.
 
 All four turn on the word *explicit*: who authors the decision rule, a human enumerating
@@ -27,7 +27,7 @@ Samuel's is the loosest: it does not say what "learn" means or how you would mea
 ## How would you sort apples from oranges?
 
 Picture a conveyor belt with a camera and a robot arm that sorts apples from oranges
-into two baskets. The lecture solves this twice.
+into two baskets. There are two ways to build it.
 
 The first attempt is explicitly programmed: write out a description of an apple (red or
 green with streaks, possibly a small stem, circular with a flat top and bottom) and of an
@@ -69,7 +69,7 @@ These are the same problem as the fruit sorter, and only the training data chang
 | Ranking (image similarity) | query images plus the images users judged visually similar |
 | Recommender systems | users plus the items they bought or liked in the past |
 
-The lecture adds an aside only to the stock example: *what type of dataset to
+The stock example makes a point that holds for every row: *what type of dataset to
 collect depends on the problem, and it is part of the ML designer's job*. Dataset design is
 a modeling decision made before any fitting.
 
@@ -80,7 +80,7 @@ self-supervised split.
 
 ## Why is this taking off now?
 
-The lecture's argument here is mostly images of capabilities. The text it gives is a table of
+The evidence for this is mostly demonstrations of capability. In text form it is a list of
 2022 releases:
 
 | System | Purpose | Date |
@@ -95,23 +95,22 @@ The lecture's argument here is mostly images of capabilities. The text it gives 
 | AlphaCode | text-to-code | December 2022 |
 | Dramatron | script writing | December 2022 |
 
-The lecture then shows exponential growth in market size and revenue.
+Market size and revenue have grown exponentially over the same period.
 
 ## Where does it go wrong?
 
 "Everything is not hunky-dory though": ML has also had many spectacular
-failures. The lecture shows them as images and states only the moral: one needs to
+failures, and the moral is that one needs to
 be very careful when developing and deploying these powerful models.
 
 The worked case is dermatologist-level classification of skin cancer with deep neural
 networks: model input is a photograph of a lesion, model output is malignant
-or non-malignant. The written material stops there and the lecture's conclusion was spoken, so add the
-failure explanation from your own lecture notes.
+or non-malignant. This note does not explain why such classifiers fail; add that from your own class notes.
 
 ## Course map: which methods the course covers
 
-The lecture opens the map with two framing questions, why machine learning works and
-under what assumptions, then training, validation, and testing data.
+The map opens with two framing questions, why machine learning works and
+under what assumptions, then covers training, validation, and testing data.
 
 **Supervised learning** (training data has a label for every input)
 
@@ -127,33 +126,7 @@ Self-supervised learning and reinforcement learning sit under their own headings
 
 ## Practice
 
-The questions target misreadings this lecture invites: what the definitions say, what the fruit sorter shows, and what the course map covers.
+The questions target misreadings this topic invites: what the definitions say, what the fruit sorter shows, and what the course map covers.
 
 ```artifact src=demos/practice-01.jsx
 ```
-
----
-
-> **About this note.** The lecture opens with course logistics before the machine learning
-> overview. The course assumes linear algebra and vector calculus, probability theory, and
-> proficiency in Python 3 and PyTorch.
->
-> There is no official textbook. Six are recommended, the same six listed under Resources >
-> Books in Brightspace:
->
-> | Book | Use |
-> |---|---|
-> | *An Introduction to Statistical Learning with Applications in Python* (James, Witten, Hastie, Tibshirani & Taylor) | ML concepts |
-> | *Probabilistic Machine Learning: An Introduction* (Murphy) | ML concepts |
-> | *Learning from Data* (Abu-Mostafa, Magdon-Ismail & Lin) | ML concepts |
-> | *Pattern Recognition and Machine Learning* (Bishop) | ML concepts |
-> | *Mathematics for Machine Learning* (Deisenroth, Faisal & Ong) | Math |
-> | *Introduction to Machine Learning with Python* (Müller & Guido) | Coding |
->
-> *Learning from Data* matters most. The components-of-learning figure in
-> [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) is credited to it, and
-> the $f$ / $g$ / $\mathbb H$ / $D$ / $\mathcal A$ notation the lecture uses is its notation.
-> Deisenroth also supplies one of the four definitions above.
->
-> Resources also carries Cho's 65-page lecture note, which uses different symbols.
-> [Note 00](note.html?course=CSCI-UA-473&note=00) translates between the two.

@@ -2,13 +2,13 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, validationCurve, polyFit, polyEval, eoutSineExact, TARGET } from "@course/logic";
 
-/* How big should the validation set be? (note 06, L6 slides 11-15.)
+/* How big should the validation set be? (note 06.)
 
-   The left panel is the LFD figure on slide 14, rebuilt from real fits: for every
+   The left panel is LFD's validation-size figure, rebuilt from real fits: for every
    validation size K, a thousand datasets of N = 40 noisy sine points, degree 3
    trained on N - K and validated on K. The bold curve is the mean of E_val(g-), the
    band the middle 68% of datasets (a standard deviation either side, for a bell
-   curve; percentiles because one wild g- in a thousand swings the sd by itself). Two more curves the slide
+   curve; percentiles because one wild g- in a thousand swings the sd by itself). Two more curves LFD
    does not draw, because they are its argument: the mean of E_out(g-), which the
    bold curve is an unbiased estimate of (so the two should lie on top of each
    other), and E_out(g) for the hypothesis retrained on all N after folding the

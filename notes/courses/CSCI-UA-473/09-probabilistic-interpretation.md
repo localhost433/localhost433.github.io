@@ -37,8 +37,7 @@ It depends on who is asked. A reading that takes probability to be a long-run fr
 a tails frequency of $0/3 = 0$, which rules tails out entirely. A reading
 that takes probability to be a degree of belief can start from an opinion about coins (most
 are close to fair) and let three flips adjust it, so tails stays possible.
-The lecture says the two readings "differ more
-starkly when the frequency of the events is low".
+The two readings differ more starkly when the events are rare.
 
 </details>
 
@@ -164,7 +163,7 @@ $$
 For logistic regression, $P(y^0 \mid x^0, \theta)$ is a sigmoid, so the integrand is a
 sigmoid times a posterior that has no closed form, and the integral cannot be done by hand.
 
-There are two ways out:
+Two ways out:
 
 1. **Pick the model so the integral is analytic.** The coin above is one such case.
    Bayesian linear regression, at the end of this note, is another.
@@ -183,7 +182,7 @@ come out higher, the same, or lower?
 Lower, and the more uncertain the lower. The sigmoid flattens away from 0, so averaging it
 over an uncertain $\theta$ gives a less confident answer, pulled toward $\tfrac12$. If
 $\theta^{\mathsf T}x^0$ has posterior mean $m$ and variance $s^2$, a good approximation (a
-standard result beyond the lecture) is
+standard result, not derived here) is
 
 $$
 P(y^0 = +1 \mid x^0, D) \approx \sigma(\kappa\, m),
@@ -198,7 +197,7 @@ confidence whatever $s$ is.
 
 </details>
 
-> **Beyond the lecture.** The lecture writes the model's prediction as
+> **Beyond the lecture.** The model's prediction is often written
 > $P(y^0 \mid x^0, \theta) = h_\theta(x^0) = 1/(1 + e^{-\theta^{\mathsf T}x^0})$, with no label in
 > the formula. With L7's $\pm 1$ labels, that is $P(y^0 = +1 \mid x^0, \theta)$. The general
 > form is $\sigma(y^0\,\theta^{\mathsf T}x^0)$.
@@ -220,15 +219,14 @@ $$
 \theta_{\text{MAP}} = \arg\max_\theta \Big[\underbrace{\sum_{i=1}^{N} \log P(y_i \mid x_i, \theta)}_{\text{MLE's objective}} + \underbrace{\log P(\theta)}_{\text{prior}}\Big].
 $$
 
-The lecture calls MAP "very similar to MLE, but with an additional prior term". Two
-consequences:
+MAP is very similar to MLE, with an additional prior term. Two consequences:
 
 - **A uniform prior gives MAP = MLE.** Where $P(\theta)$ is constant, $\log P(\theta)$ is
   constant and drops out. It holds as long as the prior's support contains the MLE. The
   coin under Beta(1, 1) is an example.
 - **The prior's shape picks the regularizer.** A Gaussian prior gives an $L_2$ penalty,
   derived below. A Laplace prior, $P(\theta) \propto e^{-\lvert\theta\rvert/b}$, gives an
-  $L_1$ penalty: the lasso. (The Laplace case is beyond the lecture.)
+  $L_1$ penalty: the lasso. (The Laplace case is not derived here.)
 
 MAP is also [L0](note.html?course=CSCI-UA-473&note=00)'s regularized ERM: negate the bracket and the
 first term is a training loss, the second a regularizer, with $-\log P(\theta)$ playing the
@@ -269,21 +267,18 @@ $$
 \log P(D \mid \theta) = -\frac{1}{2\sigma^2}\,\lVert Y - X\theta\rVert^2 + \text{const}.
 $$
 
-> **Beyond the lecture.** The lecture defines the log-likelihood as an average over examples
-> and arrives at
-> $\log P(D \mid \theta) = -\frac{1}{2N\sigma^2}\sum_{i=1}^{N}(y^i - \theta^{\mathsf T}x^i)^2 + \text{const}$,
-> with a $\tfrac1N$ in front. That is an error: the log of a product of $N$ likelihoods is a
-> sum, not an average. For the likelihood alone the $\tfrac1N$ is harmless. In a posterior it
-> is not, because the prior term is not divided by $N$, so keeping it would make the prior
-> $N$ times too strong. The matrix form that follows drops the $N$ without comment, and the
-> later steps are correct without it.
+> **Beyond the lecture.** The log of a product of $N$ likelihoods is a sum over examples, so
+> a $\tfrac1{N}$ in front of it, as in
+> $-\frac{1}{2N\sigma^2}\sum_{i=1}^{N}(y^i - \theta^{\mathsf T}x^i)^2$, is a mistake. For the
+> likelihood alone it is harmless. In a posterior it is not, because the prior term is not
+> divided by $N$, so keeping it would make the prior $N$ times too strong. The matrix form
+> above has no such factor.
 
-> **Beyond the lecture.** The lecture's matrix form is
-> $\log P(D \mid \theta) = -\frac{1}{2\sigma^2}(Y - \theta^{\mathsf T}X)^2 + \text{const}$, which
-> stacks the examples as **columns**, $X = [x^1 \cdots x^N]$, with $Y = [y^1, \dots, y^N]$ a
-> row vector. The posterior step that follows uses $X^{\mathsf T}X$ and $X^{\mathsf T}Y$, which
-> only make sense with examples as rows, so the lecture switches convention midway. Below,
-> examples are rows.
+> **Beyond the lecture.** Some presentations stack the examples as **columns**,
+> $X = [x^1 \cdots x^N]$, with $Y = [y^1, \dots, y^N]$ a row vector, and write
+> $-\frac{1}{2\sigma^2}(Y - \theta^{\mathsf T}X)^2$. The posterior step below uses
+> $X^{\mathsf T}X$ and $X^{\mathsf T}Y$, which only make sense with examples as rows, so mixing
+> the two conventions breaks it. Here examples are rows throughout.
 
 ### The prior
 
@@ -321,10 +316,6 @@ $-S^{-1}\theta + \sigma^{-2}X^{\mathsf T}(Y - X\theta) = 0$, which gives
 $(\sigma^{-2}X^{\mathsf T}X + S^{-1})\,\theta = \sigma^{-2}X^{\mathsf T}Y$, that is,
 $\theta = \mu$. A Gaussian's peak is its mean, so $\mu$ is also $\theta_{\text{MAP}}$.
 
-> **Beyond the lecture.** The lecture's completed-square line reads
-> $-\tfrac12(w - \mu)^{\mathsf T}\Sigma^{-1}(w - \mu) + \text{const}$, with $w$ where $\theta$
-> is meant.
-
 ### The MAP estimate
 
 With an isotropic prior, $S = \tau^2 I$, the MAP is ridge regression. Multiply the normal
@@ -348,9 +339,8 @@ The ratio behaves as expected:
 - **$\tau^2 \to \infty$** (flat prior): $\lambda \to 0$, and the MAP becomes least squares,
   the MLE.
 
-The lecture does not make this connection. L5 writes the weights as $w$ and treats
-$\lambda$ as a tuning parameter; here the weights are $\theta$ and $\lambda$ is a ratio of
-two variances.
+L5 writes the weights as $w$ and treats $\lambda$ as a tuning parameter; here the weights
+are $\theta$ and $\lambda$ is a ratio of two variances.
 
 The Bayesian version also gives two things that ridge does not:
 
@@ -366,12 +356,12 @@ The Bayesian version also gives two things that ridge does not:
   $$
   The variance is the irreducible noise $\sigma^2$ plus the parameter uncertainty in the
   direction of $x^0$, and the second part grows for inputs unlike the training data.
-  (A standard result beyond the lecture.)
+  (A standard result, not derived here.)
 
 ## Which prior should we use?
 
-A prior should encode what you know before seeing the data. There are three
-kinds:
+A prior should encode what you know before seeing the data. Three kinds are
+common:
 
 | Kind | What it does | Example |
 |---|---|---|
@@ -386,26 +376,7 @@ the problem.
 
 ## Practice
 
-Questions keyed to the places this lecture is easiest to misread.
+Questions keyed to the places this note is easiest to misread.
 
 ```artifact src=demos/practice-09.jsx math
 ```
-
----
-
-> **About this note.** The lecture covers Bayesian decision theory, frequentist vs Bayesian,
-> Bayesian parameter estimation, MAP, and Bayesian linear regression. No FML08 was posted: the
-> syllabus puts error metrics on lecture 8 (10/01), so that lecture most likely continued
-> FML07, and [note 7](note.html?course=CSCI-UA-473&note=07-linear-classification) covers it.
-> The lecture opens by repeating that lecture's Bayesian decision theory word for word, so the
-> opening of this note is a short recap and the new material starts at frequentist vs Bayesian.
-> The syllabus also lists Bayesian logistic regression for 10/06, but the lecture never covers
-> it; logistic regression appears only once, in the prediction section, as an integral that is
-> hard to compute.
->
-> Next up: Probabilistic interpretation 2 on 10/08 covers generative vs discriminative
-> learning and naive Bayes:
-> [note 10](note.html?course=CSCI-UA-473&note=10-generative-naive-bayes). Note 7's remark
-> that logistic regression is the discriminative side of Bayesian decision theory is the
-> starting point. Lab 4 on 10/09 revisits linear regression from a Bayesian perspective and
-> builds a naive Bayes classifier.

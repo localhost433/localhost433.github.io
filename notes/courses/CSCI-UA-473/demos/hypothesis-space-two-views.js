@@ -2,7 +2,7 @@
 import React from "react";
 import { useClassColors, Figure, FigureSvg, Lines, TeX, useReveal, useTypeset, useWidth } from "@course";
 
-/* The components diagram, instantiated (note 03, after L3 slides 7-13).
+/* The components diagram, instantiated (note 03).
 
    `components-diagram` draws the lecture's own chart and is accurate, but every
    box in it is a name: f is "unknown target function", ℍ is "hypothesis set", g is

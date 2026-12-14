@@ -8,11 +8,10 @@ date: "2026-09-17"
 Two customers apply for credit with *identical* features. One repays and the other does not.
 Nothing is wrong with the model, and no hypothesis could have predicted both.
 
-Every lecture so far assumed a deterministic target.
+Everything so far assumed a deterministic target.
 [L3](note.html?course=CSCI-UA-473&note=03-components-of-learning) posited an unknown $f$ with
 $y = f(x)$ and [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) built
-Hoeffding on it. In reality the mapping $x \to y$ is rarely deterministic, and the lecture gives the
-reason:
+Hoeffding on it. In reality the mapping $x \to y$ is rarely deterministic:
 
 > This uncertainty stems from the fact that $x$ may not capture the entirety of the
 > variables.
@@ -44,7 +43,7 @@ the hypothesis set $\mathbb H$ is. The $f$ of L3 was the conditional mean all al
 
 ## How much credit should we lend?
 
-The lecture's running problem is a customer with eight features:
+The running problem is a customer with eight features:
 
 $$
 x = [x_1, \dots, x_8]
@@ -85,8 +84,8 @@ Suppose a model also has an intercept. What goes wrong with these six columns?
 <details>
 <summary><b>Answer</b></summary>
 
-The lecture does not mention this trap. The six columns of every row sum to 1, which is
-exactly the bias column $x_0 = 1$. With an intercept in the model the design matrix has
+The six columns of every row sum to 1, which is
+the bias column $x_0 = 1$. With an intercept in the model the design matrix has
 linearly dependent columns and $X^{\mathsf T}X$ is singular, however large $N$ is. The usual
 fix is to drop one level and use $k - 1$ indicator columns, so the dropped level is absorbed
 into $w_0$ and each remaining weight measures a difference from it. Ridge also fixes it,
@@ -117,13 +116,13 @@ $$
 with $w = [w_0, w_1, \dots, w_d]$ the learnable parameters. The assumption is that $f$ is
 **well approximated by a linear function**.
 
-The lecture states one definitional point twice, and it is the most quizzable line in it:
+One definitional point is easy to get wrong:
 
 > When we say that the function $h$ is a linear parametric function, we essentially mean
 > that it is only linear with respect to parameters $w$. Unless explicitly stated, we do
 > not make any claims of its linearity with respect to the input $x$.
 
-Its own example:
+For example,
 
 $$
 h(x) = w_0 + w_1 x_1 + w_2 (x_2)^2 + w_3 (x_3)^3
@@ -139,7 +138,7 @@ $x = [1, x_1, \dots, x_d]$. The geometry of the split:
 - $w_0$, the **bias**, defines the intercept, meaning how far the hyperplane sits from the origin
   on the $y$-axis.
 
-Every shape in one picture, with the lecture's credit-line example at $N=4$, $d=2$. Watch
+Every shape in one picture, with the credit-line example at $N=4$, $d=2$. Watch
 the dimensions: $X$ is $N \times (d+1)$, $w$ is $(d+1)\times 1$, so $Xw$ is $N \times 1$ like $y$.
 
 ```artifact src=demos/design-matrix-anatomy.jsx static math
@@ -159,7 +158,7 @@ $$
 
 **Residual Sum of Squares.** It is a bare sum: no $\frac{1}{N}$, no $\frac{1}{2}$. The
 constant would not change $\hat w$, but it changes every formula you copy from elsewhere, so
-use the lecture's. The subscript on $h_w$ makes explicit that $h$ is parametric in $w$.
+use the form given here. The subscript on $h_w$ makes explicit that $h$ is parametric in $w$.
 
 **Matrix form**, the orientation [L2](note.html?course=CSCI-UA-473&note=02-math-primer) left open:
 
@@ -281,7 +280,7 @@ $$
 h_w(x) = w_0 + \sum_{i=1}^{d} w_i\,\phi_i(x),
 $$
 
-where the $\phi$ are the **basis functions**. The lecture's three families:
+where the $\phi$ are the **basis functions**. Three families:
 
 | Kind | Example |
 |---|---|
@@ -304,8 +303,8 @@ $$
 Non-linear in $x$, still linear in $w = [w_0, \dots, w_n]$, so the same
 $(X^{\mathsf T}X)^{-1}X^{\mathsf T}y$ applies, with $X$ now the design matrix of powers.
 
-The lecture fits the same nine points with polynomials of degree 1 through 8, each labeled
-with its training root mean squared error (**RMSE**): 4.685, 0.961, 0.699, 0.326, 0.240, 0.286, 0.001, 0.000. By that
+Fit the same nine points with polynomials of degree 1 through 8 and label each with its
+training root mean squared error (**RMSE**): 4.685, 0.961, 0.699, 0.326, 0.240, 0.286, 0.001, 0.000. By that
 number alone, which degree is the best fit?
 
 <details>
@@ -331,7 +330,7 @@ Linear models with many variables, fitted by least squares, have **two flaws**:
 Subset selection addresses both: keep only the features with strong effects. In L4's terms
 you are **limiting the capacity of your hypothesis space**.
 
-The methods named:
+Common methods:
 
 | Method | Note |
 |---|---|
@@ -370,14 +369,14 @@ $$
 \hat w_{\text{ridge}} = (X^{\mathsf T}X + \lambda I)^{-1}X^{\mathsf T}y .
 $$
 
-The lecture also gives the **effective degrees of freedom**,
+The **effective degrees of freedom** of a ridge fit are
 
 $$
 d(\lambda) = \sum_{i=1}^{d}\frac{d_i^2}{d_i^2 + \lambda},
 $$
 
-where the $d_i$ are the singular values of the (centered) input matrix $X$. The lecture uses it as the
-$x$-axis when plotting ridge coefficients against shrinkage. At $\lambda = 0$ every term is 1 and
+where the $d_i$ are the singular values of the (centered) input matrix $X$. Ridge coefficients are plotted
+against it on the $x$-axis. At $\lambda = 0$ every term is 1 and
 $d(\lambda) = d$; as $\lambda$ grows each term decays. The model keeps all its parameters but loses
 *effective* ones, which is the "lever on capacity".
 
@@ -398,8 +397,7 @@ $$
 \quad\text{subject to}\quad \sum_{j=1}^{d}\lvert w_j\rvert \le t,
 $$
 
-and equivalently in penalized form with $+\lambda\sum_j \lvert w_j \rvert$. The lecture labels
-it directly: it **acts like a sparsity penalty**. The lecture plots the lasso coefficients
+and equivalently in penalized form with $+\lambda\sum_j \lvert w_j \rvert$. Lasso **acts like a sparsity penalty**, and its coefficients are plotted
 against the shrinkage factor
 
 $$
@@ -430,7 +428,7 @@ The shapes of the two regions account for what the sliders showed:
 The lasso solution pins to $w_1 = 0$ over a whole range of $t$ (up to about $t = 0.5$ here);
 the ridge solution slides along the circle and never lands on an axis.
 
-The lecture generalizes both into one penalty with an arbitrary exponent,
+Both generalize into one penalty with an arbitrary exponent,
 
 $$
 \hat w = \arg\min_{w}\left[\sum_{i=1}^{N}\Big(y^i - w_0 - \sum_{j=1}^{d}x^i_j w_j\Big)^2
@@ -448,24 +446,13 @@ pair first, because the controls stay locked until you answer.
 ```artifact src=demos/regularization-path.jsx
 ```
 
-Two things stand out as $\lambda$ grows. Ridge never lands on zero, so at any $\lambda$ all six
+As $\lambda$ grows, ridge never lands on zero, so at any $\lambda$ all six
 coefficients are nonzero: "you want a sparse solution, so use $L_2$" is false. And on the
 correlated pair the penalties differ: ridge splits the shared signal between $x_1$ and
 $x_2$, lasso keeps one and zeroes the other. The data cannot tell the pair apart, so the
-penalty, not the data, decides.
+penalty decides.
 
 ## Practice
 
 ```artifact src=demos/practice-05.jsx math
 ```
-
----
-
-> **About this note.** The lecture's outline: noisy targets (not about regression at all),
-> loss function, linear parametric models, polynomial regression, subset selection,
-> coefficient shrinkage. Figures throughout the lecture are from *Elements of Statistical
-> Learning*.
->
-> Next up: [cross-validation](note.html?course=CSCI-UA-473&note=06-overfitting-validation).
-> Nothing here says how to *choose* $\lambda$, $M$ or a subset, only what each does once
-> chosen.

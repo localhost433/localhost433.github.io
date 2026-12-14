@@ -430,8 +430,8 @@ export class HistogramPlot extends Plot {
    Static figures
    ----------------------------------------------------------------------------
    The interactive demos in this course are canvas plots driven by state. The
-   figures added for notes 00-05 are the other kind: a fixed picture that ports a
-   slide the lecturer draws, with no knobs. They still need a shared vocabulary,
+   figures added for notes 00-05 are the other kind: a fixed picture that redraws a
+   figure the lecturer draws, with no knobs. They still need a shared vocabulary,
    or each one re-invents boxes, arrowheads and table cells and the set drifts.
 
    Same three-layer split the Plot block above documents:
@@ -447,7 +447,7 @@ export class HistogramPlot extends Plot {
    ========================================================================== */
 
 /* A figure that is "static" in the note (```artifact ... static) is not
-   necessarily still: the lecturer's own slides build the components diagram one
+   necessarily still: the lecturer builds the components diagram one
    box per click, and replaying that build is the figure's whole pedagogical
    point. What `static` rules out is controls, not motion.
 
@@ -793,7 +793,7 @@ export function TeX({
 
 /* A tone names the semantic role of a mark, not a colour: `acc` is "the thing
    under discussion", `pos`/`neg` are the two classes, `solid` is the one filled
-   shape the slide uses for the learning algorithm. Keeping the mapping in one
+   shape the lecture uses for the learning algorithm. Keeping the mapping in one
    place is what stops figure N+1 from inventing a sixth shade of purple. */
 export function toneOf(C, name = "plain") {
   const tinted = c => ({
@@ -846,7 +846,7 @@ export function toneOf(C, name = "plain") {
    unit so a one-line and a three-line box still look like the same component. */
 /* 𝕏, 𝕐, ℍ and 𝒜 come from three different Unicode blocks, and a sans-serif
    stack resolves them from three different fallback fonts: ℍ in particular lands
-   somewhere that draws it as a narrow "IH". A math stack keeps the deck's symbols
+   somewhere that draws it as a narrow "IH". A math stack keeps the lecture's symbols
    looking like one alphabet. */
 const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
 const MATH = '"STIX Two Math", "Cambria Math", "Latin Modern Math", Georgia, serif';

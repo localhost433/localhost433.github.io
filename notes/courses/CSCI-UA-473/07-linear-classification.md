@@ -28,8 +28,8 @@ PLA in L3. The second, how much credit to extend, has a real-number answer, so t
 $h(x) = s$ itself: regression, with squared loss and a closed-form solution in L5.
 
 The question in between is the probability that this person defaults. Its answer is a real
-number, like regression's, but it must lie between 0 and 1, like a probability. This question is
-the subject of the lecture.
+number, like regression's, but it must lie between 0 and 1, like a probability. This note is
+about that question.
 
 ## Why not just use regression?
 
@@ -48,13 +48,13 @@ So we need two things:
 1. a model whose output is always a probability, and
 2. a way to train it when all we see are yes/no outcomes.
 
-The next two sections build them in that order. Here is where the three questions end up:
+The next two sections build them in that order, and the table puts the three questions side by side:
 
 | Question | Output | Model | Loss | Training |
 |---|---|---|---|---|
 | Extend credit? | $\pm 1$ | $h(x) = \operatorname{sign}(s)$ | classification (0-1) | PLA, L3 |
 | How much credit? | real number | $h(x) = s$ | squared | closed form, L5 |
-| **Probability of default?** | in $[0, 1]$ | $h(x) = \sigma(s)$ | cross-entropy | gradient descent, **this lecture** |
+| **Probability of default?** | in $[0, 1]$ | $h(x) = \sigma(s)$ | cross-entropy | gradient descent, **this note** |
 
 ## Turning a signal into a probability
 
@@ -120,7 +120,7 @@ $$
 
 Learning means choosing $w$ to make this as large as possible: **maximum likelihood
 estimation**. In practice you minimize the negative log likelihood $-\frac1N \log P(Y \mid X)$
-instead. The lecture's reason is "computational stability", and the two are equivalent because
+instead. The usual reason is computational stability, and the two are equivalent because
 $-\log$ is decreasing.
 
 The raw product really is unstable. Take $N = 1100$ examples, each predicted at probability
@@ -159,7 +159,7 @@ A confident right answer is nearly free, and a confident wrong one is expensive,
 roughly linearly in $-m$. Minimizing the loss pushes every point to the correct side, with a
 penalty proportional to how badly it is missed.
 
-The lecture also writes the loss in its better-known form, **binary cross-entropy**:
+The loss is also written in its better-known form, **binary cross-entropy**:
 
 $$
 E_{\text{in}}(w) = -\sum_{i=1}^{N} \Big[y_i \log \sigma(w^{\mathsf T}x_i) + (1 - y_i)\log\big(1 - \sigma(w^{\mathsf T}x_i)\big)\Big].
@@ -169,7 +169,7 @@ $$
 >
 > 1. **The labels change.** The second form only makes sense for $y_i \in \{0, 1\}$: with
 >    $y_i = -1$, the factor $(1 - y_i) = 2$ doubles the second term, and the first term
->    turns into a reward. The rest of the lecture uses $\pm 1$. Substitute
+>    turns into a reward. The rest of this note uses $\pm 1$. Substitute
 >    $t_i = (1 + y_i)/2$, which maps $-1 \mapsto 0$ and $+1 \mapsto 1$, and the two
 >    forms agree term by term. When $t_i = 1$ the bracket is $\log \sigma(s)$, and when
 >    $t_i = 0$ it is $\log(1 - \sigma(s)) = \log \sigma(-s)$. Both equal
@@ -221,8 +221,7 @@ $$
 w(1) = w(0) + \eta\,\hat v .
 $$
 
-$\eta$ is the **learning rate**. Each step rolls the point downhill. The question is which
-direction to roll.
+$\eta$ is the **learning rate**. Each step rolls the point downhill.
 
 A first-order Taylor expansion gives the change in loss for a unit vector $\hat v$:
 
@@ -271,10 +270,9 @@ The norms cancel, which is why this is called a **fixed learning rate** algorith
 rate on the *gradient* is fixed: the step length $\eta\|\nabla E_{\text{in}}\|$ still shrinks as
 the slope flattens near the minimum, which is exactly the variable behaviour.
 
-> **Beyond the lecture.** The lecture summarizes the fixed-rate step as
-> $\Delta w = \eta\,\nabla E_{\text{in}}$, dropping the minus sign, which would step uphill.
-> The correct update is $\Delta w = -\eta\,\nabla E_{\text{in}}$, and the algorithm below
-> uses it.
+> **Beyond the lecture.** The fixed-rate step is $\Delta w = -\eta\,\nabla E_{\text{in}}$.
+> Written without the minus sign, as it sometimes appears in the course material, it would
+> step uphill. The algorithm below uses the minus sign.
 
 ### The algorithm
 
@@ -288,7 +286,7 @@ Logistic regression, trained by gradient descent:
    3. Update $w(t+1) = w(t) + \eta\, v_t$.
 3. Return the final $w$.
 
-The lecture gives no stopping rule; LFD's is to stop when the gradient is small, when a
+LFD's stopping rule is to stop when the gradient is small, when a
 maximum number of iterations is reached, or both. The first alone is unreliable on flat
 regions, and the second ignores convergence. On separable data the gradient only approaches
 zero as $\|w\| \to \infty$, so only the iteration cap stops it.
@@ -334,8 +332,8 @@ The noise has two consequences, both visible in the figure above. Batch descent 
 true gradient and heads straight downhill, while SGD follows a noisy estimate and zigzags
 (mini-batch zigzags less). And at the minimum the batch gradient is zero but the individual
 $\nabla e_i$ are not, so SGD with a constant $\eta$ never settles: it keeps jittering in a cloud
-around $w^\ast$ whose size scales with $\eta$. The fix is to decay $\eta$ over time, which this
-lecture does not cover.
+around $w^\ast$ whose size scales with $\eta$. The fix is to decay $\eta$ over time, which is not
+covered here.
 
 What SGD buys is cheapness: in the time batch descent takes one careful step, SGD takes $N$
 rough ones, and early in training rough is good enough.
@@ -355,11 +353,11 @@ figure shows four regimes:
 - On separable data no $w^\ast$ exists: $E_{\text{in}}$ keeps falling and $\|w\|$ keeps
   growing, faster for larger $\eta$.
 
-> **Beyond the lecture.** The lecture writes the mini-batch gradient as
-> $g_B = -\frac1M \sum_{(x_j, y_i) \in B} \frac{y_j x_j}{1 + e^{\,y_j w^{\mathsf T}x_j}}$ over the
-> batch $B = (x_i, y_i), \dots, (x_{i+M}, y_{i+M})$, with update $w(t+1) \leftarrow w(t) - \eta\, g_B$.
-> Two notation slips: the sum should run over $(x_j, y_j) \in B$, and the listed batch has
-> $M + 1$ examples where $M$ is intended.
+> **Beyond the lecture.** The mini-batch gradient is
+> $g_B = -\frac1M \sum_{(x_j, y_j) \in B} \frac{y_j x_j}{1 + e^{\,y_j w^{\mathsf T}x_j}}$ over a
+> batch $B$ of $M$ examples, with update $w(t+1) \leftarrow w(t) - \eta\, g_B$. The course
+> material writes the sum over $(x_j, y_i) \in B$ and lists the batch as
+> $(x_i, y_i), \dots, (x_{i+M}, y_{i+M})$, which has $M + 1$ examples.
 
 The unbiasedness argument is L6's validation argument
 ($\mathbb E[E_{\text{val}}] = E_{\text{out}}$) applied to gradients, and the $1/M$ variance is
@@ -368,7 +366,7 @@ L6's counted models.
 
 ## What if no line separates the classes?
 
-Everything so far draws a straight boundary. Here is a dataset where no straight line works:
+Everything so far draws a straight boundary. Consider a dataset where no straight line works:
 one class inside a circle, the other outside. Step through the figure before reading on; the
 right panel stays blank until the step that answers whether a linear model is stuck.
 
@@ -421,7 +419,7 @@ Two rules for choosing $\Phi$:
 - **Domain knowledge is allowed.** Knowledge that does not come from *this* $D$ does not
   enlarge the search, so it costs nothing in the bound.
 
-> **Beyond the lecture.** The lecture's feature list prints $x_1^3x_2$ twice and omits
+> **Beyond the lecture.** Printed versions of this feature list repeat $x_1^3x_2$ and omit
 > $x_1x_2^3$; the list above is the corrected one.
 
 The transform is [L5](note.html?course=CSCI-UA-473&note=05-linear-regression)'s basis
@@ -433,8 +431,8 @@ Once trained, logistic regression outputs a probability for a new input $x'$,
 $P(y \mid x') = \sigma(w^{\mathsf T}x')$. To act on it, pick a **threshold** $\theta$: predict
 one class above it and the other below.
 
-The obvious choice is $0.5$. The lecture calls it "not necessarily optimal". Which threshold is
-right? The last section, "Which threshold is right?", answers it.
+The obvious choice is $0.5$, which is not necessarily optimal. The last section, "Which
+threshold is right?", works out the right one.
 
 First, a way to see what any threshold does. Picture two distributions of the model's output,
 one for the truly negative examples and one for the truly positive ones, overlapping in the
@@ -456,7 +454,7 @@ A pneumothorax detector is advertised as 99.9% accurate. The condition has a **p
 <details>
 <summary><b>Answer</b></summary>
 
-You can't tell, and it might be useless. The classifier that answers "no pneumothorax" for
+You cannot tell, and it might be useless. The classifier that answers "no pneumothorax" for
 everyone scores exactly $1 - 0.001 = 99.9\%$ without looking at a single X-ray. Its recall is
 0, its precision is $0/0$ (it never predicts positive), and its MCC (Matthews correlation coefficient, defined below) is undefined. Accuracy
 hides the prevalence.
@@ -476,8 +474,8 @@ prediction and columns are reality.
 | **predicted present** | TP | FP: **Type 1 error**, false alarm, overestimation |
 | **predicted absent** | FN: **Type 2 error**, missed, underestimation | TN |
 
-Which mistake matters more depends on the use. The lecture's advice is to "set the threshold
-that will best serve your purpose".
+Which mistake matters more depends on the use. The advice is to set the threshold
+that best serves your purpose.
 
 The orientation matches L4's cost matrices, where rows were $h$ and
 columns $f$. L4's fingerprint example used the same matrix under other names: a **false
@@ -524,7 +522,7 @@ how common each is.
 
 ## A description that ignores prevalence: ROC and AUC
 
-Precision changes when the disease gets rarer, even if the model doesn't. Describing the model alone takes
+Precision changes when the disease gets rarer, even if the model does not. Describing the model alone takes
 fractions that never mix the two columns.
 
 The **receiver operating characteristic** curve plots
@@ -661,7 +659,7 @@ The evidence $P(\hat x)$ cancels, since it is the same on both sides. The rule m
 error at every $\hat x$ separately, so it also minimizes the overall error rate
 $\int P(\text{error} \mid x)\,P(x)\,dx$.
 
-The lecture illustrates this with the classic Duda-Hart pair of plots: class-conditional
+The classic Duda-Hart pair of plots illustrates this: class-conditional
 densities on the left, posteriors (summing to 1 at every $x$) on the right. The curve tags read
 "$P(c_1)$" and "$P(c_2)$" in both plots, but they only name the class; the axis labels
 $P(\hat x \mid c_j)$ and $P(c_j \mid \hat x)$ say what is plotted. Comparing the plots shows the
@@ -674,7 +672,7 @@ models the posterior $P(y \mid x)$ directly, with no priors or class-conditional
 decision theory here is **generative**: it builds the posterior from those pieces. They can
 describe the same thing. With Gaussian class-conditionals sharing a covariance matrix,
 $\log\frac{P(c_1 \mid x)}{P(c_2 \mid x)}$ is linear in $x$, so the posterior is *exactly*
-$\sigma(w^{\mathsf T}x)$ for some $w$ (a standard result, not derived in this lecture).
+$\sigma(w^{\mathsf T}x)$ for some $w$ (a standard result, not derived here).
 Thresholding logistic regression at 0.5 is then the decision rule above.
 
 > **Beyond the lecture.** The apples-and-oranges training set is balanced, so the model learns
@@ -736,19 +734,3 @@ is the practical substitute.
 
 ```artifact src=demos/practice-07.jsx math
 ```
-
----
-
-> **About this note.** The lecture's outline has four parts: logistic regression, gradient
-> descent (batch, stochastic, mini-batch), non-linear transformations, and error measures. It
-> runs past that outline into the probabilistic interpretation (Bayes' theorem, Bayesian
-> decision theory). The syllabus splits the material over 09/29 (logistic regression,
-> optimization), 10/01 (error metrics) and 10/06 (probabilistic interpretation). It also lists
-> **multi-class** losses under 09/29, which the lecture never covers; softmax first appears in
-> Lab 3 (10/02). The gradient descent and non-linear transform material, and the logistic loss
-> derivation, are adapted from *Learning from Data* (LFD), as in L6.
->
-> Next up: Lecture 9 reopens with the Bayesian decision theory above and goes on to MAP and
-> Bayesian linear regression:
-> [note 9](note.html?course=CSCI-UA-473&note=09-probabilistic-interpretation). Lab 3 on 10/02
-> codes logistic regression and softmax, and PA 1 is due that day.

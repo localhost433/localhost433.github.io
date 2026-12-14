@@ -10,6 +10,26 @@ import { mcq } from "@course";
 export default mcq({
   questions: [
     {
+      stem: "A vocabulary of $20{,}000$ words is one-hot coded. Why not feed each word's index, a number from 1 to $20{,}000$, as the input instead?",
+      choices: [
+        { text: "The index makes words look ordered and alike by their place in a list", correct: true },
+        { text: "A single number cannot be multiplied by a weight inside a network" },
+        { text: "The index takes more memory per word than the one-hot vector does" },
+        { text: "One-hot vectors put similar words close together, which helps" },
+      ],
+      why: "An index says word 2 lies between words 1 and 3 and that word 3 is three times word 1, structure that comes from the list and not from the words. One-hot vectors are all $\\sqrt{2}$ apart, so they place **no** pair closer than another; putting similar words close together is what a learned embedding can do. A number can be weighted like any input, and one number is far smaller than a vector of $20{,}000$ entries.",
+    },
+    {
+      stem: "A softmax output receives the scores $(1, 3, 0)$, giving $(0.114, 0.844, 0.042)$. What happens if every score is doubled, to $(2, 6, 0)$?",
+      choices: [
+        { text: "The largest probability grows and the others shrink toward 0", correct: true },
+        { text: "Nothing changes, since the softmax ignores rescaling the scores" },
+        { text: "Each probability doubles and is then rescaled, so nothing moves" },
+        { text: "They move toward uniform, since the exponential saturates" },
+      ],
+      why: "The new probabilities are $(0.018, 0.980, 0.002)$: doubling widens the gaps between scores, and only the gaps matter, so the distribution sharpens. The softmax ignores **adding** a constant to every score, not multiplying by one. The exponential does not saturate; it grows faster as the score grows.",
+    },
+    {
       stem: "Which task is a **many to one** sequence problem?",
       choices: [
         { text: "Deciding if a review of any length is positive or negative", correct: true },

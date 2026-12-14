@@ -2,9 +2,9 @@ import React, { useRef } from "react";
 import { useClassColors, Figure, FigureSvg, Box, Lines, Sym, Arrow, TeX, useTypeset, useWidth } from "@course";
 
 /* K-fold cross-validation, model selection with it, and the fold back
-   (note 06, L6 slides 15 and 17-20).
+   (note 06).
 
-   The deck spreads this over six slides: the fold-back diagram, the push-pull on K,
+   The lecture spreads this over several pieces: the fold-back diagram, the push-pull on K,
    leave-one-out, the ten-fold picture with D_4 held out, and the model-selection
    loop as a bulleted list. Drawn as one U-shaped flow instead, because the
    procedure is one loop: K phases give one E_cv, one E_cv per candidate lambda

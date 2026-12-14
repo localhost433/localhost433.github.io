@@ -3,10 +3,10 @@ import { useClassColors, useWidth, readoutStyle, labelStyle, Canvas3D } from "@c
 import { Slider } from "@kit";
 import { kernelData, rng } from "@course/logic";
 
-/* Slide 12's picture, live (note 12): the rings data lifted by one Gaussian bump.
+/* The lecture's lifting picture, live (note 12): the rings data lifted by one Gaussian bump.
 
    Each point (x1, x2) is raised to height z = t * 2 exp(-(x1^2 + x2^2) / 2), with t on
-   the slider: slide 12's shape, where the inner disc rises and the ring stays low. At
+   the slider: the lecture's shape, where the inner disc rises and the ring stays low. At
    t = 0 the classes sit on the floor and only a circle separates them. At t = 1 the
    flat plane z = 2 exp(-r0^2 / 2) = 1.18 separates them (inner points sit at z >= 1.29,
    outer at z <= 1.07), and since z depends on r alone, the plane's trace on the floor is

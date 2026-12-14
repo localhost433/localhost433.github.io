@@ -52,8 +52,8 @@ Click through the figure below one box at a time. The first caption asks what th
 ```artifact src=demos/components-diagram.jsx math
 ```
 
-The lecture builds this figure (adapted from *Learning from Data:
-A Short Course*) incrementally, adding one box each pass: target function $f$, training data $D$ (assumed independent and identically distributed, i.i.d.), hypothesis set $\mathbb H$, learning algorithm $\mathcal A$, final hypothesis $g$. The figure replays that build and adds one thing the original does not draw: a dashed boundary around what the algorithm can actually see.
+This figure (adapted from *Learning from Data:
+A Short Course*) is built one box at a time: target function $f$, training data $D$ (assumed independent and identically distributed, i.i.d.), hypothesis set $\mathbb H$, learning algorithm $\mathcal A$, final hypothesis $g$. It adds one thing the original does not draw: a dashed boundary around what the algorithm can actually see.
 
 ### The target $f$
 
@@ -74,7 +74,7 @@ Hypothesis sets can be sorted into parametric and non-parametric families. What 
 <details>
 <summary><b>Answer</b></summary>
 
-It does not mean "no parameters". It means the parameter count of $h \in \mathbb H$ grows with the training set size $N$. Nearest neighbors stores the training set, so its description length is $O(N)$. A true/false question is easy to build from this inversion.
+It does not mean "no parameters". It means the parameter count of $h \in \mathbb H$ grows with the training set size $N$. Nearest neighbors stores the training set, so its description length is $O(N)$.
 
 </details>
 
@@ -99,7 +99,7 @@ Left: a hypothesis is a boundary on the input space and $\mathbb H$ is a family 
 
 Right: a hypothesis is a single point, $\mathbb H$ is the region those points fill, and choosing $g$ means choosing a coordinate. Every optimization argument assumes this reading, since "search $\mathbb H$ for the $h$ minimizing the in-sample error $E_{\text{in}}$" needs $\mathbb H$ to have a geometry. Parametric means the region has a fixed, finite number of coordinates.
 
-Both pictures place $f$ *outside* $\mathbb H$ on purpose. Nothing promises $f \in \mathbb H$, and when it fails there is a floor on the out-of-sample error $E_{\text{out}}$ that no amount of data lowers. The section on unseen data below reaches that floor from the other side; the next lecture's bias-variance decomposition measures it.
+Both pictures place $f$ *outside* $\mathbb H$ on purpose. Nothing promises $f \in \mathbb H$, and when it fails there is a floor on the out-of-sample error $E_{\text{out}}$ that no amount of data lowers. The section on unseen data below reaches that floor from the other side; the bias-variance decomposition in a later note measures it.
 
 ### The algorithm $\mathcal A$ and the final hypothesis $g$
 
@@ -224,9 +224,9 @@ The controls support three experiments:
   shows no trend. A run that never stops is the only symptom PLA gives of
   non-separability.
 
-> **Beyond the lecture.** The lecture calls the final hypothesis at convergence "the $g$ that best approximates $f$". That overstates it: PLA stops at the *first* separator it reaches and never compares separators, so the correct reading is "the $g$ this run returns", and "best" only means "consistent with every training point".
+> **Beyond the lecture.** The final hypothesis at convergence is not "the $g$ that best approximates $f$". PLA stops at the *first* separator it reaches and never compares separators, so the right reading is "the $g$ this run returns", and "best" only means "consistent with every training point".
 
-The lecture states the guarantee (proved separately): if the data is linearly separable, the algorithm finds a separating hyperplane.
+The guarantee (proved separately) is that if the data is linearly separable, the algorithm finds a separating hyperplane.
 
 ### Why does the update help?
 
@@ -269,13 +269,11 @@ does not terminate.
 
 ## No Free Lunch: will this work on unseen data?
 
-The reasoning runs in order:
-
 1. The actual target $f$ is unknown.
 2. We only approximated it with $g$ by looking at the limited data $D$.
 3. So what guarantee is there that $g$ is a good approximation of $f$ and will work on
    unseen examples?
-4. Probability will come to the rescue. That is deferred to the next lecture.
+4. Probability will come to the rescue. That is deferred to the next note.
 5. We have to make additional assumptions about what kinds of functions to consider: we
    must posit structure that exists in both the data we have seen and the data we have not.
    This is **inductive bias**.
@@ -305,7 +303,7 @@ The two answers, in the order the figure asks them:
 
 Together, those two states are the theorem. A hypothesis set must be restricted before it can generalize at all, and any restriction that beats chance on one set of targets loses to chance on the complement. The training data cannot tell you which case you are in.
 
-The step from 5 to 7 in the list is the point. Restricting $\mathbb H$ looks like a convenience (linear models are easy to fit), but No Free Lunch shows it is what lets finite data say anything about unseen inputs, and that no restriction is universally correct. The hypothesis set is the assumption itself, and every later method is a different bet about the world's structure.
+The step from 5 to 7 in the list is the point. Restricting $\mathbb H$ looks like a convenience (linear models are easy to fit), but No Free Lunch shows it is what lets finite data say anything about unseen inputs, and that no restriction is universally correct. The hypothesis set is the assumption itself.
 
 ## Learning paradigms
 
@@ -331,16 +329,15 @@ Details the figure leaves out:
   small one (Swedish Vallhunds) and the auxiliary task is the large one (cats versus
   dogs), and it is easy to get that backwards.
 - Reinforcement learning is the only paradigm with no input-output pairs.
-  The loop is environment, observation, action, $+/-$ reward, repeat. In the lecture's
+  The loop is environment, observation, action, $+/-$ reward, repeat. In the standard
   example a toddler touches a hot cup: touching is a large negative reward, not touching a
   small one, and a few trials settle it.
 
-The standard MCQ sorts a scenario by who or what is doing the supervising.
+A scenario is sorted into a paradigm by who or what does the supervising.
 
 ## Important questions in machine learning
 
-The closing list, which doubles as the syllabus for the theory half. The course
-answers all of these:
+These questions double as the syllabus for the theory half of the course:
 
 - What data set to collect?
 - What labels to collect?
@@ -361,16 +358,4 @@ Two experiments to run in the figures above:
 
 - Perceptron, "Empty · click to add points". Place four points, two per class, and step
   until it converges. $y\,w^{\mathsf T}x$ climbs by $\|x\|^2$ on each update, yet the misclassified count sometimes goes *up*: convergence is not monotone.
-- Cube, target "None". Clear the seeded sample and label corners one at a time under All 256 functions. "Consistent with D" halves on every label while "unseen vertices decided" stays at zero: the sample narrows $\mathbb H$ and does nothing for generalization. Switch to Linear threshold (104) with the same labels and the votes at unseen corners move off $0.50$. One label under all 256 functions leaves every other corner at $0.50$; the same label under the 104 moves its three neighbours to $0.63$. The data did not change; $\mathbb H$ did. (With *no* labels the 104 split 52/52 at every corner, since flipping every sign of a threshold function gives another threshold function.)
-
----
-
-> **About this note.** The lecture's outline has three parts: the components of a learning
-> system (training data, hypothesis set, learning algorithm), a simple linear model (the
-> Perceptron Learning Algorithm, PLA), and the paradigms of learning (supervised,
-> unsupervised, self-supervised, reinforcement).
->
-> Related: [note 00](note.html?course=CSCI-UA-473&note=00) carries the same setup further
-> than this lecture does, from the population objective as an integral, through the Monte
-> Carlo approximation, to empirical risk minimization and regularization. This note gives
-> the picture and note 00 gives the algebra.
+- Cube, target "None". Clear the seeded sample and label corners one at a time under All 256 functions. "Consistent with D" halves on every label while "unseen vertices decided" stays at zero: the sample narrows $\mathbb H$ and does nothing for generalization. Switch to Linear threshold (104) with the same labels and the votes at unseen corners move off $0.50$. One label under all 256 functions leaves every other corner at $0.50$; the same label under the 104 moves its three neighbours to $0.63$. The data did not change, only $\mathbb H$ did. (With *no* labels the 104 split 52/52 at every corner, since flipping every sign of a threshold function gives another threshold function.)

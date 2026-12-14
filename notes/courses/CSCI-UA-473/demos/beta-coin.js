@@ -4,17 +4,17 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { betaShape, betaCoin } from "@course/logic";
 
-/* Slide 13's coin, carried past where the slide stops (note 09).
+/* The lecture's coin, carried past where the lecture stops (note 09).
 
    A Beta(a, b) prior on theta = P(heads), N_H heads and N_T tails. The posterior is
-   Beta(N_H + a, N_T + b): conjugacy, the property slide 24 names. All three curves
+   Beta(N_H + a, N_T + b): conjugacy, the property the lecture names. All three curves
    are scaled to peak 1, because only their shapes are comparable: the likelihood is
    a function of theta, not a density over it.
 
-   Three numbers come off the posterior, and the slide reports none of them: the MLE
+   Three numbers come off the posterior, and the lecture reports none of them: the MLE
    (where the likelihood peaks; ignores the prior), the MAP (where the posterior
    peaks), and the posterior mean, which is also P(next flip is heads | D), the
-   answer to the question the slide asks. The "three heads" preset is the case where
+   answer to the question the lecture asks. The "three heads" preset is the case where
    they disagree most: the MLE says tails is impossible.
 
    It opens on a question the note has not answered above it: keep 3 H, 0 T and swap

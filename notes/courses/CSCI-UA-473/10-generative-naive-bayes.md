@@ -13,18 +13,18 @@ class looks like and picks the class that best explains $x^0$ (**generative**).
 
 Model the conditional $P(y \mid x;\, \theta)$ directly and fit $\theta$ by
 maximizing the **conditional likelihood** of the training labels. Logistic regression from
-[note 7](note.html?course=CSCI-UA-473&note=07-linear-classification) is the lecture's example.
+[note 7](note.html?course=CSCI-UA-473&note=07-linear-classification) is the standard example.
 
-The lecture's objective is
+The labels have to appear in the objective. Leaving them out gives
 
 $$
 \max_\theta\ \log \prod_{i=1}^{N} \frac{1}{1 + e^{-\theta^{\mathsf T}x^i}},
 $$
 
-which has no $y^i$ in it. That is an error: each factor is $P(y = 1 \mid x^i;\, \theta)$, whatever the
+where each factor is $P(y = 1 \mid x^i;\, \theta)$ whatever the
 label of example $i$ is, so maximizing it pushes every training point toward class 1.
 With a bias feature the product approaches its supremum of 1 as $\theta_0 \to \infty$,
-which predicts class 1 everywhere. The labels have to appear. With $y \in \{0, 1\}$:
+which predicts class 1 everywhere. With $y \in \{0, 1\}$ the labels enter like this:
 
 $$
 \max_\theta \sum_{i=1}^{N} \Big[y^i \log \sigma(\theta^{\mathsf T}x^i) + (1 - y^i)\log\big(1 - \sigma(\theta^{\mathsf T}x^i)\big)\Big],
@@ -51,7 +51,7 @@ P(y \mid x) = \frac{P(x \mid y;\, \theta)\,P(y)}{P(x)},
 P(x) = P(x \mid y = 1;\, \theta)\,P(y = 1) + P(x \mid y = 0;\, \theta)\,P(y = 0).
 $$
 
-The lecture never says how $\theta$ is fit. The answer is maximum likelihood again, on the
+Fitting $\theta$ is maximum likelihood again, on the
 **joint** likelihood:
 
 $$
@@ -64,14 +64,14 @@ to the class-1 examples alone, class 0's to the class-0 examples alone, and the 
 the label counts. No class ever sees the other's data during training. The two classes
 only meet at prediction time, inside Bayes' rule.
 
-Note 7 already called Bayesian decision theory generative, and the lecture now names it. The
-lecture writes $P(y)$ without parameters, but the class prior is estimated from data too;
+Note 7's Bayesian decision theory is already a generative classifier. Above, $P(y)$ is
+written without parameters, but the class prior is estimated from data too;
 the naive Bayes section below gives it a parameter $\theta_y$.
 
 ### Is the boundary where the two curves cross?
 
-The lecture's figure shows two hand-drawn class-conditional densities, $P(x \mid y = 0)$ and
-$P(x \mid y = 1)$, over one feature, with the decision boundary where they cross. A
+Take two hand-drawn class-conditional densities, $P(x \mid y = 0)$ and
+$P(x \mid y = 1)$, over one feature, with the decision boundary drawn where they cross. A
 generative model learns the two curves, and the boundary comes out of them. Suppose class 1
 turns out to be three times as common as class 0. Does the boundary stay where the curves cross?
 
@@ -88,7 +88,7 @@ $$
 </details>
 
 Drag $P(y = 1)$ and watch the solid boundary move away from the dashed line where the
-unweighted curves cross. The box in the figure asks how many boundary points the lecture's curves have at 3 : 1.
+unweighted curves cross. The box in the figure asks how many boundary points these curves have at 3 : 1.
 
 ```artifact src=demos/prior-boundary.jsx
 ```
@@ -121,10 +121,10 @@ inputs.
 > training examples than logistic regression, but when its assumptions are wrong, logistic
 > regression reaches a lower error given enough data.
 
-The lecture says "the separating hyperplane", but a discriminative boundary need not be
-linear. What makes a model discriminative is that it never models the inputs themselves.
-The perceptron and the SVMs coming next week are also discriminative, because they find a
-boundary, but they output no probability at all, so they fall outside the definition above (a probability model of $P(y \mid x)$).
+A discriminative boundary need not be a hyperplane. What makes a model discriminative is
+that it never models the inputs themselves. The perceptron and the SVMs coming next week
+are also discriminative, because they find a boundary, but they output no probability at
+all, so they fall outside the definition above (a probability model of $P(y \mid x)$).
 
 ## Can we model all the features at once?
 
@@ -134,7 +134,7 @@ $x \in \{0, 1\}^d$, that is a table with $2^d$ entries per class. Most of
 the $2^d$ possible inputs never appear in any training set, so their entries could not be
 estimated even if they could be stored.
 
-The lecture counts $2^d$ parameters. The entries sum to 1, so a class needs $2^d - 1$ free
+Counting one parameter per entry gives $2^d$. The entries sum to 1, so a class needs $2^d - 1$ free
 ones, and with two classes plus the prior the full model has $2(2^d - 1) + 1$.
 
 ## The naive Bayes assumption
@@ -154,7 +154,7 @@ P(x \mid y) = \prod_{i=1}^{d} P(x_i \mid y),
 P(x, y) = \Big(\prod_{i=1}^{d} P(x_i \mid y)\Big)\,P(y).
 $$
 
-The lecture's figure (from Cornell's CS4780) shows what the assumption buys. Two classes
+A figure from Cornell's CS4780 shows what the assumption buys. Two classes
 in 2D are modelled one coordinate at a time: a 1D density for $x_1$ given each class,
 another for $x_2$, and each class's 2D model is the product of the two. Below, each 1D
 density is a Gaussian, $P(x_i \mid y = c) = \mathcal N(\mu_{i,c}, \sigma_{i,c}^2)$, fitted
@@ -175,10 +175,10 @@ Switch between the three data sets and compare the solid boundary with the dashe
   every per-feature fit is the same for both and naive Bayes does no better than a coin.
   Adding data does not help: the error is the model's, not the sample's.
 
-> **Beyond the lecture.** The lecture states the assumption pairwise, as $P(x_i \mid y, x_j) = P(x_i \mid y)$ for every
-$i \ne j$. That is too weak: the lecture's $d = 3$ derivation uses
-$P(x_1 \mid x_2, x_3, y) = P(x_1 \mid y)$, which conditions on two features at once. (It also
-writes $n = 3$ where it means $d$.) Pairwise independence does not imply the product. Within one class, let $x_1$ and $x_2$ be
+> **Beyond the lecture.** The assumption is sometimes stated pairwise, as $P(x_i \mid y, x_j) = P(x_i \mid y)$ for every
+$i \ne j$. That is too weak: a $d = 3$ derivation uses
+$P(x_1 \mid x_2, x_3, y) = P(x_1 \mid y)$, which conditions on two features at once, and
+pairwise independence does not imply the product. Within one class, let $x_1$ and $x_2$ be
 independent fair bits and $x_3 = x_1 \oplus x_2$. Every pair is independent, but $x_3$ is
 fixed once $x_1$ and $x_2$ are known: the true $P(x \mid y)$ is $\tfrac14$ on the four
 consistent triples and 0 on the other four, while the product of the marginals is $\tfrac18$
@@ -196,7 +196,7 @@ class, $2d$ in total, plus the prior's $\theta_y = P(y = 1)$:
 | Full joint table | $2(2^d - 1) + 1$ | $2{,}147{,}483{,}647$ |
 | Naive Bayes | $2d + 1$ | $61$ |
 
-Exponential becomes linear in $d$. The lecture's "2d" leaves out $\theta_y$.
+Exponential becomes linear in $d$. The $2d$ feature parameters need $\theta_y$ added to them.
 
 ## The classifier
 
@@ -210,17 +210,17 @@ h_\theta(x) &= \arg\max_y P(y \mid x) = \arg\max_y P(x \mid y)\,P(y) \\
 $$
 
 The first step drops $P(x)$, which does not depend on $y$. The last step is allowed because
-$\log$ is increasing, as the lecture says, but the reason to take it is numerical. A product
+$\log$ is increasing, but the reason to take it is numerical. A product
 of 1,000 probabilities near 0.01 is about $10^{-2000}$, far below the smallest positive
 double (about $10^{-308}$), so it rounds to 0 for every class and the argmax is
 meaningless. The sum of logs is about $-4605$ and is fine.
 
 ## Fitting naive Bayes
 
-The lecture stops at the classifier. Fitting it is maximum likelihood on the joint, as in the
+Fitting naive Bayes is maximum likelihood on the joint, as in the
 generative section, and the joint log-likelihood splits into one independent Bernoulli
 problem per (feature, class) pair plus one for the prior. Each is note 9's coin, so each
-The maximum likelihood estimate (MLE) is a fraction of counts:
+maximum likelihood estimate (MLE) is a fraction of counts:
 
 $$
 \hat\theta_y = \frac{N_1}{N},
@@ -289,7 +289,7 @@ without it, $x = (1, 0, 1)$, scores $0.840$.
 
 ## Is naive Bayes secretly logistic regression?
 
-This section is not in the lecture. Write the Bernoulli likelihood as
+Write the Bernoulli likelihood as
 $P(x_i \mid y = c) = \theta_{i \mid c}^{x_i}(1 - \theta_{i \mid c})^{1 - x_i}$ and take
 the **log-odds** of the two classes, $\log\frac{P(y = 1 \mid x)}{P(y = 0 \mid x)}$ (positive
 means class 1 is more likely). Every term is linear in $x_i$:
@@ -329,22 +329,7 @@ classes.
 
 ## Practice
 
-Questions keyed to the places the lecture is easiest to misread.
+Questions keyed to the places this note is easiest to misread.
 
 ```artifact src=demos/practice-10.jsx math
 ```
-
----
-
-> **About this note.** The lecture has five parts: recap of Bayesian parameter estimation,
-> prediction with Bayesian models, MAP estimation, Bayesian linear regression, and then
-> generative vs discriminative models and naive Bayes. Only the last two are new. The first four
-> repeat the previous lecture, and
-> [note 9](note.html?course=CSCI-UA-473&note=09-probabilistic-interpretation) covers them,
-> including two slips that are still there: the $\tfrac1N$ in front of the log-likelihood and a
-> $w$ that should be $\theta$. The lecture never says how a generative model is fit, so this
-> note adds that, plus the zero-count problem and its fix: note 9's Beta prior again.
->
-> Next up: margin-based classifiers on 10/13 and 10/15, starting with support vector
-> machines, the hinge loss and kernels. Lab 4 on 10/09 revisits linear regression from a Bayesian perspective and builds a naive
-> Bayes classifier on the datasets from labs 1 and 2.

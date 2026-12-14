@@ -5,8 +5,8 @@ date: "2026-09-22"
 
 ## Does a better fit always predict better?
 
-The lecture's first picture: the target is a **2nd-degree** polynomial, five noisy
-points are drawn from it, and a **4th-degree** polynomial is fitted to them. A quartic has
+Draw five noisy points from a **2nd-degree** polynomial and fit a **4th-degree**
+polynomial to them. A quartic has
 five coefficients, so with five points the design matrix is square and the fit
 interpolates: $E_{\text{in}} = 0$ exactly, whatever the noise was. Between the points the
 curve swings far from the parabola.
@@ -37,15 +37,13 @@ is no noise at all. Does the 10th-order fit still have anything to chase?
 - **Bottom half.** The 10th-order fit overfits catastrophically with no noise. From
   $\mathbb H_{10}$'s point of view, whatever part of a 50th-order target it cannot represent
   is indistinguishable from noise: the fit chases it exactly as it would chase random
-  error. LFD calls this *deterministic noise*. The lecture shows the effect without naming
-  it.
-
+  error. LFD calls this *deterministic noise*.
 
 </details>
 
 ### What makes overfitting worse
 
-The lecture summarizes the causes in a table:
+The causes of overfitting:
 
 | Increase this | Overfitting |
 |---|---|
@@ -55,7 +53,7 @@ The lecture summarizes the causes in a table:
 
 The third row is the deterministic noise from the bottom half of the experiment table.
 
-Here is the same experiment with the three rows on sliders ($Q_f$ is the order of the target polynomial). The bar counts, over 250
+The figure runs the same experiment with the three rows on sliders ($Q_f$ is the order of the target polynomial). The bar counts, over 250
 fresh targets and samples, how often the degree-10 fit ends up worse than the degree-2 fit. It opens on a
 guess about the first row; after that, press each of the two experiment buttons and drag one slider at a time.
 
@@ -78,9 +76,9 @@ $$
 = E_{\text{in}}(w) + \frac{\lambda}{N}\ w^{\mathsf T}w .
 $$
 
-The lecture calls it **weight decay**.
+Penalizing weights this way is called **weight decay**.
 
-The lecture refits the five-point example above with $\lambda = 0,\ 0.0001,\ 0.01,\ 1$: the
+Refit the five-point example above with $\lambda = 0,\ 0.0001,\ 0.01,\ 1$. The result is the
 wild quartic at $\lambda = 0$, a near-perfect parabola already at $\lambda = 0.0001$, and a curve
 too flat to follow the data by $\lambda = 1$. The fix takes *little* regularization. L5's
 [coefficient paths](note.html?course=CSCI-UA-473&note=05-linear-regression) show the same
@@ -92,7 +90,7 @@ $$
 E_{\text{out}}(h) \le E_{\text{in}}(h) + \Omega(\mathbb H) \qquad \text{for all } h \in \mathbb H,
 $$
 
-a generalization bound, which the lecture attributes to VC theory. L4's finite-$\mathbb H$
+a generalization bound from VC theory. L4's finite-$\mathbb H$
 Hoeffding bound is an instance: with probability at least $1-\delta$,
 $\Omega = \sqrt{\frac{1}{2N}\ln\frac{2M}{\delta}}$. The penalty belongs to the whole set,
 not to any one hypothesis. Regularization replaces it with a measure $\Omega(h)$ of the
@@ -100,15 +98,14 @@ complexity of an *individual* hypothesis and minimizes $E_{\text{in}}(h) + \Omeg
 Pushing every chosen $h$ toward low complexity shrinks the part of $\mathbb H$ that
 learning actually visits, which is what lowers the effective complexity of the set.
 
-The lecture is candid that choosing $\Omega(h)$ is as much art as science. [Note 00](note.html?course=CSCI-UA-473&note=00)'s regularized ERM objective is this
+Choosing $\Omega(h)$ is as much art as science. [Note 00](note.html?course=CSCI-UA-473&note=00)'s regularized ERM objective is this
 construction written in general form.
 
-> **Beyond the lecture.** The lecture writes the two lines above as equal. That is an error in
-> the factor of $N$: they agree only
+> **Beyond the lecture.** The two lines above agree only
 > if $E_{\text{in}}(w) = \frac1N (y - Xw)^{\mathsf T}(y - Xw)$ (LFD's definition), so the first
-> line should carry a $\frac1N$ on the residual term. Corrected, the objective is L5's
+> line, as the course material prints it, is missing a $\frac1N$ on the residual term. Corrected, the objective is L5's
 > $\operatorname{RSS} + \lambda w^{\mathsf T}w$ divided by $N$: same minimizer, same $\lambda$.
-> Read literally, the first line makes this lecture's $\lambda$ $N$ times L5's. State the
+> Read literally, the first line would make this note's $\lambda$ $N$ times L5's. State the
 > convention in quiz answers.
 
 ## Regularization or validation?
@@ -128,7 +125,7 @@ two tools attack it from opposite ends:
 | **Validation** | the left-hand side, $E_{\text{out}}(h)$, directly |
 
 The picture for validation is L4's three-way split: $D_{\text{train}}$,
-$D_{\text{val}}$, $D_{\text{test}}$. L4 gave the rules; this lecture asks what the validation error estimates, and how well.
+$D_{\text{val}}$, $D_{\text{test}}$. L4 gave the rules; this note asks what the validation error estimates, and how well.
 
 ## Validation: how good is the estimate?
 
@@ -165,24 +162,24 @@ $$
 = \frac{\sigma^2(g^-)}{K},
 $$
 
-where $\sigma^2(g^-)$ is the variance of the pointwise error. The lecture sums the variances
-without comment; that step is where independence is used. So
+where $\sigma^2(g^-)$ is the variance of the pointwise error. Summing the variances
+is the step that uses independence. So
 
 $$
 E_{\text{out}}(g^-) \le E_{\text{val}}(g^-) + O\left(\frac{\sigma(g^-)}{\sqrt K}\right).
 $$
 
-> **Beyond the lecture.** Read this as a *high-probability* statement. The lecture writes a bare $\le$, but the variance
+> **Beyond the lecture.** Read this as a *high-probability* statement. The variance
 > gives you Chebyshev: the chance that $E_{\text{val}}$ misses by more than $t\ \sigma/\sqrt K$
 > is at most $1/t^2$. What counts is the dependence on $K$: quadrupling the validation set halves the error bar.
 
 ### Why not make $K$ as large as possible?
 
 Because $K$ comes out of $N$: a large $K$ leaves little for $D_{\text{train}}$, and
-$g^-$ gets worse. The LFD figure plots expected $E_{\text{val}}$ against $K$ with a band
-showing its spread. Here it is rebuilt from fits: forty noisy sine points per dataset, a cubic
+$g^-$ gets worse. Plot expected $E_{\text{val}}$ against $K$ with a band
+showing its spread, as *Learning from Data* does. Here it is built from fits: forty noisy sine points per dataset, a cubic
 trained on $N - K$ and validated on $K$, a thousand datasets at every $K$. It adds two
-curves the original leaves out: the mean of $E_{\text{out}}(g^-)$, which lies on top of
+curves LFD's version leaves out: the mean of $E_{\text{out}}(g^-)$, which lies on top of
 the mean of $E_{\text{val}}(g^-)$ because the estimate is unbiased, and
 $E_{\text{out}}(g)$ after folding back, flat because it never depended on $K$. Guess
 the left end of the band, then walk $K$ from 1 to 30.
@@ -220,7 +217,7 @@ You ship $g$ and report $E_{\text{val}}(g^-)$. The report is an unbiased estimat
 $g^-$, not for $g$. It carries over to $g$ under the *learning-curve* assumption that
 training on more data does not make $E_{\text{out}}$ worse in expectation. If
 $E_{\text{out}}(g) \le E_{\text{out}}(g^-)$, the reported number is, if anything,
-pessimistic about what you shipped. That is the sense in which the lecture says the tradeoff
+pessimistic about what you shipped. That is the sense in which the tradeoff
 is sidestepped without giving up the guarantee: it survives, in the direction that is safe.
 
 ### Model selection
@@ -229,8 +226,7 @@ Take $M$ hypothesis sets $\mathbb H_1, \dots, \mathbb H_M$. Train each on $D_{\t
 to get $g_m^-$, compute every $E_{\text{val}}(g_m^-)$, pick the best $\mathbb H_{m^{\ast}}$,
 and retrain it on $D$.
 
-The lecture says the validation set can be reused this way with the guarantee intact. That
-needs one qualification. Picking the smallest of $M$ validation errors is L4's $M$-bins
+The validation set can be reused this way, but the guarantee needs one qualification. Picking the smallest of $M$ validation errors is L4's $M$-bins
 problem one level up: the winner's $E_{\text{val}}$ is the best-looking of $M$ noisy
 estimates, so it is **optimistic**. The guarantee weakens with the number of candidates, roughly as
 
@@ -282,7 +278,7 @@ E_{\text{kcv}} = \frac1K \sum_{j=1}^{K} E_{\text{val}}^{j}.
 $$
 
 Every point is validated exactly once. Leave-one-out is the special case $K = N$; K-fold
-costs $K$ trainings instead of $N$. (The figure below draws $K = 5$; the lecture's example uses ten parts.)
+costs $K$ trainings instead of $N$. (The figure below draws $K = 5$; ten parts is also common.)
 
 **Model selection with CV.** This is the procedure L5 could not supply for
 choosing $\lambda$:
@@ -393,9 +389,9 @@ $$
 | **var** | how far the hypothesis learned from *your* $D$ strays from the average hypothesis $\bar g$ |
 | **bias** | how far the average hypothesis strays from the target: how far the learning model is biased away from $f$ |
 
-> **Beyond the lecture.** Three points where the lecture's conventions differ from other sources:
+> **Beyond the lecture.** Three points where conventions differ between sources:
 >
-> 1. **The lecture's bias is already squared.** $\operatorname{bias}(x) = (\bar g(x) - f(x))^2$.
+> 1. **Bias here is already squared.** $\operatorname{bias}(x) = (\bar g(x) - f(x))^2$.
 >    *The Elements of Statistical Learning* (ESL), most other texts, and the demo below call the same quantity $\text{bias}^2$. Same
 >    number, different name.
 > 2. **There is no noise term**, because the target here is deterministic, $y = f(x)$. With
@@ -416,7 +412,7 @@ falls monotonically. Test error falls, then rises. The left end is labeled **hig
 variance** and the right end **low bias, high variance**. It is the same U as L4's
 complexity-versus-error curve, now with its two sides named.
 
-Here is that picture, measured, with the mechanism beside it. Set $M$ to 1
+The figure measures that picture and shows the mechanism beside it. Set $M$ to 1
 and then to 9, and compare how much the forty fits disagree with each other and how far their
 average sits from the dashed target.
 
@@ -447,15 +443,15 @@ $\operatorname{bias}(M) = 1/M^2$ and $\operatorname{var}(M) = M/8$, the curves c
 $M = 2$, where the sum is $0.5$, but the sum keeps falling to about $0.47$ at
 $M = 16^{1/3} \approx 2.52$.
 
-One difference from the lecture's $\mathbb E_D$: this demo keeps the ten $x$ positions fixed
+One difference from the definition of $\mathbb E_D$ above: this demo keeps the ten $x$ positions fixed
 and redraws only the noise, so its variance is entirely noise-driven. Redrawing the $x$'s
 too sends the high-degree variances past $10^3$, which a forty-sample average cannot
-display. The lecture's own example, next, is the other extreme: random $x$'s, no noise.
+display. The example after this one is the other extreme: random $x$'s, no noise.
 
 ## Which is better with two points: a constant or a line?
 
 The target is $f(x) = \sin(\pi x)$ on $[-1, 1]$, with no noise, and $x$ drawn
-uniformly (LFD's setting; the lecture leaves $P(x)$ implicit). You get **two** training
+uniformly (LFD's setting). You get **two** training
 examples. Two candidate hypothesis sets:
 
 $$
@@ -485,7 +481,7 @@ $\mathbb H_0$ wins, by a wide margin:
 | $\mathbb H_0$ | 0.50 | 0.25 | **0.75** |
 | $\mathbb H_1$ | 0.21 | 1.69 | 1.90 |
 
-The lecture's closing banner: "Match the model complexity to
+The rule that follows: "Match the model complexity to
 the data resources and not the target complexity."
 
 </details>
@@ -507,7 +503,7 @@ of up to $\pi$ carried across an interval of width 2, far from the two points th
 it.
 
 For $\mathbb H_1$, numerical integration over the two $x$'s gives bias
-0.207 and variance 1.676, so the lecture's 1.69 is a simulation estimate running slightly
+0.207 and variance 1.676, so the 1.69 in the table is a simulation estimate running slightly
 high; the verdict does not change. $\mathbb H_0$'s numbers are exact by hand:
 $\bar g = \mathbb E[b] = 0$, so bias $= \mathbb E[\sin^2(\pi x)] = \tfrac12$; and $b$ is the
 mean of $N$ values each with variance $\tfrac12$, so var $= \tfrac{1}{2N}$.
@@ -517,8 +513,7 @@ Two details from the tables:
 - $\mathbb H_1$'s bias (0.21) is *not* its best-in-class error (0.20). $\bar g$ is the
   average of what learning produces, not the best line in the set, and the two need not
   coincide.
-- **The winner depends on $N$** (the slider above). The table was computed for this note,
-  not taken from the lecture. The $\mathbb H_0$ column is exact, $\tfrac12 + \tfrac{1}{2N}$;
+- **The winner depends on $N$** (the slider above). The table was computed for this note. The $\mathbb H_0$ column is exact, $\tfrac12 + \tfrac{1}{2N}$;
   the $\mathbb H_1$ column is simulated (two million datasets at small $N$), with bias near 0.20 throughout.
 
 | $N$ | $\mathbb H_0$: $\mathbb E_D[E_{\text{out}}]$ | $\mathbb H_1$: $\mathbb E_D[E_{\text{out}}]$ | Winner |
@@ -534,8 +529,8 @@ without anything changing about $f$.
 
 ### Does a harder target need a bigger model?
 
-L4 said a more complex $f$ forces a more complex $\mathbb H$. This lecture says
-target complexity makes overfitting *worse* (the third row of the causes table), and the banner says to match the
+L4 said a more complex $f$ forces a more complex $\mathbb H$. This note says
+target complexity makes overfitting *worse* (the third row of the causes table), and the matching rule says to match the
 model to the data, not the target. These are not in conflict. Both describe where the
 minimum of $\textbf{bias} + \textbf{var}$ sits, and that minimum depends on $f$ *and* on
 $N$:
@@ -543,7 +538,7 @@ $N$:
 - A harder $f$ raises the bias of a small $\mathbb H$, which pushes the best choice toward
   bigger sets. That is L4's statement.
 - A small $N$ raises the variance of a big $\mathbb H$, which pushes the best choice back
-  toward smaller ones. That is this lecture's statement, and at $N = 2$ it wins by a wide margin.
+  toward smaller ones. That is this note's statement, and at $N = 2$ it wins by a wide margin.
 - That third row is a claim about a *fixed* $\mathbb H$. The part of a harder target
   that $\mathbb H$ cannot represent acts like noise, so the same fit overfits more. It
   does not say which $\mathbb H$ to switch to.
@@ -556,32 +551,3 @@ Questions on overfitting, ridge, validation and cross-validation, telling high b
 
 ```artifact src=demos/practice-06.jsx math
 ```
-
----
-
-> **About this note.** Driving $E_{\text{in}}$ to zero is not the goal; a low $E_{\text{out}}$ is. Even
-> the linear hypothesis set overfits once the features are expanded with higher-order terms.
-> [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s Hoeffding bound says the
-> gap closes as $N$ grows and $M$ shrinks, and L5's ridge and lasso shrink the effective $M$.
-> This lecture adds the new tool, validation, in three parts: overfitting and its causes;
-> regularization, validation and cross-validation; and the bias and variance of a hypothesis space.
->
-> Nearly all of the lecture is adapted from *Learning from Data* (LFD; Abu-Mostafa, Magdon-Ismail and
-> Lin), plus one figure from *Elements of Statistical Learning* (ESL). Where this lecture and
-> [L5](note.html?course=CSCI-UA-473&note=05-linear-regression) disagree on notation, the
-> two source books are usually why.
->
-> Note 05 previewed this lecture before the lecture was given. The lecture differs in four ways:
->
-> - **Vocabulary.** The lecture says **bias** for the preview's $\text{bias}^2$. Same quantity.
-> - **Noise.** The preview wrote $E_{\text{out}} = \text{bias}^2 + \text{variance} + \sigma^2$;
->   the lecture's derivation is noiseless. Both are right, for different targets.
-> - **The minimum.** The preview said it sits where the curves cross. That was wrong: it
->   is where the slopes cancel.
-> - **New in the lecture:** validation as an estimator (mean and variance), fold back, the
->   $\ln M$ cost of model selection, and the $\sin(\pi x)$ example, which carries the lecture's conclusion.
->
-> Next up: quiz 1 on 09/24, then on 09/29 linear models for classification (logistic
-> regression, and loss functions for binary and multi-class problems). Cross-entropy from
-> [L4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s loss table is about
-> to become the main loss rather than a table entry.

@@ -3,10 +3,10 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 
-/* Slide 27's tradeoff picture, with the second axis the slide keeps separate made
+/* The lecture's tradeoff picture, with the second axis it keeps separate made
    movable (note 04).
 
-   The deck draws three curves against the complexity of H — in-sample error
+   The lecture draws three curves against the complexity of H — in-sample error
    falling, a model-complexity penalty rising, out-of-sample error the sum of the
    two — and marks the optimum where they balance. Beside it, in words only, it
    says that a more complex f needs a more complex g and hence a more complex H.
@@ -26,7 +26,7 @@ import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
    was, and the minimum of their sum slides right and up. Right: you must spend
    more capacity. Up: the best you can do is worse, and no choice of H recovers it.
 
-   Deliberately unnumbered on both axes, like the slide. It is a schematic of a
+   Deliberately unnumbered on both axes, like the lecture's sketch. It is a schematic of a
    relationship, and the measured version — real fits, real errors — is the demo
    immediately below it in the note. Putting numbers on this one would invite them
    to be compared with those, which they cannot be. */
@@ -35,7 +35,7 @@ const W = 620,
   H = 320,
   MMAX = 20;
 /* Tuned, not arbitrary. A flatter penalty moves the optimum further when c rises
-   but flattens the U until it stops looking like the slide; a steeper one keeps a
+   but flattens the U until it stops looking like that sketch; a steeper one keeps a
    sharp U and barely moves. These constants keep the U unmistakable at every c
    while the optimum still shifts by about half again across the slider. */
 const A = 0.5,
@@ -134,7 +134,7 @@ class TradeoffPlot extends Plot {
       halo: true
     });
 
-    // each label sits clear of its own curve, in the slide's own arrangement
+    // each label sits clear of its own curve, in the lecture's own arrangement
     this.label("out-of-sample error", this.x(MMAX) - 6, this.y(eout(MMAX, c)) - 12, {
       align: "right",
       color: C.neg,

@@ -1,9 +1,9 @@
 /* AUTO-GENERATED from practice-12.jsx by `npm run build:artifacts`. Do not edit. */
 import { mcq } from "@course";
 
-/* Note 12 practice. Keyed to the places the deck and Rudin's notes are easiest to
-   misread: the PSD test, a distance that is not a kernel, the size of slide 14's feature
-   map, what a tiny Gaussian width does, Gaussian vs RBF on slide 15, the bias without w,
+/* Note 12 practice. Keyed to the places the lecture and Rudin's notes are easiest to
+   misread: the PSD test, a distance that is not a kernel, the size of the lecture's feature
+   map, what a tiny Gaussian width does, Gaussian vs RBF, the bias without w,
    what the representer theorem promises, the tanh kernel, differences of kernels, and
    the cost the trick saves. */
 

@@ -1,7 +1,7 @@
 import { mcq } from "@course";
 
-/* Note 10 practice. Keyed to the places the deck is easiest to misread: which side
-   models P(x | y), slide 18's label-free likelihood, slide 20's boundary under unequal
+/* Note 10 practice. Keyed to the places the lecture is easiest to misread: which side
+   models P(x | y), the label-free likelihood, the boundary under unequal
    priors, the parameter count, pairwise vs full conditional independence, the zero
    count and its Beta-prior fix, why the sum of logs, and naive Bayes as a linear
    classifier that double-counts correlated features. */

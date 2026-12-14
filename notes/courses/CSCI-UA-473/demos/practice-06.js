@@ -2,7 +2,7 @@
 import { mcq } from "@course";
 
 /* Note 06 practice. Keyed to the quartic-through-five-points picture, the
-   slide 6 table, the ridge objective's N convention, what validation does and
+   overfitting-causes table, the ridge objective's N convention, what validation does and
    does not estimate, fold-back, model selection, leave-one-out, diagnosing high
    bias from high variance, and the bias-variance derivation with the sin(pi x)
    example. */

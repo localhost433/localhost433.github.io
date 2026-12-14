@@ -22,7 +22,7 @@ of scale, or the elastic warping of a hand that writes the 6 a little differentl
 A fully connected network can only learn to ignore these changes by seeing them, so the
 training set would have to contain the 6 at every position, angle and degree of warping, and
 the same for every other digit. That is hard to arrange for one invariance and hopeless for all
-of them. The lecture lists four problems with the fully connected design:
+of them. The fully connected design has four problems:
 
 - trivial invariances (translation, rotation, scaling, elastic deformation) have to be learned
   from a large training set;
@@ -61,8 +61,7 @@ h(4) &= 1d + 2e + 3f + 4g + 5h, \quad \ldots
 \end{aligned}
 $$
 
-The output sequence $h = q * w$ is the **convolution** of $q$ by the kernel $w$. The lecture
-writes it as
+The output sequence $h = q * w$ is the **convolution** of $q$ by the kernel $w$. In a formula,
 
 $$
 h(t) = (q * w)(t) = \sum_{j=1}^{m} w(j)\, q\Big(t - j + \frac{m}{2}\Big),
@@ -83,7 +82,7 @@ Four hyperparameters shape a convolution:
 | $p$ | padding | how many zeros are added at each end of the input |
 | $k$ | number of kernels | how many output sequences (feature maps) are produced |
 
-The lecture's example uses the input $1, 2, -1, 1, -3$, the kernel $w = (1, 0, -1)$, so $m = 3$,
+The example uses the input $1, 2, -1, 1, -3$, the kernel $w = (1, 0, -1)$, so $m = 3$,
 and padding $p = 1$, which puts a zero at each end: $0, 1, 2, -1, 1, -3, 0$. With stride
 $s = 1$ the kernel visits all five windows:
 
@@ -94,8 +93,8 @@ $$
 \end{aligned}
 $$
 
-so the output is $(-2, 2, 1, 2, 1)$: five outputs from five inputs. Padding exists for exactly
-this reason. Without it a size-3 kernel fits only three windows into five values, and every
+so the output is $(-2, 2, 1, 2, 1)$: five outputs from five inputs. Padding exists for this
+reason. Without it a size-3 kernel fits only three windows into five values, and every
 further layer would shrink the sequence again.
 
 <details>
@@ -146,7 +145,7 @@ $h_2(1) = 6a + 7b + 8c + 9d + 10e$.
 ## Convolution in two dimensions
 
 An image is a two-dimensional grid of pixels, so the kernel becomes a small grid too and slides
-in both directions. The lecture's example takes a $3 \times 4$ input
+in both directions. The example has a $3 \times 4$ input
 
 $$
 \begin{pmatrix} a & b & c & d \\ e & f & g & h \\ i & j & k & l \end{pmatrix}
@@ -170,8 +169,8 @@ $(3 - 2)/1 + 1 = 2$, columns $(4 - 2)/1 + 1 = 3$.
 
 ### What does a kernel detect?
 
-A kernel responds most strongly to patches that look like itself. The lecture applies five
-hand-made kernels to a photograph of the Eiffel Tower:
+A kernel responds most strongly to patches that look like itself. Five
+hand-made kernels, applied to a photograph of the Eiffel Tower:
 
 | Kernel | Effect |
 |---|---|
@@ -187,8 +186,7 @@ weights along a line, so a thin bright line in that direction lands on the $2$s 
 output up, while a line in another direction crosses the kernel through one $2$ and two $-1$s
 and cancels.
 
-The figure below runs the five kernels on a photograph of the Eiffel Tower, as the lecture
-does, reduced to 48 by 102 pixels so that every pixel and every window can be seen. Tap a
+The figure below runs the five kernels on the photograph, reduced to 48 by 102 pixels so that every pixel and every window can be seen. Tap a
 pixel to see the window of pixel values under the kernel and how the weighted sum comes out. Before switching to the horizontal kernel, decide which parts of the tower it will
 keep.
 
@@ -200,7 +198,7 @@ gradient descent, and the kernels of a trained network's first layer typically e
 like these: edge, line and blob detectors at various orientations.
 
 > **Beyond the lecture.** The all-ones kernel adds 25 pixels, so it also multiplies the
-> brightness by 25; the lecture's blurred picture looks normal only because the plotting
+> brightness by 25; a blurred picture made with it looks normal only because the plotting
 > routine rescales the output to the display range. A true local average divides by 25. The
 > same scale issue is invisible in a CNN, where the next layer's weights absorb it.
 
@@ -271,18 +269,18 @@ Other summaries are the **average** of the neighbourhood (here $3.25, 5.25, 2, 2
 centre pixel. Pooling has no trainable parameters: the window size and stride are its only
 hyperparameters.
 
-Why does pooling help with invariance? The lecture shows a row of detector outputs
-$0.1, 1, 0.2, 0.1$ feeding a max pool over windows of three neighbours with stride 1, which
+A max pool helps with invariance. Feed the row of detector outputs
+$0.1, 1, 0.2, 0.1$ to a max pool over windows of three neighbours with stride 1, and it
 gives $1, 1, 1, 0.2$. Shift the input by one position and *every* detector value changes:
 the row reads $0.3, 0.1, 1, 0.2$. The pooled row reads $0.3, 1, 1, 1$, so only two of its four
 values changed. The strong response of 1 is still inside most of the windows, and the max does
 not care where in the window it sits. Small shifts of the input therefore barely move the pooled
 output, and a stack of convolution and pooling layers tolerates larger shifts at each level.
 
-The lecture also notes a practical use: pooling can turn an input of variable size into an
+There is a practical use too: pooling can turn an input of variable size into an
 output of fixed size, which a fully connected layer at the end of the network requires.
 
-> **Beyond the lecture.** The lecture says pooling makes the network invariant to translation
+> **Beyond the lecture.** Pooling is often said to make a network invariant to translation
 > and rotation. Two qualifications. Max pooling over space gives invariance only to *small*
 > translations, up to about the window size; a larger shift moves the response into a
 > different window. And it gives no rotation invariance on its own: a rotated stroke excites a
@@ -297,8 +295,8 @@ output of fixed size, which a fully connected layer at the end of the network re
 
 Training a CNN is still gradient descent with
 [backpropagation](note.html?course=CSCI-UA-473&note=13-neural-networks); what is new is the
-derivative of a convolution. The lecture's example is the smallest one with weight sharing in
-it: input $x = (x_1, x_2, x_3, x_4)$, kernel $w = (w_1, w_2)$ with bias $b$, and output
+derivative of a convolution. The smallest example with weight sharing in
+it has input $x = (x_1, x_2, x_3, x_4)$, kernel $w = (w_1, w_2)$ with bias $b$, and output
 $y = (y_1, y_2, y_3)$, where
 
 $$
@@ -372,8 +370,8 @@ same three numbers.
 ### The input's gradient
 
 The input's gradient is what the layer below needs. Each $x_i$ appears in at most two outputs,
-once multiplied by $w_1$ and once by $w_2$. Before opening the answer, work out
-$\partial L/\partial x_2$ and the pattern for the rest.
+once multiplied by $w_1$ and once by $w_2$. Find $\partial L/\partial x_2$ and the
+pattern for the rest.
 
 <details>
 <summary><b>Answer</b></summary>
@@ -405,8 +403,7 @@ shows up: a layer that computes one in the forward pass computes the other in th
 
 ### Backpropagation through a pooling layer
 
-Pooling has no parameters, so only the input's gradient is needed. The lecture leaves it as an
-exercise.
+Pooling has no parameters, so only the input's gradient is needed. It differs for max and average pooling.
 
 <details>
 <summary><b>Answer</b></summary>
@@ -425,7 +422,7 @@ is shared equally: every input in the window receives $\delta/n$.
 
 ## A complete convolutional network
 
-A full CNN stacks these pieces. The lecture's network for MNIST digits:
+A full CNN stacks these pieces. A network for MNIST digits:
 
 | Layer | Operation | Output shape | Parameters (with $n_1 = 6$, $n_2 = 16$, $n_3 = 120$) |
 |---|---|---|---|
@@ -467,22 +464,3 @@ CNNs.
 
 ```artifact src=demos/practice-14.jsx math
 ```
-
----
-
-> **About this note.** The lecture runs from the limits of fully connected networks on images,
-> through the 1D and 2D convolution operation, its hyperparameters and some hand-made kernels,
-> sparse connectivity and weight sharing, and pooling, to backpropagation through a convolution
-> layer and a complete CNN for MNIST. The syllabus puts it on 10/29. The 1D and 2D examples, the
-> stride and padding figure, the max-pooling example and the pooling-invariance figure come from
-> Srihari's CSE676 slides (after Goodfellow, Bengio and Courville, chapter 9), and the full
-> architecture from a Towards Data Science article. The lecture's tower photograph carries no
-> credit, so the figure uses a public-domain one by Benh LIEU SONG from Wikimedia Commons. The lecture states but does not derive the
-> input gradient $\partial L/\partial x$ and leaves pooling's backward pass as an exercise; both
-> are worked out above. The parameter counts, the backpropagation numbers (checked against
-> finite differences) and the output sizes were computed in Python. The equivariance terminology
-> and the comparison with note 13's perceptron are additions.
->
-> Next up: note 15 turns from images to sequences with recurrent networks. The syllabus's 10/30
-> recitation trains a CNN on MNIST, and the 11/3 lecture moves on to non-parametric methods:
-> nearest neighbours and decision trees.

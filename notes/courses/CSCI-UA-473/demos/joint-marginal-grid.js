@@ -2,9 +2,9 @@
 import React from "react";
 import { useClassColors, Figure, FigureSvg, TableGrid, Lines, TeX, useReveal, useTypeset } from "@course";
 
-/* Joint, marginal and conditional on one grid (note 02, L2 slides 24-25).
+/* Joint, marginal and conditional on one grid (note 02).
 
-   The deck gives the definitions as formulas: p_X(x) = Σ_y p_XY(x,y), and
+   The lecture gives the definitions as formulas: p_X(x) = Σ_y p_XY(x,y), and
    p_{Y|X} = p_XY / p_X. Both are operations on a table, and on a table they are
    obvious — marginalizing is summing along a direction, conditioning is taking one
    line and rescaling it so it sums to one. In Σ notation neither is obvious, which

@@ -144,7 +144,7 @@ In $Ax = y$, matrices act as linear transformations: multiplying stretches and
 rotates the vector. Dimensions must match: $A \in \mathbb R^{n \times m}$ requires
 $x \in \mathbb R^{m \times 1}$, and the result $y$ has $n$ entries.
 
-The lecture's example has $A = \begin{bmatrix} 2&4\\1&5\\3&5\\2&7 \end{bmatrix}$, where each row is a company, column 1 counts desktops bought and column 2 laptops, and $x = [1000, 3000]$ holds the unit prices. Then $y = Ax = [14000, 16000, 18000, 23000]$ is each company's total IT spending, so $A$ has transformed unit prices into total spending. This reads the product across rows: each entry of $y$ is a row of $A$ (units bought) dotted with $x$ (unit prices).
+For example, take $A = \begin{bmatrix} 2&4\\1&5\\3&5\\2&7 \end{bmatrix}$, where each row is a company, column 1 counts desktops bought and column 2 laptops, and $x = [1000, 3000]$ holds the unit prices. Then $y = Ax = [14000, 16000, 18000, 23000]$ is each company's total IT spending, so $A$ has transformed unit prices into total spending. This reads the product across rows: each entry of $y$ is a row of $A$ (units bought) dotted with $x$ (unit prices).
 
 The other reading goes down columns: $Ax = \sum_i x_i a_i$ is a linear combination of the columns $a_i$ of $A$ with the entries of $x$ as
 coefficients. The demo shows both readings on the same numbers:
@@ -302,11 +302,3 @@ $\mathbb E[g(X,Y)] = \sum_x\sum_y g(x,y)\,p_{XY}(x,y)$.
 
 ```artifact src=demos/practice-02.jsx math
 ```
-
----
-
-> **About this note.** The lecture covers linear algebra and then probability. Vector calculus
-> did not fit; the optimization lectures assume it, so fill it in when it is covered.
->
-> None of this is new (MATH-UA 148, 333, 334). The note is for reconciling notation, since a
-> convention mismatch gets paid for later, in the gradient derivations.

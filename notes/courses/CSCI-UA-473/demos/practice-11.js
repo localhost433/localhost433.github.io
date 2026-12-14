@@ -1,10 +1,10 @@
 /* AUTO-GENERATED from practice-11.jsx by `npm run build:artifacts`. Do not edit. */
 import { mcq } from "@course";
 
-/* Note 11 practice. Keyed to the places the deck is easiest to misread: slide 11's
+/* Note 11 practice. Keyed to the places the lecture is easiest to misread: the
    "1 unit away", scale invariance and the sign of beta, complementary slackness read
    in the wrong direction, what a non-support vector contributes, the slack table, C,
-   hinge vs log loss far past the margin, slide 13's min over alpha, why the dual
+   hinge vs log loss far past the margin, the min over alpha, why the dual
    prediction form is worth having, and one kernel evaluation. */
 
 export default mcq({

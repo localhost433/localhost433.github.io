@@ -4,21 +4,21 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot } from "@course";
 import { rng, linesExperiment, SINPI } from "@course/logic";
 
-/* The lecture's worked example (note 06, L6 slides 29-34), with the one control the
-   slides do not have.
+/* The lecture's worked example (note 06), with the one control the
+   lecture does not have.
 
    f(x) = sin(pi x) on [-1, 1], no noise, N points drawn uniformly. H0 fits a constant,
-   H1 a line. At N = 2 the slide's verdict is H0 by a wide margin: bias 0.50 + variance
+   H1 a line. At N = 2 the lecture's verdict is H0 by a wide margin: bias 0.50 + variance
    0.25 against 0.21 + 1.69. The banner reads that as "match the model complexity to the
    data resources", and the N slider is what makes the sentence checkable: the target
    never changes, and the winner flips at N = 4.
 
-   Each panel is the slide 32/33 pair drawn on one canvas: sixty of the fits (faint),
+   Each panel is the lecture's H0 / H1 pair drawn on one canvas: sixty of the fits (faint),
    their average g-bar (bold), and the band g-bar +- one standard deviation at each x,
    whose squared half-width averaged over x is the variance. The numbers come from
    600,000 / N datasets, not from the sixty drawn; at N = 2 that is 300,000, enough
    to land on the exact values (bias 0.207, variance 1.676) to two decimals. The
-   slide's 1.69 is LFD's own simulation running a little high. */
+   lecture's 1.69 is LFD's own simulation running a little high. */
 
 const W = 330,
   H = 250,

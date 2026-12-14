@@ -11,7 +11,7 @@ pixels and returns $K = 10$ class probabilities, and the convolutional network o
 [note 14](note.html?course=CSCI-UA-473&note=14-convolutional-networks) does the same with an image
 of a fixed shape. The size of the input is built into the first weight matrix.
 
-Many problems do not come in that shape. The lecture lists four:
+Many problems do not come in that shape. Four examples:
 
 - Given a movie review written in English, a sentence of any length, decide whether its
   sentiment is positive or negative.
@@ -28,8 +28,8 @@ through time**. That training algorithm has a weakness, and the note ends on it.
 
 ### Five shapes of sequence problem
 
-The lecture sorts sequence problems by how many inputs and outputs they have. Picture each as a
-row of steps: a step may read one input, updates a hidden state, and may emit one output.
+Sequence problems can be sorted by how many inputs and outputs they have. Picture each as a
+row of steps: a step may read one input, update a hidden state, and emit one output.
 
 | Shape | Input | Output | Example |
 |---|---|---|---|
@@ -54,8 +54,8 @@ sequence carries.
 The RNN answers all three at once. It reads the sequence one element at a time and keeps an
 internal **state**, a vector that summarizes what it has seen so far. At each step the same
 function, with the same weights, combines the old state with the new input to produce the new
-state. The lecture's summary of what this buys: variable-size inputs, variable-size outputs,
-and sequential data, all handled by one set of weights.
+state. One set of weights thus handles variable-size inputs, variable-size outputs, and
+sequential data.
 
 ## Language modeling: what comes next?
 
@@ -83,19 +83,58 @@ position in every sentence of the corpus is a training example whose target is t
 > objective behind large language models, which use the transformer architecture instead of
 > an RNN to compute each factor.
 
+### How does a word become a vector?
+
+Networks compute with vectors of numbers, and a word is a symbol. The first idea is to number
+the vocabulary, cat = 1, river = 2, apple = 3, and feed the number. Such a number carries structure
+the words do not have: it says river lies between cat and apple, that apple is three times cat,
+and that cat and river are more alike than cat and book, merely because of where they fell in a
+list. Any weight multiplying that input would learn from an order that means nothing.
+
+**One-hot coding** removes the false structure. For a vocabulary of $N$ words, word $i$ becomes
+the vector of length $N$ with a 1 in position $i$ and 0 everywhere else, the 1-of-$K$ code that
+[note 13](note.html?course=CSCI-UA-473&note=13-neural-networks) used for multi-class targets,
+with the vocabulary as the classes. Stacked, the vectors form
+the identity matrix $I_N \in \mathbb{R}^{N \times N}$, and encoding a word is looking up its row
+of that table. Any two different words are now the same distance apart, $\sqrt{2}$, so no pair
+looks more alike than another. The price is length: each input is as long as the vocabulary, tens
+of thousands of entries, all but one of them zero, and the code still says nothing about which
+words *are* alike.
+
+**Continuous embeddings** keep the lookup and shorten the rows. The table is
+$E \in \mathbb{R}^{N \times d}$ with $d$ much smaller than $N$, and word $w_i$ is encoded by its
+row,
+
+$$
+x_i = E[\operatorname{index}(w_i)],
+$$
+
+a vector of $d$ real numbers. The entries are not chosen by hand: they are weights, learned by
+gradient descent along with the rest of the network, and words used in similar contexts tend to
+end up with nearby rows.
+
+> **Beyond the lecture.** The two encodings are closer than they look. If $e_i$ is word $i$'s
+> one-hot vector, then $E^{\mathsf T} e_i$ is row $i$ of $E$, so an embedding lookup is a
+> multiplication of the one-hot vector by a weight matrix, done without the zeros. So an RNN fed
+> one-hot vectors learns an embedding anyway: its first product $W_{xh}x_t$ picks
+> column $i$ of $W_{xh}$, a learned vector of length $M$ for that word. Word2vec (Mikolov and
+> colleagues, 2013) trained such tables on their own, with $d = 300$, and showed that directions
+> in the space can carry meaning, as in
+> $\text{king} - \text{man} + \text{woman} \approx \text{queen}$.
+
 ## The recurrent unit
 
 An RNN has two functions with weights. At step $t$ it reads the input $x_t$ and the previous
 state $h_{t-1}$ and computes
 
 $$
-h_t = f_{W_1}(h_{t-1}, x_t), \qquad y_t = h_{W_2}(h_t).
+h_t = f_{W_1}(h_{t-1}, x_t), \qquad y_t = g_{W_2}(h_t).
 $$
 
 The first function produces the **new state** from the **old state** and the **current input**.
 The second reads the current output off the new state. The state feeds back into $f$ at the
 next step, which is the loop that gives the network its name. The same $f_{W_1}$ and
-$h_{W_2}$ are applied at every step, so the weights $W_1$ and $W_2$ are **shared across time
+$g_{W_2}$ are applied at every step, so the weights $W_1$ and $W_2$ are **shared across time
 steps**. That sharing is the answer to the padding problem: a pattern learned at one position
 is, by construction, applied at every position.
 
@@ -103,7 +142,7 @@ The sequence has to start somewhere. The initial state $h_0$ is usually the zero
 
 ### The Elman network
 
-The simplest concrete choice of $f$ and $h$ is the **Elman network**:
+The simplest concrete choice of $f$ and $g$ is the **Elman network**:
 
 $$
 h_t = \tanh\big(W_{hh}\,h_{t-1} + W_{xh}\,x_t\big),
@@ -113,7 +152,8 @@ $$
 
 It is note 13's single hidden layer with one extra input. The hidden pre-activation is a
 weighted sum of the current input, through $W_{xh}$, and of the previous hidden state, through
-$W_{hh}$; tanh is the hidden activation and $\sigma$ the output activation. The subscripts read
+$W_{hh}$; tanh is the hidden activation and $\sigma$ the output activation, a sigmoid for a
+yes-or-no output and a softmax for a language model (below). The subscripts read
 "from, to": $W_{xh}$ maps input to hidden, $W_{hh}$ hidden to hidden, $W_{hy}$ hidden to output.
 In the general notation, $W_1 = (W_{hh}, W_{xh})$ and $W_2 = W_{hy}$.
 
@@ -137,14 +177,46 @@ that touch the vocabulary; the recurrence itself, $W_{hh}$, is half a percent of
 
 </details>
 
-> **Beyond the lecture.** The equations leave out three details. Each pre-activation normally
-> carries a bias, $W_{hh}h_{t-1} + W_{xh}x_t + b_h$ and $W_{hy}h_t + b_y$, which the course's
-> $x_0 = 1$ convention can absorb as before. For a language model the output is a distribution
-> over the vocabulary, so the output activation is a softmax, with note 13's cross-entropy loss,
-> rather than the element-wise sigmoid. And a word enters as a vector: either a one-hot vector of
-> vocabulary length, as in the count above, or a short learned **embedding**, which is what
-> multiplying the one-hot vector by $W_{xh}$ amounts to. The network is named for Jeffrey
-> Elman's 1990 paper *Finding Structure in Time*.
+### Which word comes next, with what probability?
+
+At each step the language model has to output a probability for every word in the vocabulary. The output layer
+gives one real score per word,
+
+$$
+o_t = W_{hy}\,h_t \in \mathbb{R}^N.
+$$
+
+Those scores can be any real numbers, negative or above 1. Applying a sigmoid to each score would put
+it in $(0, 1)$, but the results need not add to 1: the scores $(2, 1, 0)$ come out as
+$(0.881, 0.731, 0.5)$, which sum to $2.112$ and are no distribution over three words. The next
+word is one of $N$ mutually exclusive classes, so the output activation is note 13's
+**softmax**, applied to the scores of step $t$:
+
+$$
+y_{tk} = \frac{e^{o_{tk}}}{\sum_{j=1}^{N} e^{o_{tj}}}.
+$$
+
+All the $y_{tk}$ are positive, they sum to 1 over the vocabulary, and a higher score always gets
+a higher probability. The softmax is sometimes written with the same $\sigma$ as the sigmoid,
+and the scores called $a_t$; this note keeps $a_t$ for the hidden pre-activation, as in note 13
+and the backward pass below.
+
+What does the softmax make of the scores $(2, 1, 0)$? And of $(7, 6, 5)$, every score raised by 5?
+
+<details>
+<summary><b>Answer</b></summary>
+
+$e^2 = 7.389$, $e^1 = 2.718$ and $e^0 = 1$ sum to $11.107$, so the probabilities are
+$(0.665,\ 0.245,\ 0.090)$. Raising every score by 5 multiplies every exponential by $e^5$, which
+cancels between the numerator and the sum, so $(7, 6, 5)$ gives the same three probabilities.
+Only the differences between scores matter.
+
+</details>
+
+> **Beyond the lecture.** The equations leave out the biases: each pre-activation normally
+> carries one, $W_{hh}h_{t-1} + W_{xh}x_t + b_h$ and $W_{hy}h_t + b_y$, which the course's
+> $x_0 = 1$ convention can absorb as before. The network is named for Jeffrey Elman's
+> 1990 paper *Finding Structure in Time*.
 
 ## An unrolled RNN is a deep feed-forward network
 
@@ -160,7 +232,7 @@ reading "The cat drank the milk":
 Step 1 receives a special `<start>` token as $x_1$ and the initial state $h_0$, and its output
 $y_1$ should predict "The". Step 2 receives "The" as $x_2$ along with $h_1$ and should predict
 "cat", and so on until step 5 predicts "milk". Every copy of $f$ uses the same $W_1$ and every
-copy of $h$ the same $W_2$.
+copy of $g$ the same $W_2$.
 
 Unrolled over $T$ steps, an RNN is a feed-forward network with $T$ hidden layers, one per step,
 in which every hidden layer has the *same* weights. The depth of that network grows with the
@@ -184,9 +256,8 @@ $$
 E = \sum_{t=1}^{T} L(\hat y_t, y_t),
 $$
 
-where $\hat y_t$ is the network's output at step $t$ and $y_t$ the true next word. (The lecture
-switches here to $\hat y_t$ for the prediction and $y_t$ for the target; note 13 called them $y$
-and $t$.)
+where $\hat y_t$ is the network's output at step $t$ and $y_t$ the true next word. (Here
+$\hat y_t$ is the prediction and $y_t$ the target; note 13 called them $y$ and $t$.)
 
 Because the unrolled network is a feed-forward network, note 13's backpropagation applies to it
 unchanged. Run on an unrolled RNN it is called **backpropagation through time** (BPTT), and it
@@ -211,7 +282,9 @@ o_t = W_{hy}\,h_t, \qquad \hat y_t = \sigma(o_t).
 $$
 
 Note 13 showed that a sigmoid output trained with binary cross-entropy has output delta
-"prediction minus target", so $\delta^{o}_t = \partial E / \partial o_t = \hat y_t - y_t$. A hidden unit
+"prediction minus target", so $\delta^{o}_t = \partial E / \partial o_t = \hat y_t - y_t$. A
+softmax output trained with cross-entropy against a one-hot target has the same delta, so
+everything below holds for the language model too. A hidden unit
 at step $t$ sends its value to two places, the output at step $t$ and the pre-activation at step
 $t + 1$, and note 13's backpropagation formula sums over everything a unit sends to:
 
@@ -298,7 +371,7 @@ direction, changes the size of the long-range gradient by two orders of magnitud
 
 </details>
 
-Those are the two failure modes named at the end of the lecture:
+These are the two failure modes:
 
 - **Vanishing gradients.** When the factors are below 1, the contribution of distant steps to
   $\partial E / \partial W_{hh}$ shrinks geometrically, and the sum over $t$ is dominated by the
@@ -330,7 +403,7 @@ $\tfrac14$, so a gradient passing back through many sigmoid layers shrinks. An u
 as deep as its sequence is long, and it multiplies by the *same* matrix at every layer, so
 whatever $W_{hh}$ does to a vector, the backward pass does it fifty times in a row.
 
-> **Beyond the lecture.** The standard remedies, none of which the lecture covers:
+> **Beyond the lecture.** The standard remedies:
 >
 > - **Gradient clipping** handles exploding gradients. If the gradient's norm exceeds a
 >   threshold $c$, rescale it to norm $c$ before the update; the direction is kept and the step
@@ -344,26 +417,10 @@ whatever $W_{hh}$ does to a vector, the backward pass does it fifty times in a r
 >   gradient along it is not forced through the same shrinking product at every step.
 > - **Transformers** (Vaswani et al. 2017) drop the recurrence: every position looks at every
 >   other position directly through attention, so the path between two words has length one
->   whatever their distance. The lecture's title names transformers, and the 10/30 recitation trains one
->   on a sentiment data set, but the lecture itself stops at the gradient problem.
+>   whatever their distance. The 10/30 recitation trains one
+>   on a sentiment data set.
 
 ## Practice
 
 ```artifact src=demos/practice-15.jsx math
 ```
-
----
-
-> **About this note.** The lecture has three parts: sequence problems and the RNN's internal
-> state, the recurrent unit (the general form and the Elman network) with language modeling as
-> the example, and training by backpropagation through time, ending on exploding and vanishing
-> gradients. The sequence-shape picture is from Justin Johnson's EECS 498 lecture 12 (Michigan,
-> 2019). The delta recursion, the shared-weight sum, the three-step example, the Jacobian
-> product and the demo are worked out here from note 13's backpropagation; every number was
-> computed in Python and the gradients were checked against finite differences. The material
-> was posted on 10/29 together with note 14's; the syllabus gives it no slot of its own (10/29
-> is convolutional networks, 11/3 non-parametric methods), so its date here is the posting date.
->
-> Next up: the 10/30 recitation trains a CNN on MNIST, then a bag-of-words model and a transformer
-> on a sentiment data set. The syllabus then turns to non-parametric methods on 11/3:
-> nearest-neighbour classifiers and regressors, and decision trees.

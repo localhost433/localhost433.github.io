@@ -8,8 +8,8 @@ date: "2026-10-13"
 The perceptron from
 [note 3](note.html?course=CSCI-UA-473&note=03-components-of-learning) finds a separating
 hyperplane whenever one exists and stops at the first one it reaches. Many lines separate
-the same training set, and nothing says the first one found is the best. The lecture asks
-whether there is a best linear separator, which is the gap note 3 left open.
+the same training set, and nothing says the first one found is the best. Is there a best
+linear separator? That is the gap note 3 left open.
 
 The SVM picks the line that classifies every training point correctly **and** is as far as
 possible from the closest of them. That distance is the **margin**: no training point lies
@@ -20,10 +20,9 @@ is a convex optimization problem with an efficient solver. And the solution uses
 only through dot products, which is what makes kernels work. The dual section shows where
 the dot products appear, and the last section uses them.
 
-The lecture asserts the first idea ("clean theory") without giving the theory. One version,
-from VC theory (named in
-[note 4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) and not covered in
-this course): if every input lies in a ball of radius $R$, the hyperplanes that separate
+The theory behind the first idea comes from VC theory (named in
+[note 4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning) and not developed
+in these notes). One version: if every input lies in a ball of radius $R$, the hyperplanes that separate
 the data with margin at least $\gamma$ have VC dimension at most about
 $R^2/\gamma^2 + 1$, however large the input dimension $d$ is. A wide margin acts like a
 small hypothesis set, even in a huge feature space.
@@ -58,8 +57,8 @@ and $3(0.6) + 4(0.8) - 5 = 0$ confirms it is on $H$.
 
 Dropping the absolute value and multiplying by the label gives the **signed** distance,
 $y(w^{\mathsf T}x + b)/\lVert w\rVert$, positive exactly when $x$ is on its own class's
-side. Two quantities are easy to confuse here, and the lecture confuses them when it interprets
-the optimization problem below:
+side. Two quantities are easy to confuse here, and mixing them up leads to misreading the
+optimization problem below:
 
 | | Formula | Changes if $(w, b)$ is scaled by $\beta > 0$? |
 |---|---|---|
@@ -79,13 +78,12 @@ $$
 \gamma(w, b) = \min_{x \in D} \frac{\lvert w^{\mathsf T}x + b\rvert}{\lVert w\rVert_2}.
 $$
 
-Scaling $(w, b)$ by any $\beta \ne 0$ changes neither $H$ nor $\gamma$, as the lecture says.
+Scaling $(w, b)$ by any $\beta \ne 0$ changes neither $H$ nor $\gamma$.
 A negative $\beta$ flips every prediction, though, and $\gamma$ cannot see that because of
 the absolute value. Correct classification therefore has to be a separate constraint
 (next section).
 
-The lecture's last claim is that the maximum-margin hyperplane sits exactly halfway between
-the two classes. If it were closer to one class, shifting it toward the other class would
+The maximum-margin hyperplane sits halfway between the two classes. If it were closer to one class, shifting it toward the other class would
 increase its distance to the nearer one, so $\gamma$ was not maximal.
 
 ## Maximum margin as an optimization problem
@@ -105,8 +103,8 @@ the scale with $\min_i \lvert w^{\mathsf T}x^i + b\rvert = 1$. The objective bec
 $1/\lVert w\rVert$.
 
 Maximizing $1/\lVert w\rVert$ has the same optimizer as minimizing
-$\lVert w\rVert$, and as minimizing $w^{\mathsf T}w$. The lecture chains the three with
-"$=$":
+$\lVert w\rVert$, and as minimizing $w^{\mathsf T}w$. It is tempting to chain the
+three with "$=$":
 
 $$
 \max_{w, b}\gamma(w, b) = \max_{w, b}\frac{1}{\lVert w\rVert_2}\cdot 1 = \min_{w, b}\lVert w\rVert_2 = \min_{w, b} w^{\mathsf T}w,
@@ -116,14 +114,14 @@ but the optimal values differ; only the optimizer is shared. The square is
 there because $w^{\mathsf T}w$ is a smooth quadratic, while $\lVert w\rVert$ has a kink
 at $0$.
 
-The lecture then says "one can show" that the problem reduces to
+The problem then reduces to
 
 $$
 \min_{w, b}\ w^{\mathsf T}w
 \quad\text{such that}\quad y^i(w^{\mathsf T}x^i + b) \ge 1 \ \ \forall i.
 $$
 
-The argument takes two steps. A pair that classifies every point correctly with
+A pair that classifies every point correctly with
 $\min_i \lvert w^{\mathsf T}x^i + b\rvert = 1$ has
 $y^i(w^{\mathsf T}x^i + b) = \lvert w^{\mathsf T}x^i + b\rvert \ge 1$ for every $i$, so it
 is feasible here. Conversely, at the optimum of this problem some constraint holds with
@@ -131,14 +129,14 @@ equality (the argument in the next section), so $\min_i \lvert w^{\mathsf T}x^i 
 and the solution is feasible for the original problem. The two problems have the same
 solution.
 
-The lecture's commentary on this problem needs two corrections:
+Two points about the solution:
 
-- It reads the solution as putting every point "at least 1 unit away from the
-  hyperplane". What the constraint bounds by 1 is the *functional* margin. Distances are
+- The constraint does not put every point "at least 1 unit away from the hyperplane".
+  What it bounds by 1 is the *functional* margin. Distances are
   at least $1/\lVert w\rVert$, so the optimal margin is $\gamma = 1/\lVert w^\ast\rVert$,
   and the empty band between the lines $w^{\mathsf T}x + b = \pm 1$ is
   $2/\lVert w^\ast\rVert$ wide.
-- It says the problem has "a unique solution". That holds when both classes are present.
+- The solution is unique when both classes are present.
   Strict convexity of the objective in $w$ makes $w^\ast$ unique, and $b^\ast$ is pinned
   down because each class has a point on its margin line. This is a **quadratic
   program**, a quadratic objective under linear constraints. General solvers handle it,
@@ -200,21 +198,21 @@ class did, moving the hyperplane slightly away from that class would make every 
 strict, and the same rescaling would lower the objective.
 
 The points with active constraints lie on the two margin lines. They are the **support
-vectors**, the points circled in the lecture's figure of a separating line and its margin.
+vectors**.
 
 ### The Lagrangian and the KKT conditions
 
 To see exactly how much each point matters, attach a multiplier $\alpha_i$ to each
 constraint. The conditions that characterize the optimum are the Karush-Kuhn-Tucker (KKT)
-conditions. The lecture first writes the Lagrangian for $\min_{w,b} w^{\mathsf T}w$ as
+conditions. The Lagrangian for $\min_{w,b} w^{\mathsf T}w$ is sometimes written as
 
 $$
 \min_{w, b, \alpha} L(\alpha, w, b) = \min_{w, b, \alpha}\Big[w^{\mathsf T}w - \sum_{i=1}^{N} \alpha_i\big(y^i(w^{\mathsf T}x^i + b) - 1\big)\Big],
 $$
 
 with $\nabla_w L = w - \sum_i \alpha_i y^i x^i = 0 \Rightarrow w^\ast = \sum_i \alpha_i^\ast y^i x^i$
-and $\nabla_b L = -\sum_i \alpha_i y^i = 0$. It redoes this later (in the dual section) with
-the conventional factor of $\tfrac12$, and that version is the one to use:
+and $\nabla_b L = -\sum_i \alpha_i y^i = 0$. That form has three problems, listed in the
+callout below. The conventional form has a factor of $\tfrac12$ and is the one to use:
 
 $$
 L(w, b, \alpha) = \tfrac12\,w^{\mathsf T}w - \sum_{i=1}^{N} \alpha_i\big(y^i(w^{\mathsf T}x^i + b) - 1\big),
@@ -230,15 +228,14 @@ $$
 \end{gathered}
 $$
 
-The lecture's "complimentarity condition" (sic) is **complementary slackness**. At the optimum,
+**Complementary slackness** says that at the optimum,
 
 $$
 \alpha_i^\ast\,\big[y^i(w^{\ast\mathsf T}x^i + b^\ast) - 1\big] = 0 \quad \forall i.
 $$
 
-Each product is zero, so an inactive constraint forces $\alpha_i^\ast = 0$. The lecture
-also states the converse, that an active constraint means $\alpha_i \ne 0$ (these points are the
-support vectors), and that does not follow. Add a seventh positive point G $= (3, 0)$ to the example, on the margin line
+Each product is zero, so an inactive constraint forces $\alpha_i^\ast = 0$. The converse,
+that an active constraint means $\alpha_i \ne 0$, does not follow. Add a seventh positive point G $= (3, 0)$ to the example, on the margin line
 between A and B. The solution $w^\ast = (1, 0)$, $b^\ast = -2$ does not change, and both
 $(\alpha_A, \alpha_B, \alpha_D, \alpha_G) = (\tfrac14, \tfrac14, \tfrac12, 0)$ and
 $(0, 0, \tfrac12, \tfrac12)$ satisfy every KKT condition. In the first, G is active with
@@ -263,7 +260,7 @@ Since $w^\ast$ is a combination of the support vectors alone, deleting every oth
 training point and retraining gives back the same hyperplane. In logistic regression, by
 contrast, every point contributes to the gradient however far it is from the line.
 
-The lecture skips one consequence. Removing a non-support vector from the training set
+One consequence follows. Removing a non-support vector from the training set
 changes nothing, so the retrained model still classifies that point correctly. Only
 support vectors can be misclassified when held out, and the leave-one-out error of
 [note 6](note.html?course=CSCI-UA-473&note=06-overfitting-validation) is at most
@@ -290,7 +287,7 @@ $$
 g = \sum_{i=1}^{N} \alpha_i^\ast y^i\,(x^{i\mathsf T}x^0) + b^\ast,
 $$
 
-where only the support vectors contribute. The lecture never says how to get $b^\ast$. Any
+where only the support vectors contribute. To get $b^\ast$, note that any
 support vector $s$ satisfies $y^s(w^{\ast\mathsf T}x^s + b^\ast) = 1$, so
 $b^\ast = y^s - w^{\ast\mathsf T}x^s$ (using $1/y^s = y^s$). In the example, D gives
 $b^\ast = -1 - 1 = -2$. Solvers average this over the support vectors for numerical
@@ -300,8 +297,8 @@ For $x^0 = (2.5, 3)$, the three support vectors give
 $\tfrac14(7.5 + 3) + \tfrac14(7.5 - 3) - \tfrac12(2.5) - 2 = 0.5$, so class $+1$, matching
 $w^{\ast\mathsf T}x^0 + b^\ast = 2.5 - 2$.
 
-The lecture calls the sum "a better, more efficient way". For a plain linear SVM it is
-slower: $w^\ast$ is computed once, after which each prediction costs $d$
+For a plain linear SVM this sum is
+slower than using $w^\ast$ directly: $w^\ast$ is computed once, after which each prediction costs $d$
 multiplications, against $d$ for **each** support vector in the sum. The sum is worth
 having because it uses the inputs only through the dot products $x^{i\mathsf T}x^0$, so it
 still works when $w^\ast$ lives in a feature space too large to store. That is the kernel
@@ -310,18 +307,16 @@ section.
 ## What if the classes overlap?
 
 Everything so far assumed a separable $D$. With overlapping classes, no $(w, b)$ satisfies
-every constraint $y^i(w^{\mathsf T}x^i + b) \ge 1$. The lecture says "all the constraints
-get violated by $w, b, \alpha$", which overstates it: the constraints cannot all hold **at
-once**, most points can still be classified correctly, and $\alpha$ is not part of the
-constraints.
+every constraint $y^i(w^{\mathsf T}x^i + b) \ge 1$. The constraints cannot all hold **at
+once**, though most points can still be classified correctly.
 
 ### Why not just count the mistakes?
 
 The obvious fix is to minimize the number of training mistakes, the 0-1 loss
-$\sum_i \ell_{0,1}(y^i, w^{\mathsf T}x^i + b)$. The lecture's first version, minimizing
-the number of mistakes subject to $y^i(w^{\mathsf T}x^i + b) \ge 1$, contradicts itself, since every
-constraint holding would mean no mistakes to count. Its second version, the 0-1 loss with
-no constraints, is the intended one. Minimizing it is NP-hard in the worst case, and the
+$\sum_i \ell_{0,1}(y^i, w^{\mathsf T}x^i + b)$. Minimizing
+the number of mistakes subject to $y^i(w^{\mathsf T}x^i + b) \ge 1$ contradicts itself, since every
+constraint holding would mean no mistakes to count, so the 0-1 loss has to be minimized
+with no constraints. That is NP-hard in the worst case, and the
 flat steps in
 [note 4](note.html?course=CSCI-UA-473&note=04-feasibility-of-learning)'s loss figure show
 why gradient methods cannot help: the gradient is zero almost everywhere.
@@ -338,8 +333,7 @@ $$
 \end{gathered}
 $$
 
-This is the **soft-margin** SVM. The lecture says "let's ignore that we are looking for the
-largest margin classifier", yet the $w^{\mathsf T}w$ term is still the margin term. What
+This is the **soft-margin** SVM. The $w^{\mathsf T}w$ term is still the margin term. What
 changes is that the margin may be violated, at a price of $C$ per unit of slack.
 
 | $\xi_i$ | Where point $i$ is |
@@ -357,7 +351,7 @@ So $\sum_i \xi_i$ is at least the number of training errors. $C$ sets the trade-
   inside it or across it.
 
 As $C$ grows, the margin $1/\lVert w^\ast\rVert$ never widens and the total slack never
-grows. The lecture does not prove this, and the proof is two inequalities: the optimum at
+grows. The proof is two inequalities: the optimum at
 $C_1 < C_2$ is no worse than the optimum at $C_2$ under $C_1$'s objective, and vice
 versa. Adding the two gives the slack claim, and the first then gives the margin claim.
 
@@ -378,8 +372,7 @@ $$
 \min_{w, b}\ w^{\mathsf T}w + C\sum_{i=1}^{N} \max\big[0,\ 1 - y^i(w^{\mathsf T}x^i + b)\big].
 $$
 
-The lecture still writes $\min_{w, b, \xi_i}$ for this last problem, but $\xi$ has been
-eliminated; the problem is over $w$ and $b$ only.
+The problem is over $w$ and $b$ only, since $\xi$ has been eliminated.
 
 Divide by $C$ and this is **regularized empirical risk minimization**, the form of
 [note 0](note.html?course=CSCI-UA-473&note=00): the summed hinge loss plus
@@ -438,9 +431,8 @@ $$
 L = \sum_{i=1}^{N}\alpha_i - \tfrac12\sum_{i,j=1}^{N} \alpha_i\alpha_j y^i y^j\,(x^{i\mathsf T}x^j) - b\sum_{i=1}^{N}\alpha_i y^i.
 $$
 
-The last term vanishes because $\sum_i \alpha_i y^i = 0$. The lecture still calls the
-result $L(\alpha, w, b)$, but $w$ and $b$ are gone: it is a function of $\alpha$ alone,
-the **dual function**. The **dual problem** maximizes it:
+The last term vanishes because $\sum_i \alpha_i y^i = 0$. What is left has no
+$w$ or $b$: it is a function of $\alpha$ alone, the **dual function**. The **dual problem** maximizes it:
 
 $$
 \begin{gathered}
@@ -449,16 +441,15 @@ $$
 \end{gathered}
 $$
 
-The lecture calls the dot product "the key to SVM optimization and inference", and that is
-why the dual matters here. The training data enter the dual **only** through the dot
+The dual matters because the training data enter the dual **only** through the dot
 products $x^{i\mathsf T}x^j$, and prediction (above) only through $x^{i\mathsf T}x^0$.
 
 For a convex quadratic program like this one, the primal and dual optima are equal. In
 the six-point example the primal value is $\tfrac12\lVert w^\ast\rVert^2 = \tfrac12$, and
 the dual value is $\sum_i\alpha_i - \tfrac12\lVert w^\ast\rVert^2 = 1 - \tfrac12 = \tfrac12$.
 
-The lecture leaves out the soft-margin dual. With the objective
-$\tfrac12 w^{\mathsf T}w + C\sum_i \xi_i$, it is the same problem with one change,
+The soft-margin dual, for the objective
+$\tfrac12 w^{\mathsf T}w + C\sum_i \xi_i$, is the same problem with one change,
 $0 \le \alpha_i \le C$. (A multiplier $\mu_i \ge 0$ for each $\xi_i \ge 0$ gives
 $C - \alpha_i - \mu_i = 0$ when the gradient in $\xi_i$ is set to zero.) The points then
 come in three kinds: $\alpha_i = 0$ outside the band, $0 < \alpha_i < C$ exactly on a
@@ -512,24 +503,12 @@ $$
 Which functions $K$ are valid kernels, and how to choose one, is
 [note 12](note.html?course=CSCI-UA-473&note=12-kernels).
 
-The lecture writes the kernel as $\Phi(x^i)\cdot\Phi(x^j) = K_\theta(x^i, x^j)$; the
-subscript stands for the kernel's own settings, such as a polynomial degree.
+A kernel may carry settings of its own, such as a polynomial degree, written as a
+subscript: $K_\theta(x^i, x^j)$.
 
 ## Practice
 
-Questions keyed to the places the lecture is easiest to misread.
+Questions keyed to the places this note is easiest to misread.
 
 ```artifact src=demos/practice-11.jsx math
 ```
-
----
-
-> **About this note.** The lecture covers the max-margin idea, the distance from a point to a
-> hyperplane, the margin, the optimization problem and its support vectors, prediction,
-> non-separable data and the hinge loss. It ends by naming the kernel trick, which
-> Prof. Chopra will cover in separate lecture notes marked "Required Reading". Those notes
-> (Cynthia Rudin's, posted 10/15) and the 10/15 lecture are in
-> [note 12](note.html?course=CSCI-UA-473&note=12-kernels); the last section here only sets
-> up the idea. Cho's section 1.3.2 (see [note 0](note.html?course=CSCI-UA-473&note=00))
-> derives the hinge-loss objective in about a page. The derivations have a few slips, mostly
-> missing constants and quantifiers. Each one is flagged where it occurs.

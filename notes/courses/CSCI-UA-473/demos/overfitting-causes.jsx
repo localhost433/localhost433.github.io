@@ -2,12 +2,12 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, overfitTrial, overfitSummary, polyEval } from "@course/logic";
 
-/* What drives overfitting (note 06, L6 slides 5-6).
+/* What drives overfitting (note 06).
 
-   Slide 5 is a three-row table: more data points, less overfitting; more noise,
-   more; a more complex target, more. Slide 6 shows two LFD experiments, a degree-2
+   The lecture opens with a three-row table: more data points, less overfitting; more noise,
+   more; a more complex target, more. then shows two LFD experiments, a degree-2
    and a degree-10 fit to the same small sample. This puts the three rows on
-   sliders and runs the slide 6 experiment under them.
+   sliders and runs the two-fit experiment under them.
 
    The target is LFD's: a random Legendre series of degree Q_f, scaled so E[f^2] = 1
    whatever Q_f is, so "more complex" never also means "bigger". The panel is one

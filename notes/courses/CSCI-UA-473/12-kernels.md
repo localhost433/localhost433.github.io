@@ -6,15 +6,14 @@ date: "2026-10-15"
 ## Can we get a feature map's benefit without computing the features?
 
 Data that no hyperplane separates can become separable after a non-linear
-**feature map** $\Phi : \mathbb R^m \to \mathbb R^M$ with $M \gg m$. The lecture's picture
+**feature map** $\Phi : \mathbb R^m \to \mathbb R^M$ with $M \gg m$. The standard picture
 is a cluster of one class surrounded by the other, lifted onto a bump so that the cluster rises above
 a flat plane, the decision surface.
 [Note 7](note.html?course=CSCI-UA-473&note=07-linear-classification)'s feature transform
 did the same in two dimensions: the circle in $x$-space became a line in $z$-space.
 
-Here is that picture with the rings data from the demo further down, lifted by
-one new coordinate, a Gaussian bump $z = 2e^{-(x_1^2 + x_2^2)/2}$ like the one in the
-lecture's picture. Drag the lift from 0 to 1 and watch which class rises, then see where the
+The figure below shows the rings data from the demo further down, lifted by
+one new coordinate, a Gaussian bump $z = 2e^{-(x_1^2 + x_2^2)/2}$. Drag the lift from 0 to 1 and watch which class rises, then see where the
 flat plane meets the floor:
 
 ```artifact src=demos/kernel-lift-3d.jsx
@@ -97,9 +96,9 @@ $$
 The SVM is still a linear classifier, in the feature space. In the input space its
 boundary $g(x) = 0$ is curved.
 
-> **Beyond the lecture.** The lecture writes the dual with only $\alpha_i \ge 0$, the
-> hard-margin constraint; with slack it is $0 \le \alpha_i \le C$, as in Rudin's notes. It
-> also leaves the bias as $b$ without saying how to compute it; the formula above does.
+> **Beyond the lecture.** The hard-margin dual has only $\alpha_i \ge 0$; with slack the
+> constraint is $0 \le \alpha_i \le C$, as in Rudin's notes. The bias cannot be read off a
+> $w^\ast$ that is never formed, so the formula above computes it through the kernel.
 
 ### A kernel that is cheap: the polynomial
 
@@ -122,16 +121,16 @@ $1 + 9 + 12 + 4 + 6 + 4 = 36$.
 The kernel took two multiplications, an addition and a square. In general
 $(x^{\mathsf T}z + c)^d$ costs $m$ multiplications and a power, however large
 $\binom{m+d}{d}$ is. The constant $c \ge 0$ sets the weight of the lower-degree terms:
-with $c = 0$, the lecture's table form $(x^{\mathsf T}z)^d$, only the degree-$d$ monomials
+with $c = 0$, the form $(x^{\mathsf T}z)^d$ in the table below, only the degree-$d$ monomials
 remain, which is the kernel of [note 11](note.html?course=CSCI-UA-473&note=11-support-vector-machines)'s example.
 
-> **Beyond the lecture.** The lecture writes the example as $(1 + x^ix^j)^2$, with no
-> transpose. That is a notation slip; it means the dot product $(1 + x^{i\mathsf T}x^j)^2$.
+> **Beyond the lecture.** The example is sometimes written $(1 + x^ix^j)^2$, with no
+> transpose. It means the dot product $(1 + x^{i\mathsf T}x^j)^2$.
 
 ## Which functions are kernels?
 
-The lecture lists five kernels and defines a kernel as a function that "corresponds to a
-scalar product $\Phi(x)^{\mathsf T}\Phi(x')$ in some feature space $\mathbb R^M$":
+A kernel is a function that corresponds to a scalar product
+$\Phi(x)^{\mathsf T}\Phi(x')$ in some feature space $\mathbb R^M$. Five are in common use:
 
 | Name | Kernel function |
 |---|---|
@@ -184,7 +183,7 @@ $c^{\mathsf T}Kc = -2D < 0$.
 
 </details>
 
-The **hyperbolic tangent** kernel in the lecture's table, $\tanh(\alpha x^{\mathsf T}x' + b)$, fails the
+The **hyperbolic tangent** kernel in the table, $\tanh(\alpha x^{\mathsf T}x' + b)$, fails the
 test too, for some parameter settings. With $b < 0$, the one-point Gram matrix at $x = 0$ is
 $\tanh(b) < 0$. It is used in practice, borrowed from neural networks, but only some
 settings of $\alpha$ and $b$ give PSD Gram matrices, so the SVM's guarantees can fail.
@@ -214,15 +213,15 @@ $$
 $$
 
 a product of two kernels. Its Taylor series has terms of every degree, so its feature
-space has infinitely many coordinates. So the lecture's "some feature space
-$\mathbb R^M$" is too narrow: for the Gaussian, the feature space is infinite-dimensional
-(a Hilbert space), and only the kernel can be computed.
+space has infinitely many coordinates. "Some feature space $\mathbb R^M$" therefore has to
+be read loosely: for the Gaussian, the feature space is infinite-dimensional (a Hilbert
+space), and only the kernel can be computed.
 
-> **Beyond the lecture.** The lecture's table lists **Gaussian** and **RBF** as two
-> kernels, but they are one kernel with $\gamma = 1/(2\sigma^2)$. Also, Rudin writes the
-> Gaussian as $\exp(-\lVert x - z\rVert^2/\sigma^2)$, with $\sigma^2$ where the lecture has
-> $2\sigma^2$, so the same symbol $\sigma$ means a different width in the two sources. This
-> note uses the lecture's convention.
+> **Beyond the lecture.** The **Gaussian** and **RBF** rows of the table are one kernel,
+> with $\gamma = 1/(2\sigma^2)$. Rudin writes the Gaussian as
+> $\exp(-\lVert x - z\rVert^2/\sigma^2)$, with $\sigma^2$ where the table has $2\sigma^2$,
+> so the same symbol $\sigma$ means a different width in the two sources. This note uses
+> $2\sigma^2$.
 
 ## How wiggly should the Gaussian boundary be?
 
@@ -233,8 +232,8 @@ rings points at three widths comes first. At which width does the matrix still t
 ```artifact src=demos/gram-heatmaps.jsx static
 ```
 
-$\sigma$ and $C$ are hyperparameters, chosen on validation data as in note 6. Here is the
-whole SVM on the same data. The prediction box at the top asks what happens when $\sigma$
+$\sigma$ and $C$ are hyperparameters, chosen on validation data as in note 6. The next figure
+runs the whole SVM on the same data. The prediction box at the top asks what happens when $\sigma$
 shrinks, and the sliders and data sets let you test the answer on moons and XOR as well:
 
 ```artifact src=demos/kernel-svm.jsx
@@ -274,8 +273,8 @@ On the **rings** data, at $C = 1$:
 
 ## The RKHS and the representer theorem
 
-This part of Rudin's notes is the theory behind the kernel trick, beyond the lecture's
-scope. Two results matter here.
+This section is the theory behind the kernel trick, following Rudin's notes. Two results
+matter here.
 
 ### A feature space built from $k$
 
@@ -318,25 +317,7 @@ $f(x^0) = \sum_i \alpha_i\, k(x^i, x^0)$.
 
 ## Practice
 
-Questions keyed to the places the lecture and the reading are easiest to misread.
+Questions keyed to the places this note is easiest to misread.
 
 ```artifact src=demos/practice-12.jsx math
 ```
-
----
-
-> **About this note.** The first part of the lecture repeats the previous one: support
-> vectors and the KKT conditions, prediction, the soft margin, the hinge loss and the dual,
-> and the point that the dot product is the key operation.
-> [Note 11](note.html?course=CSCI-UA-473&note=11-support-vector-machines) covers them,
-> including the slips that are still there: the missing $\tfrac12$, $\min$ over $\alpha$,
-> and "active means $\alpha_i \ne 0$". The new material starts with the feature-map
-> motivation at the top of this note.
->
-> The lecture stops at a table of kernels and hands the theory to Cynthia Rudin's
-> Duke notes on kernels, posted under Resources the same day as supplementary reading. This
-> note covers both: the lecture's motivation and polynomial example, then Rudin's answer to the
-> question the lecture leaves open, which functions are kernels at all.
->
-> Next up: programming assignment 2 is due 10/20 at 11:59 pm ET. Last year's quiz 2 is
-> under Resources for calibration.

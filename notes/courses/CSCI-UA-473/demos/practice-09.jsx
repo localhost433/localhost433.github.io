@@ -1,9 +1,9 @@
 import { mcq } from "@course";
 
-/* Note 09 practice. Keyed to the places the deck is easiest to misread: what each
-   school treats as random, slide 13's unanswered question, MLE on tiny samples, why
+/* Note 09 practice. Keyed to the places the lecture is easiest to misread: what each
+   school treats as random, the lecture's unanswered coin question, MLE on tiny samples, why
    MAP drops P(D), the Gaussian prior as ridge, the uniform prior as MLE, conjugacy,
-   slide 20's 1/N, the posterior covariance, and what averaging over the posterior
+   the 1/N in the MAP objective, the posterior covariance, and what averaging over the posterior
    does to a logistic prediction. */
 
 export default mcq({

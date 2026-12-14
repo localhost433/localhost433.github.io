@@ -818,3 +818,466 @@ test("a tiny Gaussian width memorizes: zero training error, every point a suppor
   assert.strictEqual(pts.filter((p) => p.y * g(p.x) <= 0).length, 0);
   assert.ok(f.alpha.filter((a) => a > 1e-9).length >= 0.9 * pts.length);
 });
+
+test("entropy and information gain reproduce the lecture's six-row example", () => {
+  const r3 = (v) => Math.round(v * 1000) / 1000;
+  assert.strictEqual(r3(L.entropy([5, 1])), 0.65);
+  assert.strictEqual(r3(L.condEntropy([[4, 0], [1, 1]])), 0.333);
+  assert.strictEqual(r3(L.infoGain([[4, 0], [1, 1]])), 0.317);
+  assert.strictEqual(r3(L.infoGain([[3, 0], [2, 1]])), 0.191);
+  assert.strictEqual(L.infoGain([[1, 1], [1, 1]]), 0);
+  assert.strictEqual(L.h2(0.5), 1);
+});
+
+test("information gain is never negative", () => {
+  const r = L.rng(11);
+  for (let t = 0; t < 500; t++) {
+    const g = Array.from({ length: 2 + Math.floor(r() * 3) }, () => [Math.floor(r() * 9), Math.floor(r() * 9)]);
+    if (g.some((c) => c[0] + c[1] === 0)) continue;
+    assert.ok(L.infoGain(g) >= -1e-12);
+  }
+});
+
+test("the best threshold always sits where the class changes", () => {
+  const r = L.rng(5);
+  for (let t = 0; t < 300; t++) {
+    const n = 4 + Math.floor(r() * 20);
+    const xs = Array.from({ length: n }, () => Math.round(r() * 12)), ys = xs.map(() => (r() < 0.5 ? 1 : 0));
+    const scan = L.thresholdScan(xs, ys);
+    if (!scan.length || ys.every((y) => y === ys[0])) continue;
+    const all = Math.max(...scan.map((c) => c.gain));
+    const bnd = Math.max(...scan.filter((c) => c.boundary).map((c) => c.gain), -1);
+    assert.ok(Math.abs(all - bnd) < 1e-12);
+  }
+});
+
+test("1-NN has zero training error, n-NN predicts the majority class", () => {
+  const pts = L.noisySample(L.wavyTruth, 41, 0.1, L.rng(3));
+  assert.strictEqual(L.knnError(pts, pts, 1), 0);
+  const maj = pts.filter((p) => p.y === 1).length * 2 > pts.length ? 1 : 0;
+  assert.ok(pts.every((p) => L.knnPredict(pts, p.x, pts.length).y === maj));
+});
+
+test("an unlimited tree fits its training set, a depth limit and minLeaf hold", () => {
+  const pts = L.noisySample(L.TREE_TRUTHS.boxes, 200, 0.1, L.rng(8));
+  assert.strictEqual(L.treeError(L.growTree(pts, { maxDepth: 50 }), pts), 0);
+  const t = L.growTree(pts, { maxDepth: 3, minLeaf: 10 });
+  const leaves = L.treeLeaves(t);
+  assert.ok(leaves.length <= 8);
+  assert.ok(leaves.every((l) => l.counts[0] + l.counts[1] >= 10));
+  assert.strictEqual(leaves.reduce((s, l) => s + l.counts[0] + l.counts[1], 0), pts.length);
+});
+
+test("the prefix-vote error curve matches recomputing kNN at each k", () => {
+  const r = L.rng(21);
+  const tr = L.noisySample(L.wavyTruth, 60, 0.1, r), te = L.noisySample(L.wavyTruth, 80, 0.1, r);
+  const ks = [1, 3, 7, 15, 59];
+  const curve = L.knnErrCurve(tr, L.knnOrders(tr, te.map((p) => p.x), [5, 1]), te.map((p) => p.y), ks);
+  ks.forEach((k, j) => assert.ok(Math.abs(curve[j] - L.knnError(tr, te, k, [5, 1])) < 1e-12));
+});
+
+test("1-NN cells tile the unit square", () => {
+  const tr = L.noisySample(L.wavyTruth, 40, 0, L.rng(2));
+  const area = (P) => Math.abs(P.reduce((t, p, i) => { const q = P[(i + 1) % P.length]; return t + p[0] * q[1] - q[0] * p[1]; }, 0)) / 2;
+  for (const s of [[1, 1], [20, 1]]) {
+    const total = L.voronoiCells(tr, s).reduce((t, P) => t + area(P), 0);
+    assert.ok(Math.abs(total - 1) < 1e-9);
+  }
+});
+
+test("growTree with mtry still fits its training set and only splits on real features", () => {
+  const r = L.rng(4);
+  const pts = L.sumSample(120, 0.1, r);
+  const t = L.growTree(pts, { maxDepth: 40, mtry: 3, rand: r });
+  assert.strictEqual(L.treeError(t, pts), 0);
+  const feats = new Set();
+  (function walk(n) { if (!n.leaf) { feats.add(n.f); walk(n.lo); walk(n.hi); } })(t);
+  assert.ok([...feats].every((f) => f >= 0 && f < 10));
+});
+
+test("a bootstrap sample leaves out about 1/e of the data", () => {
+  const r = L.rng(17), n = 1000;
+  let out = 0;
+  for (let t = 0; t < 200; t++) { const seen = new Uint8Array(n); for (const i of L.bootstrap(n, r)) seen[i] = 1; out += n - seen.reduce((a, b) => a + b, 0); }
+  assert.ok(Math.abs(out / (200 * n) - Math.pow(1 - 1 / n, n)) < 0.005);
+});
+
+test("forest error curves agree with direct votes, and OOB only uses trees that left a point out", () => {
+  const r = L.rng(9);
+  const disc = (x) => ((x[0] - 0.5) ** 2 + (x[1] - 0.5) ** 2 < 0.1225 ? 1 : 0);
+  const tr = L.noisySample(disc, 60, 0.1, r), te = L.noisySample(disc, 50, 0.1, r);
+  const f = L.growForest(tr, 9, {}, r), tab = L.forestTable(f.trees, te.map((p) => p.x));
+  const curve = L.forestErrCurve(tab, te.map((p) => p.y));
+  const direct = te.filter((p) => (f.trees.reduce((a, t) => a + L.treePredict(t, p.x), 0) > 4.5 ? 1 : 0) !== p.y).length / te.length;
+  assert.ok(Math.abs(curve[8] - direct) < 1e-12);
+  const tt = L.forestTable(f.trees, tr.map((p) => p.x)), oob = L.oobErrCurve(tt, f.inBag, tr.map((p) => p.y));
+  assert.ok(oob.every((v) => Number.isNaN(v) || (v >= 0 && v <= 1)));
+  assert.ok(f.inBag.every((seen) => seen.some((v) => !v)));
+});
+
+test("the variance of an average of correlated variables floors at rho * sigma^2", () => {
+  assert.strictEqual(L.avgVariance(1, 0, 4), 0.25);
+  assert.ok(Math.abs(L.avgVariance(1, 0.5, 100) - 0.505) < 1e-12);
+  assert.ok(Math.abs(L.avgVariance(2, 0.3, 1e9) - 0.6) < 1e-6);
+});
+
+test("majority vote of independent models: the binomial tails for 11, 21 and 121 models", () => {
+  const near = (a, b, tol) => assert.ok(Math.abs(a - b) < tol, `${a} vs ${b}`);
+  near(L.majorityWrong(11, 0.3), 0.078225, 1e-6);
+  near(L.majorityWrong(21, 0.3), 0.026390, 1e-6);
+  near(L.majorityWrong(121, 0.3), 0.0000020847, 1e-9);
+  near(L.majorityWrong(11, 0.49), 0.472948, 1e-6);
+  near(L.majorityWrong(121, 0.49), 0.412750, 1e-6);
+  near(L.majorityWrong(10001, 0.49), 0.022731, 1e-6);
+  near(L.majorityWrong(3, 0.3), 0.216, 1e-12);
+  near(L.majorityWrong(1, 0.3), 0.3, 1e-12);
+  assert.ok(L.majorityWrong(21, 0.6) > 0.6);
+});
+
+test("shared errors: the pmf sums to 1, keeps each model's error rate, and shared = 1 is one model", () => {
+  for (const [N, e, s] of [[21, 0.3, 0], [21, 0.3, 0.4], [7, 0.45, 1]]) {
+    const p = L.voteErrorsPmf(N, e, s);
+    assert.ok(Math.abs(p.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+    assert.ok(Math.abs(p.reduce((a, v, k) => a + v * k, 0) / N - e) < 1e-12);
+  }
+  assert.ok(Math.abs(L.majorityWrong(21, 0.3, 1) - 0.3) < 1e-12);
+  assert.ok(Math.abs(L.majorityWrong(21, 0.3, 0.5) - (0.15 + 0.5 * L.majorityWrong(21, 0.3))) < 1e-12);
+});
+
+test("fitStump: zero error on a threshold rule, and never above 1/2", () => {
+  const pts = [0.1, 0.2, 0.3, 0.6, 0.7].map((v, i) => ({ x: [v, 1 - v], y: i < 3 ? -1 : 1 }));
+  const st = L.fitStump(pts, pts.map(() => 0.2));
+  assert.ok(st.err < 1e-12);
+  assert.ok(pts.every((p) => L.stumpPredict(st, p.x) === p.y));
+  const r = L.rng(5);
+  for (let k = 0; k < 20; k++) {
+    const q = Array.from({ length: 15 }, () => ({ x: [r(), r()], y: r() < 0.5 ? 1 : -1 }));
+    const w = q.map(() => r()), tot = w.reduce((a, b) => a + b, 0);
+    assert.ok(L.fitStump(q, w.map((v) => v / tot)).err <= 0.5 + 1e-12);
+  }
+});
+
+test("adaboost: alpha formula, the last stump scores exactly 1/2 on the new weights, and the training-error bound", () => {
+  const r = L.rng(3);
+  const pts = Array.from({ length: 30 }, () => {
+    const x = [r(), r()];
+    return { x, y: (x[0] - 0.5) ** 2 + (x[1] - 0.5) ** 2 < 0.09 ? 1 : -1 };
+  });
+  const rounds = L.adaboost(pts, 15);
+  let bound = 1;
+  rounds.forEach((q, k) => {
+    assert.ok(Math.abs(q.w.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+    assert.ok(Math.abs(q.alpha - 0.5 * Math.log((1 - q.eps) / q.eps)) < 1e-12);
+    if (k > 0) {
+      const prev = rounds[k - 1];
+      const e = q.w.reduce((a, w, i) => a + (prev.miss[i] ? w : 0), 0);
+      assert.ok(Math.abs(e - 0.5) < 1e-9, `round ${k + 1}: ${e}`);
+    }
+    bound *= 2 * Math.sqrt(q.eps * (1 - q.eps));
+    assert.ok(q.trainErr <= bound + 1e-12);
+    const direct = pts.filter((p) => Math.sign(L.boostScore(rounds, k + 1, p.x)) !== p.y).length / pts.length;
+    assert.strictEqual(direct, q.trainErr);
+  });
+});
+
+test("1-D regression trees: at most 2^depth leaves, and deep enough fits distinct points exactly", () => {
+  const xs = [0.1, 0.4, 0.2, 0.9, 0.7, 0.5, 0.3, 0.8], ys = [1, 3, 2, -1, 0, 5, 2, 4];
+  for (const d of [0, 1, 2, 3]) assert.ok(L.fitRegTree1d(xs, ys, d).vals.length <= 2 ** d);
+  const t = L.fitRegTree1d(xs, ys, xs.length);
+  xs.forEach((x, i) => assert.ok(Math.abs(L.regTreePredict(t, x) - ys[i]) < 1e-12));
+  const stump = L.fitRegTree1d([0, 1, 2, 3], [0, 0, 10, 10], 1);
+  assert.deepStrictEqual(stump, { cuts: [1.5], vals: [0, 10] });
+});
+
+test("gradient boosting: starts at the mean, residuals are the negative gradient, training error never rises", () => {
+  const r = L.rng(9);
+  const xs = Array.from({ length: 40 }, () => r()), ys = xs.map((x) => Math.sin(6 * x) + 0.3 * (r() - 0.5));
+  const mean = ys.reduce((a, b) => a + b, 0) / ys.length;
+  const m = L.gradBoost1d(xs, ys, 25, { depth: 2, eta: 1 });
+  assert.ok(Math.abs(m.f0 - mean) < 1e-12);
+  assert.ok(Math.abs(m.resid[0].reduce((a, b) => a + b, 0)) < 1e-9);
+  // -d/dF of (1/2)(y - F)^2 is y - F
+  const F3 = xs.map((x) => L.boostPredict1d(m, 3, x));
+  m.resid[3].forEach((v, i) => assert.ok(Math.abs(v - (ys[i] - F3[i])) < 1e-12));
+  let last = Infinity;
+  for (let t = 0; t <= 25; t++) {
+    const e = xs.reduce((a, x, i) => a + (ys[i] - L.boostPredict1d(m, t, x)) ** 2, 0);
+    assert.ok(e <= last + 1e-9);
+    last = e;
+  }
+});
+
+test("curse of dimensionality: shell fraction and unit-ball volume", () => {
+  assert.ok(Math.abs(L.shellFraction(100, 0.05) - (1 - 0.95 ** 100)) < 1e-15);
+  assert.ok(L.shellFraction(1, 0.1) - 0.1 < 1e-15);
+  assert.ok(Math.abs(L.unitBallVolume(2) - Math.PI) < 1e-12);
+  assert.ok(Math.abs(L.unitBallVolume(3) - (4 * Math.PI) / 3) < 1e-12);
+  assert.ok(Math.abs(L.unitBallVolume(4) - Math.PI ** 2 / 2) < 1e-12);
+  const v = Array.from({ length: 30 }, (_, d) => L.unitBallVolume(d + 1));
+  assert.strictEqual(v.indexOf(Math.max(...v)) + 1, 5);
+});
+
+test("PCA in 2-D: variance plus reconstruction error is constant, extremes at the eigenvectors", () => {
+  const r = L.rng(19);
+  const pts = L.center2(L.gaussCloud2(60, { sx: 2, sy: 0.6, angle: 0.6 }, r));
+  const { l1, l2, theta } = L.eig2(L.cov2(pts));
+  for (let k = 0; k < 36; k++) {
+    const s = L.projStats2(pts, (k * Math.PI) / 36);
+    assert.ok(Math.abs(s.variance + s.error - s.total) < 1e-9);
+    assert.ok(s.variance <= l1 + 1e-9 && s.variance >= l2 - 1e-9);
+  }
+  const top = L.projStats2(pts, theta);
+  assert.ok(Math.abs(top.variance - l1) < 1e-9 && Math.abs(top.error - l2) < 1e-9);
+});
+
+test("Fisher direction maximizes J and beats the mean difference on tilted classes", () => {
+  const r = L.rng(4);
+  const A = L.gaussCloud2(40, { sx: 2, sy: 0.4, angle: Math.PI / 4, m: [-1, 0] }, r);
+  const B = L.gaussCloud2(40, { sx: 2, sy: 0.4, angle: Math.PI / 4, m: [1, 0] }, r);
+  const { theta, meanTheta } = L.fisherDirection2(A, B);
+  const best = L.fisherStats2(A, B, theta).J;
+  for (let k = 0; k < 180; k++) assert.ok(L.fisherStats2(A, B, (k * Math.PI) / 180).J <= best + 1e-9);
+  assert.ok(L.fisherStats2(A, B, meanTheta).J < best);
+});
+
+test("SVD by the Gram matrix: full rank reproduces X, the error is the sum of dropped sigma^2", () => {
+  const r = L.rng(7), h = 9, w = 5, X = Array.from({ length: h * w }, () => r());
+  const s = L.svdByGram(X, h, w);
+  const full = L.rankK(s, h, w, w);
+  X.forEach((x, i) => assert.ok(Math.abs(full[i] - x) < 1e-8));
+  for (let k = 0; k <= w; k++) {
+    const Xk = L.rankK(s, h, w, k);
+    const err = X.reduce((t, x, i) => t + (x - Xk[i]) ** 2, 0);
+    const tail = s.sigma.slice(k).reduce((t, v) => t + v * v, 0);
+    assert.ok(Math.abs(err - tail) < 1e-8);
+  }
+  assert.strictEqual(L.svdStorage(3224, 4867, 193) < 0.1 * 3224 * 4867, true);
+  assert.strictEqual(L.svdStorage(3224, 4867, 194) < 0.1 * 3224 * 4867, false);
+});
+
+test("MDS by SMACOF: stress never rises, a city map is recovered, four equidistant points are not", () => {
+  const C = [[40.71, -74.01], [34.05, -118.24], [41.88, -87.63], [29.76, -95.37], [47.61, -122.33], [25.76, -80.19]];
+  const D = C.map((a) => C.map((b) => L.haversineKm(a, b) / 1000));
+  const r = L.rng(3);
+  let Z = C.map(() => [4 * (r() - 0.5), 4 * (r() - 0.5)]), last = Infinity;
+  for (let t = 0; t < 100; t++) {
+    const s = L.mdsStress(D, Z);
+    assert.ok(s <= last + 1e-12);
+    last = s;
+    Z = L.mdsStep(D, Z);
+  }
+  assert.ok(L.mdsStress(D, Z) < 1e-3);
+  // a mirror image and a shift fit the distances exactly as well
+  const flipped = Z.map(([x, y]) => [-x + 7, y - 2]);
+  assert.ok(Math.abs(L.mdsStress(D, flipped) - L.mdsStress(D, Z)) < 1e-12);
+  const T = [[0, 1, 1, 1], [1, 0, 1, 1], [1, 1, 0, 1], [1, 1, 1, 0]];
+  for (const seed of [1, 2, 3]) {
+    const q = L.rng(seed);
+    let W = T.map(() => [q() - 0.5, q() - 0.5]);
+    for (let t = 0; t < 400; t++) W = L.mdsStep(T, W);
+    assert.ok(L.mdsStress(T, W) > 0.028);
+  }
+});
+
+test("SNE neighbour distributions: perplexity counts neighbours, sigma adapts to density", () => {
+  const u = new Float64Array(9).fill(1 / 8);
+  u[0] = 0;
+  assert.ok(Math.abs(L.perplexity(u) - 8) < 1e-12);
+  const r = L.rng(5);
+  const pts = [...L.gaussCloud2(15, { sx: 0.4, sy: 0.4, m: [-1.5, 0] }, r), ...L.gaussCloud2(10, { sx: 1.2, sy: 1.2, m: [1.5, 0.5] }, r), [3.8, -2.6]];
+  const D2 = L.sqDists(pts);
+  for (const i of [0, 20, 25]) {
+    const s = L.sigmaForPerplexity(D2[i], i, 5);
+    assert.ok(Math.abs(L.perplexity(L.condP(D2[i], i, s)) - 5) < 1e-6);
+    const p = L.condP(D2[i], i, s);
+    assert.strictEqual(p[i], 0);
+    assert.ok(Math.abs(p.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+  }
+  assert.ok(L.sigmaForPerplexity(D2[25], 25, 5) > L.sigmaForPerplexity(D2[0], 0, 5));
+});
+
+test("t-SNE: P is symmetric and sums to 1, gradients match finite differences of KL(P || Q)", () => {
+  const r = L.rng(8);
+  const { X } = L.gaussClusters(3, 6, 5, 2, r);
+  const { P } = L.jointP(X, 4);
+  let tot = 0;
+  P.forEach((row, i) => row.forEach((v, j) => { tot += v; assert.ok(Math.abs(v - P[j][i]) < 1e-15); }));
+  assert.ok(Math.abs(tot - 1) < 1e-12);
+  const Z = X.map(() => [r() - 0.5, r() - 0.5]);
+  for (const k of ["g", "t"]) {
+    const g = L.tsneGrad(P, Z, k), h = 1e-6;
+    for (const [i, c] of [[0, 0], [5, 1], [11, 0]]) {
+      const up = Z.map((z) => z.slice()), dn = Z.map((z) => z.slice());
+      up[i][c] += h; dn[i][c] -= h;
+      const fd = (L.klPQ(P, up, k) - L.klPQ(P, dn, k)) / (2 * h);
+      assert.ok(Math.abs(fd - g[i][c]) < 1e-5 * Math.max(1, Math.abs(fd)));
+    }
+  }
+});
+
+test("a linear autoencoder with a one-number bottleneck learns the top principal direction", () => {
+  const r = L.rng(19);
+  const pts = L.center2(L.gaussCloud2(40, { sx: 2, sy: 0.7, angle: 0.55 }, r));
+  const { l2, theta } = L.eig2(L.cov2(pts));
+  const h = L.trainLinearAE(pts, { steps: 300, lr: 0.05 });
+  const { w1, w2, loss } = h[h.length - 1];
+  let a = Math.atan2(w2[1], w2[0]);
+  if (a < 0) a += Math.PI;
+  assert.ok(Math.abs(a - theta) < 1e-4);
+  assert.ok(Math.abs(loss - l2) < 1e-6);
+  assert.ok(Math.abs(w1[0] * w2[0] + w1[1] * w2[1] - 1) < 1e-4);
+  // the figure's start, w2 beside the least-spread direction, also ends on the top eigenvector
+  const g = L.trainLinearAE(pts, { steps: 300, lr: 0.03, w1: [0.1, 0.25], w2: [-0.5, 0.75] });
+  const end = g[g.length - 1];
+  let b = Math.atan2(end.w2[1], end.w2[0]);
+  if (b < 0) b += Math.PI;
+  assert.ok(Math.abs(b - theta) < 1e-3 && Math.abs(end.loss - l2) < 1e-5);
+});
+
+test("k-means: each half-step never raises L, the update puts centres at cluster means, and it stops", () => {
+  const r = L.rng(21);
+  const X = [...L.gaussCloud2(25, { sx: 0.7, sy: 0.7, m: [-3, 0] }, r), ...L.gaussCloud2(25, { sx: 0.6, sy: 0.6, m: [2.5, 2] }, r), ...L.gaussCloud2(25, { sx: 0.6, sy: 0.6, m: [2.5, -2] }, r)];
+  const rr = L.rng(5);
+  for (let t = 0; t < 50; t++) {
+    const h = L.runKmeans(X, L.pickCentres(X, 3, rr));
+    const ls = h.filter((s) => s.loss != null).map((s) => s.loss);
+    for (let k = 1; k < ls.length; k++) assert.ok(ls[k] <= ls[k - 1] + 1e-9);
+    const end = h[h.length - 1];
+    assert.deepStrictEqual(L.kmeansAssign(X, end.M), end.r);
+    end.M.forEach((m, k) => {
+      const pts = X.filter((_, n) => end.r[n] === k);
+      if (pts.length) assert.ok(Math.hypot(m[0] - L.mean2(pts)[0], m[1] - L.mean2(pts)[1]) < 1e-12);
+    });
+  }
+  // the figure's bad start: two centres in one blob, one between the other two, stuck at L = 262.3
+  const bad = L.runKmeans(X, [[-3.5, 0.3], [-2.5, -0.3], [2.5, 0]]);
+  const good = L.runKmeans(X, [[-3, 0], [2.5, 2], [2.5, -2]]);
+  assert.ok(Math.abs(bad[bad.length - 1].loss - 262.3) < 0.05);
+  assert.ok(good[good.length - 1].loss < 66);
+});
+
+test("agglomerative: the eight-point example splits into rows by single link and columns by complete link", () => {
+  const P = [[0, 2], [1, 2], [0, 0], [1, 0], [2.5, 2], [3.5, 2], [2.5, 0], [3.5, 0]];
+  const single = L.agglomerate(P, "single"), complete = L.agglomerate(P, "complete");
+  assert.deepStrictEqual(L.cutTree(single, 8, 2), [0, 0, 1, 1, 0, 0, 1, 1]);
+  assert.deepStrictEqual(L.cutTree(complete, 8, 2), [0, 0, 0, 0, 1, 1, 1, 1]);
+  for (const m of [single, complete, L.agglomerate(P, "average")]) {
+    assert.strictEqual(m.length, 7);
+    for (let k = 1; k < m.length; k++) assert.ok(m[k].h >= m[k - 1].h - 1e-12);
+    assert.strictEqual(new Set(L.cutTree(m, 8, 8)).size, 8);
+    assert.strictEqual(new Set(L.cutTree(m, 8, 1)).size, 1);
+    const { order } = L.dendrogramLayout(m, 8);
+    assert.deepStrictEqual([...order].sort(), [0, 1, 2, 3, 4, 5, 6, 7]);
+  }
+  assert.ok(Math.abs(single[6].h - 2) < 1e-12 && Math.abs(complete[6].h - Math.hypot(3.5, 2)) < 1e-12);
+});
+
+test("Gaussian mixtures: the ML fit, contours, posteriors and EM on the note's figures", () => {
+  // mvnFit on the practice example: mean (1, 1), covariance diag(2/3, 2)
+  const f = L.mvnFit([[0, 0], [2, 0], [1, 3]]);
+  assert.ok(Math.abs(f.mu[0] - 1) < 1e-12 && Math.abs(f.mu[1] - 1) < 1e-12);
+  assert.ok(Math.abs(f.cov[0][0] - 2 / 3) < 1e-12 && Math.abs(f.cov[0][1]) < 1e-12 && Math.abs(f.cov[1][1] - 2) < 1e-12);
+  // the log density matches gauss2Pdf, and every contour point has quadratic form r^2
+  const cov = L.covFromEig(1, 0.25, 0.6), mu = [0.3, -0.2];
+  const pdf = L.gauss2Pdf(mu, cov);
+  for (const x of [[0, 0], [1, 2], [-1, 0.5]]) assert.ok(Math.abs(Math.exp(L.mvnLogPdf(x, mu, cov)) - pdf(x[0], x[1])) < 1e-12);
+  const [[a, b], [, d]] = cov, det = a * d - b * b;
+  for (const r of [1, 2, 3]) for (const [x, y] of L.mvnContour(mu, cov, r, 24)) {
+    const u = x - mu[0], v = y - mu[1];
+    assert.ok(Math.abs((d * u * u - 2 * b * u * v + a * v * v) / det - r * r) < 1e-9);
+  }
+  // the geyser fit: EM never lowers ln p, ends at -1128.8 against -1290.5 for one Gaussian
+  const X = L.geyserData();
+  assert.strictEqual(X.length, 272);
+  let prev = -Infinity;
+  for (const it of [1, 2, 5, 20, 200]) { const m = L.gmmFitEM(X, L.GEYSER_START, it); assert.ok(m.ll >= prev - 1e-9); prev = m.ll; }
+  const two = L.gmmFitEM(X, L.GEYSER_START);
+  assert.ok(Math.abs(two.ll + 1128.8) < 0.05);
+  assert.ok(Math.abs(L.gmmLogLik(X, { pi: [1], comps: [L.mvnFit(X)] }) + 1290.5) < 0.05);
+  // the marked eruption: nearest centre is the long one, posterior gives it to the short one
+  const post = L.gmmPosterior([2.2, 75], two);
+  assert.ok(Math.abs(post[0] + post[1] - 1) < 1e-12 && post[0] > 0.998);
+  const dist = two.comps.map((c) => Math.hypot(2.2 - c.mu[0], 75 - c.mu[1]));
+  assert.ok(Math.abs(dist[0] - 20.8) < 0.05 && Math.abs(dist[1] - 5.1) < 0.05);
+  // three overlapping groups: 26 of 220 points have no component above 0.9
+  const Y = L.threeGroups(), m3 = L.gmmFitEM(Y, L.THREE_START, 500);
+  assert.strictEqual(Y.map((y) => L.gmmPosterior(y, m3)).filter((p) => Math.max(...p) < 0.9).length, 26);
+  // Student-t: nu = 1 is the Cauchy, and large nu approaches the Gaussian
+  assert.ok(Math.abs(L.studentT(0, 1) - 1 / Math.PI) < 1e-12 && Math.abs(L.studentT(2, 1) - 1 / (5 * Math.PI)) < 1e-12);
+  assert.ok(Math.abs(L.studentT(1, 1e6) - Math.exp(-0.5) / Math.sqrt(2 * Math.PI)) < 1e-6);
+});
+
+test("binomial upper tail by the incomplete beta matches direct sums, and holds at ten million models", () => {
+  const brute = (N, m, e) => { let p = 0; for (let k = m; k <= N; k++) p += L.binomPmf(N, k, e); return p; };
+  for (const N of [1, 2, 7, 21, 120, 1001]) {
+    for (const e of [0.05, 0.3, 0.49, 0.5, 0.51, 0.9]) {
+      for (const m of [0, 1, Math.floor(N / 2) + 1, N, N + 1]) {
+        const a = L.binomUpperTail(N, m, e), b = Math.min(1, brute(N, Math.max(0, m), e));
+        assert.ok(Math.abs(a - b) <= 1e-10 * Math.max(b, 1e-300) + 1e-14, `N=${N} m=${m} e=${e}: ${a} vs ${b}`);
+      }
+    }
+  }
+  // exactly one half: an odd vote is wrong half the time at every N (log-gamma at 1e7 limits this to ~1e-8)
+  for (const N of [1, 101, 100001, 10000001]) assert.ok(Math.abs(L.majorityWrong(N, 0.5) - 0.5) < 1e-7);
+  // 49.9% and 50.1% around a million models (normal approximation: Phi(-2) = 0.02275)
+  assert.ok(Math.abs(L.majorityWrong(1000001, 0.499) - 0.0227) < 2e-4);
+  assert.ok(Math.abs(L.majorityWrong(1000001, 0.501) - 0.9773) < 2e-4);
+  assert.ok(L.majorityWrong(10000001, 0.499) < 1e-9);
+});
+
+test("vote share bars: total mass 1, no bar straddles one half, and the wrong bars hold the vote's error", () => {
+  for (const [N, e, s] of [[1, 0.3, 0], [21, 0.3, 0], [21, 0.3, 0.4], [151, 0.49, 0], [10001, 0.499, 0], [1000001, 0.499, 0], [1000001, 0.5, 0], [1000001, 0.3, 0], [10000001, 0.501, 0.2]]) {
+    const { bars, lo, hi } = L.voteShareBars(N, e, s);
+    assert.ok(lo <= 0.5 && hi >= 0.5, "the window always shows one half");
+    const tot = bars.reduce((t, b) => t + b.mass, 0);
+    assert.ok(Math.abs(tot - 1) < 1e-8, `N=${N} total ${tot}`);
+    const wrong = bars.filter((b) => b.wrong).reduce((t, b) => t + b.mass, 0);
+    assert.ok(Math.abs(wrong - L.majorityWrong(N, e, s)) < 1e-8);
+    for (const b of bars) assert.ok(b.wrong ? b.lo >= 0.5 - 0.5 / N : b.hi <= 0.5 + 0.5 / N);
+  }
+});
+
+test("siamese encoder: gradient matches finite differences, pull-only collapses, pull and push keeps images apart", () => {
+  const V = L.sslViews(3);
+  assert.strictEqual(V.length, 12);
+  for (const push of [false, true]) {
+    const W0 = [[0.55, 0.15, 0.6], [-0.1, 0.5, -0.55]], lr = 1e-4;
+    const W1 = L.trainSiamese(V, { steps: 1, lr, push, W0 })[1].W;
+    const f = (W) => { const l = L.sslLosses(W, V); return l.sim + (push ? l.dsim : 0); };
+    for (let r = 0; r < 2; r++) for (let k = 0; k < 3; k++) {
+      const h = 1e-6, Wp = W0.map((x) => x.slice()), Wm = W0.map((x) => x.slice());
+      Wp[r][k] += h; Wm[r][k] -= h;
+      const num = (f(Wp) - f(Wm)) / (2 * h), ana = (W0[r][k] - W1[r][k]) / lr;
+      assert.ok(Math.abs(num - ana) < 1e-5 * Math.max(1, Math.abs(num)), `push=${push} W[${r}][${k}]: ${num} vs ${ana}`);
+    }
+  }
+  const pull = L.trainSiamese(V, { push: false }), both = L.trainSiamese(V, { push: true });
+  // the figure's numbers: start, end of pull-only, end of pull and push
+  assert.ok(Math.abs(pull[0].spread - 0.791) < 5e-4 && Math.abs(pull[0].expo - 0.814) < 5e-4);
+  assert.ok(pull[300].spread < 0.02 && pull[300].sim < 1e-4 && pull[300].dsim > 0.95);
+  assert.ok(Math.abs(both[300].spread - 0.672) < 5e-4 && Math.abs(both[300].expo - 0.101) < 5e-4);
+  // with the push, the two views of an image end closer than any two different images
+  const Z = V.map((v) => L.sslEncode(both[300].W, v.x));
+  let maxSame = 0, minDiff = Infinity;
+  for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
+    const d = Math.hypot(Z[i][0] - Z[j][0], Z[i][1] - Z[j][1]);
+    if (V[i].img === V[j].img) maxSame = Math.max(maxSame, d); else minDiff = Math.min(minDiff, d);
+  }
+  assert.ok(maxSame < minDiff, `${maxSame} vs ${minDiff}`);
+});
+
+test("InfoNCE: probabilities sum to 1, uniform similarities give log(2N - 1), low temperature favours the hardest negative", () => {
+  const negs = [0.6, 0.3, 0.1, 0, -0.2, -0.5];
+  for (const t of [0.05, 0.1, 0.5, 1, 2]) {
+    const r = L.infonce(0.8, negs, t);
+    assert.ok(Math.abs(r.p.reduce((a, b) => a + b, 0) - 1) < 1e-12);
+    assert.ok(Math.abs(r.loss + Math.log(r.p[0])) < 1e-12);
+  }
+  // a collapsed encoder: every similarity 1, so the loss is log of the number of candidates
+  assert.ok(Math.abs(L.infonce(1, Array(510).fill(1), 0.1).loss - Math.log(511)) < 1e-12);
+  const t1 = L.infonce(0.8, negs, 1), t01 = L.infonce(0.8, negs, 0.1);
+  assert.ok(Math.abs(t1.loss - 1.389) < 5e-4 && Math.abs(t01.loss - 0.134) < 5e-4);
+  // share of the push on the hardest negative, among negatives only
+  const share = (r) => r.p[1] / r.p.slice(1).reduce((a, b) => a + b, 0);
+  assert.ok(Math.abs(share(t1) - 0.272) < 5e-3 && share(t01) > 0.94);
+});

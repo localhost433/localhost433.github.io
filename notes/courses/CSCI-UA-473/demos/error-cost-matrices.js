@@ -3,9 +3,9 @@ function _extends() { return _extends = Object.assign ? Object.assign.bind() : f
 import React, { useRef } from "react";
 import { useClassColors, Figure, FigureSvg, TableGrid, Lines, Arrow, useTypeset, useWidth } from "@course";
 
-/* The fingerprint error measure, costed two ways (note 04, L4 slide 34).
+/* The fingerprint error measure, costed two ways (note 04).
 
-   The deck builds this in three clicks: the confusion structure, then the
+   The lecture builds this in three steps: the confusion structure, then the
    supermarket's costs, then the bank's. The note reproduces all three as markdown
    tables, which renders the numbers accurately and the point invisibly — that the
    two matrices are the same classifier with opposite fears. Shading each cell by

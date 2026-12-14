@@ -2,7 +2,7 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetrics } from "@course/logic";
 
-/* One threshold, four counts, every metric, and the ROC (note 07, L7 slides 25-33).
+/* One threshold, four counts, every metric, and the ROC (note 07).
 
    The model's scores s = w.x are unit-variance normals at -d/2 for the negatives and
    +d/2 for the positives; the model outputs sigma(s), so the threshold slider moves
@@ -13,7 +13,7 @@ import { logit, sigmoid, binormalRates, binormalAuc, confusionCounts, classMetri
    The prevalence control is the point of the figure. Move it and the ROC curve, the
    AUC, sensitivity and specificity stay put, because each is a fraction of one column
    of the matrix. Precision and accuracy move, because they mix the columns. The COVID
-   preset puts slide 35's test on this model: d = 2.563 makes sensitivity and
+   preset puts the lecture's COVID test on this model: d = 2.563 makes sensitivity and
    specificity both 0.90 at theta = 0.5, and at 1% prevalence precision reads 1/12.
 
    It opens on a question about that control: drop prevalence from 10% to 0.1%, what
@@ -170,7 +170,7 @@ export default function App() {
         <button type="button" {...btn()} onClick={() => { setPi(0); setTheta(0.99); }}>0.1%, flag no one</button>
         <button type="button" {...btn()} onClick={() => { setPi(1); setD(D_COVID); setTheta(0.5); }}>The COVID test</button>
         <button type="button" {...btn()} onClick={() => {
-          // Slide 32: the most specific threshold that still has sensitivity 0.95.
+          // The most specific threshold that still has sensitivity 0.95.
           const tt = d / 2 - 1.6448536;
           setTheta(Math.min(0.99, Math.max(0.01, Math.round(sigmoid(tt) * 100) / 100)));
         }}>Sensitivity 0.95</button>

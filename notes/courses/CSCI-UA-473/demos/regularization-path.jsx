@@ -2,7 +2,7 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, regressionSample, regPath, logSpace, argmin } from "@course/logic";
 
-/* Coefficient paths under ridge and lasso (note 05, after the closing slide of FML05).
+/* Coefficient paths under ridge and lasso (note 05, after the ridge-vs-lasso figure).
 
    The ridge-vs-lasso figure shows WHY the lasso zeroes a coefficient - the corner - in
    two parameters. This one shows WHAT that does to a real coefficient vector as lambda

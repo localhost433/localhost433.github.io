@@ -2,9 +2,9 @@
 import { mcq } from "@course";
 
 /* Note 01 practice. Keyed to misreadings the intro invites: which definition is
-   operational, what separates the two fruit-sorter designs, what the stock slide says
-   about data, where the course map files mixture models, and the lesson of the
-   failures slides. */
+   operational, what separates the two fruit-sorter designs, what the stock claim about
+   data, where the course map files mixture models, and the lesson of the
+   failure stories. */
 
 export default mcq({
   questions: [{

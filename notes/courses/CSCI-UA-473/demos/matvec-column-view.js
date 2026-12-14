@@ -2,11 +2,11 @@
 import React from "react";
 import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useReveal, useTypeset, useWidth } from "@course";
 
-/* Ax as a linear combination of the columns of A (note 02, L2 slides 12 and 14).
+/* Ax as a linear combination of the columns of A (note 02).
 
-   The deck gives the rule abstractly on slide 14 — y = Σ xᵢaᵢ — two slides after
-   the concrete IT-spending example on slide 12, and the note points out that these
-   are two readings of one operation. Drawn on the deck's own numbers, the rule
+   The lecture gives the rule abstractly — y = Σ xᵢaᵢ — after
+   the concrete IT-spending example, and the note points out that these
+   are two readings of one operation. Drawn on the lecture's own numbers, the rule
    stops being notation: the answer column is literally the first column scaled by
    the desktop price plus the second scaled by the laptop price.
 
@@ -14,7 +14,7 @@ import { useClassColors, Figure, FigureSvg, TableGrid, Bracket, Lines, TeX, useR
    each column is picked out, scaled by its own price, and only then added, so the
    "linear combination" is something you watch happen rather than a caption under a
    finished equation. One beat per operand — splitting the two scaled columns apart
-   is the difference between an animation and a slide that fades in. */
+   is the difference between an animation and a diagram that fades in. */
 
 const A = [[2, 4], [1, 5], [3, 5], [2, 7]];
 const X = [1000, 3000];

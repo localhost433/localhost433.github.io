@@ -4,8 +4,7 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { rng, logisticSample, logisticEin, logisticNewton, descend, separable1D } from "@course/logic";
 
-/* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07,
-   L7 slides 12-20).
+/* Batch, stochastic and mini-batch descent on one logistic-regression loss (note 07).
 
    One input plus the bias, so w = [w0, w1] and E_in is a surface over a plane: the
    left panel is its contours, the three paths are drawn on top. The right panel is

@@ -1,8 +1,8 @@
 /* AUTO-GENERATED from practice-07.jsx by `npm run build:artifacts`. Do not edit. */
 import { mcq } from "@course";
 
-/* Note 07 practice. Keyed to the places the deck is easiest to misread: the two
-   cross-entropy forms, slide 15's sign, what SGD does at a fixed rate, separable data,
+/* Note 07 practice. Keyed to the places the lecture is easiest to misread: the two
+   cross-entropy forms, the sign in the gradient, what SGD does at a fixed rate, separable data,
    data snooping, what prevalence does and does not change, AUC below one half, the
    cost-derived threshold, the COVID example as a precision, and the gradient read as
    a weighted PLA. */

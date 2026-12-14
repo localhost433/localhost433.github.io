@@ -5,7 +5,7 @@ import { useClassColors, Figure, FigureSvg, Sym, Lines, useWidth, useSteps, Step
 
    The lecture builds this one line at a time: the bank's first question and its
    answer, the second and its answer, then "can we ask something in the middle?"
-   alone on the slide before the third question appears. The figure keeps that
+   alone on screen before the third question appears. The figure keeps that
    order and lets the reader click through it. Each card draws what its model does
    to the signal s = w.x: sign(s) jumps between -1 and +1, s itself runs off both
    ends, and the logistic sigma(s) is a smooth climb from 0 to 1. The third card

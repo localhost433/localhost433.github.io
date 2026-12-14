@@ -5,7 +5,7 @@ import { useClassColors, Figure, FigureSvg, Lines, TeX, Arrow, useTypeset } from
 /* The regularized ERM objective, part by part (note 00).
 
    Note 00 is the supplement written in Cho's notation — M, M⋆, Δ, C(M), ℋ — while
-   every lecture note is in the deck's — h, f, ℓ, ℍ, E_in. The note opens by saying
+   every lecture note is in the lectures' — h, f, ℓ, ℍ, E_in. The note opens by saying
    to translate before mixing them, and then gives the objective as three display
    equations built up in sequence. This is that build as one labelled object, with
    the translation attached to each piece rather than left as a table the reader has

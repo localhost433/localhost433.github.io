@@ -13,13 +13,12 @@ after looking at the data is data snooping.
 [Note 12](note.html?course=CSCI-UA-473&note=12-kernels)'s kernels made enormous feature
 spaces affordable, but the kernel and its width are still chosen before training starts.
 
-The lecture opens on a data set where neither approach looks promising: red and blue points in
+Take a data set where neither approach looks promising: red and blue points in
 the plane whose classes interleave along a zigzag running from the top left to the bottom
 right. No line comes close. A polynomial transform would have to guess the zigzag's degree, and
-a Gaussian kernel would have to guess its scale. The lecture's picture shows the boundary a
-**neural network** draws instead, following every turn of the zigzag.
+a Gaussian kernel would have to guess its scale.
 
-A neural network removes the guess. Its first layers compute features of the input, its last
+A **neural network** follows every turn of the zigzag without that guess. Its first layers compute features of the input, its last
 layer is a linear model on those features, and gradient descent adjusts both at once, so the
 features are learned from the same data as the classifier. This note builds that model from a
 single unit, shows what one hidden layer adds, and then derives the algorithm that makes training it
@@ -27,7 +26,7 @@ affordable, **backpropagation**.
 
 ### Eight decades of neural networks
 
-The ideas are old. The lecture's timeline:
+The ideas are old:
 
 | Year | Who | What |
 |---|---|---|
@@ -39,10 +38,10 @@ The ideas are old. The lecture's timeline:
 | 1986 | Rumelhart, Hinton and Williams | the backpropagation algorithm |
 | 1998 | LeCun et al. | gradient-based learning for document recognition |
 
-Research then went quiet for long stretches. The lecture gives four reasons: a lack of
-understanding of why the models worked, of large data sets, of hardware fast enough to train
-them, and of software that made building one easy. All four have since been supplied, which is
-why the rest of the course spends three lectures on deep learning.
+Research then went quiet for long stretches. Four things were missing: an understanding of
+why the models worked, large data sets, hardware fast enough to train them, and software that
+made building one easy. All four have since been supplied, which is why deep learning gets
+three notes in this course.
 
 > **Beyond the lecture.** Fukushima's 1975 network was the *cognitron*, a layered
 > self-organizing network. His convolutional design, the *neocognitron*, came in 1979-80. The
@@ -58,8 +57,8 @@ brain learns. The human brain has about 100 billion neurons, each with about 100
 connections.
 
 McCulloch and Pitts simplified this into a unit of computation. Their purpose was to
-understand what *networks* of simple units could do, not to model a real cell. The lecture's
-unit takes five inputs:
+understand what *networks* of simple units could do, not to model a real cell. A unit with
+five inputs computes
 
 $$
 z_1 = \gamma\Big(\sum_{i=1}^{5} w_i x_i + b\Big).
@@ -70,7 +69,7 @@ function** $\gamma$ turns the sum into the unit's output $z_1$. With the course'
 $x_0 = 1$ and $w_0 = b$, the sum is the signal $s = w^{\mathsf T}x$ of note 7, so a neuron is
 $\gamma(w^{\mathsf T}x)$.
 
-The activation is where the threshold lives. The lecture lists four:
+The activation is where the threshold lives. Four are common:
 
 | Name | $\gamma(s)$ | Range | Slope $\gamma'(s)$ |
 |---|---|---|---|
@@ -81,8 +80,8 @@ The activation is where the threshold lives. The lecture lists four:
 
 Two of these are old friends. With the threshold (written as $\operatorname{sign}$ and
 $\pm 1$ outputs) the unit is note 3's perceptron. With the sigmoid it is note 7's logistic
-regression, a soft threshold. The lecture describes a sigmoid unit's output over the input
-plane as a **cliff**: flat near 0 on one side of the line $w^{\mathsf T}x = 0$, flat near 1 on the
+regression, a soft threshold. A sigmoid unit's output over the input plane is a
+**cliff**: flat near 0 on one side of the line $w^{\mathsf T}x = 0$, flat near 1 on the
 other. The weights and bias set where the cliff sits and how steep it is (a larger
 $\lVert w\rVert$ makes it steeper), and learning means moving the cliff to the right place.
 
@@ -146,12 +145,12 @@ circle, on four points.
 The fix is a second layer. Put two threshold units between the inputs and the output, a
 **hidden layer** (hidden because the training data never says what those units should
 output), and feed the output unit their results instead of the raw inputs. Step through the
-lecture's network one unit at a time:
+network one unit at a time:
 
 ```artifact src=demos/xor-hidden-layer.jsx
 ```
 
-The two hidden units are the lecture's:
+The two hidden units are:
 
 - weights $1, 1$: the sum reaches 1 unless both inputs are off, so this unit is **OR**;
 - weights $0.5, 0.5$: the sum reaches 1 only at $(1, 1)$, so this unit is **AND**.
@@ -170,18 +169,18 @@ weights can be learned.
 > **Beyond the lecture.** With the "$\ge 1$" test every boundary in this network passes
 > exactly through data points: $(1, 0)$ and $(0, 1)$ lie on OR's line $x_1 + x_2 = 1$, $(1, 1)$
 > lies on AND's line $x_1 + x_2 = 2$, and the hidden point $(0, 1)$ lies on the output's line.
-> They count as firing only because the test is $\ge$. The lecture's drawing puts the two
+> They count as firing only because the test is $\ge$. A drawing would put the two
 > lines strictly between the points, which corresponds to thresholds such as $0.5$ for OR
 > and $1.5$ for the sum $x_1 + x_2$ in the AND unit: in
 > [note 11](note.html?course=CSCI-UA-473&note=11-support-vector-machines)'s terms, the
-> lecture's weights have zero margin, and any threshold strictly between the points would
+> weights above have zero margin, and any threshold strictly between the points would
 > work.
 
 ## The multi-layer perceptron
 
 Stacking units this way, with smooth activations so that the network can be trained, gives
-the **multi-layer perceptron** (MLP). The lecture follows Bishop's *Pattern Recognition and
-Machine Learning* (PRML) and its notation. A network with $D$ inputs, $M$ hidden units and $K$
+the **multi-layer perceptron** (MLP). The notation here follows Bishop's *Pattern Recognition
+and Machine Learning* (PRML). A network with $D$ inputs, $M$ hidden units and $K$
 outputs computes, for each hidden unit $j = 1, \dots, M$,
 
 $$
@@ -229,7 +228,7 @@ The same network goes by three names, depending on what is counted:
 | two-layer network | layers of trainable weights, $w^{(1)}$ and $w^{(2)}$ |
 | three-layer network | layers of units: input, hidden, output |
 
-The lecture, and PRML, count layers of weights, so "two-layer network" means one hidden layer.
+PRML counts layers of weights, so "two-layer network" means one hidden layer.
 
 ### Networks that are not layered
 
@@ -241,7 +240,7 @@ $y_1$. What every such network has in common is that its connections form a **di
 graph** (DAG): arrows run from inputs toward outputs, and following them never leads back to
 a unit already visited. Such a network is called **feed-forward**. A network with a cycle,
 where a unit's output eventually feeds back into its own input, is no longer feed-forward;
-those are **recurrent** networks, outside this lecture.
+those are **recurrent** networks, covered in note 15.
 
 ### Why must $\gamma$ be non-linear?
 
@@ -260,9 +259,9 @@ which is also why the syllabus files these lectures under "non-linear parametric
 
 ## How much can such a network represent?
 
-The lecture states the result that justifies the whole enterprise: a two-layer network can
-approximate any function, which is why it is called a **universal approximator**. The
-argument it sketches (from Russell and Norvig) builds any surface out of sigmoid cliffs:
+A two-layer network can approximate any function, which is why it is called a **universal
+approximator**, and that result justifies the whole enterprise. The argument sketched by
+Russell and Norvig builds any surface out of sigmoid cliffs:
 
 1. Two cliffs facing opposite ways make a **ridge**. In one dimension,
    $\sigma\big(5(x + 1)\big) - \sigma\big(5(x - 1)\big)$ is $0.987$ at $x = 0$, $0.500$ at
@@ -287,7 +286,7 @@ bumps of a fixed width takes a number of bumps that grows exponentially in $D$.
 
 ## What should the network minimize?
 
-From here on the lecture switches notation to PRML's, so watch the letters. The training set
+From here on the notation is PRML's, so watch the letters. The training set
 is $D = \{(x^1, t^1), \dots, (x^N, t^N)\}$: $t^i$ is the **target** (the label earlier
 notes called $y^i$), and $y(x, w)$ is the network's output for input $x$ under all its weights
 $w$. The loss is written $E(w)$, the in-sample error $E_{\text{in}}$ of earlier notes.
@@ -331,7 +330,7 @@ $$
 \frac{1}{\beta_{\text{ML}}} = \frac1N \sum_{i=1}^{N} \big[y(x^i, w_{\text{ML}}) - t^i\big]^2,
 $$
 
-the average squared residual. The lecture calls the sum of squares "the mean squared error"
+the average squared residual. The sum of squares is often called "the mean squared error"
 although it has no $\frac1N$; as in note 7, the constant does not move the minimizer.
 
 ### Classification: Bernoulli and categorical targets
@@ -424,8 +423,8 @@ one forward and one backward pass.
 
 ## Backpropagation: the chain rule, organized
 
-Backpropagation is a message-passing algorithm with two passes over the network. The lecture
-describes it for a general unit $j$ that receives values $z_i$ from the units (or inputs)
+Backpropagation is a message-passing algorithm with two passes over the network. It is easiest
+to state for a general unit $j$ that receives values $z_i$ from the units (or inputs)
 before it:
 
 $$
@@ -479,9 +478,9 @@ $$
 
 The output's delta is the prediction minus the target.
 
-> **Beyond the lecture.** The lecture writes
-> $\delta_k^2 = \partial\big(\lVert y_k - t_k\rVert^2\big)/\partial y_k = y_k - t_k$. Two
-> steps are compressed there. Without the $\tfrac12$ in front of the square the derivative is
+> **Beyond the lecture.** The output delta is sometimes written
+> $\delta_k^2 = \partial\big(\lVert y_k - t_k\rVert^2\big)/\partial y_k = y_k - t_k$, which
+> compresses two steps. Without the $\tfrac12$ in front of the square the derivative is
 > $2(y_k - t_k)$; the sum-of-squares loss above carries the $\tfrac12$ exactly so that the 2
 > cancels. And $\partial/\partial a_k$ equals $\partial/\partial y_k$ only because the output
 > activation is the identity. (The superscript 2 on $\delta_k^2$ and $a_k^2$ is the layer
@@ -512,14 +511,14 @@ downstream $\delta_k$ is sent back through $w_{kj}$, the results are added, and 
 by the unit's own slope. Once the output deltas are known, the hidden ones follow layer by layer
 in reverse.
 
-> **Beyond the lecture.** Three notation slips in this derivation:
+> **Beyond the lecture.** Three notation slips to avoid in this derivation:
 >
-> - The lecture justifies $\partial a_k / \partial z_j = w_{kj}$ with "since $a_k^2 = w_{kj}^2 z_j$".
->   The pre-activation is the sum $a_k = \sum_j w_{kj} z_j$; only one of its terms involves
->   $z_j$, which is why the derivative is $w_{kj}$.
-> - The hidden activation was $\gamma$ in the network's definition, but the backpropagation
->   formulas write $\sigma'(a_j)$. They assume sigmoid hidden units; for any other activation,
->   use that activation's slope.
+> - Justifying $\partial a_k / \partial z_j = w_{kj}$ with "since $a_k^2 = w_{kj}^2 z_j$"
+>   skips a step. The pre-activation is the sum $a_k = \sum_j w_{kj} z_j$; only one of its
+>   terms involves $z_j$, which is why the derivative is $w_{kj}$.
+> - The hidden activation is $\gamma$ in the network's definition, but the backpropagation
+>   formulas are sometimes written with $\sigma'(a_j)$. That assumes sigmoid hidden units; for
+>   any other activation, use that activation's slope.
 > - The weight-gradient formula is written $\delta_j x_i$ in one place and $\delta_j z_i$ in
 >   another. They agree: for a first-layer weight, the sending value $z_i$ is the input $x_i$.
 
@@ -536,7 +535,7 @@ For one training example:
 
 For a batch, repeat for each example and add the gradients. Each pass touches every weight a fixed number of times, so the whole gradient costs a small constant multiple of one forward pass, against $2W$ forward passes for finite differences.
 
-Here it is with numbers: a network with two inputs, two sigmoid hidden units and one linear
+The figure runs the algorithm on a network with two inputs, two sigmoid hidden units and one linear
 output, trained on one example with the squared loss. Before the fifth step, decide which
 hidden unit will get the larger $\delta$ in size, and whether the two will share a sign.
 
@@ -575,7 +574,7 @@ $-y_i x_i\,\sigma(-y_i\,w^{\mathsf T}x_i)$, rewritten for $\{0, 1\}$ labels.
 </details>
 
 Nothing in the derivation used the network's layered shape: any DAG of differentiable units
-works, processed in reverse order of the forward pass. The lecture adds that the same technique
+works, processed in reverse order of the forward pass. The same technique
 computes other derivatives, such as the **Jacobian** (the derivatives of the outputs with
 respect to the inputs) and the **Hessian** (the second derivatives of the error with respect to
 the weights). Lab 6 (10/23) uses PyTorch's **autograd**, which records the computation graph of
@@ -584,7 +583,7 @@ any expression during the forward pass and runs exactly this backward pass over 
 ## A network with this many weights will overfit: regularization
 
 A network with tens of thousands of weights can fit its training set far too well, the
-overfitting of note 6. The lecture gives three remedies.
+overfitting of note 6. Three remedies are standard.
 
 ### Weight decay
 
@@ -605,11 +604,11 @@ the name comes from. [Note 9](note.html?course=CSCI-UA-473&note=09-probabilistic
 reading also carries over: the penalty is a Gaussian prior on the weights, and the minimizer is a
 MAP estimate.
 
-> **Beyond the lecture.** The lecture writes the penalty as $w^{\mathsf T}w$, with no
+> **Beyond the lecture.** The penalty is sometimes written as $w^{\mathsf T}w$, with no
 > regularization strength. Without a $\lambda$ there is nothing to tune, and the penalty's weight
 > relative to $E$ would depend on how $E$ happens to be scaled. PRML's form is the one above.
 
-Weight decay is a popular choice, but the lecture points out a flaw: it is not invariant to
+Weight decay is a popular choice, but it has a flaw: it is not invariant to
 rescaling or shifting the inputs or outputs. Take a network with sigmoid hidden units and a
 linear output,
 
@@ -634,7 +633,7 @@ weights cost what they did. The regularized fit therefore changes with the units
 happen to be measured in. A similar argument applies to rescaling the outputs, $y_k \to c y_k + d$,
 where the matching change multiplies the second-layer weights by $c$ and leaves the first layer alone.
 
-The lecture's better regularizer gives each layer its own strength,
+A better regularizer gives each layer its own strength,
 
 $$
 \frac{\lambda_1}{2}\sum_{w \in \mathbb W_1} w^2 + \frac{\lambda_2}{2}\sum_{w \in \mathbb W_2} w^2,
@@ -646,14 +645,14 @@ rescaling $\lambda_2$ undoes the effect of rescaling the outputs.
 
 > **Beyond the lecture.** The construction works only if the biases are left out of both
 > sums, as PRML specifies: the shift $b$ moves the biases by an amount that no rescaling of
-> $\lambda$ can compensate. The lecture's formula does not say which weights the sets contain.
+> $\lambda$ can compensate.
 
 ### Early stopping
 
 The second remedy uses note 6's validation set directly. Train with gradient descent, monitor the
 error on a held-out validation set as training proceeds, and stop as soon as the validation error
-starts to creep up. The lecture shows PRML's curves for a small regression problem over 50
-iterations. Training error falls the whole time and levels off. Validation error falls with it at
+starts to creep up. In PRML's curves for a small regression problem over 50
+iterations, training error falls the whole time and levels off. Validation error falls with it at
 first, reaches its minimum around iteration 28, and then rises slowly. The weights at the
 minimum are the ones to keep.
 
@@ -669,7 +668,7 @@ therefore trains a different thinned network, a random subset of the full one. N
 any particular other unit being present, so the network cannot build fragile co-adapted
 features, and the final network behaves like an average over the many thinned ones.
 
-> **Beyond the lecture.** The lecture describes training only. At test time all units are kept,
+> **Beyond the lecture.** The description above covers training only. At test time all units are kept,
 > so a unit's input is larger on average than it was in training. The fix is to scale each unit's
 > output by the keep probability $1 - p$ at test time or, equivalently, to divide the surviving
 > units' outputs by $1 - p$ during training. PyTorch's `nn.Dropout(p)` does the latter, and does
@@ -681,22 +680,3 @@ features, and the final network behaves like an average over the many thinned on
 
 ```artifact src=demos/practice-13.jsx math
 ```
-
----
-
-> **About this note.** The lecture's outline has six parts: the motivation and history, the
-> artificial neuron and its activation functions, the XOR problem, the multi-layer perceptron
-> with its universal-approximation claim, training (losses and backpropagation), and
-> regularization (weight decay, early stopping, dropout). The syllabus splits the material over
-> 10/22 (motivation, perceptron, XOR, MLP, training) and 10/27 (backpropagation and
-> regularization); this note covers the whole lecture. The network equations, the losses, the
-> backpropagation derivation, the weight-decay invariance argument and the early-stopping curves
-> are adapted from Bishop's PRML, chapter 5; the universal-approximation picture is from Russell
-> and Norvig. Not covered: how to choose $M$ or the number of layers, initialization schemes and
-> optimizers beyond plain gradient descent, all of which the lecture leaves to the labs. The
-> worked numbers in the backpropagation figure were checked against finite differences.
->
-> Next up: Lab 6 (10/23) codes autograd and an MLP on MNIST with stochastic, mini-batch and
-> full-batch gradient descent and weight decay. The 10/27 lecture continues with backpropagation
-> and regularization, covered above, and 10/29 turns to convolutional neural networks and
-> backpropagation through them.

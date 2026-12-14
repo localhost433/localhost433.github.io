@@ -1,9 +1,9 @@
 import React, { useRef } from "react";
 import { useClassColors, Figure, FigureSvg, Box, Lines, Arrow, TeX, useTypeset, useWidth } from "@course";
 
-/* The bin-to-learning dictionary (note 04, L4 slides 16-20).
+/* The bin-to-learning dictionary (note 04).
 
-   The deck relabels one picture: a bin of marbles becomes the input space, a red
+   The lecture relabels one picture: a bin of marbles becomes the input space, a red
    marble becomes h(x) ≠ f(x), μ and ν become E_out and E_in. Note 04 carries that
    as running prose, which is the one form where a correspondence is hard to read —
    you have to hold both columns in your head at once. Drawn, it is a table with the

@@ -2,16 +2,16 @@ import React from "react";
 import { useClassColors, btn, readoutStyle, labelStyle, Plot, Predict } from "@course";
 import { mixturePdf, priorBoundary, sigmoid } from "@course/logic";
 
-/* Slide 20, with the prior it leaves out (note 10).
+/* The lecture's two-class figure, with the prior it leaves out (note 10).
 
-   The slide draws P(x | y = 0) and P(x | y = 1) and puts the boundary where they
+   The lecture draws P(x | y = 0) and P(x | y = 1) and puts the boundary where they
    cross. The Bayes rule compares P(x | y) P(y), so that crossing is the boundary
    only at P(y = 1) = 1/2. The top panel draws the two weighted curves, with the
    area each class loses to the other shaded heavily: their sum is the error rate.
    The bottom panel is the posterior P(y = 1 | x), which crosses 1/2 exactly where
    the weighted curves cross.
 
-   "Slide 20's curves" are two-bump mixtures shaped like the hand drawing: one
+   "The lecture's curves" are two-bump mixtures shaped like the hand drawing: one
    crossing at equal priors, three once class 1 is common enough for its small left
    bump to beat class 0 there. "Equal-width bells" are N(-1, 1) and N(1, 1), where
    the boundary is the single point (1/2) log(P(y=0) / P(y=1)) and the posterior is
@@ -20,7 +20,7 @@ import { mixturePdf, priorBoundary, sigmoid } from "@course/logic";
 const WMAX = 560, WMIN = 290, LO = -5, HI = 5;
 
 const SHAPES = {
-  slide: {
+  drawn: {
     label: "the lecture's curves",
     p0: mixturePdf([[0.7, -2, 0.9], [0.3, 0.9, 0.55]]),
     p1: mixturePdf([[0.12, -0.9, 0.45], [0.88, 2.3, 0.85]]),
@@ -148,7 +148,7 @@ const pct = (v) => (100 * v).toFixed(1) + "%";
 
 export default function App() {
   const C = useClassColors();
-  const [shape, setShape] = React.useState("slide");
+  const [shape, setShape] = React.useState("drawn");
   const [pi1, setPi1] = React.useState(0.5);
   const top = React.useRef(null), bot = React.useRef(null), wrap = React.useRef(null);
   const width = useWidth(wrap);
@@ -196,7 +196,7 @@ export default function App() {
           { text: "No boundary point" },
         ]}
         why="Three, at x = −1.28, −0.04 and 0.69. Class 1 wins between the first two, because its small left bump times 0.75 beats class 0's tail there, and wins again to the right of 0.69. The dashed line is the one crossing of the unweighted curves, at x = 1.22, and keeping it costs 17.8% error against 12.4% for the Bayes rule. The controls have moved to 3 : 1."
-        onReveal={() => { setShape("slide"); setPi1(0.75); }}
+        onReveal={() => { setShape("drawn"); setPi1(0.75); }}
       />
       <div style={row}>
         <span style={{ ...labelStyle(C), minWidth: "4.2em" }}>densities</span>
