@@ -1,8 +1,8 @@
 import React from "react";
-import { useColors, FigureSvg, Box, Arrow, Sym, btn, labelStyle, readoutStyle, MONO } from "@course";
+import { useColors, FigureSvg, Box, Arrow, Reserve, btn, labelStyle, readoutStyle, useWidth, MONO, FS } from "@course";
 import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic";
 
-/* Slide 34's coherence example (note 03; L3 slides 33-36, book §2.3.5), stepped.
+/* The lecture's coherence example (note 03), stepped.
    x = 2 is shared, y0 belongs to core 0, y1 and z1 to core 1; caches are
    write-back and both protocols are write-invalidate. Four cores are drawn
    although only two touch x: with two, a broadcast to everyone and a message to
@@ -12,29 +12,39 @@ import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic
 
 const MODE_LABEL = { none: "No protocol", snoop: "Snooping", directory: "Directory" };
 const STATE_WORD = { S: "shared", M: "modified", I: "invalid" };
-const CX = (i) => 16 + i * 176, CW = 160;
-const core = (i) => ({ x: CX(i), y: 8, w: CW, h: 46 });
-const cache = (i) => ({ x: CX(i), y: 78, w: CW, h: 42 });
-const BUS = { x: 16, y: 156, w: 3 * 176 + CW, h: 16 };
-const MEM = { x: 150, y: 214, w: 200, h: 46 };
-const DIR = { x: 372, y: 214, w: 260, h: 46 };
+
+// Geometry. Wide: four columns of 160 in a 720 viewBox. Narrow: columns of 72 in a 315
+// viewBox (about 312px of phone), the cache line and the directory entry on two or three
+// lines, so text stays at size instead of shrinking with the viewBox.
+function geometry(narrow) {
+  const step = narrow ? 79 : 176, CW = narrow ? 72 : 160, L = narrow ? 3 : 16;
+  const CX = (i) => L + i * step;
+  const ch = narrow ? 44 : 36;
+  const cache = (i) => ({ x: CX(i), y: 44, w: CW, h: ch });
+  const BUS = { x: L, y: 44 + ch + 26, w: 3 * step + CW, h: 14 };
+  const memY = BUS.y + BUS.h + 40;
+  const MEM = narrow ? { x: L, y: memY, w: 150, h: 42 } : { x: 150, y: memY, w: 200, h: 42 };
+  const DIR = narrow ? { x: L + 162, y: memY, w: 3 * step + CW - 162, h: 58 } : { x: 372, y: memY, w: 260, h: 42 };
+  return { CX, CW, cache, BUS, MEM, DIR, W: 2 * L + 3 * step + CW, H: memY + (narrow ? 58 : 42) + 6 };
+}
 
 // A label with a background-coloured halo, so it stays legible where it crosses a line.
 function Tag({ x, y, text, C, anchor = "middle" }) {
   return (
-    <text x={x} y={y} textAnchor={anchor} fontSize="11.5" fill={C.fg} stroke={C.bg} strokeWidth="4"
+    <text x={x} y={y} textAnchor={anchor} fontSize={FS.meta} fill={C.fg} stroke={C.bg} strokeWidth="4"
       strokeLinejoin="round" paintOrder="stroke">{text}</text>
   );
 }
 
-function Curve({ from, to, dip, C, tone = "acc", dash, label, dx = 0, dy = -4 }) {
+function Curve({ from, to, dip, C, tone = "acc", dash, label, dx = 0, dy = -4, at = 0.5 }) {
   const mx = (from[0] + to[0]) / 2;
   const d = `M${from[0]},${from[1]} Q${mx},${dip} ${to[0]},${to[1]}`;
-  // the curve's midpoint (t = 1/2 on a quadratic Bezier)
-  const px = 0.25 * from[0] + 0.5 * mx + 0.25 * to[0], py = 0.25 * from[1] + 0.5 * dip + 0.25 * to[1];
+  // the label sits at parameter `at` along the quadratic Bezier (the midpoint by default)
+  const a = (1 - at) * (1 - at), b = 2 * at * (1 - at), c = at * at;
+  const px = a * from[0] + b * mx + c * to[0], py = a * from[1] + b * dip + c * to[1];
   return (
     <g>
-      <path d={d} fill="none" stroke={C[tone]} strokeWidth="1.6" strokeDasharray={dash || undefined}
+      <path d={d} fill="none" stroke={C[tone]} strokeWidth="1.4" strokeDasharray={dash || undefined}
         markerEnd={`url(#fig-arrow-${tone})`} />
       {label ? <Tag x={px + dx} y={py + dy} text={label} C={C} /> : null}
     </g>
@@ -69,6 +79,9 @@ function narrate(mode, step) {
 
 export default function CoherenceWalkthrough() {
   const C = useColors();
+  const wrap = React.useRef(null);
+  const narrow = useWidth(wrap) < 560;
+  const { CX, CW, cache, BUS, MEM, DIR, W, H } = geometry(narrow);
   const [mode, setMode] = React.useState("none");
   const [k, setK] = React.useState(0);   // 0 = before time 0, k = after time k-1
   const [guess, setGuess] = React.useState({});   // mode -> the reader's prediction for z1
@@ -85,82 +98,132 @@ export default function CoherenceWalkthrough() {
   const events = step && !gated ? step.events : [];
   const busName = mode === "directory" ? "interconnect" : "bus";
 
-  const cacheLines = (l) => {
-    if (l.state === "I" && l.value === null) return [{ t: "no copy of x", size: 12.5, fill: C.muted }];
-    if (l.state === "I") return [{ t: `x = ${l.value}  invalid`, size: 12.5, mono: true, fill: C.muted }];
-    return [{ t: `x = ${l.value}  ${STATE_WORD[l.state]}`, size: 12.5, mono: true }];
-  };
   const cacheTone = (l) => {
     if (l.state === "I") return l.value === null ? "ghost" : "neg";
     if (l.state === "S" && l.value !== latest) return "neg";
-    return l.state === "M" ? "acc" : "plain";
+    return l.state === "M" ? "acc" : "ghost";
   };
+  const cacheLines = (l) => {
+    if (l.state === "I" && l.value === null) return [{ t: narrow ? "no copy" : "no copy of x", size: FS.small, fill: C.muted }];
+    const word = l.state === "S" && l.value !== latest ? "stale" : STATE_WORD[l.state];
+    const fill = l.state === "I" ? C.muted : C.fg;
+    return narrow
+      ? [{ t: `x = ${l.value}`, size: FS.small, mono: true, fill }, { t: word, size: FS.small, fill: C.muted }]
+      : [{ t: `x = ${l.value}  ${word}`, size: FS.small, mono: true, fill }];
+  };
+  const idle = narrow ? "not using x" : "(not using x)";
 
   const marks = [];
   events.forEach((e, j) => {
     const c = cache(e.core), cx = c.x + c.w / 2;
     // Under snooping every miss is itself a broadcast on the bus.
     if (mode === "snoop" && e.op === "read" && e.hit === false) {
-      marks.push(<Arrow key={"r" + j} from={[cx + 24, c.y + c.h]} to={[cx + 24, BUS.y - 2]} C={C} tone="muted" dash="4 3" width={1.4} />);
-      marks.push(<Tag key={"rt" + j} x={cx + 30} y={c.y + c.h + 22} text="read x" anchor="start" C={C} />);
+      marks.push(<Arrow key={"r" + j} from={[cx + 24, c.y + c.h]} to={[cx + 24, BUS.y - 2]} C={C} tone="muted" dash="4 3" width={1.3} />);
+      marks.push(<Tag key={"rt" + j} x={cx + 30} y={c.y + c.h + 17} text="read x" anchor="start" C={C} />);
     }
     if (e.op === "read" && e.hit === false && e.from === "memory") {
       const fx = MEM.x + MEM.w / 2 + (e.core === 0 ? -30 : 30);
-      marks.push(<Arrow key={"m" + j} from={[fx, MEM.y]} to={[cx, c.y + c.h + 2]} C={C} tone="pos" width={1.5} />);
+      marks.push(<Arrow key={"m" + j} from={[fx, MEM.y]} to={[cx, c.y + c.h + 2]} C={C} tone="pos" width={1.4} />);
       marks.push(<Tag key={"mt" + j} x={(fx + cx) / 2 + (e.core === 0 ? -8 : 8)} y={(MEM.y + c.y + c.h) / 2 + 22} text={`x = ${e.value}`} anchor={e.core === 0 ? "end" : "start"} C={C} />);
     } else if (e.op === "read" && e.hit === false) {
       const o = cache(0);
       if (mode === "directory") {
-        marks.push(<Curve key={"q" + j} from={[cx + 20, c.y + c.h]} to={[DIR.x + 70, DIR.y]} dip={200} C={C} tone="muted" dash="4 3" label="read x" dx={14} />);
-        marks.push(<Curve key={"f" + j} from={[DIR.x + 20, DIR.y]} to={[o.x + o.w / 2 - 30, o.y + o.h + 2]} dip={170} C={C} tone="muted" dash="4 3" label="forward" dy={14} />);
+        marks.push(<Curve key={"q" + j} from={[cx + 20, c.y + c.h]} to={[DIR.x + 70, DIR.y]} dip={DIR.y - 14} C={C} tone="muted" dash="4 3" label="read x" dx={14} />);
+        marks.push(<Curve key={"f" + j} from={[DIR.x + 20, DIR.y]} to={[o.x + o.w / 2 - 20, o.y + o.h + 2]} dip={BUS.y + 10} C={C} tone="muted" dash="4 3" label="forward" at={0.28} dy={-5} />);
       }
-      marks.push(<Curve key={"d" + j} from={[o.x + o.w - 20, o.y + o.h]} to={[c.x + 20, c.y + c.h + 2]} dip={BUS.y + 44} C={C} tone="pos" label={`x = ${e.value}`} dy={18} />);
+      marks.push(<Curve key={"d" + j} from={[o.x + o.w - 20, o.y + o.h]} to={[c.x + 20, c.y + c.h + 2]} dip={BUS.y + 40} C={C} tone="pos" label={`x = ${e.value}`} dy={16} />);
     } else if (e.op === "read" && e.hit) {
       const stale = cacheTone(caches[e.core]) === "neg";
-      marks.push(<Tag key={"h" + j} x={cx} y={c.y + c.h + 18} text={stale ? "hit, but on a stale copy" : "hit"} C={C} />);
+      marks.push(<Tag key={"h" + j} x={cx} y={c.y + c.h + 17} text={stale ? (narrow ? "stale hit" : "hit, but on a stale copy") : "hit"} C={C} />);
     } else if (e.op === "write" && mode === "snoop") {
-      marks.push(<Arrow key={"w" + j} from={[cx, c.y + c.h]} to={[cx, BUS.y - 2]} C={C} tone="acc" width={1.8} />);
-      marks.push(<Tag key={"wt" + j} x={BUS.x + 8} y={BUS.y + 32} text="broadcast: invalidate the line holding x" anchor="start" C={C} />);
+      marks.push(<Arrow key={"w" + j} from={[cx, c.y + c.h]} to={[cx, BUS.y - 2]} C={C} tone="acc" width={1.6} />);
+      marks.push(<Tag key={"wt" + j} x={BUS.x + 8} y={BUS.y + BUS.h + 18} text="broadcast: invalidate the line holding x" anchor="start" C={C} />);
       e.seenBy.forEach((i) => {
         const t = cache(i), tx = t.x + t.w / 2;
-        marks.push(<Arrow key={"s" + i} from={[tx, BUS.y]} to={[tx, t.y + t.h + 2]} C={C} tone="acc" dash="4 3" width={1.4} />);
+        marks.push(<Arrow key={"s" + i} from={[tx, BUS.y]} to={[tx, t.y + t.h + 2]} C={C} tone="acc" dash="4 3" width={1.3} />);
       });
     } else if (e.op === "write" && mode === "directory") {
-      marks.push(<Curve key={"w" + j} from={[cx - 20, c.y + c.h]} to={[DIR.x + 30, DIR.y]} dip={196} C={C} tone="acc" label="write x" dy={16} />);
+      marks.push(<Curve key={"w" + j} from={[cx - 20, c.y + c.h]} to={[DIR.x + 30, DIR.y]} dip={DIR.y - 18} C={C} tone="acc" label="write x" dy={16} />);
       e.seenBy.forEach((i) => {
         const t = cache(i);
-        marks.push(<Curve key={"i" + i} from={[DIR.x + 110, DIR.y]} to={[t.x + t.w / 2 + 30, t.y + t.h + 2]} dip={176} C={C} tone="acc" dash="4 3" label="invalidate" dx={40} dy={-2} />);
+        marks.push(<Curve key={"i" + i} from={[DIR.x + 110, DIR.y]} to={[t.x + t.w / 2 + 20, t.y + t.h + 2]} dip={BUS.y + 16} C={C} tone="acc" dash="4 3" label="invalidate" dx={narrow ? 24 : 40} dy={-2} />);
       });
     }
   });
 
+  const rule = { borderLeft: `3px solid ${C.border}`, padding: "2px 0 2px 12px", fontSize: FS.text, lineHeight: 1.5, margin: 0 };
+  // Every caption this mode can show, stacked, so the block keeps its tallest height from the start.
+  const wrongPick = (z) => `Not ${z === 8 ? 28 : 8}: z1 = ${z}. `;
+  const captionOf = (kk, pick) => {
+    const st = kk > 0 ? walk[kk - 1] : null;
+    return (
+      <p style={{ ...rule, borderLeftColor: kk === 3 && st && st.vars.z1 === 8 ? C.neg : C.border }}>
+        {kk === 3 && pick != null ? (pick === st.vars.z1 ? "Right. " : wrongPick(st.vars.z1)) : null}
+        {narrate(mode, st)}
+      </p>
+    );
+  };
+  const gateNode = (
+    <div style={{ ...rule, borderLeftColor: C.acc, display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
+      <span>Core 1 is about to run <span style={{ fontFamily: MONO }}>z1 = 4*x;</span> What will z1 be?</span>
+      {[8, 28].map((v) => (
+        <button key={v} type="button" {...btn()} onClick={() => setGuess({ ...guess, [mode]: v })}>{v}</button>
+      ))}
+    </div>
+  );
+  const picked = guess[mode] != null ? guess[mode] : null;
+  // the shown caption first, then every other caption as hidden padding for the height
+  const captionItems = [
+    { key: "cur", node: gated ? gateNode : captionOf(k, k === 3 ? picked : null) },
+    { key: "gate", node: gateNode },
+    ...[0, 1, 2, 3].map((kk) => ({ key: "k" + kk, node: captionOf(kk, null) })),
+    { key: "pad", node: captionOf(3, 99) },
+  ];
+  const readoutOf = (vv) => (
+    <p style={{ ...readoutStyle(C), margin: 0 }}>
+      y0 = {vv.y0 ?? "–"}   y1 = {vv.y1 ?? "–"}   z1 = {vv.z1 ?? "–"}
+      {vv.z1 != null ? (vv.z1 === 28 ? "   (4 × 7: core 1 saw the write)" : "   (4 × 2: core 1 used a stale x)") : ""}
+    </p>
+  );
+  const readoutItems = [
+    { key: "cur", node: readoutOf(vars) },
+    { key: "p28", node: readoutOf({ y0: 0, y1: 0, z1: 28 }) },
+    { key: "p8", node: readoutOf({ y0: 0, y1: 0, z1: 8 }) },
+  ];
+
+  const cell = { padding: narrow ? "1px 10px 1px 4px" : "2px 14px 2px 6px", whiteSpace: "nowrap" };
   return (
-    <div style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
+    <div ref={wrap} style={{ display: "flex", flexDirection: "column", gap: "10px", color: C.fg }}>
       <span data-artifact-title hidden>The lecture's coherence example, stepped</span>
       <h2 className="sr-only">The lecture's cache coherence example stepped through time on four cores, with no coherence protocol, with snooping, and with a directory.</h2>
       <div style={{ display: "flex", alignItems: "center", gap: "8px", flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>protocol</span>
         {COHERENCE_MODES.map((m) => (
-          <button key={m} type="button" {...btn(mode === m)} aria-pressed={mode === m}
-            onClick={() => setMode(m)}>{MODE_LABEL[m]}</button>
+          <button key={m} type="button" {...btn(mode === m)} onClick={() => setMode(m)}>{MODE_LABEL[m]}</button>
         ))}
         <span style={{ width: 8 }} />
-        <button type="button" {...btn(undefined, k === 0)} disabled={k === 0} onClick={() => setK(k - 1)}>◂ Back</button>
-        <button type="button" {...btn(undefined, k === 3)} disabled={k === 3} onClick={() => setK(k + 1)}>Next ▸</button>
-        <span style={{ ...labelStyle(C), minWidth: "8em" }}>{k === 0 ? "before time 0" : gated ? "about to run time 2" : `after time ${k - 1}`}</span>
+        <button type="button" {...btn(undefined, k === 0)} onClick={() => setK(k - 1)}>Back</button>
+        <button type="button" {...btn(undefined, k === 3)} onClick={() => setK(k + 1)}>Next</button>
+        <span style={{ ...labelStyle(C), minWidth: "11em" }}>{k === 0 ? "before time 0" : gated ? "about to run time 2" : `after time ${k - 1}`}</span>
       </div>
-      <div style={{ ...labelStyle(C), display: "flex", gap: "4px 14px", flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ color: C.fg }}>cache line:</span>
-        {[["acc", "modified (newer than memory)"], ["plain", "shared (clean copy)"], ["neg", "invalid or stale"]].map(([t, lbl]) => (
-          <span key={t} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
-            <span aria-hidden="true" style={{ width: 14, height: 11, borderRadius: 3, boxSizing: "border-box",
-              border: `1.4px ${t === "neg" ? "dashed" : "solid"} ${t === "plain" ? C.muted : C[t]}`,
-              background: t === "plain" ? "transparent" : C[t] + "24" }} />{lbl}
-          </span>
-        ))}
-      </div>
-      <div style={{ ...labelStyle(C), display: "flex", gap: "4px 14px", flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ color: C.fg }}>arrows:</span>
+
+      <table style={{ borderCollapse: "collapse", fontSize: narrow ? FS.small : FS.code, fontFamily: MONO, alignSelf: "flex-start" }}>
+        <thead>
+          <tr style={{ color: C.muted }}>
+            {["Time", "Core 0", "Core 1"].map((h) => <th key={h} style={{ ...cell, textAlign: "left", fontWeight: 400 }}>{h}</th>)}
+          </tr>
+        </thead>
+        <tbody>
+          {COHERENCE_PROGRAM.map((row, t) => (
+            <tr key={t} style={{ background: k === t + 1 ? C.border : "transparent" }} aria-current={k === t + 1 ? "step" : undefined}>
+              <td style={cell}>{t}</td>
+              {row.map((ins) => <td key={ins.core} style={{ ...cell, color: ins.op === "other" ? C.muted : C.fg }}>{ins.text}</td>)}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+
+      <div style={{ ...labelStyle(C), fontSize: FS.small, display: "flex", gap: "4px 14px", flexWrap: "wrap", alignItems: "center" }}>
         {[["pos", "solid", "data"], ["acc", "solid", "the write"], ["acc", "dashed", "its invalidations"], ["muted", "dashed", "read requests"]].map(([t, st, lbl]) => (
           <span key={lbl} style={{ display: "inline-flex", alignItems: "center", gap: 5 }}>
             <span aria-hidden="true" style={{ width: 18, borderTop: `2px ${st} ${C[t]}`, display: "inline-block" }} />{lbl}
@@ -168,70 +231,42 @@ export default function CoherenceWalkthrough() {
         ))}
       </div>
 
-      <table style={{ borderCollapse: "collapse", fontSize: 13, fontFamily: MONO, alignSelf: "flex-start" }}>
-        <thead>
-          <tr style={{ color: C.muted }}>
-            {["Time", "Core 0", "Core 1"].map((h) => <th key={h} style={{ textAlign: "left", padding: "2px 14px 2px 6px", fontWeight: 500 }}>{h}</th>)}
-          </tr>
-        </thead>
-        <tbody>
-          {COHERENCE_PROGRAM.map((row, t) => (
-            <tr key={t} style={{ background: k === t + 1 ? C.border : "transparent" }} aria-current={k === t + 1 ? "step" : undefined}>
-              <td style={{ padding: "2px 14px 2px 6px" }}>{t}</td>
-              {row.map((ins) => <td key={ins.core} style={{ padding: "2px 14px 2px 6px", color: ins.op === "other" ? C.muted : C.fg }}>{ins.text}</td>)}
-            </tr>
-          ))}
-        </tbody>
-      </table>
-
-      <FigureSvg viewBox="0 0 720 268" maxWidth={720}
+      <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={W}
         ariaLabel={`Four cores with private caches on a ${busName}, main memory below${mode === "directory" ? ", and a directory entry for x" : ""}. ${narrate(mode, step)}`}>
         {[0, 1, 2, 3].map((i) => {
           const ev = gated
-            ? (i === 1 ? { op: "read", text: "z1 = 4*x;  (next)" } : i === 0 ? { op: "other", text: "(not involving x)" } : null)
+            ? (i === 1 ? { op: "read", text: "z1 = 4*x;" } : i === 0 ? { op: "other", text: "(not involving x)" } : null)
             : events.find((e) => e.core === i);
+          const active = ev && ev.op !== "other";
+          const what = ev ? (ev.op === "other" ? idle : ev.text) : (i < 2 ? "" : idle);
+          const cx = CX(i) + CW / 2;
           return (
             <g key={i}>
-              <Box {...core(i)} C={C} tone={ev && ev.op !== "other" ? "fg" : "plain"} strokeWidth={ev && ev.op !== "other" ? 2.2 : 1.4}
-                lines={[{ t: `core ${i}`, size: 13, weight: 600 }, { t: ev ? ev.text : (i < 2 ? " " : "(not using x)"), size: 12, mono: true, fill: ev && ev.op !== "other" ? C.fg : C.muted }]} />
-              <line x1={CX(i) + CW / 2} y1={54} x2={CX(i) + CW / 2} y2={78} stroke={C.border} strokeWidth="1.2" />
-              <Box {...cache(i)} C={C} tone={cacheTone(caches[i])} dash={caches[i].state === "I" && caches[i].value !== null ? "4 3" : undefined}
-                lines={cacheLines(caches[i])} />
-              <line x1={CX(i) + CW / 2} y1={120} x2={CX(i) + CW / 2} y2={BUS.y} stroke={C.border} strokeWidth="1.6" />
+              <text x={cx} y={14} textAnchor="middle" fontSize={FS.code} fontWeight="600" fill={C.fg}>{`core ${i}`}</text>
+              <text x={cx} y={32} textAnchor="middle" fontSize={narrow ? FS.meta : FS.small} fontFamily={MONO} fill={active ? C.fg : C.muted}>{what}</text>
+              <Box {...cache(i)} C={C} tone={cacheTone(caches[i])} strokeWidth={1}
+                dash={cacheTone(caches[i]) === "neg" ? "4 3" : undefined} lines={cacheLines(caches[i])} />
+              <line x1={cx} y1={cache(i).y + cache(i).h} x2={cx} y2={BUS.y} stroke={C.border} strokeWidth="1" />
             </g>
           );
         })}
         <rect x={BUS.x} y={BUS.y} width={BUS.w} height={BUS.h} rx={4} fill={C.border} />
-        <text x={BUS.x + BUS.w - 8} y={BUS.y + 12.5} textAnchor="end" fontSize="11.5" fill={C.fg}>{busName}</text>
-        <line x1={MEM.x + MEM.w / 2} y1={BUS.y + BUS.h} x2={MEM.x + MEM.w / 2} y2={MEM.y} stroke={C.border} strokeWidth="1.2" />
-        <Box {...MEM} C={C} lines={[{ t: "main memory", size: 12.5, fill: C.muted }, { t: `x = ${memory}`, size: 13, mono: true }]} />
+        <text x={BUS.x + BUS.w - 8} y={BUS.y + 11} textAnchor="end" fontSize={FS.meta} fill={C.muted}>{busName}</text>
+        <line x1={MEM.x + MEM.w / 2} y1={BUS.y + BUS.h} x2={MEM.x + MEM.w / 2} y2={MEM.y} stroke={C.border} strokeWidth="1" />
+        <Box {...MEM} C={C} tone="ghost" strokeWidth={1} lines={[{ t: "main memory", size: FS.small, fill: C.muted }, { t: `x = ${memory}`, size: FS.code, mono: true, fill: C.fg }]} />
         {mode === "directory" && (
-          <Box {...DIR} C={C} tone="mid" lines={[
-            { t: "directory entry for x", size: 12.5, fill: C.muted },
-            { t: `sharers {${dir.sharers.join(", ")}}  owner ${dir.owner === null ? "–" : "core " + dir.owner}`, size: 12.5, mono: true }]} />
+          <Box {...DIR} C={C} tone="mid" strokeWidth={1} lines={narrow ? [
+            { t: "directory entry for x", size: FS.small, fill: C.muted },
+            { t: `sharers {${dir.sharers.join(", ")}}`, size: FS.small, mono: true },
+            { t: `owner ${dir.owner === null ? "–" : "core " + dir.owner}`, size: FS.small, mono: true }] : [
+            { t: "directory entry for x", size: FS.small, fill: C.muted },
+            { t: `sharers {${dir.sharers.join(", ")}}  owner ${dir.owner === null ? "–" : "core " + dir.owner}`, size: FS.small, mono: true }]} />
         )}
         {marks}
       </FigureSvg>
 
-      {gated ? (
-        <div style={{ border: `1px solid ${C.fg}`, borderRadius: 4, padding: "10px 12px", display: "flex", gap: 10, alignItems: "center", flexWrap: "wrap" }}>
-          <span style={{ fontSize: 14 }}>Core 1 is about to run <code style={{ fontFamily: MONO }}>z1 = 4*x;</code> Predict first: what will z1 be?</span>
-          {[8, 28].map((v) => (
-            <button key={v} type="button" {...btn()} onClick={() => setGuess({ ...guess, [mode]: v })}>{v}</button>
-          ))}
-        </div>
-      ) : (
-        <p style={{ margin: 0, fontSize: 14, lineHeight: 1.55 }}>
-          {k === 3 && guess[mode] != null ? (
-            <strong>{guess[mode] === vars.z1 ? "Right. " : `Not ${guess[mode]}: z1 = ${vars.z1}. `}</strong>
-          ) : null}
-          {narrate(mode, step)}
-        </p>
-      )}
-      <p style={{ ...readoutStyle(C), margin: 0 }}>
-        y0 = {vars.y0 ?? "–"}   y1 = {vars.y1 ?? "–"}   z1 = {vars.z1 ?? "–"}
-        {vars.z1 != null ? (vars.z1 === 28 ? "   (4 × 7: core 1 saw the write)" : "   (4 × 2: core 1 used a stale x)") : ""}
-      </p>
+      <Reserve at="cur" items={captionItems} />
+      <Reserve at="cur" items={readoutItems} />
     </div>
   );
 }

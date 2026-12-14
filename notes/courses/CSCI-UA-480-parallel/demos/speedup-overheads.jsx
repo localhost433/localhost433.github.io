@@ -1,39 +1,58 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, readoutStyle, labelStyle } from "@course";
+import { useColors, useWidth, Figure, FigureSvg, Sym, btn, labelStyle, MONO, FS } from "@course";
 import { OVERHEAD_SCENARIOS, overheadRun } from "@course/logic";
 
-/* Where the parallel run-time goes (note 06; L6 slides 5-6, book §2.6.1).
-   The deck's four pictures of one 100-unit serial job on four processors, drawn to
+/* Where the parallel run-time goes (note 06).
+   Four pictures of one 100-unit serial job on four processors, drawn to
    the same scale so the parallel run-time is the height of the tallest column. Each
    column splits into useful work (thread colour), overhead (hatched) and idle time
    waiting for the slowest core (dashed outline): the three things E hides in one
    number. The last scenario's split is an assumption, stated in the caption: the
-   slide gives only the four 50s. */
+   lecture gives only the four 50s. What S and E mean, and why speedup only sees the
+   tallest column, is the note's prose and table around the figure; the caption keeps
+   only what the drawing adds (the E x Tparallel line and the assumed split). */
 
 const U = 2.1;            // px per time unit
 const TOP = 26, BASE = TOP + 100 * U;
-const SERIAL_X = 40, CORE_X = 170, COL_W = 46, GAP = 22;
+// column layout: wide, and narrow (phones) so the labels keep their size
+// (WIDE is 502 units, NARROW 298, so text keeps about its size at 736 and 312px)
+const WIDE = { SERIAL_X: 20, CORE_X: 118, COL_W: 46, GAP: 22, RIGHT: 118, AX: 4 };
+const NARROW = { SERIAL_X: 4, CORE_X: 62, COL_W: 34, GAP: 8, RIGHT: 68, AX: 2 };
 
 export default function SpeedupOverheads() {
   const C = useColors();
   const [key, setKey] = React.useState("perfect");
+  const box = React.useRef(null);
+  const bw = useWidth(box);
+  const narrow = bw < 520, side = bw >= 690;
+  const { SERIAL_X, CORE_X, COL_W, GAP, RIGHT, AX } = narrow ? NARROW : WIDE;
   const sc = OVERHEAD_SCENARIOS[key];
   const r = overheadRun(sc);
   const y = (t) => BASE - t * U;
   const f = (v) => String(parseFloat(v.toFixed(2)));
+  const cellStyle = { display: "flex", flexDirection: "column", gap: 2, border: `1px solid ${C.border}`, borderRadius: 4, padding: "5px 10px", minWidth: 0 };
+  const stat = (label, value, sub) => (
+    <div style={{ ...cellStyle, flex: "1 1 0" }}>
+      <span style={{ fontSize: FS.small, color: C.muted }}>{label}</span>
+      <span style={{ fontFamily: MONO, fontSize: FS.value, lineHeight: 1.3 }}>{value}</span>
+      <span style={{ fontFamily: MONO, fontSize: FS.small, color: C.muted }}>{sub}</span>
+    </div>
+  );
 
   return (
     <Figure
       title="One 100-unit serial job and the same job split across four processors, with each processor's time divided into useful work, overhead and idle time, for the lecture's four scenarios."
-      caption="The lecture's four scenarios, drawn to one scale. Speedup only sees the tallest column: S = Tserial / Tparallel. Efficiency E = S / p is the share of the four columns that is useful work, and E × Tparallel is the average useful time per core, which is Tserial / p (book §2.6.1); everything above that line is lost to overhead or to waiting for the slowest core. Load imbalance and synchronization cost the same kind of thing, idle or wasted core time, and the last scenario, which the lecture calls closest to real parallel programs, pays both. Its split is our reading: the lecture gives only four columns of 50, and 30/20/40/10 of work plus 10 of synchronization each is one way to get there."
+      caption="The dotted line, E × Tparallel, is the average useful time per core (Tserial / p); everything above it is overhead or waiting for the slowest core. The last scenario's split is our reading: the lecture gives only four columns of 50, and 30/20/40/10 of work plus 10 of synchronization each is one way to get there."
     >
-      <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
+      <div style={{ display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
+        <span style={labelStyle(C)}>scenario</span>
         {Object.entries(OVERHEAD_SCENARIOS).map(([k, s]) => (
-          <button key={k} type="button" {...btn(key === k)} aria-pressed={key === k}
-            onClick={() => setKey(k)}>{s.label}</button>
+          <button key={k} type="button" {...btn(key === k)} onClick={() => setKey(k)}>{s.label}</button>
         ))}
       </div>
-      <FigureSvg viewBox={`0 0 ${CORE_X + 4 * (COL_W + GAP) + 150} ${BASE + 40}`} maxWidth={560} align="left"
+      <div ref={box} style={{ display: "flex", flexDirection: side ? "row" : "column", gap: 16, alignItems: side ? "center" : "stretch" }}>
+      <div style={{ flex: "1 1 0", minWidth: 0 }}>
+      <FigureSvg viewBox={`0 0 ${CORE_X + 4 * (COL_W + GAP) + RIGHT} ${BASE + 40}`} maxWidth={560} align="left"
         ariaLabel={`Serial run of 100 units. Four processors: ${r.cores.map((c, i) => `processor ${i + 1} does ${c.useful} useful, ${c.overhead} overhead, ${c.idle} idle`).join("; ")}. Parallel run-time ${r.tpar}, speedup ${f(r.S)}, efficiency ${f(r.E)}.`}>
         <defs>
           <pattern id="ovh" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
@@ -41,12 +60,12 @@ export default function SpeedupOverheads() {
             <line x1="0" y1="0" x2="0" y2="6" stroke={C.muted} strokeWidth="2.2" />
           </pattern>
         </defs>
-        <line x1={20} y1={BASE} x2={CORE_X + 4 * (COL_W + GAP)} y2={BASE} stroke={C.border} strokeWidth="1.2" />
-        <Sym x={20} y={TOP - 10} text="time ↑" size={11.5} fill={C.muted} />
+        <line x1={AX} y1={BASE} x2={CORE_X + 4 * (COL_W + GAP)} y2={BASE} stroke={C.border} strokeWidth="1.2" />
+        <Sym x={AX} y={TOP - 10} text="time ↑" size={FS.meta} fill={C.muted} />
 
-        <rect x={SERIAL_X} y={y(100)} width={COL_W + 10} height={100 * U} rx={3} fill={C.fg} opacity={0.18} stroke={C.fg} strokeWidth="1.2" />
+        <rect x={SERIAL_X} y={y(100)} width={COL_W + 10} height={100 * U} rx={2} fill={C.muted} opacity={0.22} />
         <Sym x={SERIAL_X + (COL_W + 10) / 2} y={y(100) + 16} text="100" size={12.5} fill={C.fg} anchor="middle" weight={600} />
-        <Sym x={SERIAL_X + (COL_W + 10) / 2} y={BASE + 17} text="1 processor" size={11.5} fill={C.muted} anchor="middle" />
+        <Sym x={narrow ? 0 : SERIAL_X + (COL_W + 10) / 2} y={BASE + 17} text="1 processor" size={FS.meta} fill={C.muted} anchor={narrow ? "start" : "middle"} />
 
         {r.cores.map((c, i) => {
           const x = CORE_X + i * (COL_W + GAP);
@@ -61,21 +80,34 @@ export default function SpeedupOverheads() {
           );
         })}
 
-        <line x1={CORE_X - 8} y1={y(r.tpar)} x2={CORE_X + 4 * (COL_W + GAP) - GAP + 8} y2={y(r.tpar)} stroke={C.fg} strokeWidth="1.3" strokeDasharray="6 3" />
-        <Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.tpar) + 4} text={`Tparallel = ${r.tpar}`} size={12} fill={C.fg} />
+        <line x1={CORE_X - 8} y1={y(r.tpar)} x2={CORE_X + 4 * (COL_W + GAP) - GAP + 8} y2={y(r.tpar)} stroke={C.fg} strokeWidth="1" strokeDasharray="6 3" />
+        {narrow
+          ? <><Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.tpar) - 14} text="Tparallel" size={12} fill={C.fg} /><Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.tpar) - 2} text={`= ${r.tpar}`} size={12} fill={C.fg} /></>
+          : <Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.tpar) - 3} text={`Tparallel = ${r.tpar}`} size={12} fill={C.fg} />}
         <line x1={CORE_X - 8} y1={y(r.usefulAvg)} x2={CORE_X + 4 * (COL_W + GAP) - GAP + 8} y2={y(r.usefulAvg)} stroke={C.muted} strokeWidth="1" strokeDasharray="2 3" />
-        {r.tpar !== r.usefulAvg ? <Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.usefulAvg) + 4} text={`E × Tpar = ${f(r.usefulAvg)}`} size={12} fill={C.muted} /> : null}
-        <Sym x={CORE_X + 1.5 * (COL_W + GAP) + COL_W / 2} y={BASE + 34} text="4 processors" size={11.5} fill={C.muted} anchor="middle" />
+        {r.tpar !== r.usefulAvg ? (narrow
+          ? <><Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.usefulAvg) + 12} text="E × Tpar" size={12} fill={C.muted} /><Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.usefulAvg) + 24} text={`= ${f(r.usefulAvg)}`} size={12} fill={C.muted} /></>
+          : <Sym x={CORE_X + 4 * (COL_W + GAP) - GAP + 14} y={y(r.usefulAvg) + 12} text={`E × Tpar = ${f(r.usefulAvg)}`} size={12} fill={C.muted} />) : null}
+        <Sym x={CORE_X + 1.5 * (COL_W + GAP) + COL_W / 2} y={BASE + 34} text="4 processors" size={FS.meta} fill={C.muted} anchor="middle" />
       </FigureSvg>
-
-      <div style={{ ...labelStyle(C), display: "flex", gap: "14px", flexWrap: "wrap", alignItems: "center" }}>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 14, height: 12, background: C.T[0], opacity: 0.85, borderRadius: 2, display: "inline-block" }} />useful work</span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" fill="url(#ovh)" stroke={C.muted} /></svg>overhead (sync)</span>
-        <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 14, height: 12, border: `1.1px dashed ${C.muted}`, boxSizing: "border-box", display: "inline-block" }} />idle, waiting for the slowest</span>
       </div>
-      <p style={{ ...readoutStyle(C), margin: 0, whiteSpace: "pre-wrap" }}>
-        {`S = 100 / ${r.tpar} = ${f(r.S)}     E = S / 4 = ${f(r.E)}\nper core, on average: ${f(r.usefulAvg)} useful, ${f(r.lostAvg)} lost to overhead and idling`}
-      </p>
+
+      <div style={{ flex: side ? "0 0 190px" : undefined, display: "flex", flexDirection: "column", gap: 14 }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+          {stat("speedup S", f(r.S), `100 / ${r.tpar}`)}
+          {stat("efficiency E", f(r.E), "S / 4")}
+          <div style={{ ...cellStyle, flex: "1 1 100%" }}>
+            <span style={{ fontSize: FS.small, color: C.muted }}>per core, on average</span>
+            <span style={{ fontSize: FS.text, lineHeight: 1.4 }}>{`${f(r.usefulAvg)} useful, ${f(r.lostAvg)} lost to overhead and idling`}</span>
+          </div>
+        </div>
+        <div style={{ ...labelStyle(C), display: "flex", flexDirection: side ? "column" : "row", gap: "4px 14px", flexWrap: "wrap", alignItems: side ? "flex-start" : "center" }}>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 14, height: 12, background: C.T[0], opacity: 0.85, borderRadius: 2, display: "inline-block" }} />useful work</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><svg width="14" height="12" aria-hidden="true"><rect width="14" height="12" fill="url(#ovh)" stroke={C.muted} /></svg>overhead (sync)</span>
+          <span style={{ display: "inline-flex", alignItems: "center", gap: 5 }}><span style={{ width: 14, height: 12, border: `1.1px dashed ${C.muted}`, boxSizing: "border-box", display: "inline-block" }} />idle, waiting for the slowest</span>
+        </div>
+      </div>
+      </div>
     </Figure>
   );
 }

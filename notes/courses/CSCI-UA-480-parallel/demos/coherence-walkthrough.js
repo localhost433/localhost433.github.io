@@ -1,10 +1,10 @@
 /* AUTO-GENERATED from coherence-walkthrough.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, FigureSvg, Box, Arrow, Sym, btn, labelStyle, readoutStyle, MONO } from "@course";
+import { useColors, FigureSvg, Box, Arrow, Reserve, btn, labelStyle, readoutStyle, useWidth, MONO, FS } from "@course";
 import { coherenceWalk, COHERENCE_MODES, COHERENCE_PROGRAM } from "@course/logic";
 
-/* Slide 34's coherence example (note 03; L3 slides 33-36, book §2.3.5), stepped.
+/* The lecture's coherence example (note 03), stepped.
    x = 2 is shared, y0 belongs to core 0, y1 and z1 to core 1; caches are
    write-back and both protocols are write-invalidate. Four cores are drawn
    although only two touch x: with two, a broadcast to everyone and a message to
@@ -22,38 +22,62 @@ const STATE_WORD = {
   M: "modified",
   I: "invalid"
 };
-const CX = i => 16 + i * 176,
-  CW = 160;
-const core = i => ({
-  x: CX(i),
-  y: 8,
-  w: CW,
-  h: 46
-});
-const cache = i => ({
-  x: CX(i),
-  y: 78,
-  w: CW,
-  h: 42
-});
-const BUS = {
-  x: 16,
-  y: 156,
-  w: 3 * 176 + CW,
-  h: 16
-};
-const MEM = {
-  x: 150,
-  y: 214,
-  w: 200,
-  h: 46
-};
-const DIR = {
-  x: 372,
-  y: 214,
-  w: 260,
-  h: 46
-};
+
+// Geometry. Wide: four columns of 160 in a 720 viewBox. Narrow: columns of 72 in a 315
+// viewBox (about 312px of phone), the cache line and the directory entry on two or three
+// lines, so text stays at size instead of shrinking with the viewBox.
+function geometry(narrow) {
+  const step = narrow ? 79 : 176,
+    CW = narrow ? 72 : 160,
+    L = narrow ? 3 : 16;
+  const CX = i => L + i * step;
+  const ch = narrow ? 44 : 36;
+  const cache = i => ({
+    x: CX(i),
+    y: 44,
+    w: CW,
+    h: ch
+  });
+  const BUS = {
+    x: L,
+    y: 44 + ch + 26,
+    w: 3 * step + CW,
+    h: 14
+  };
+  const memY = BUS.y + BUS.h + 40;
+  const MEM = narrow ? {
+    x: L,
+    y: memY,
+    w: 150,
+    h: 42
+  } : {
+    x: 150,
+    y: memY,
+    w: 200,
+    h: 42
+  };
+  const DIR = narrow ? {
+    x: L + 162,
+    y: memY,
+    w: 3 * step + CW - 162,
+    h: 58
+  } : {
+    x: 372,
+    y: memY,
+    w: 260,
+    h: 42
+  };
+  return {
+    CX,
+    CW,
+    cache,
+    BUS,
+    MEM,
+    DIR,
+    W: 2 * L + 3 * step + CW,
+    H: memY + (narrow ? 58 : 42) + 6
+  };
+}
 
 // A label with a background-coloured halo, so it stays legible where it crosses a line.
 function Tag({
@@ -67,7 +91,7 @@ function Tag({
     x: x,
     y: y,
     textAnchor: anchor,
-    fontSize: "11.5",
+    fontSize: FS.meta,
     fill: C.fg,
     stroke: C.bg,
     strokeWidth: "4",
@@ -84,18 +108,22 @@ function Curve({
   dash,
   label,
   dx = 0,
-  dy = -4
+  dy = -4,
+  at = 0.5
 }) {
   const mx = (from[0] + to[0]) / 2;
   const d = `M${from[0]},${from[1]} Q${mx},${dip} ${to[0]},${to[1]}`;
-  // the curve's midpoint (t = 1/2 on a quadratic Bezier)
-  const px = 0.25 * from[0] + 0.5 * mx + 0.25 * to[0],
-    py = 0.25 * from[1] + 0.5 * dip + 0.25 * to[1];
+  // the label sits at parameter `at` along the quadratic Bezier (the midpoint by default)
+  const a = (1 - at) * (1 - at),
+    b = 2 * at * (1 - at),
+    c = at * at;
+  const px = a * from[0] + b * mx + c * to[0],
+    py = a * from[1] + b * dip + c * to[1];
   return /*#__PURE__*/React.createElement("g", null, /*#__PURE__*/React.createElement("path", {
     d: d,
     fill: "none",
     stroke: C[tone],
-    strokeWidth: "1.6",
+    strokeWidth: "1.4",
     strokeDasharray: dash || undefined,
     markerEnd: `url(#fig-arrow-${tone})`
   }), label ? /*#__PURE__*/React.createElement(Tag, {
@@ -126,6 +154,18 @@ function narrate(mode, step) {
 }
 export default function CoherenceWalkthrough() {
   const C = useColors();
+  const wrap = React.useRef(null);
+  const narrow = useWidth(wrap) < 560;
+  const {
+    CX,
+    CW,
+    cache,
+    BUS,
+    MEM,
+    DIR,
+    W,
+    H
+  } = geometry(narrow);
   const [mode, setMode] = React.useState("none");
   const [k, setK] = React.useState(0); // 0 = before time 0, k = after time k-1
   const [guess, setGuess] = React.useState({}); // mode -> the reader's prediction for z1
@@ -150,29 +190,36 @@ export default function CoherenceWalkthrough() {
   })();
   const events = step && !gated ? step.events : [];
   const busName = mode === "directory" ? "interconnect" : "bus";
-  const cacheLines = l => {
-    if (l.state === "I" && l.value === null) return [{
-      t: "no copy of x",
-      size: 12.5,
-      fill: C.muted
-    }];
-    if (l.state === "I") return [{
-      t: `x = ${l.value}  invalid`,
-      size: 12.5,
-      mono: true,
-      fill: C.muted
-    }];
-    return [{
-      t: `x = ${l.value}  ${STATE_WORD[l.state]}`,
-      size: 12.5,
-      mono: true
-    }];
-  };
   const cacheTone = l => {
     if (l.state === "I") return l.value === null ? "ghost" : "neg";
     if (l.state === "S" && l.value !== latest) return "neg";
-    return l.state === "M" ? "acc" : "plain";
+    return l.state === "M" ? "acc" : "ghost";
   };
+  const cacheLines = l => {
+    if (l.state === "I" && l.value === null) return [{
+      t: narrow ? "no copy" : "no copy of x",
+      size: FS.small,
+      fill: C.muted
+    }];
+    const word = l.state === "S" && l.value !== latest ? "stale" : STATE_WORD[l.state];
+    const fill = l.state === "I" ? C.muted : C.fg;
+    return narrow ? [{
+      t: `x = ${l.value}`,
+      size: FS.small,
+      mono: true,
+      fill
+    }, {
+      t: word,
+      size: FS.small,
+      fill: C.muted
+    }] : [{
+      t: `x = ${l.value}  ${word}`,
+      size: FS.small,
+      mono: true,
+      fill
+    }];
+  };
+  const idle = narrow ? "not using x" : "(not using x)";
   const marks = [];
   events.forEach((e, j) => {
     const c = cache(e.core),
@@ -186,12 +233,12 @@ export default function CoherenceWalkthrough() {
         C: C,
         tone: "muted",
         dash: "4 3",
-        width: 1.4
+        width: 1.3
       }));
       marks.push(/*#__PURE__*/React.createElement(Tag, {
         key: "rt" + j,
         x: cx + 30,
-        y: c.y + c.h + 22,
+        y: c.y + c.h + 17,
         text: "read x",
         anchor: "start",
         C: C
@@ -205,7 +252,7 @@ export default function CoherenceWalkthrough() {
         to: [cx, c.y + c.h + 2],
         C: C,
         tone: "pos",
-        width: 1.5
+        width: 1.4
       }));
       marks.push(/*#__PURE__*/React.createElement(Tag, {
         key: "mt" + j,
@@ -222,7 +269,7 @@ export default function CoherenceWalkthrough() {
           key: "q" + j,
           from: [cx + 20, c.y + c.h],
           to: [DIR.x + 70, DIR.y],
-          dip: 200,
+          dip: DIR.y - 14,
           C: C,
           tone: "muted",
           dash: "4 3",
@@ -232,32 +279,33 @@ export default function CoherenceWalkthrough() {
         marks.push(/*#__PURE__*/React.createElement(Curve, {
           key: "f" + j,
           from: [DIR.x + 20, DIR.y],
-          to: [o.x + o.w / 2 - 30, o.y + o.h + 2],
-          dip: 170,
+          to: [o.x + o.w / 2 - 20, o.y + o.h + 2],
+          dip: BUS.y + 10,
           C: C,
           tone: "muted",
           dash: "4 3",
           label: "forward",
-          dy: 14
+          at: 0.28,
+          dy: -5
         }));
       }
       marks.push(/*#__PURE__*/React.createElement(Curve, {
         key: "d" + j,
         from: [o.x + o.w - 20, o.y + o.h],
         to: [c.x + 20, c.y + c.h + 2],
-        dip: BUS.y + 44,
+        dip: BUS.y + 40,
         C: C,
         tone: "pos",
         label: `x = ${e.value}`,
-        dy: 18
+        dy: 16
       }));
     } else if (e.op === "read" && e.hit) {
       const stale = cacheTone(caches[e.core]) === "neg";
       marks.push(/*#__PURE__*/React.createElement(Tag, {
         key: "h" + j,
         x: cx,
-        y: c.y + c.h + 18,
-        text: stale ? "hit, but on a stale copy" : "hit",
+        y: c.y + c.h + 17,
+        text: stale ? narrow ? "stale hit" : "hit, but on a stale copy" : "hit",
         C: C
       }));
     } else if (e.op === "write" && mode === "snoop") {
@@ -267,12 +315,12 @@ export default function CoherenceWalkthrough() {
         to: [cx, BUS.y - 2],
         C: C,
         tone: "acc",
-        width: 1.8
+        width: 1.6
       }));
       marks.push(/*#__PURE__*/React.createElement(Tag, {
         key: "wt" + j,
         x: BUS.x + 8,
-        y: BUS.y + 32,
+        y: BUS.y + BUS.h + 18,
         text: "broadcast: invalidate the line holding x",
         anchor: "start",
         C: C
@@ -287,7 +335,7 @@ export default function CoherenceWalkthrough() {
           C: C,
           tone: "acc",
           dash: "4 3",
-          width: 1.4
+          width: 1.3
         }));
       });
     } else if (e.op === "write" && mode === "directory") {
@@ -295,7 +343,7 @@ export default function CoherenceWalkthrough() {
         key: "w" + j,
         from: [cx - 20, c.y + c.h],
         to: [DIR.x + 30, DIR.y],
-        dip: 196,
+        dip: DIR.y - 18,
         C: C,
         tone: "acc",
         label: "write x",
@@ -306,19 +354,103 @@ export default function CoherenceWalkthrough() {
         marks.push(/*#__PURE__*/React.createElement(Curve, {
           key: "i" + i,
           from: [DIR.x + 110, DIR.y],
-          to: [t.x + t.w / 2 + 30, t.y + t.h + 2],
-          dip: 176,
+          to: [t.x + t.w / 2 + 20, t.y + t.h + 2],
+          dip: BUS.y + 16,
           C: C,
           tone: "acc",
           dash: "4 3",
           label: "invalidate",
-          dx: 40,
+          dx: narrow ? 24 : 40,
           dy: -2
         }));
       });
     }
   });
+  const rule = {
+    borderLeft: `3px solid ${C.border}`,
+    padding: "2px 0 2px 12px",
+    fontSize: FS.text,
+    lineHeight: 1.5,
+    margin: 0
+  };
+  // Every caption this mode can show, stacked, so the block keeps its tallest height from the start.
+  const wrongPick = z => `Not ${z === 8 ? 28 : 8}: z1 = ${z}. `;
+  const captionOf = (kk, pick) => {
+    const st = kk > 0 ? walk[kk - 1] : null;
+    return /*#__PURE__*/React.createElement("p", {
+      style: {
+        ...rule,
+        borderLeftColor: kk === 3 && st && st.vars.z1 === 8 ? C.neg : C.border
+      }
+    }, kk === 3 && pick != null ? pick === st.vars.z1 ? "Right. " : wrongPick(st.vars.z1) : null, narrate(mode, st));
+  };
+  const gateNode = /*#__PURE__*/React.createElement("div", {
+    style: {
+      ...rule,
+      borderLeftColor: C.acc,
+      display: "flex",
+      gap: 10,
+      alignItems: "center",
+      flexWrap: "wrap"
+    }
+  }, /*#__PURE__*/React.createElement("span", null, "Core 1 is about to run ", /*#__PURE__*/React.createElement("span", {
+    style: {
+      fontFamily: MONO
+    }
+  }, "z1 = 4*x;"), " What will z1 be?"), [8, 28].map(v => /*#__PURE__*/React.createElement("button", _extends({
+    key: v,
+    type: "button"
+  }, btn(), {
+    onClick: () => setGuess({
+      ...guess,
+      [mode]: v
+    })
+  }), v)));
+  const picked = guess[mode] != null ? guess[mode] : null;
+  // the shown caption first, then every other caption as hidden padding for the height
+  const captionItems = [{
+    key: "cur",
+    node: gated ? gateNode : captionOf(k, k === 3 ? picked : null)
+  }, {
+    key: "gate",
+    node: gateNode
+  }, ...[0, 1, 2, 3].map(kk => ({
+    key: "k" + kk,
+    node: captionOf(kk, null)
+  })), {
+    key: "pad",
+    node: captionOf(3, 99)
+  }];
+  const readoutOf = vv => /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...readoutStyle(C),
+      margin: 0
+    }
+  }, "y0 = ", vv.y0 ?? "–", "   y1 = ", vv.y1 ?? "–", "   z1 = ", vv.z1 ?? "–", vv.z1 != null ? vv.z1 === 28 ? "   (4 × 7: core 1 saw the write)" : "   (4 × 2: core 1 used a stale x)" : "");
+  const readoutItems = [{
+    key: "cur",
+    node: readoutOf(vars)
+  }, {
+    key: "p28",
+    node: readoutOf({
+      y0: 0,
+      y1: 0,
+      z1: 28
+    })
+  }, {
+    key: "p8",
+    node: readoutOf({
+      y0: 0,
+      y1: 0,
+      z1: 8
+    })
+  }];
+  const cell = {
+    padding: narrow ? "1px 10px 1px 4px" : "2px 14px 2px 6px",
+    whiteSpace: "nowrap"
+  };
   return /*#__PURE__*/React.createElement("div", {
+    ref: wrap,
     style: {
       display: "flex",
       flexDirection: "column",
@@ -343,7 +475,6 @@ export default function CoherenceWalkthrough() {
     key: m,
     type: "button"
   }, btn(mode === m), {
-    "aria-pressed": mode === m,
     onClick: () => setMode(m)
   }), MODE_LABEL[m])), /*#__PURE__*/React.createElement("span", {
     style: {
@@ -352,60 +483,58 @@ export default function CoherenceWalkthrough() {
   }), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(undefined, k === 0), {
-    disabled: k === 0,
     onClick: () => setK(k - 1)
-  }), "\u25C2 Back"), /*#__PURE__*/React.createElement("button", _extends({
+  }), "Back"), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(undefined, k === 3), {
-    disabled: k === 3,
     onClick: () => setK(k + 1)
-  }), "Next \u25B8"), /*#__PURE__*/React.createElement("span", {
+  }), "Next"), /*#__PURE__*/React.createElement("span", {
     style: {
       ...labelStyle(C),
-      minWidth: "8em"
+      minWidth: "11em"
     }
-  }, k === 0 ? "before time 0" : gated ? "about to run time 2" : `after time ${k - 1}`)), /*#__PURE__*/React.createElement("div", {
+  }, k === 0 ? "before time 0" : gated ? "about to run time 2" : `after time ${k - 1}`)), /*#__PURE__*/React.createElement("table", {
     style: {
-      ...labelStyle(C),
-      display: "flex",
-      gap: "4px 14px",
-      flexWrap: "wrap",
-      alignItems: "center"
+      borderCollapse: "collapse",
+      fontSize: narrow ? FS.small : FS.code,
+      fontFamily: MONO,
+      alignSelf: "flex-start"
     }
-  }, /*#__PURE__*/React.createElement("span", {
+  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
     style: {
-      color: C.fg
+      color: C.muted
     }
-  }, "cache line:"), [["acc", "modified (newer than memory)"], ["plain", "shared (clean copy)"], ["neg", "invalid or stale"]].map(([t, lbl]) => /*#__PURE__*/React.createElement("span", {
+  }, ["Time", "Core 0", "Core 1"].map(h => /*#__PURE__*/React.createElement("th", {
+    key: h,
+    style: {
+      ...cell,
+      textAlign: "left",
+      fontWeight: 400
+    }
+  }, h)))), /*#__PURE__*/React.createElement("tbody", null, COHERENCE_PROGRAM.map((row, t) => /*#__PURE__*/React.createElement("tr", {
     key: t,
     style: {
-      display: "inline-flex",
-      alignItems: "center",
-      gap: 5
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    "aria-hidden": "true",
+      background: k === t + 1 ? C.border : "transparent"
+    },
+    "aria-current": k === t + 1 ? "step" : undefined
+  }, /*#__PURE__*/React.createElement("td", {
+    style: cell
+  }, t), row.map(ins => /*#__PURE__*/React.createElement("td", {
+    key: ins.core,
     style: {
-      width: 14,
-      height: 11,
-      borderRadius: 3,
-      boxSizing: "border-box",
-      border: `1.4px ${t === "neg" ? "dashed" : "solid"} ${t === "plain" ? C.muted : C[t]}`,
-      background: t === "plain" ? "transparent" : C[t] + "24"
+      ...cell,
+      color: ins.op === "other" ? C.muted : C.fg
     }
-  }), lbl))), /*#__PURE__*/React.createElement("div", {
+  }, ins.text)))))), /*#__PURE__*/React.createElement("div", {
     style: {
       ...labelStyle(C),
+      fontSize: FS.small,
       display: "flex",
       gap: "4px 14px",
       flexWrap: "wrap",
       alignItems: "center"
     }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      color: C.fg
-    }
-  }, "arrows:"), [["pos", "solid", "data"], ["acc", "solid", "the write"], ["acc", "dashed", "its invalidations"], ["muted", "dashed", "read requests"]].map(([t, st, lbl]) => /*#__PURE__*/React.createElement("span", {
+  }, [["pos", "solid", "data"], ["acc", "solid", "the write"], ["acc", "dashed", "its invalidations"], ["muted", "dashed", "read requests"]].map(([t, st, lbl]) => /*#__PURE__*/React.createElement("span", {
     key: lbl,
     style: {
       display: "inline-flex",
@@ -419,87 +548,50 @@ export default function CoherenceWalkthrough() {
       borderTop: `2px ${st} ${C[t]}`,
       display: "inline-block"
     }
-  }), lbl))), /*#__PURE__*/React.createElement("table", {
-    style: {
-      borderCollapse: "collapse",
-      fontSize: 13,
-      fontFamily: MONO,
-      alignSelf: "flex-start"
-    }
-  }, /*#__PURE__*/React.createElement("thead", null, /*#__PURE__*/React.createElement("tr", {
-    style: {
-      color: C.muted
-    }
-  }, ["Time", "Core 0", "Core 1"].map(h => /*#__PURE__*/React.createElement("th", {
-    key: h,
-    style: {
-      textAlign: "left",
-      padding: "2px 14px 2px 6px",
-      fontWeight: 500
-    }
-  }, h)))), /*#__PURE__*/React.createElement("tbody", null, COHERENCE_PROGRAM.map((row, t) => /*#__PURE__*/React.createElement("tr", {
-    key: t,
-    style: {
-      background: k === t + 1 ? C.border : "transparent"
-    },
-    "aria-current": k === t + 1 ? "step" : undefined
-  }, /*#__PURE__*/React.createElement("td", {
-    style: {
-      padding: "2px 14px 2px 6px"
-    }
-  }, t), row.map(ins => /*#__PURE__*/React.createElement("td", {
-    key: ins.core,
-    style: {
-      padding: "2px 14px 2px 6px",
-      color: ins.op === "other" ? C.muted : C.fg
-    }
-  }, ins.text)))))), /*#__PURE__*/React.createElement(FigureSvg, {
-    viewBox: "0 0 720 268",
-    maxWidth: 720,
+  }), lbl))), /*#__PURE__*/React.createElement(FigureSvg, {
+    viewBox: `0 0 ${W} ${H}`,
+    maxWidth: W,
     ariaLabel: `Four cores with private caches on a ${busName}, main memory below${mode === "directory" ? ", and a directory entry for x" : ""}. ${narrate(mode, step)}`
   }, [0, 1, 2, 3].map(i => {
     const ev = gated ? i === 1 ? {
       op: "read",
-      text: "z1 = 4*x;  (next)"
+      text: "z1 = 4*x;"
     } : i === 0 ? {
       op: "other",
       text: "(not involving x)"
     } : null : events.find(e => e.core === i);
+    const active = ev && ev.op !== "other";
+    const what = ev ? ev.op === "other" ? idle : ev.text : i < 2 ? "" : idle;
+    const cx = CX(i) + CW / 2;
     return /*#__PURE__*/React.createElement("g", {
       key: i
-    }, /*#__PURE__*/React.createElement(Box, _extends({}, core(i), {
-      C: C,
-      tone: ev && ev.op !== "other" ? "fg" : "plain",
-      strokeWidth: ev && ev.op !== "other" ? 2.2 : 1.4,
-      lines: [{
-        t: `core ${i}`,
-        size: 13,
-        weight: 600
-      }, {
-        t: ev ? ev.text : i < 2 ? " " : "(not using x)",
-        size: 12,
-        mono: true,
-        fill: ev && ev.op !== "other" ? C.fg : C.muted
-      }]
-    })), /*#__PURE__*/React.createElement("line", {
-      x1: CX(i) + CW / 2,
-      y1: 54,
-      x2: CX(i) + CW / 2,
-      y2: 78,
-      stroke: C.border,
-      strokeWidth: "1.2"
-    }), /*#__PURE__*/React.createElement(Box, _extends({}, cache(i), {
+    }, /*#__PURE__*/React.createElement("text", {
+      x: cx,
+      y: 14,
+      textAnchor: "middle",
+      fontSize: FS.code,
+      fontWeight: "600",
+      fill: C.fg
+    }, `core ${i}`), /*#__PURE__*/React.createElement("text", {
+      x: cx,
+      y: 32,
+      textAnchor: "middle",
+      fontSize: narrow ? FS.meta : FS.small,
+      fontFamily: MONO,
+      fill: active ? C.fg : C.muted
+    }, what), /*#__PURE__*/React.createElement(Box, _extends({}, cache(i), {
       C: C,
       tone: cacheTone(caches[i]),
-      dash: caches[i].state === "I" && caches[i].value !== null ? "4 3" : undefined,
+      strokeWidth: 1,
+      dash: cacheTone(caches[i]) === "neg" ? "4 3" : undefined,
       lines: cacheLines(caches[i])
     })), /*#__PURE__*/React.createElement("line", {
-      x1: CX(i) + CW / 2,
-      y1: 120,
-      x2: CX(i) + CW / 2,
+      x1: cx,
+      y1: cache(i).y + cache(i).h,
+      x2: cx,
       y2: BUS.y,
       stroke: C.border,
-      strokeWidth: "1.6"
+      strokeWidth: "1"
     }));
   }), /*#__PURE__*/React.createElement("rect", {
     x: BUS.x,
@@ -510,76 +602,61 @@ export default function CoherenceWalkthrough() {
     fill: C.border
   }), /*#__PURE__*/React.createElement("text", {
     x: BUS.x + BUS.w - 8,
-    y: BUS.y + 12.5,
+    y: BUS.y + 11,
     textAnchor: "end",
-    fontSize: "11.5",
-    fill: C.fg
+    fontSize: FS.meta,
+    fill: C.muted
   }, busName), /*#__PURE__*/React.createElement("line", {
     x1: MEM.x + MEM.w / 2,
     y1: BUS.y + BUS.h,
     x2: MEM.x + MEM.w / 2,
     y2: MEM.y,
     stroke: C.border,
-    strokeWidth: "1.2"
+    strokeWidth: "1"
   }), /*#__PURE__*/React.createElement(Box, _extends({}, MEM, {
     C: C,
+    tone: "ghost",
+    strokeWidth: 1,
     lines: [{
       t: "main memory",
-      size: 12.5,
+      size: FS.small,
       fill: C.muted
     }, {
       t: `x = ${memory}`,
-      size: 13,
-      mono: true
+      size: FS.code,
+      mono: true,
+      fill: C.fg
     }]
   })), mode === "directory" && /*#__PURE__*/React.createElement(Box, _extends({}, DIR, {
     C: C,
     tone: "mid",
-    lines: [{
+    strokeWidth: 1,
+    lines: narrow ? [{
       t: "directory entry for x",
-      size: 12.5,
+      size: FS.small,
+      fill: C.muted
+    }, {
+      t: `sharers {${dir.sharers.join(", ")}}`,
+      size: FS.small,
+      mono: true
+    }, {
+      t: `owner ${dir.owner === null ? "–" : "core " + dir.owner}`,
+      size: FS.small,
+      mono: true
+    }] : [{
+      t: "directory entry for x",
+      size: FS.small,
       fill: C.muted
     }, {
       t: `sharers {${dir.sharers.join(", ")}}  owner ${dir.owner === null ? "–" : "core " + dir.owner}`,
-      size: 12.5,
+      size: FS.small,
       mono: true
     }]
-  })), marks), gated ? /*#__PURE__*/React.createElement("div", {
-    style: {
-      border: `1px solid ${C.fg}`,
-      borderRadius: 4,
-      padding: "10px 12px",
-      display: "flex",
-      gap: 10,
-      alignItems: "center",
-      flexWrap: "wrap"
-    }
-  }, /*#__PURE__*/React.createElement("span", {
-    style: {
-      fontSize: 14
-    }
-  }, "Core 1 is about to run ", /*#__PURE__*/React.createElement("code", {
-    style: {
-      fontFamily: MONO
-    }
-  }, "z1 = 4*x;"), " Predict first: what will z1 be?"), [8, 28].map(v => /*#__PURE__*/React.createElement("button", _extends({
-    key: v,
-    type: "button"
-  }, btn(), {
-    onClick: () => setGuess({
-      ...guess,
-      [mode]: v
-    })
-  }), v))) : /*#__PURE__*/React.createElement("p", {
-    style: {
-      margin: 0,
-      fontSize: 14,
-      lineHeight: 1.55
-    }
-  }, k === 3 && guess[mode] != null ? /*#__PURE__*/React.createElement("strong", null, guess[mode] === vars.z1 ? "Right. " : `Not ${guess[mode]}: z1 = ${vars.z1}. `) : null, narrate(mode, step)), /*#__PURE__*/React.createElement("p", {
-    style: {
-      ...readoutStyle(C),
-      margin: 0
-    }
-  }, "y0 = ", vars.y0 ?? "–", "   y1 = ", vars.y1 ?? "–", "   z1 = ", vars.z1 ?? "–", vars.z1 != null ? vars.z1 === 28 ? "   (4 × 7: core 1 saw the write)" : "   (4 × 2: core 1 used a stale x)" : ""));
+  })), marks), /*#__PURE__*/React.createElement(Reserve, {
+    at: "cur",
+    items: captionItems
+  }), /*#__PURE__*/React.createElement(Reserve, {
+    at: "cur",
+    items: readoutItems
+  }));
 }

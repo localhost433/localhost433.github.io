@@ -1,15 +1,21 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, Predict, readoutStyle, useWidth } from "@course";
+import { useColors, Figure, FigureSvg, Sym, Predict, useWidth, FS } from "@course";
 
-/* Efficiency of the block-row matrix-vector program against matrix order (note 09; L9 slides
-   36-38, book Tables 3.5-3.7). The efficiencies are the lecture's printed table, not
+/* Efficiency of the block-row matrix-vector program against matrix order (note 09). The efficiencies are the lecture's printed table, not
    recomputed. The only figure is one point per process count (n = 1024) until the reader
    commits to a prediction about p = 16, then all five orders are drawn. The overhead
    readout is T_parallel - T_serial/p from the run-times table (milliseconds):
    p = 16: 1.7 - 4.1/16 = 1.44, 2.6 - 16.0/16 = 1.6, 5.9 - 64.0/16 = 1.9; the compute
    share T_serial/p is 0.26, 1.0, 4.0. Only n up to 4096 is quoted, because the run-times
    carry two significant digits and the serial times for larger n are too coarse for a
-   difference to mean anything. */
+   difference to mean anything.
+   On-screen caption kept to one sentence; the rest of what it used to say: along each
+   row the efficiency climbs as the matrix grows, with one small dip at 2 processes (0.97
+   to 0.96). Each process's multiplication shrinks like 1/p, but the Allgather it must
+   finish first does not, so a small matrix leaves the processes mostly waiting. Overhead
+   per process at 16 processes is 1.4, 1.6 and 1.9 ms for n = 1024, 2048 and 4096, while
+   the multiplication each process does grows from 0.26 to 1.0 to 4.0 ms (the note's next
+   section makes the same argument with T_allgather). */
 
 const NS = [1024, 2048, 4096, 8192, 16384];
 const PS = [2, 4, 8, 16];
@@ -34,8 +40,8 @@ export default function MatvecEfficiency() {
   const box = React.useRef(null);
   const narrow = useWidth(box) < 560;
   const [answered, setAnswered] = React.useState(false);
-  const W = narrow ? 400 : 640, H = narrow ? 296 : 306;
-  const L = narrow ? 40 : 56, R = narrow ? 380 : 600, T = 46, B = H - 46;
+  const W = narrow ? 312 : 640, H = narrow ? 316 : 306;
+  const L = narrow ? 36 : 56, R = narrow ? 290 : 600, T = narrow ? 66 : 46, B = H - 46;
   const xAt = (i) => L + (i / (NS.length - 1)) * (R - L);
   const yAt = (e) => B - e * (B - T);
   const shownN = answered ? NS.length : 1;
@@ -50,10 +56,11 @@ export default function MatvecEfficiency() {
     <Figure
       title="Efficiency of the parallel matrix-vector multiplication against the order of the matrix, for 2, 4, 8 and 16 processes, drawn after a prediction about 16 processes."
       caption={answered
-        ? "Down any column the efficiency never rises as processes are added, and along each row it climbs as the matrix grows, with one small dip at 2 processes (0.97 to 0.96). At 16 processes it goes from 0.15 to 0.97. Each process's multiplication shrinks like 1/p, but the Allgather it must finish first does not, so a small matrix leaves the processes mostly waiting. Overhead per process is the parallel time minus T_serial/p: at 16 processes it is 1.4, 1.6 and 1.9 ms for n = 1024, 2048 and 4096, while the multiplication each process does grows from 0.26 to 1.0 to 4.0 ms."
+        ? "At 16 processes the efficiency climbs from 0.15 to 0.97 as the matrix grows, while down any column it never rises as processes are added."
         : "Only the column for the 1024 x 1024 matrix is drawn. Pick an answer to see the other four matrix orders."}
       captionKey={answered ? "a" : "q"}
     >
+      <span data-artifact-title hidden>Efficiency against matrix order</span>
       <Predict
         stem="Efficiency at n = 1024 is 0.89, 0.51, 0.30 and 0.15 for 2, 4, 8 and 16 processes. Now keep 16 processes and grow the matrix from 1024 x 1024 to 16,384 x 16,384. What happens to the efficiency?"
         choices={choices}
@@ -68,14 +75,14 @@ export default function MatvecEfficiency() {
           {[0, 0.25, 0.5, 0.75, 1].map((v) => (
             <g key={v}>
               <line x1={L} y1={yAt(v)} x2={R} y2={yAt(v)} stroke={C.border} strokeWidth="1" />
-              <Sym x={L - 8} y={yAt(v) + 4} text={v.toFixed(2).replace(/0$/, "")} size={11} fill={C.muted} anchor="end" />
+              <Sym x={L - 8} y={yAt(v) + 4} text={v.toFixed(2).replace(/0$/, "")} size={FS.meta} fill={C.muted} anchor="end" />
             </g>
           ))}
           {NS.map((n, i) => (
-            <Sym key={n} x={xAt(i)} y={B + 16} text={n.toLocaleString("en-US")} size={11} fill={C.muted} anchor="middle" />
+            <Sym key={n} x={xAt(i)} y={B + 16} text={n.toLocaleString("en-US")} size={FS.meta} fill={C.muted} anchor="middle" />
           ))}
-          <Sym x={(L + R) / 2} y={B + 34} text="order of the matrix, n" size={11.5} fill={C.muted} anchor="middle" />
-          <Sym x={L} y={T - 20} text="efficiency E" size={11.5} fill={C.muted} />
+          <Sym x={(L + R) / 2} y={B + 34} text="order of the matrix, n" size={FS.small} fill={C.muted} anchor="middle" />
+          <Sym x={L} y={narrow ? T - 44 : T - 20} text="efficiency E" size={FS.small} fill={C.muted} />
           {PS.map((p, k) => {
             const pts = E[p].slice(0, shownN);
             return (
@@ -90,8 +97,8 @@ export default function MatvecEfficiency() {
           })}
           {PS.map((p, k) => (
             <g key={"lg" + p}>
-              <Marker kind={MARK[k]} x={L + (narrow ? 96 : 130) + k * (narrow ? 62 : 84)} y={T - 24} fill={C.T[k]} stroke={C.bg} />
-              <Sym x={L + (narrow ? 106 : 140) + k * (narrow ? 62 : 84)} y={T - 20} text={`p = ${p}`} size={11.5} fill={C.fg} />
+              <Marker kind={MARK[k]} x={narrow ? L + 5 + k * 62 : L + 130 + k * 84} y={narrow ? T - 24 : T - 24} fill={C.T[k]} stroke={C.bg} />
+              <Sym x={narrow ? L + 15 + k * 62 : L + 140 + k * 84} y={narrow ? T - 20 : T - 20} text={`p = ${p}`} size={FS.small} fill={C.fg} />
             </g>
           ))}
         </FigureSvg>

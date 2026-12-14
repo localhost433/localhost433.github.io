@@ -1,14 +1,19 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, Predict, btn, labelStyle, readoutStyle, useWidth } from "@course";
+import { useColors, Figure, FigureSvg, Sym, Predict, btn, labelStyle, useWidth, threadColor, renderCaption, FS } from "@course";
 import { fiboRun } from "@course/logic";
 
-/* Two threads filling fibo[0..9] with a parallel for (note 12; book §5.5.2). Thread 0
-   owns i = 2..5 and thread 1 owns i = 6..9, the block split the book infers from its
-   bad run. The model is the simplest schedule that shows the race: thread 1 runs its
+/* Two threads filling fibo[0..9] with a parallel for (note 12). Thread 0
+   owns i = 2..5 and thread 1 owns i = 6..9, the block split that the bad run
+   `1 1 2 3 5 8 0 0 0 0` implies. The model is the simplest schedule that shows the race: thread 1 runs its
    whole block at the moment thread 0 has finished `head` of its four iterations, then
-   thread 0 finishes. head = 0, 1 or 2 all give the book's 1 1 2 3 5 8 0 0 0 0, head = 3
+   thread 0 finishes. head = 0, 1 or 2 all give the bad run 1 1 2 3 5 8 0 0 0 0, head = 3
    gives 5 5 10 15, and only head = 4 is correct (fiboRun, tested in _logic.test.js).
-   The question is about head = 3, which the note does not answer above the figure. */
+   The question is about head = 3, which the note does not answer above the figure.
+   Thread 0's entries are always right, because they depend only on entries thread 0
+   itself wrote; thread 1's first entry reads fibo[4] and fibo[5], which belong to the
+   other thread, and every later entry inherits whatever it got. */
+
+const HUE_BG = (hue, pct) => `color-mix(in srgb, ${hue} ${pct}%, transparent)`;
 
 const HEADS = [0, 1, 2, 3, 4];
 const ASK = 3;
@@ -16,15 +21,17 @@ const ASK = 3;
 export default function FiboRace() {
   const C = useColors();
   const box = React.useRef(null);
-  const narrow = useWidth(box) < 560;
+  const boxW = useWidth(box);
+  const narrow = boxW < 560;
   const [answered, setAnswered] = React.useState(false);
   const [head, setHead] = React.useState(ASK);
   const r = React.useMemo(() => fiboRun(head), [head]);
   const hide = (i) => !answered && r.owner[i] === 1;
 
-  const CELL = narrow ? 34 : 50, GAP = 4, X0 = 6, Y0 = 34;
+  const GAP = 4, X0 = 6, Y0 = 34;
+  const CELL = narrow ? Math.floor((Math.max(280, boxW) - 2 * X0) / 10) - GAP : 50;
   const W = X0 * 2 + 10 * (CELL + GAP);
-  const H = Y0 + CELL + 58;
+  const H = Y0 + CELL + 36;
   const xOf = (i) => X0 + i * (CELL + GAP);
 
   const choices = [
@@ -32,21 +39,22 @@ export default function FiboRace() {
     { text: "0 0 0 0", correct: false },
     { text: "13 21 34 55", correct: false },
   ];
-  const doneBefore = r.block[0].slice(0, r.head).map((i) => `fibo[${i}]`).join(", ");
+  const doneBefore = r.block[0].slice(0, r.head).map((i) => `\`fibo[${i}]\``).join(", ");
   const narrate = r.head === 0
-    ? "Thread 1 runs before thread 0 has written anything. It reads fibo[5] = 0 and fibo[4] = 0, so fibo[6] = 0, and every later entry is a sum of zeros."
+    ? "Thread 1 runs before thread 0 has written anything. It reads `fibo[5] = 0` and `fibo[4] = 0`, so `fibo[6] = 0`, and every later entry is a sum of zeros."
     : r.head === 4
       ? "Thread 0 finishes all four of its entries before thread 1 starts, which is the serial order, so every entry is right."
-      : `Thread 0 has written ${doneBefore} when thread 1 runs. Thread 1 reads fibo[5] = ${r.reads[6][0]} and fibo[4] = ${r.reads[6][1]}, so fibo[6] = ${r.fibo[6]}, and its later entries build on that.`;
+      : `Thread 0 has written ${doneBefore} when thread 1 runs. Thread 1 reads \`fibo[5] = ${r.reads[6][0]}\` and \`fibo[4] = ${r.reads[6][1]}\`, so \`fibo[6] = ${r.fibo[6]}\`, and its later entries build on that.`;
 
   return (
     <Figure
       title="Ten Fibonacci entries computed by a parallel for with two threads, where thread 1 may run before thread 0 has written the entries it reads."
       caption={answered
-        ? "Thread 0 owns entries 2 to 5 and thread 1 owns 6 to 9. A dashed outline marks an entry that differs from the serial result. Thread 0's entries are always right, because they depend only on entries thread 0 itself wrote. Thread 1's first entry reads fibo[4] and fibo[5], which belong to the other thread, and every later entry inherits whatever it got."
+        ? "A dashed outline marks an entry that differs from the serial result. Thread 0's entries depend only on its own writes; thread 1's first entry reads `fibo[4]` and `fibo[5]` from the other thread, and every later entry inherits whatever it got."
         : "Thread 1's four entries are hidden until you answer."}
       captionKey={answered ? "a" : "q"}
     >
+      <span data-artifact-title hidden>fibo with two threads</span>
       <Predict
         stem="Thread 0 has written fibo[2], fibo[3] and fibo[4], but not yet fibo[5], when thread 1 runs all four of its iterations. What are fibo[6] to fibo[9] at the end?"
         choices={choices}
@@ -62,20 +70,19 @@ export default function FiboRace() {
         </div>
       ) : null}
       <div ref={box}>
-        <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={narrow ? 420 : 560} align="left"
+        <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={560} align="left"
           ariaLabel={`fibo array: ${r.fibo.map((v, i) => (hide(i) ? "unknown" : String(v))).join(", ")}.`}>
           {r.fibo.map((v, i) => {
             const o = r.owner[i];
             const wrong = answered && v !== r.serial[i];
             return (
               <g key={i}>
-                <Sym x={xOf(i) + CELL / 2} y={Y0 - 10} text={`[${i}]`} size={11} fill={C.muted} anchor="middle" mono />
-                <rect x={xOf(i)} y={Y0} width={CELL} height={CELL} rx={4}
-                  fill={o == null ? "none" : C.T[o]} opacity={o == null ? 1 : 0.85}
-                  stroke={o == null ? C.border : "none"} strokeWidth="1.2" />
-                {wrong ? <rect x={xOf(i) - 2} y={Y0 - 2} width={CELL + 4} height={CELL + 4} rx={5} fill="none" stroke={C.fg} strokeWidth="2" strokeDasharray="4 3" /> : null}
-                <Sym x={xOf(i) + CELL / 2} y={Y0 + CELL / 2 + 5} text={hide(i) ? "?" : String(v)} size={narrow ? 13 : 15}
-                  fill={o == null ? C.fg : C.ink} anchor="middle" weight={600} />
+                <Sym x={xOf(i) + CELL / 2} y={Y0 - 10} text={`[${i}]`} size={FS.meta} fill={C.muted} anchor="middle" mono />
+                <rect x={xOf(i) + 0.5} y={Y0 + 0.5} width={CELL - 1} height={CELL - 1} rx={4}
+                  fill={o == null ? "none" : HUE_BG(threadColor(C, o), 20)} stroke={o == null ? C.border : "none"} strokeWidth="1" />
+                {wrong ? <rect x={xOf(i) - 2} y={Y0 - 2} width={CELL + 4} height={CELL + 4} rx={5} fill="none" stroke={C.neg} strokeWidth="1.5" strokeDasharray="4 3" /> : null}
+                <Sym x={xOf(i) + CELL / 2} y={Y0 + CELL / 2 + 5} text={hide(i) ? "?" : String(v)} size={narrow ? FS.code : FS.text}
+                  fill={hide(i) ? C.muted : C.fg} anchor="middle" weight={hide(i) ? 400 : 700} mono />
               </g>
             );
           })}
@@ -84,17 +91,16 @@ export default function FiboRace() {
             const x1 = xOf(b[0]), x2 = xOf(b[b.length - 1]) + CELL;
             return (
               <g key={t}>
-                <line x1={x1} y1={Y0 + CELL + 12} x2={x2} y2={Y0 + CELL + 12} stroke={C.T[t]} strokeWidth="3" />
-                <Sym x={(x1 + x2) / 2} y={Y0 + CELL + 32} text={`thread ${t}`} size={12} fill={C.fg} anchor="middle" />
+                <line x1={x1} y1={Y0 + CELL + 10} x2={x2} y2={Y0 + CELL + 10} stroke={threadColor(C, t)} strokeWidth="3" strokeLinecap="round" />
+                <Sym x={(x1 + x2) / 2} y={Y0 + CELL + 28} text={`thread ${t}`} size={FS.small} fill={C.fg} anchor="middle" />
               </g>
             );
           })}
         </FigureSvg>
       </div>
       {answered ? (
-        <div style={{ ...readoutStyle(C), whiteSpace: "pre-wrap" }}>
-          {narrate}
-          {`\n${r.correct ? "matches the serial result" : `differs from the serial result 13 21 34 55`}`}
+        <div style={{ borderLeft: `3px solid ${r.correct ? C.border : C.neg}`, padding: "2px 0 2px 12px", fontSize: FS.text, lineHeight: 1.5 }}>
+          {renderCaption(`${narrate} ${r.correct ? "This matches the serial result." : "Thread 1's entries differ from the serial `13 21 34 55`."}`)}
         </div>
       ) : null}
     </Figure>

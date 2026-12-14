@@ -1,36 +1,41 @@
 import React from "react";
-import { useColors, Figure, SumTree, btn, labelStyle, useTypeset } from "@course";
+import { useColors, Figure, SumTree, btn, labelStyle, useTypeset, useWidth, FS } from "@course";
 import { treeSum } from "@course/logic";
 
-/* Adding the local arrays (note 04; L4 slide 33, book Fig 2.23): eight threads
-   merge their loc_bin_cts arrays in a binary tree. The same drawing as the slide,
-   with the rounds labelled, plus one toggle: run L1's global-sum numbers (L1 slide
-   43) through the same tree, so the partial sums show that each round really halves
-   the number of values still being combined. It is labelled as L1's scalar example:
-   slide 33 adds whole arrays, element by element, in the same pattern. */
+/* Adding the local arrays (note 04): eight threads
+   merge their loc_bin_cts arrays in a binary tree. The usual drawing of that tree,
+   with the rounds labelled, plus one toggle: run note 01's global-sum numbers
+   through the same tree, so the partial sums show that each round really halves
+   the number of values still being combined. It is labelled as the scalar example:
+   the histogram adds whole arrays, element by element, in the same pattern. */
 
 const L1_VALUES = [8, 19, 7, 15, 7, 13, 12, 14];
 
 export default function LocalArrayTree() {
   const C = useColors();
+  const box = React.useRef(null);
+  const bw = useWidth(box);
+  const narrow = bw < 480;
   const [numbers, setNumbers] = React.useState(false);
   const { rounds } = React.useMemo(() => treeSum(L1_VALUES), []);
   useTypeset([numbers]);
   return (
     <Figure
-      captionKey={numbers ? "numbers" : "slide"}
+      captionKey={numbers ? "numbers" : "arrays"}
       title="Adding the local arrays of eight threads in a binary tree: three rounds of pairwise additions, ending at thread 0."
       caption={numbers
-        ? "The same tree on L1's global sum: the eight cores hold 8, 19, 7, 15, 7, 13, 12 and 14. Round 1 leaves four partial sums (27, 22, 20, 26), round 2 two (49, 46), round 3 one (95). In the histogram version each circle holds a whole local array instead of a number, and a send adds two arrays element by element; the pattern of sends is identical."
-        : "In round 1, threads 1, 3, 5 and 7 send their local arrays to 0, 2, 4 and 6, which add them in (an arrow is a send, a dashed line a thread keeping its running sum). Round 2 halves the survivors again, and round 3 leaves the total at thread 0: **3 rounds instead of 7 sequential additions**, and $\\lceil \\log_2 p \\rceil$ rounds for $p$ threads."}
+        ? "Lecture 1's global sum through the same tree: 8, 19, 7, 15, 7, 13, 12, 14 become 27, 22, 20, 26, then 49, 46, then 95. In the histogram each circle holds a whole local array, and a send adds two arrays element by element; the sends are the same."
+        : "An arrow is a send, a dashed line a thread keeping its running sum. Each round halves the threads still holding a partial result, so the total reaches thread 0 in 3 rounds instead of 7 sequential additions: $\\lceil \\log_2 p \\rceil$ rounds for $p$ threads."}
     >
       <span data-artifact-title hidden>Adding the local arrays in a tree</span>
       <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
         <span style={labelStyle(C)}>show</span>
-        <button type="button" {...btn(!numbers)} aria-pressed={!numbers} onClick={() => setNumbers(false)}>local arrays (thread numbers)</button>
-        <button type="button" {...btn(numbers)} aria-pressed={numbers} onClick={() => setNumbers(true)}>L1's numbers flowing through it</button>
+        <button type="button" {...btn(!numbers)} onClick={() => setNumbers(false)}>thread numbers</button>
+        <button type="button" {...btn(numbers)} onClick={() => setNumbers(true)}>global-sum values</button>
       </div>
-      <SumTree C={C} mode="tree" rounds={rounds} values={numbers ? L1_VALUES : null} />
+      <div ref={box}>
+        <SumTree C={C} mode="tree" rounds={rounds} values={numbers ? L1_VALUES : null} narrow={narrow} />
+      </div>
     </Figure>
   );
 }

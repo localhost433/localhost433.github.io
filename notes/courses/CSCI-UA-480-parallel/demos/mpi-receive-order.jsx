@@ -1,12 +1,16 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, MONO } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, MONO, FS } from "@course";
 import { greetingsRun } from "@course/logic";
 
-/* Process 0's receive loop (note 07; L7 slides 19-20 and 25, book §3.1.9). Three
+/* Process 0's receive loop (note 07). Three
    processes finish their work at different times and each sends process 0 one
    message. With source = q, process 0 receives in rank order and blocks on the next
    rank while other messages already wait; with MPI_ANY_SOURCE it takes them as they
-   come. The timeline is greetingsRun in _logic.mjs; the tests pin the default case
+   come. In rank order the printed output is always 1, 2, 3, but process 0 can sit
+   waiting for process 1 while the others' messages queue up; with MPI_ANY_SOURCE it never
+   waits with work available and finishes no later, but the printed order depends on who
+   finished first (the stdout readout and the note's prose after the figure say this, so
+   the on-screen caption only explains the marks). The timeline is greetingsRun in _logic.mjs; the tests pin the default case
    (done at 15 vs 11, 6 units blocked with a message ready). */
 
 const PRESETS = {
@@ -21,7 +25,7 @@ export default function MpiReceiveOrder() {
   const C = useColors();
   const box = React.useRef(null);
   const narrow = useWidth(box) < 560;
-  const LEFT = narrow ? 30 : 92, RIGHT = narrow ? 370 : 620;
+  const LEFT = narrow ? 30 : 92, RIGHT = narrow ? 292 : 620;
   const [mode, setMode] = React.useState("rank");
   const [finish, setFinish] = React.useState(PRESETS.reverse.finish);
   const [preset, setPreset] = React.useState("reverse");
@@ -41,7 +45,7 @@ export default function MpiReceiveOrder() {
   return (
     <Figure
       title="Timeline of four MPI processes: processes 1 to 3 work for different times and then send to process 0, which receives either in rank order or with MPI_ANY_SOURCE."
-      caption="Each coloured bar is a process doing its work; the dot is its MPI_Send. On process 0's row, a block marked q is the receive and printf of process q's message, and a hatched stretch is time blocked in MPI_Recv while another message has already arrived. In rank order the printed output is always 1, 2, 3, but process 0 can sit waiting for process 1 while the others' messages queue up. With MPI_ANY_SOURCE process 0 takes each message as it arrives, so it never waits with work available and finishes no later, but the printed order now depends on who finished first."
+      caption="A bar is a process working, and its dot is its `MPI_Send`. On process 0's row, block q is the receive and `printf` of process q's message, and hatching is time blocked in `MPI_Recv` while another message has already arrived."
     >
       <div style={{ display: "flex", flexWrap: "wrap", gap: "6px", alignItems: "center" }}>
         <span style={labelStyle(C)}>source argument</span>
@@ -56,7 +60,7 @@ export default function MpiReceiveOrder() {
         ))}
         <button type="button" {...btn()} onClick={random}>Random</button>
       </div>
-      <div style={{ ...readoutStyle(C), fontSize: 12.5, overflowX: "auto", whiteSpace: "nowrap" }}>{call}</div>
+      <div style={{ ...readoutStyle(C), margin: 0, overflowX: "auto", whiteSpace: "nowrap" }}>{call}</div>
 
       <div ref={box}>
       <FigureSvg viewBox={`0 0 ${RIGHT + 20} ${H + 22}`} maxWidth={660} align="left"
@@ -69,7 +73,7 @@ export default function MpiReceiveOrder() {
         </defs>
         {[0, 1, 2, 3].map((q) => (
           <g key={q}>
-            <Sym x={LEFT - (narrow ? 8 : 12)} y={rowY(q) + 5} text={narrow ? `p${q}` : `process ${q}`} size={12} fill={C.fg} anchor="end" />
+            <Sym x={LEFT - (narrow ? 8 : 12)} y={rowY(q) + 5} text={narrow ? `p${q}` : `process ${q}`} size={FS.small} fill={C.fg} anchor="end" />
             <line x1={LEFT} y1={rowY(q)} x2={RIGHT} y2={rowY(q)} stroke={C.border} strokeWidth="1" />
           </g>
         ))}
@@ -95,11 +99,11 @@ export default function MpiReceiveOrder() {
           <rect key={"s" + v.q} x={x(v.stuckFrom)} y={rowY(0) - 8} width={x(v.start) - x(v.stuckFrom)} height={16} fill="url(#mro-stuck)" stroke={C.neg} strokeWidth="1" />
         ))}
         <rect x={x(0)} y={rowY(0) - 8} width={x(COST) - x(0)} height={16} rx={3} fill={C.T[0]} opacity={0.85} />
-        <Sym x={(x(0) + x(COST)) / 2} y={rowY(0) + 4} text="0" size={11.5} fill={C.ink} anchor="middle" weight={600} />
+        <Sym x={(x(0) + x(COST)) / 2} y={rowY(0) + 4} text="0" size={FS.small} fill={C.ink} anchor="middle" weight={600} />
         {r.recvs.map((v) => (
           <g key={"r" + v.q}>
             <rect x={x(v.start)} y={rowY(0) - 8} width={x(v.end) - x(v.start)} height={16} rx={3} fill={C.T[v.q]} opacity={0.85} />
-            <Sym x={(x(v.start) + x(v.end)) / 2} y={rowY(0) + 4} text={String(v.q)} size={11.5} fill={C.ink} anchor="middle" weight={600} />
+            <Sym x={(x(v.start) + x(v.end)) / 2} y={rowY(0) + 4} text={String(v.q)} size={FS.small} fill={C.ink} anchor="middle" weight={600} />
           </g>
         ))}
         <line x1={x(r.done)} y1={rowY(0) - 14} x2={x(r.done)} y2={rowY(0) + 14} stroke={C.fg} strokeWidth="1.4" />
@@ -108,10 +112,10 @@ export default function MpiReceiveOrder() {
         {Array.from({ length: tMax + 1 }, (_, t) => t).filter((t) => t % 2 === 0).map((t) => (
           <g key={"t" + t}>
             <line x1={x(t)} y1={H} x2={x(t)} y2={H + 4} stroke={C.muted} />
-            <Sym x={x(t)} y={H + 16} text={String(t)} size={11} fill={C.muted} anchor="middle" />
+            <Sym x={x(t)} y={H + 16} text={String(t)} size={FS.meta} fill={C.muted} anchor="middle" />
           </g>
         ))}
-        {narrow ? null : <Sym x={LEFT - 12} y={H + 16} text="time" size={11} fill={C.muted} anchor="end" />}
+        {narrow ? null : <Sym x={LEFT - 12} y={H + 16} text="time" size={FS.meta} fill={C.muted} anchor="end" />}
       </FigureSvg>
       </div>
 

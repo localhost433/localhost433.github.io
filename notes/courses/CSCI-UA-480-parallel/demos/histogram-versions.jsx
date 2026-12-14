@@ -1,12 +1,20 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, Predict, readoutStyle, useWidth } from "@course";
+import { useColors, Figure, FigureSvg, Sym, useWidth, FS } from "@course";
 
 /* Run-times of the five histogram versions (note 11; the lecture's numbers, from the
    futurechips.org article, measured on a quad-core machine). The unprotected parallel
-   for has no time because it gives wrong counts. Until the reader commits to a guess
-   about the atomic version, only the serial bar and the wrong-answer row are drawn.
+   for has no time because it gives wrong counts. The figure is drawn whole, with the
+   reason for the atomic version's time underneath (it used to sit behind a Predict).
    The axis is logarithmic because 114.89 s would otherwise flatten the three bars near
-   4 s. Speedups are 10.36 / t: 0.09, 2.73, 2.34, 2.88. */
+   4 s. Speedups are 10.36 / t: 0.09, 2.73, 2.34, 2.88, drawn as a column at the right.
+
+   Why the atomic version is slow (the note's prose says it again after the figure):
+   each increment is an indivisible read-modify-write on one of 128 counters, and a
+   write needs the counter's cache line in the writing core's cache, exclusively, so
+   four cores pass the same eight 64-byte lines back and forth. Private counts remove
+   almost all the shared writes: 3.8 s with an atomic merge, 4.42 s when one thread
+   does the whole merge, 3.60 s when the merge is split by bucket. The dashed line is
+   the ideal 10.36 / 4 = 2.59 s. */
 
 const SERIAL = 10.36;
 const ROWS = [
@@ -22,62 +30,48 @@ const TICKS = [1, 2, 5, 10, 20, 50, 100, 200];
 export default function HistogramVersions() {
   const C = useColors();
   const box = React.useRef(null);
-  const narrow = useWidth(box) < 560;
-  const [answered, setAnswered] = React.useState(false);
-  const shown = answered ? ROWS : ROWS.slice(0, 2);
+  const boxW = useWidth(box);
+  const narrow = boxW < 560;
 
-  const W = narrow ? 400 : 660;
-  const L = narrow ? 14 : 220, R = W - (narrow ? 70 : 90);
-  const ROW = narrow ? 50 : 34, TOP = 34;
-  const H = TOP + ROWS.length * ROW + 30;
+  const W = narrow ? Math.max(280, boxW) : 660;
+  const L = narrow ? 14 : 200, SP = W - 6, R = W - (narrow ? 110 : 140);
+  const ROW = narrow ? 46 : 30, TOP = 34;
+  const H = TOP + ROWS.length * ROW + 24;
   const xAt = (t) => L + (Math.log10(t) / Math.log10(200)) * (R - L);
-  const barY = (k) => TOP + k * ROW + (narrow ? 18 : 6);
+  const barY = (k) => TOP + k * ROW + (narrow ? 18 : 5);
+  const BAR = 18;
   const fmt = (t) => (t >= 100 ? t.toFixed(2) : t.toFixed(2).replace(/0$/, ""));
-
-  const choices = [
-    { text: "About 2.6 s: four threads share the work and the atomic adds little.", correct: false },
-    { text: "About 10 s: the atomic serializes the updates, so it matches one thread.", correct: false },
-    { text: "Over 100 s: every increment fights for the same few cache lines.", correct: true },
-  ];
+  const ideal = SERIAL / 4;
 
   return (
     <Figure
-      title="Run-times of the serial character histogram and four parallel versions on a quad-core machine, drawn after a prediction about the atomic version."
-      caption={answered
-        ? "Seconds on a logarithmic axis, so equal ratios are equal distances. Atomic increments are correct but 11 times slower than one thread. Giving each thread private counts removes almost all the shared writes: 3.8 s with an atomic merge, 4.42 s when one thread does the whole merge, and 3.60 s when the merge itself is split by bucket. None reaches the ideal 10.36 / 4 = 2.59 s, marked by the dashed line."
-        : "Only the serial run and the unprotected version are drawn. Pick an answer to see the other four."}
-      captionKey={answered ? "a" : "q"}
+      title="Run-times of the serial character histogram and four parallel versions on a quad-core machine, with each version's speedup over serial."
+      caption="Seconds on a logarithmic axis, so equal ratios are equal distances; the dashed line is the ideal 10.36 / 4 = 2.59 s. The atomic version is correct but 11 times slower than one thread, while private counts per thread bring all three merges close to the ideal."
     >
-      <Predict
-        stem="Adding #pragma omp atomic before histogram[read_character]++ makes the four-thread version count correctly. The serial program takes 10.36 s. How long does the atomic version take?"
-        choices={choices}
-        why="114.89 s. Each of the millions of increments is now an indivisible read-modify-write on one of 128 counters, and a write needs the counter's cache line in the writing core's cache, exclusively. Four cores pass the same eight lines back and forth, so they spend their time on coherence traffic instead of counting."
-        onReveal={() => setAnswered(true)}
-      />
+      <span data-artifact-title hidden>Histogram versions, run-times</span>
       <div ref={box}>
-        <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={narrow ? 420 : 700} align="left"
-          ariaLabel={shown.map((r) => `${r.label}: ${r.t == null ? "wrong counts, no time" : `${fmt(r.t)} seconds`}`).join("; ")}>
+        <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={700} align="left"
+          ariaLabel={ROWS.map((r) => `${r.label}: ${r.t == null ? "wrong counts, no time" : `${fmt(r.t)} seconds, speedup ${(SERIAL / r.t).toFixed(2)}`}`).join("; ")}>
           {TICKS.map((t) => (
             <g key={t}>
-              <line x1={xAt(t)} y1={TOP - 6} x2={xAt(t)} y2={H - 30} stroke={C.border} strokeWidth="1" />
-              <Sym x={xAt(t)} y={H - 14} text={String(t)} size={11} fill={C.muted} anchor="middle" />
+              <line x1={xAt(t)} y1={TOP - 4} x2={xAt(t)} y2={H - 24} stroke={C.border} strokeWidth="1" />
+              <Sym x={xAt(t)} y={H - 8} text={String(t)} size={FS.meta} fill={C.muted} anchor="middle" mono />
             </g>
           ))}
-          <Sym x={narrow ? L : R} y={TOP - 14} text="seconds, log scale" size={11} fill={C.muted} anchor={narrow ? "start" : "end"} />
-          {answered ? (
-            <g>
-              <line x1={xAt(SERIAL / 4)} y1={TOP - 6} x2={xAt(SERIAL / 4)} y2={H - 30} stroke={C.fg} strokeWidth="1.4" strokeDasharray="4 3" />
-            </g>
-          ) : null}
-          {shown.map((r, k) => {
+          <Sym x={R} y={TOP - 14} text="seconds, log scale" size={FS.small} fill={C.muted} anchor="end" />
+          <Sym x={SP} y={TOP - 14} text="speedup" size={FS.small} fill={C.muted} anchor="end" />
+          <line x1={xAt(ideal)} y1={TOP - 4} x2={xAt(ideal)} y2={H - 24} stroke={C.muted} strokeWidth="1.2" strokeDasharray="4 3" />
+          <Sym x={xAt(ideal)} y={TOP - 14} text={narrow ? "2.59" : "ideal 2.59"} size={FS.small} fill={C.muted} anchor="middle" mono={narrow} />
+          {ROWS.map((r, k) => {
             const y = barY(k);
-            const label = <Sym x={narrow ? L : L - 10} y={narrow ? y - 5 : y + 15} text={r.label} size={12} fill={C.fg} anchor={narrow ? "start" : "end"} />;
+            const label = <g>{narrow ? <rect x={L - 2} y={y - 17} width={r.label.length * 6.4 + 4} height={16} fill={C.bg} /> : null}<Sym x={narrow ? L : L - 10} y={narrow ? y - 5 : y + 13} text={r.label} size={FS.small} fill={C.fg} anchor={narrow ? "start" : "end"} /></g>;
             if (r.t == null) {
               return (
                 <g key={r.key}>
                   {label}
-                  <rect x={L} y={y} width={xAt(SERIAL) - L} height={20} rx={3} fill="none" stroke={C.neg} strokeWidth="1.4" strokeDasharray="5 4" />
-                  <Sym x={L + 8} y={y + 14} text="wrong counts, no time" size={11.5} fill={C.fg} />
+                  <rect x={L} y={y} width={narrow ? 150 : xAt(SERIAL) - L} height={BAR} rx={3} fill="none" stroke={C.neg} strokeWidth="1" strokeDasharray="5 4" />
+                  <Sym x={L + 8} y={y + 13} text="wrong counts, no time" size={FS.small} fill={C.muted} />
+                  <Sym x={SP} y={y + 13} text="–" size={FS.small} fill={C.muted} anchor="end" mono />
                 </g>
               );
             }
@@ -85,18 +79,14 @@ export default function HistogramVersions() {
             return (
               <g key={r.key}>
                 {label}
-                <rect x={L} y={y} width={Math.max(2, xAt(r.t) - L)} height={20} rx={3} fill={tone} opacity={0.85} />
-                <Sym x={xAt(r.t) + 6} y={y + 14} text={`${fmt(r.t)} s`} size={12} fill={C.fg} mono />
+                <rect x={L} y={y} width={Math.max(2, xAt(r.t) - L)} height={BAR} rx={3} fill={tone} opacity={0.75} />
+                <Sym x={xAt(r.t) + 6} y={y + 13} text={`${fmt(r.t)} s`} size={FS.small} fill={C.fg} mono />
+                <Sym x={SP} y={y + 13} text={r.key === "st" ? "1" : (SERIAL / r.t).toFixed(2)} size={FS.small} fill={C.muted} anchor="end" mono />
               </g>
             );
           })}
         </FigureSvg>
       </div>
-      {answered ? (
-        <div style={readoutStyle(C)}>
-          speedup over serial: atomic {(SERIAL / 114.89).toFixed(2)}, atomic merge {(SERIAL / 3.8).toFixed(2)}, single merge {(SERIAL / 4.42).toFixed(2)}, for merge {(SERIAL / 3.6).toFixed(2)}
-        </div>
-      ) : null}
     </Figure>
   );
 }

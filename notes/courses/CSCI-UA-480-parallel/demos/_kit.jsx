@@ -9,7 +9,7 @@
    --mm-* custom properties that only CSCI-UA-470/demos/_shared.css defines, and
    every var() that resolves to nothing falls back to black. */
 import React from "react";
-import { renderCaption, useTheme } from "@kit";
+import { renderCaption, useTheme, highlight, registerLang, tokenize } from "@kit";
 
 export { renderCaption } from "@kit";
 
@@ -154,8 +154,13 @@ export function StepNav({ s, labels }) {
   return (
     <div className="ui-quiz__nav">
       <button type="button" className={sm} disabled={s.i === 0} onClick={s.back}>Back</button>
-      <span className="ui-quiz__pos" aria-live="polite">
-        {labels && labels[s.i] ? labels[s.i] : `Step ${s.i + 1} of ${s.n}`}
+      {/* every label stacked in one cell, so a label that wraps on a phone does not
+          change the row's height and move Next */}
+      <span className="ui-quiz__pos" aria-live="polite" style={{ display: "grid", minWidth: 0, textAlign: "center" }}>
+        {labels ? [...new Set(labels)].map((l) => (
+          <span key={l} aria-hidden={l === labels[s.i] ? undefined : true}
+            style={{ gridArea: "1 / 1", alignSelf: "center", visibility: l === labels[s.i] ? "visible" : "hidden" }}>{l}</span>
+        )) : `Step ${s.i + 1} of ${s.n}`}
       </span>
       <span style={{ display: "flex", gap: ".4rem", alignItems: "center" }}>
         {!s.last ? (
@@ -272,7 +277,13 @@ export function toneOf(C, name = "plain") {
   }
 }
 
-export const MONO = "ui-monospace, SFMono-Regular, Menlo, monospace";
+/* Type: theme.css's tokens, as numbers for inline styles and SVG. Georgia
+   (--font-prose) for prose and labels, MONO (--font-code's stack, spelled out so it
+   also works as an SVG attribute) for code, identifiers and values. FS.meta is only
+   for dense diagram annotations; FS.value and FS.display only for the one or two
+   numbers a figure is about. */
+export const MONO = 'ui-monospace, "JetBrains Mono", Menlo, monospace';
+export const FS = { meta: 11, small: 12, code: 13, text: 14, value: 18, display: 26 };
 
 /* Sub- and superscripts written "E_{out}" or "x_i", as real tspans: the Unicode
    subscript letters come from different fallback fonts and sit at different
@@ -314,7 +325,7 @@ export function Sym({ x, y, text, size = 12, fill, anchor = "start", weight, ita
 }
 
 export function Box({ x, y, w, h, shape = "rect", tone: t, C, lines = [], rx = 5, at, step, dash,
-                      align = "center", pad = 12, strokeWidth = 1.4 }) {
+                      align = "center", pad = 12, strokeWidth = 1 }) {
   const T = toneOf(C, t);
   const lh = lines.reduce((s, l) => s + (l.size || 13) * 1.45, 0);
   let cursor = y + h / 2 - lh / 2;
@@ -379,10 +390,12 @@ export function Arrow({ from, to, C, tone: t = "plain", dash, width = 1.5, at, s
    mode "tree": `rounds` from treeSum (logic); round r pairs receivers at level r.
    mode "naive": `steps` from naiveSum; core 0 adds one value per step.
    `values` puts numbers in the top circles and partial sums in the + nodes; without
-   it the nodes read "+" as on L4 slide 33. The vertical spacing is the same in both
+   it the nodes read "+" and the figure is a bare tree shape. The vertical spacing is the same in both
    modes, so the naive chain is visibly taller: the height is the critical path. */
-export function SumTree({ C, p = 8, mode = "tree", rounds = [], steps = [], values = null, levelGap = 58 }) {
-  const X0 = 96, DX = 62, R = 16, TOP = values ? 44 : 26;
+// `narrow`: a tighter layout (columns 32 apart, about 300 units wide) that draws at about
+// 1:1 in a phone's 312px column, so the labels keep their size instead of shrinking.
+export function SumTree({ C, p = 8, mode = "tree", rounds = [], steps = [], values = null, levelGap = 58, narrow = false }) {
+  const X0 = narrow ? 58 : 96, DX = narrow ? 32 : 62, R = narrow ? 13 : 16, TOP = values ? 44 : 26;
   const cx = (i) => X0 + i * DX;
   const ly = (l) => TOP + l * levelGap;
   const levels = mode === "tree" ? rounds.length : steps.length;
@@ -413,12 +426,12 @@ export function SumTree({ C, p = 8, mode = "tree", rounds = [], steps = [], valu
   const unit = (dx, dy) => { const n = Math.hypot(dx, dy); return [dx / n, dy / n]; };
   const circle = (x, y, label, key, strong) => (
     <g key={key}>
-      <circle cx={x} cy={y} r={R} fill={C.bg} stroke={strong ? C.fg : C.muted} strokeWidth={strong ? 1.8 : 1.4} />
-      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={label.length > 2 ? 11.5 : 13} fill={C.fg}>{label}</text>
+      <circle cx={x} cy={y} r={R} fill={C.bg} stroke={strong ? C.acc : C.muted} strokeWidth={strong ? 1.6 : 1} />
+      <text x={x} y={y + 4.5} textAnchor="middle" fontSize={label.length > 2 ? FS.meta : FS.code} fill={C.fg}>{label}</text>
     </g>
   );
   return (
-    <svg viewBox={`0 0 ${cx(p - 1) + 30} ${H}`} role="img" style={{ width: "100%", height: "auto", maxWidth: 600, display: "block", margin: "0 auto",
+    <svg viewBox={`0 0 ${cx(p - 1) + (narrow ? R + 4 : 30)} ${H}`} role="img" style={{ width: "100%", height: "auto", maxWidth: 600, display: "block", margin: "0 auto",
       fontFamily: "var(--ui-font)" }}
       aria-label={mode === "tree"
         ? `${rounds.length} rounds: ` + rounds.map((rd, r) => `round ${r + 1}: ` + rd.map((e) => `${e.from} into ${e.to}`).join(", ")).join("; ")
@@ -429,7 +442,7 @@ export function SumTree({ C, p = 8, mode = "tree", rounds = [], steps = [], valu
         </marker>
       </defs>
       {Array.from({ length: levels }, (_, l) => (
-        <text key={"lbl" + l} x={0} y={ly(l + 1) + 4} fontSize="12.5" fill={C.muted}>{`${mode === "tree" ? "round" : "step"} ${l + 1}`}</text>
+        <text key={"lbl" + l} x={0} y={ly(l + 1) + 4} fontSize={narrow ? FS.meta : FS.small} fill={C.muted}>{`${mode === "tree" ? "round" : "step"} ${l + 1}`}</text>
       ))}
       {keeps.map((k, i) => (
         <line key={"k" + i} x1={k.x} y1={k.y1 + R} x2={k.x} y2={k.y2 - R} stroke={C.muted} strokeWidth="1.3" strokeDasharray="4 3" />
@@ -440,10 +453,615 @@ export function SumTree({ C, p = 8, mode = "tree", rounds = [], steps = [], valu
           stroke={C.fg} strokeWidth="1.3" markerEnd="url(#sumtree-arrow)" />;
       })}
       {values && Array.from({ length: p }, (_, i) => (
-        <text key={"core" + i} x={cx(i)} y={ly(0) - R - 7} textAnchor="middle" fontSize="11" fill={C.muted}>{`core ${i}`}</text>
+        <text key={"core" + i} x={cx(i)} y={ly(0) - R - 7} textAnchor="middle" fontSize={FS.meta} fill={C.muted}>{narrow ? `c${i}` : `core ${i}`}</text>
       ))}
       {Array.from({ length: p }, (_, i) => circle(cx(i), ly(0), values ? String(values[i]) : String(i), "t" + i))}
       {nodes.map((n, i) => circle(cx(n.at), ly(n.level), n.label, "n" + i, i === nodes.length - 1))}
     </svg>
+  );
+}
+
+
+/* ==== LaneWalk: code stepped across threads or processes ===========================
+   The note 11 global-sum figure, generalized. A trace of LaneMachine snapshots
+   (_logic.mjs) is drawn as one lane per thread: its cells (registers, locals) on a
+   card, its listing under it with a marker on the line it ran; the shared variables
+   sit between the lanes (two lanes) or above them (more), and every load, store, send
+   and receive of the current step is one arrow carrying its value. A time strip keeps
+   the shape of a timing table and jumps on click; a caption says what each lane did.
+
+   Config (all functions take a mode key, so a figure can offer variants):
+     modes: [{ key, label }], modeLabel   the toggle; omit for a single variant
+     trace(mode)                           LaneMachine snapshots
+     shared(mode): [{ addr, label?, short?, note?, get?(snap), small?, chan?: "1>0" }]
+                                           short: the label on a phone, when several
+                                           cells share the row ("1 → 0" for a channel)
+                                           chan: the cell is a message channel; sends
+                                           arrive in it and receives leave from it
+     cells(mode, lane, narrow): [{ name, get(laneSnap), holds?: addr, small? }]   holds adds "built on N"
+     sub(mode, laneSnap, snap)             a short line under the lane name
+     listing(mode): [{ t, key?, keys?, elided?, label? }], lang ("a64" | "cpp"), listingLabel
+                                           (keys: several steps that share one line)
+     arrowLabel(event)                     label for load/store/send/recv arrows
+                                           one listing for all lanes, a marker per lane
+     source(mode, narrow, snap): string    the C line(s) both lanes run, shown once
+     arrows: false                         no event arrows (busy figures, many lanes)
+     wrapListing: true                     wrap long listing lines on phones (default: scroll)
+     below(mode, narrow, snap, C)          a block under the lanes (not reserved: keep it one height)
+     output(snap): [{ lane, text }], outputLabel
+                                           printed lines as a terminal block, sized for the run
+     status(snap, mode, C)                 a short readout at the end of the source row
+     say(op, laneSnap, snap, mode)         caption for what a lane ran this step; say, note,
+                                           source and status are called for every step (to
+                                           reserve room), so they must not have side effects
+     strip(op): short label for the time strip
+     note(snap, k, trace)                  { text, tone: "neg" | "pos" | null }
+     intro(mode)                           caption before time 0; footer: caption under it
+   ================================================================================== */
+
+/* AArch64, enough for the trimmed listings: mnemonic, registers, immediates, symbols. */
+const A64_RE = /(\/\/[^\n]*)|(\b(?:[wxdsv]\d+|sp|xzr|wzr)\b)|(#-?\d+(?:\.\d+)?)|(\b[A-Za-z_][\w.]*\b)|(\s+)|([^\sA-Za-z0-9_#])/g;
+registerLang("a64", (line) => {
+  let first = true;
+  return tokenize(line, A64_RE, (m) => {
+    if (m[1]) return "mm-tok-com";
+    if (m[2]) return "mm-tok-ty";
+    if (m[3]) return "mm-tok-num";
+    if (m[4]) { const c = first ? "mm-tok-kw" : "mm-tok-fn"; first = false; return c; }
+    return undefined;
+  });
+});
+
+const HUE_BG = (hue, pct) => `color-mix(in srgb, ${hue} ${pct}%, transparent)`;
+
+/* A value with an invisible `ghost` (the longest value it will hold) in the same grid
+   cell, so the box does not grow when a long value arrives. */
+function Held({ value, ghost, style }) {
+  const shown = value ?? "–";
+  if (typeof ghost !== "string" || (typeof shown !== "object" && ghost.length <= String(shown).length)) return <div style={style}>{shown}</div>;
+  return (
+    <div style={{ ...style, display: "grid" }}>
+      <span style={{ gridArea: "1 / 1" }}>{shown}</span>
+      <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{ghost}</span>
+    </div>
+  );
+}
+
+/* A register or local on a lane card. `foot` (the "built on" tag) gives the cell a
+   minimum width, so on a narrow card two such cells stack instead of clipping the tag. */
+export function VarCell({ C, name, value, hot, refEl, foot, grow = true, small, ghost }) {
+  return (
+    <div ref={refEl} style={{ flex: grow ? "1 1 0" : "0 0 auto", minWidth: foot !== undefined ? 84 : 0, border: `1px solid ${hot ? C.acc : C.border}`,
+      boxShadow: hot ? `inset 0 0 0 1px ${C.acc}` : "none", borderRadius: 5, padding: "4px 8px", background: C.bg }}>
+      <div style={{ fontFamily: MONO, fontSize: FS.small, color: C.muted }}>{name}</div>
+      <Held value={value} ghost={ghost} style={{ fontFamily: MONO, fontSize: small ? FS.code : FS.value, fontWeight: value == null ? 400 : 700, color: value == null ? C.muted : C.fg, lineHeight: 1.3, overflowWrap: "anywhere" }} />
+      {foot !== undefined ? <div style={{ fontSize: FS.small, minHeight: 17 }}>{foot}</div> : null}
+    </div>
+  );
+}
+
+/* A shared variable, or with `chan` a message channel: MPI's buffer is not memory any
+   process owns, so an empty channel is a dashed outline and a solid one holds a message. */
+export function SharedCell({ C, label, value, hot, refEl, note, noteFirst, small, compact, ghost, chan }) {
+  const dashed = chan && value == null && !hot;
+  return (
+    <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 6, flex: compact ? "1 1 0" : "0 0 auto", minWidth: 0 }}>
+      {note && noteFirst ? <div style={{ fontSize: FS.small, color: C.muted, textAlign: "center", lineHeight: 1.45, maxWidth: 200 }}>{renderCaption(note)}</div> : null}
+      <div ref={refEl} style={{ minWidth: compact ? 0 : 150, width: compact ? "100%" : "auto", textAlign: "center", border: `1px ${dashed ? "dashed" : "solid"} ${hot ? C.acc : C.border}`,
+        boxShadow: hot ? `inset 0 0 0 1px ${C.acc}` : "none", borderRadius: 6, padding: compact ? "6px 8px" : "8px 14px", background: dashed ? "transparent" : C.bg }}>
+        <div style={{ fontFamily: MONO, fontSize: FS.small, color: C.muted }}>{label}</div>
+        <Held value={value} ghost={ghost} style={{ fontFamily: MONO, fontSize: small ? FS.code : FS.display, fontWeight: small || value == null ? 400 : 700, color: value == null ? C.muted : C.fg, lineHeight: 1.25, maxWidth: 200, overflowWrap: "anywhere", justifyItems: "center" }} />
+      </div>
+      {note && !noteFirst ? <div style={{ fontSize: FS.small, color: C.muted, textAlign: "center", lineHeight: 1.45, maxWidth: 200 }}>{renderCaption(note)}</div> : null}
+    </div>
+  );
+}
+
+/* One lane's listing. `at` is the key of the line this lane is on; `active` draws it
+   in the lane's hue (it ran this step), otherwise the marker alone shows where it is. */
+export function LaneListing({ C, hue, lines, at, active, waiting, lang = "a64", heading }) {
+  return (
+    <div className="mm-code" style={{ minWidth: 0, overflowX: "auto", border: `1px solid ${C.border}`, background: C.bg }}>
+      {heading ? <div className="mm-code__line" style={{ color: C.muted, fontFamily: "var(--font-prose)", fontSize: FS.small }}>
+        <span className="mm-code__marks" />{heading}</div> : null}
+      {lines.map((l, i) => {
+        const here = l.key != null && l.key === at;
+        return (
+          <div key={i} className={"mm-code__line" + (l.elided ? " mm-code__line--elide" : "")}
+            style={{ background: here && active ? HUE_BG(hue, waiting ? 9 : 18) : "transparent" }}>
+            <span className="mm-code__marks" aria-hidden="true" style={{ color: hue }}>{here ? "▶" : ""}</span>
+            <span className="mm-code__txt" style={{ whiteSpace: "pre", paddingLeft: l.label || l.elided ? 0 : "1.2ch" }}>
+              {l.elided ? `... ${l.t}` : l.label ? <span style={{ color: C.muted }}>{l.t}</span> : highlight(l.t, lang)}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* One listing that several lanes run: a gutter slot per lane holds that lane's marker,
+   and a line a lane ran this step is tinted in its hue (split when two ran the same
+   line). `marks`: [{ at, hue, active, waiting }], one per lane. */
+export function SharedListing({ C, lines, marks, lang = "cpp", wrap = false }) {
+  return (
+    <div className="mm-code" style={{ minWidth: 0, overflowX: "auto" }}>
+      {lines.map((l, i) => {
+        const on = marks.map((m) => m.at != null && (l.key === m.at || (l.keys && l.keys.includes(m.at))));
+        const ran = marks.filter((m, j) => on[j] && m.active);
+        const bg = ran.length === 0 ? "transparent" : ran.length === 1 ? HUE_BG(ran[0].hue, ran[0].waiting ? 9 : 18)
+          : `linear-gradient(90deg, ${ran.map((m, j) => `${HUE_BG(m.hue, m.waiting ? 9 : 18)} ${(j * 100) / ran.length}% ${((j + 1) * 100) / ran.length}%`).join(", ")})`;
+        return (
+          <div key={i} className={"mm-code__line" + (l.elided ? " mm-code__line--elide" : "")} style={{ background: bg }}>
+            <span className="mm-code__marks" aria-hidden="true" style={{ minWidth: `${marks.length * 1.3}ch` }}>
+              {marks.map((m, j) => <span key={j} style={{ width: "1.3ch", color: m.hue, textAlign: "center" }}>{on[j] ? "▶" : ""}</span>)}
+            </span>
+            <span className="mm-code__txt" style={{ whiteSpace: wrap ? "pre-wrap" : "pre", paddingLeft: l.label || l.elided ? 0 : "1.2ch" }}>
+              {l.elided ? `... ${l.t}` : l.label ? <span style={{ color: C.muted }}>{l.t}</span> : highlight(l.t, lang)}
+            </span>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* A program's output as a terminal: one line per printed line, in the code-listing tier,
+   with `rows` lines reserved from the start so the block does not grow while stepping
+   (an empty terminal, not a gap). A line printed this step is tinted in its lane's hue;
+   `lane: null` draws no dot (one printer, named in the label).
+   lines: [{ lane, text }]; prev: the previous step's lines. */
+export function Output({ C, label = "stdout", lines, prev = [], rows }) {
+  const fresh = lines.length > prev.length ? lines.length - 1 : -1;
+  const pad = Array.from({ length: Math.max(0, rows - lines.length) }, () => null);
+  return (
+    <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+      <span style={{ fontSize: FS.small, color: C.muted }}>{label}</span>
+      <div className="mm-code" style={{ minWidth: 0, overflowX: "auto" }}>
+        {lines.map((p, i) => {
+          const hue = p.lane == null ? C.muted : threadColor(C, p.lane);
+          return (
+            <div key={i} className="mm-code__line" style={{ background: i === fresh ? HUE_BG(hue, 18) : "transparent" }}>
+              <span className="mm-code__marks" aria-hidden="true">
+                {p.lane == null ? null : <span style={{ width: 8, height: 8, borderRadius: 4, background: hue, alignSelf: "center" }} />}
+              </span>
+              <span className="mm-code__txt" style={{ whiteSpace: "pre" }}>{p.text}</span>
+            </div>
+          );
+        })}
+        {pad.map((_, i) => (
+          <div key={"pad" + i} className="mm-code__line" aria-hidden="true">
+            <span className="mm-code__marks" />
+            <span className="mm-code__txt" style={{ color: C.muted }}>{i === 0 && lines.length === 0 ? "–" : "\u00a0"}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* Arrows between DOM cells, measured against `boxRef` (re-measured on resize). Each
+   arrow: { from, to } as ref objects, `hue`, `label`. Horizontal when the two cells
+   overlap vertically, otherwise vertical-ish from bottom to top. `obstacles` (refs) are
+   cells an arrow must not cross: a horizontal arrow that would pass through one curves
+   under the row instead and enters its cell from below. */
+export function FlowArrows({ C, boxRef, arrows, deps = [], obstacles = [] }) {
+  const [geo, setGeo] = React.useState([]);
+  // A passive effect, not a layout one: the box is this component's parent, and a
+  // child's layout effect runs before the parent's ref is attached.
+  React.useEffect(() => {
+    const measure = () => {
+      const box = boxRef.current; if (!box) return;
+      const o = box.getBoundingClientRect();
+      const r = (ref) => { if (!ref || !ref.current) return null; const b = ref.current.getBoundingClientRect();
+        return { l: b.left - o.left, r: b.right - o.left, t: b.top - o.top, b: b.bottom - o.top }; };
+      setGeo(arrows.map((a) => {
+        let A = r(a.from), B = r(a.to); if (!A || !B) return null;
+        let p, q;
+        if (A.b < B.t || A.t > B.b) {                        // stacked
+          // a cell inside a card is left or entered at the card's edge, above or below
+          // the cell, so the arrow does not cut through the card's heading
+          const edge = (R, card) => { const K = r(card); return K ? { ...R, t: K.t, b: K.b } : R; };
+          if (a.fromCard) A = edge(A, a.fromCard);
+          if (a.toCard) B = edge(B, a.toCard);
+          const down = A.b < B.t;
+          p = [(A.l + A.r) / 2, down ? A.b : A.t]; q = [(B.l + B.r) / 2, down ? B.t - 1 : B.b + 1];
+          return { p, q, hue: a.hue, label: a.label };
+        }
+        const y = (Math.max(A.t, B.t) + Math.min(A.b, B.b)) / 2, right = A.r < B.l;
+        p = [right ? A.r : A.l, y]; q = [right ? B.l - 1 : B.r + 1, y];
+        const lo = Math.min(p[0], q[0]), hi = Math.max(p[0], q[0]);
+        const blocked = obstacles.map(r).filter(Boolean).some((O) =>
+          !(O.l === A.l && O.t === A.t) && !(O.l === B.l && O.t === B.t) && O.t < y && y < O.b && O.l < hi - 1 && O.r > lo + 1);
+        if (!blocked) return { p, q, hue: a.hue, label: a.label };
+        // an elbow under the row: out of the shared cell's side, down into the gap below
+        // the cards, along, and up into the lane cell's bottom edge (or the reverse)
+        const aCell = obstacles.some((o) => o && o.current && r(o) && r(o).l === A.l && r(o).t === A.t);
+        const S = aCell ? B : A, L = aCell ? A : B;                 // shared end, lane-cell end
+        const toRight = S.r < L.l, dir = toRight ? 1 : -1;
+        const sx = toRight ? S.r : S.l, x1 = sx + dir * 22, lx = (L.l + L.r) / 2;
+        const dip = Math.max(A.b, B.b) + 14, rr = 7;
+        const pts = `M${sx},${y} L${x1 - dir * rr},${y} Q${x1},${y} ${x1},${y + rr} L${x1},${dip - rr} Q${x1},${dip} ${x1 + dir * rr},${dip} ` +
+          `L${lx - dir * rr},${dip} Q${lx},${dip} ${lx},${dip - rr} L${lx},${L.b + 1}`;
+        const rev = `M${lx},${L.b + 1} L${lx},${dip - rr} Q${lx},${dip} ${lx - dir * rr},${dip} L${x1 + dir * rr},${dip} ` +
+          `Q${x1},${dip} ${x1},${dip - rr} L${x1},${y + rr} Q${x1},${y} ${x1 - dir * rr},${y} L${sx + dir},${y}`;
+        return { p, q, hue: a.hue, label: a.label, elbow: { d: aCell ? rev : pts, lx: (x1 + lx) / 2, ly: dip + 13 } };
+      }).filter(Boolean));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined" || !boxRef.current) return undefined;
+    const ro = new ResizeObserver(measure); ro.observe(boxRef.current);
+    return () => ro.disconnect();
+  }, deps);
+  const id = React.useId ? React.useId().replace(/:/g, "") : "fa";
+  // Where each straight arrow's label sits: at the middle, unless that box would overlap an
+  // earlier label (two arrows crossing), in which case it slides along its own arrow.
+  const placed = [];
+  const labelAt = geo.map((a) => {
+    if (a.elbow || !a.label) return null;
+    const vertical = Math.abs(a.p[0] - a.q[0]) < Math.abs(a.p[1] - a.q[1]);
+    const left = a.q[0] < a.p[0];
+    const w = String(a.label).length * 7.3 + 4, h = 15;
+    const at = (t) => {
+      const x = a.p[0] + (a.q[0] - a.p[0]) * t, y = a.p[1] + (a.q[1] - a.p[1]) * t;
+      const L = { x: vertical ? x + (left ? -6 : 6) : x, y: vertical ? y : y - 7, anchor: vertical ? (left ? "end" : "start") : "middle" };
+      const x0 = L.anchor === "start" ? L.x : L.anchor === "end" ? L.x - w : L.x - w / 2;
+      return { ...L, box: [x0, L.y - 11, x0 + w, L.y - 11 + h] };
+    };
+    const hit = (b) => placed.some((c) => b[0] < c[2] && c[0] < b[2] && b[1] < c[3] && c[1] < b[3]);
+    let best = at(0.5);
+    for (const t of [0.5, 0.32, 0.68, 0.22, 0.78]) { const L = at(t); if (!hit(L.box)) { best = L; break; } }
+    placed.push(best.box);
+    return best;
+  });
+  return (
+    <svg aria-hidden="true" style={{ position: "absolute", inset: 0, width: "100%", height: "100%", pointerEvents: "none", overflow: "visible" }}>
+      <defs>
+        {geo.map((a, i) => (
+          <marker key={i} id={`${id}-h${i}`} markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse">
+            <path d="M1.5,1.5 L9,5 L1.5,8.5 Z" fill={a.hue} />
+          </marker>
+        ))}
+      </defs>
+      {geo.map((a, i) => {
+        if (a.elbow) {
+          return (
+            <g key={i}>
+              <path d={a.elbow.d} fill="none" stroke={a.hue} strokeWidth="2.2" markerEnd={`url(#${id}-h${i})`} />
+              {a.label ? <text x={a.elbow.lx} y={a.elbow.ly} textAnchor="middle" fontFamily={MONO} fontSize={FS.small} fontWeight="700" fill={C.fg} stroke={C.bg} strokeWidth="4" paintOrder="stroke">{a.label}</text> : null}
+            </g>
+          );
+        }
+        const L = labelAt[i];
+        return (
+          <g key={i}>
+            <line x1={a.p[0]} y1={a.p[1]} x2={a.q[0]} y2={a.q[1]} stroke={a.hue} strokeWidth="2.2" markerEnd={`url(#${id}-h${i})`} />
+            {L ? <text x={L.x} y={L.y} textAnchor={L.anchor}
+              fontFamily={MONO} fontSize={FS.small} fontWeight="700" fill={C.fg} stroke={C.bg} strokeWidth="4" paintOrder="stroke">{a.label}</text> : null}
+          </g>
+        );
+      })}
+    </svg>
+  );
+}
+
+/* The timing table as a strip: one column per tick, one row per lane, click to jump. */
+export function TimeStrip({ C, trace, k, onPick, label, names, mark }) {
+  const steps = trace.slice(1);
+  const n = trace[0].lanes.length;
+  // keep the current tick in view when the strip is wider than the figure
+  const box = React.useRef(null);
+  React.useEffect(() => {
+    const el = box.current; if (!el || el.scrollWidth <= el.clientWidth) return;
+    const col = el.querySelector(`[data-tick="${k}"]`); if (!col) { el.scrollLeft = 0; return; }
+    const left = col.offsetLeft - 80, right = col.offsetLeft + col.offsetWidth;
+    if (left < el.scrollLeft) el.scrollLeft = Math.max(0, left);
+    else if (right > el.scrollLeft + el.clientWidth) el.scrollLeft = right - el.clientWidth + 8;
+  }, [k, trace]);
+  // Only what has happened is drawn: a future step is an empty slot on a faint baseline,
+  // so the strip fills in as the reader steps instead of showing every label from the start.
+  const nameW = 72;
+  // every column is wide enough for the longest label in the trace (11px mono is about
+  // 6.6px a character), so no pill is clipped; a long trace scrolls instead
+  const longest = Math.max(4, ...steps.flatMap((x) => x.lanes.map((l) => (l.ran && !l.ran.waiting ? String(label(l.ran) ?? "").length : 0))));
+  const colW = Math.max(38, Math.ceil(longest * 6.6) + 3);
+  return (
+    <div ref={box} style={{ overflowX: "auto", position: "relative" }}>
+      <div role="group" aria-label="Time strip: what each lane ran at each time; click a time to jump there"
+        style={{ display: "grid", gridTemplateColumns: `${nameW}px repeat(${steps.length}, minmax(${colW}px, 1fr))`, columnGap: 2, rowGap: 3, minWidth: nameW + steps.length * (colW + 2) }}>
+        <span style={{ position: "sticky", left: 0, background: C.bg, zIndex: 1 }} />
+        {steps.map((x, j) => (
+          <button key={j} type="button" data-tick={j + 1} onClick={() => onPick(j + 1)} aria-label={`time ${x.t}`}
+            style={{ all: "unset", cursor: "pointer", textAlign: "center", fontFamily: MONO, fontSize: FS.meta, lineHeight: "16px",
+              color: j + 1 === k ? C.fg : C.muted, fontWeight: j + 1 === k ? 700 : 400, opacity: j + 1 <= k ? 1 : 0.5,
+              borderBottom: `2px solid ${mark && mark(x, j + 1) && j + 1 <= k ? C.neg : "transparent"}` }}>{x.t}</button>
+        ))}
+        {Array.from({ length: n }, (_, tid) => (
+          <React.Fragment key={tid}>
+            {/* sticky, so the names stay put when the strip scrolls to the current tick */}
+            <span style={{ fontSize: FS.small, display: "flex", alignItems: "center", gap: 5, whiteSpace: "nowrap",
+              position: "sticky", left: 0, background: C.bg, zIndex: 1, overflow: "hidden" }}>
+              <span aria-hidden="true" style={{ width: 8, height: 8, borderRadius: 4, background: threadColor(C, tid), flex: "0 0 auto" }} />{names[tid]}
+            </span>
+            {steps.map((x, j) => {
+              const ran = x.lanes[tid].ran, seen = j + 1 <= k, now = j + 1 === k, hue = threadColor(C, tid);
+              const fill = !ran || !seen ? "transparent" : ran.waiting
+                ? `repeating-linear-gradient(135deg, transparent 0 4px, ${HUE_BG(hue, now ? 34 : 22)} 4px 7px)` : HUE_BG(hue, now ? 30 : 14);
+              return (
+                <button key={j} type="button" onClick={() => onPick(j + 1)} tabIndex={-1} aria-hidden="true" title={ran ? (ran.waiting ? "wait" : label(ran)) : ""}
+                  style={{ all: "unset", cursor: "pointer", textAlign: "center", fontFamily: MONO, fontSize: FS.meta, height: 20, lineHeight: "20px", borderRadius: 3,
+                    whiteSpace: "nowrap", overflow: "hidden", color: now ? C.fg : C.muted, background: fill,
+                    boxShadow: now && ran ? `inset 0 0 0 1px ${hue}` : !seen ? `inset 0 -1px 0 ${C.border}` : "none" }}>
+                  {ran && seen ? (ran.waiting ? "wait" : label(ran)) : ""}
+                </button>
+              );
+            })}
+          </React.Fragment>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/* Every state a region takes, stacked in one grid cell with only the current one visible:
+   the region is as tall (and as wide) as its largest state from the first step, so nothing
+   under it moves while the reader steps, and the Next button stays under the pointer.
+   `items`: [{ key, node }]; `at`: the key to show. Duplicate keys are drawn once. */
+export function Reserve({ items, at, style }) {
+  const seen = new Set();
+  const uniq = items.filter((it) => (seen.has(it.key) ? false : (seen.add(it.key), true)));
+  return (
+    <div style={{ display: "grid", minWidth: 0, ...style }}>
+      {uniq.map((it) => {
+        const on = it.key === at;
+        return (
+          <div key={it.key} aria-hidden={on ? undefined : true}
+            style={{ gridArea: "1 / 1", minWidth: 0, alignSelf: "start", visibility: on ? "visible" : "hidden" }}>{it.node}</div>
+        );
+      })}
+    </div>
+  );
+}
+
+/* The longest of a cell's values over a trace, as text: drawn invisibly under the current
+   value, so the cell has its final size before the value arrives. */
+export const longestText = (values) => values.reduce((a, v) => {
+  if (v != null && typeof v === "object") return a;     // an element: nothing to measure
+  const t = v == null ? "–" : String(v);
+  return t.length > a.length ? t : a;
+}, "");
+
+function CaptionBlock({ C, lines, note }) {
+  const bad = note && note.tone === "neg";
+  return (
+    <div style={{ borderLeft: `3px solid ${bad ? C.neg : C.border}`, padding: "2px 0 2px 12px", display: "flex", flexDirection: "column", gap: 4 }}>
+      {lines.map(([tid, t, name], i) => (
+        <div key={i} style={{ fontSize: FS.text, lineHeight: 1.5 }}>
+          {tid !== null ? (
+            <span style={{ fontWeight: 600, whiteSpace: "nowrap", marginRight: 6 }}>
+              <span aria-hidden="true" style={{ display: "inline-block", width: 8, height: 8, borderRadius: 4, background: threadColor(C, tid), marginRight: 6, verticalAlign: 1 }} />{name}
+            </span>
+          ) : null}
+          {renderCaption(t)}
+        </div>
+      ))}
+      {note && note.text ? (
+        <div style={{ display: "flex", gap: 8, alignItems: "flex-start", fontSize: FS.text, lineHeight: 1.5 }}>
+          <span aria-hidden="true" style={{ width: 10, height: 10, borderRadius: 5, marginTop: 6, flex: "0 0 auto", background: bad ? C.neg : note.tone === "pos" ? C.pos : C.mid }} />
+          <span>{renderCaption(note.text)}</span>
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+const captionKey = (lines, note) => {
+  try { return JSON.stringify([lines, note ? [note.tone, note.text] : null]); } catch (e) { return String(Math.random()); }
+};
+
+/* What happened this step, as text beside a left rule (C.neg when the step is the failure).
+   `reserve`: the captions of every step, [{ lines, note }]; the block then keeps the
+   height of the tallest from the start, and the rule still ends with the visible text.
+   Without it, `minLines` reserves about that many lines below the text. */
+export function StepCaption({ C, lines, note, minLines = 1, reserve }) {
+  if (reserve) {
+    const items = [{ key: captionKey(lines, note), node: <CaptionBlock C={C} lines={lines} note={note} /> },
+      ...reserve.map((r) => ({ key: captionKey(r.lines, r.note), node: <CaptionBlock C={C} lines={r.lines} note={r.note} /> }))];
+    return <Reserve items={items} at={items[0].key} />;
+  }
+  return <div style={{ minHeight: minLines * 25 }}><CaptionBlock C={C} lines={lines} note={note} /></div>;
+}
+
+export function LaneWalk(cfg) {
+  const C = useColors();
+  const wrap = React.useRef(null);
+  const narrow = useWidth(wrap) < 600;
+  const modes = cfg.modes || [{ key: "only", label: "" }];
+  const [mode, setMode] = React.useState(modes[0].key);
+  const trace = React.useMemo(() => cfg.trace(mode), [mode]);
+  const s = useSteps(trace.length);
+  const k = Math.min(s.i, trace.length - 1);
+  const snap = trace[k], prev = k > 0 ? trace[k - 1] : null;
+  const lanes = snap.lanes, n = lanes.length;
+  const names = lanes.map((l) => l.name);
+  const choose = (m) => { setMode(m); s.set(0); };
+
+  // refs for arrows: one per shared address, one per lane cell
+  const box = React.useRef(null);
+  const sharedDefs = cfg.shared ? cfg.shared(mode) : [];
+  const memRefs = React.useRef({}), cellRefs = React.useRef({});
+  const refFor = (bag, key) => (bag.current[key] = bag.current[key] || React.createRef());
+
+  const holdingClash = (addr) => lanes.filter((l) => addr in l.holding).length >= 2;
+  const changed = (get) => prev !== null && get(prev) !== get(snap);
+
+  const arrows = [];
+  for (const e of snap.events) {
+    const hue = threadColor(C, e.lane);
+    if (e.kind === "load" || e.kind === "store") {
+      const mem = refFor(memRefs, e.addr), cell = refFor(cellRefs, `${e.lane}:${e.reg}`), card = refFor(cellRefs, `${e.lane}:card`);
+      const label = cfg.arrowLabel ? cfg.arrowLabel(e) : `${e.kind === "load" ? "ldr" : "str"} ${e.value}`;
+      arrows.push(e.kind === "load" ? { from: mem, to: cell, toCard: card, hue, label } : { from: cell, fromCard: card, to: mem, hue, label });
+    } else if (e.kind === "send" || e.kind === "recv") {
+      const ch = e.kind === "send" ? `${e.lane}>${e.to}` : `${e.from}>${e.lane}`;
+      const chanDef = sharedDefs.find((d) => d.chan === ch);
+      const laneEnd = refFor(cellRefs, `${e.lane}:${e.kind === "send" ? (e.from || "card") : (e.into || "card")}`);
+      const label = cfg.arrowLabel ? cfg.arrowLabel(e) : e.kind;
+      if (chanDef) {
+        const c = refFor(memRefs, chanDef.addr), card = refFor(cellRefs, `${e.lane}:card`);
+        arrows.push(e.kind === "send" ? { from: laneEnd, fromCard: card, to: c, hue, label } : { from: c, to: laneEnd, toCard: card, hue, label });
+      } else if (e.kind === "send") {
+        arrows.push({ from: laneEnd, to: refFor(cellRefs, `${e.to}:card`), hue, label });
+      }
+    }
+  }
+
+  // Each region is sized for every state it takes in this trace (see Reserve), so the
+  // figure keeps one height while stepping and the Next button does not move.
+  const laneCard = (l, tid) => {
+    const hue = threadColor(C, tid);
+    const cells = cfg.cells ? cfg.cells(mode, l, narrow) : [];
+    const own = trace.map((x) => x.lanes[tid]);
+    const subs = cfg.sub ? trace.map((x) => cfg.sub(mode, x.lanes[tid], x)) : null;
+    const waits = own.filter((x) => x.waiting && !x.done).map((x) => (cfg.waitingText ? cfg.waitingText(x) : "waiting"));
+    const waitingNow = l.waiting && !l.done;
+    return (
+      <div ref={refFor(cellRefs, `${tid}:card`)} style={{ borderTop: `3px solid ${hue}`, borderRadius: "2px 2px 6px 6px", padding: "8px 10px",
+        display: "flex", flexDirection: "column", gap: 6, background: `color-mix(in srgb, ${hue} 6%, ${C.bg})`, minWidth: 0 }}>
+        <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 6, flexWrap: "wrap" }}>
+          <strong style={{ fontSize: FS.text }}>{l.name}</strong>
+          {subs ? <Held value={subs[k]} ghost={longestText(subs)} style={{ fontFamily: MONO, fontSize: FS.small, color: C.muted }} /> : null}
+        </div>
+        {cells.length ? (
+          <div style={{ display: "flex", flexWrap: "wrap", gap: 6, flexDirection: tid === 0 && n === 2 && !narrow ? "row-reverse" : "row" }}>
+            {cells.map((c) => {
+              const held = c.holds && c.holds in l.holding;
+              return (
+                <VarCell key={c.name} C={C} name={c.name} value={c.get(l)} refEl={refFor(cellRefs, `${tid}:${c.name}`)} small={c.small}
+                  ghost={longestText(own.map((x) => c.get(x)))}
+                  hot={changed((x) => c.get(x.lanes[tid]))}
+                  foot={c.holds ? (held ? <span style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}>
+                    <span aria-hidden="true" style={{ width: 7, height: 7, borderRadius: 4, background: holdingClash(c.holds) ? C.neg : C.mid }} />
+                    built on <span style={{ fontFamily: MONO }}>{l.holding[c.holds]}</span></span> : " ") : undefined} />
+              );
+            })}
+          </div>
+        ) : null}
+        {waits.length ? (
+          <div style={{ order: 3, display: "grid", fontSize: FS.small, color: C.muted, overflowWrap: "anywhere" }}>
+            <span style={{ gridArea: "1 / 1" }}>{waitingNow ? renderCaption(cfg.waitingText ? cfg.waitingText(l) : "waiting") : null}</span>
+            <span aria-hidden="true" style={{ gridArea: "1 / 1", visibility: "hidden" }}>{renderCaption(longestText(waits))}</span>
+          </div>
+        ) : null}
+      </div>
+    );
+  };
+
+  // room under the shared row for arrows, only if some step of this trace draws one
+  const hasArrows = cfg.arrows !== false && trace.some((x) => x.events.some((e) => ["load", "store", "send", "recv"].includes(e.kind)));
+  const sharedValue = (d, x) => (d.get ? d.get(x) : x.mem[d.addr]);
+  const shared = (
+    <div style={{ display: "flex", gap: narrow ? 6 : 14, justifyContent: "center", flexWrap: narrow && sharedDefs.length > 1 ? "nowrap" : "wrap", padding: n === 2 && !narrow ? "0 40px" : 0, marginBottom: (narrow || n !== 2) && hasArrows ? 26 : 0 }}>
+      {sharedDefs.map((d) => (
+        <SharedCell key={d.addr} C={C} label={narrow && sharedDefs.length > 1 && d.short ? d.short : d.label || d.addr} value={sharedValue(d, snap)} small={d.small} compact={narrow && sharedDefs.length > 1}
+          ghost={longestText(trace.map((x) => sharedValue(d, x)))} chan={!!d.chan}
+          hot={changed((x) => JSON.stringify(sharedValue(d, x)))} refEl={refFor(memRefs, d.addr)} note={d.note} noteFirst={narrow || n !== 2} />
+      ))}
+    </div>
+  );
+
+  const listingLines = cfg.listing ? cfg.listing(mode) : null;
+  const lastRanKey = (tid) => { for (let j = k; j >= 1; j--) { const r = trace[j].lanes[tid].ran; if (r) return r.key; } return null; };
+  const listingAt = (l, tid) => {
+    if (l.ran) return l.ran.key;
+    if (l.done) return listingLines && listingLines.some((x) => x.key === "done") ? "done" : lastRanKey(tid);
+    if (k === 0) return cfg.startAt ? cfg.startAt(mode, tid) : null;
+    return lastRanKey(tid);
+  };
+
+  // what each lane did at step j, one line per lane that moved, plus the step's note
+  const captionAt = (j) => {
+    const x = trace[j];
+    const lines = j === 0
+      ? [[null, cfg.intro ? cfg.intro(mode) : "Before time 0."]]
+      : x.lanes.map((l, tid) => {
+          if (!l.ran) return l.done && trace[j - 1] && !trace[j - 1].lanes[tid].done ? [tid, "is done.", l.name] : null;
+          const t = cfg.say(l.ran, l, x, mode);
+          return t ? [tid, t, l.name] : null;
+        }).filter(Boolean);
+    return { lines, note: cfg.note ? cfg.note(x, j, trace, mode) : null };
+  };
+  const captions = React.useMemo(() => trace.map((_, j) => captionAt(j)), [trace, mode]);
+  const caption = captions[k];
+
+  // the source row's code and status, keyed by their text so equal states are drawn once
+  const states = (f) => trace.map((x, j) => { const v = f(x); return { key: typeof v === "string" ? "s:" + v : "j" + j, node: v }; });
+  const sourceStates = cfg.source ? states((x) => cfg.source(mode, narrow, x)) : null;
+  const statusStates = cfg.status ? states((x) => cfg.status(x, mode, C)) : null;
+
+  const twoUp = n === 2 && !narrow && sharedDefs.length > 0;
+  return (
+    <div ref={wrap} style={{ display: "flex", flexDirection: "column", gap: 12, color: C.fg }}>
+      {cfg.title ? <span data-artifact-title hidden>{cfg.title}</span> : null}
+      {cfg.srTitle ? <h2 className="sr-only">{cfg.srTitle}</h2> : null}
+      {modes.length > 1 ? (
+        <div style={{ display: "flex", alignItems: "center", gap: 8, flexWrap: "wrap" }}>
+          {cfg.modeLabel ? <span style={labelStyle(C)}>{cfg.modeLabel}</span> : null}
+          {modes.map((m) => <button key={m.key} type="button" {...btn(mode === m.key)} onClick={() => choose(m.key)}>{m.label}</button>)}
+        </div>
+      ) : null}
+
+      <div ref={box} style={{ position: "relative", display: "flex", flexDirection: "column", gap: narrow ? 10 : 12 }}>
+        {twoUp ? (
+          <div style={{ display: "grid", gap: 14, gridTemplateColumns: "1fr auto 1fr" }}>
+            {laneCard(lanes[0], 0)}{shared}{laneCard(lanes[1], 1)}
+          </div>
+        ) : (
+          <>
+            {sharedDefs.length ? shared : null}
+            <div style={{ display: "grid", gap: 10, gridTemplateColumns: `repeat(${Math.min(n, narrow ? 2 : 4)}, minmax(0, 1fr))` }}>
+              {lanes.map((l, tid) => <React.Fragment key={tid}>{laneCard(l, tid)}</React.Fragment>)}
+            </div>
+          </>
+        )}
+        {cfg.below ? cfg.below(mode, narrow, snap, C) : null}
+        {cfg.output ? <Output C={C} label={cfg.outputLabel} lines={cfg.output(snap)} prev={prev ? cfg.output(prev) : []}
+          rows={Math.max(1, ...trace.map((x) => cfg.output(x).length))} /> : null}
+        {sourceStates ? (
+          <div style={{ display: "flex", alignItems: "baseline", gap: "4px 12px", flexWrap: "wrap", padding: "0 2px" }}>
+            <span style={{ fontSize: FS.small, color: C.muted }}>{cfg.sourceLabel || "the C, for every lane"}</span>
+            <code style={{ fontFamily: MONO, fontSize: FS.code, whiteSpace: "pre", maxWidth: "100%", overflowX: "auto" }}>
+              <Reserve items={sourceStates} at={sourceStates[k].key} />
+            </code>
+            {statusStates ? (
+              <span style={{ display: "inline-flex", alignItems: "center", gap: 6, fontSize: FS.small, marginLeft: "auto" }}>
+                <Reserve items={statusStates} at={statusStates[k].key} style={{ justifyItems: "end" }} />
+              </span>
+            ) : null}
+          </div>
+        ) : null}
+        {listingLines ? (
+          <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+            <div style={{ display: "flex", gap: "2px 12px", flexWrap: "wrap", fontSize: FS.small, color: C.muted }}>
+              <span style={{ flexBasis: narrow ? "100%" : "auto" }}>{cfg.listingLabel || "the code every lane runs"}</span>
+              {lanes.map((l, tid) => (
+                <span key={tid} style={{ display: "inline-flex", alignItems: "center", gap: 4, whiteSpace: "nowrap" }}>
+                  <span aria-hidden="true" style={{ color: threadColor(C, tid) }}>▶</span>{l.name}
+                </span>
+              ))}
+            </div>
+            <SharedListing C={C} lines={listingLines} lang={cfg.lang || "cpp"} wrap={!!cfg.wrapListing && narrow}
+              marks={lanes.map((l, tid) => ({ at: listingAt(l, tid), hue: threadColor(C, tid), active: !!l.ran, waiting: !!(l.ran && l.ran.waiting) }))} />
+          </div>
+        ) : null}
+        {cfg.arrows === false ? null : <FlowArrows C={C} boxRef={box} arrows={arrows} deps={[k, mode, narrow]}
+          obstacles={Object.entries(cellRefs.current).filter(([key]) => !key.endsWith(":card")).map(([, ref]) => ref)} />}
+      </div>
+
+      <StepCaption C={C} lines={caption.lines} note={caption.note} reserve={captions} />
+      <StepNav s={s} labels={trace.map((x) => (x.t < 0 ? "before time 0" : `time ${x.t}`))} />
+      <TimeStrip C={C} trace={trace} k={k} onPick={s.set} names={names} label={cfg.strip || ((r) => r.key)} mark={cfg.mark} />
+      {cfg.footer ? <p style={{ ...labelStyle(C), margin: 0, lineHeight: 1.55 }}>{renderCaption(cfg.footer(mode))}</p> : null}
+    </div>
   );
 }

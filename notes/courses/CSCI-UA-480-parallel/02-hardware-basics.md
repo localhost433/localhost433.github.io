@@ -3,22 +3,19 @@ title: "2 - Parallel Hardware: Basics"
 date: "2026-09-08"
 ---
 
-*Reading: Pacheco & Malensek §2.1-2.2. The schedule note for this lecture: "Now is a good
-time to review what you learned about caches in CSO." See
+This note assumes caches from CSO, so review them first: see
 [CSO 09](note.html?course=CSCI-UA-201&note=09-func-cache) and
-[CSO 10](note.html?course=CSCI-UA-201&note=10-cache-perf).*
+[CSO 10](note.html?course=CSCI-UA-201&note=10-cache-perf).
 
-*The lecture skips most of §2.2, and homework answers may come from the lecture or the
-assigned reading. The lecture's own argument comes first; the reading-only material (the
-von Neumann bottleneck, caches, virtual memory, the pipeline arithmetic) is collected in
-[From the reading](#from-the-reading) at the end. Paragraphs that mix the two name their
-section.*
+The main argument comes first. The background on the classical machine (the von Neumann
+bottleneck, caches, virtual memory, the pipeline arithmetic) is collected in
+[Background: the classical machine](#background-the-classical-machine) at the end, and
+homework answers may draw on it. Paragraphs that mix the two say so.
 
 ## Where the hardware came from
 
-The lecture is mostly a history, and the history is the argument. Each generation added a
-different kind of parallelism, and the fourth is where the programmer starts having to
-participate.
+The history is the argument. Each generation added a different kind of parallelism, and
+the fourth is where the programmer starts having to participate.
 
 | Machine | Year | Notable |
 |---|---|---|
@@ -28,7 +25,7 @@ participate.
 | - | 1960s | 3rd generation: integrated circuits; hundreds, then thousands, then millions, then billions of transistors per IC |
 
 In the step from ENIAC to EDSAC, reprogramming stopped being a hardware operation and
-became a data operation. Everything after that is scaling.
+became a data operation.
 
 | Processor | Year | Transistors | Area | Clock | First to... |
 |---|---|---|---|---|---|
@@ -70,14 +67,15 @@ execution resources better.
 
 The break between the third and fourth rows matters most. Pipelining, superscalar,
 out-of-order execution and speculation all extract parallelism the programmer never wrote.
-SMT is the first that needs more than one thread to exist before it does anything. L3 makes
-this explicit, and the book draws the same line (§2.3): it counts as parallel hardware only
+SMT is the first that needs more than one thread to exist before it does anything.
+[L3](note.html?course=CSCI-UA-480-parallel&note=03-hardware-advanced) makes this explicit,
+and Pacheco and Malensek's book draws the same line: it counts as parallel hardware only
 what the programmer can see, meaning code has to change to exploit it. Pipelining and
 multiple issue are therefore treated as extensions of the von Neumann model.
 
 ## Hardware multithreading
 
-*§2.2.6.* ILP runs out on dependent code; the book's example is
+ILP runs out on dependent code; the textbook's example is
 `f[i] = f[i-1] + f[i-2]`, where no two iterations can overlap. **Thread-level parallelism**
 (TLP) instead keeps the core busy with a different thread when the current one stalls,
 which needs thread switching to be very fast. There are three schemes:
@@ -89,7 +87,7 @@ which needs thread switching to be very fast. There are three schemes:
 | **Simultaneous (SMT)** | a variant of fine-grained: several threads issue into the superscalar core's functional units in the same cycle | uses the superscalar width | thread slowdown, eased by giving "preferred" threads priority |
 
 The figure below runs all of them on the same four threads. It takes one liberty that is
-mine and not the book's. On a core that can issue four instructions per cycle, "switch after
+mine and not the textbook's. On a core that can issue four instructions per cycle, "switch after
 each instruction" becomes "switch after each cycle", which is how the standard textbook
 picture of these schemes draws it. On a single-issue pipeline the two are the same thing.
 
@@ -109,8 +107,8 @@ Three things to read off it:
 2. SMT is the only scheme with more than one thread in a column, which is what
    "hyperthreading executes several threads at the same time" means in HW1's terms.
 3. With one thread, every grid is the superscalar grid. Hardware multithreading does
-   nothing for a program that has only one thread to give it, which is this lecture's
-   dividing line again.
+   nothing for a program that has only one thread to give it, which is the dividing line
+   between the third and fourth generations again.
 
 ## Processes, multitasking, threads
 
@@ -130,7 +128,7 @@ several cores, a few processes genuinely run in parallel.
 less independent tasks. The hope is that when one thread blocks waiting on a resource,
 another has work to do.
 
-*§2.1.2 adds:* threads of one process share its executable, memory and I/O devices; each
+Threads of one process share its executable, memory and I/O devices; each
 needs only its own **program counter** and its own **call stack**. That is why switching
 between threads is much faster than switching between processes ("lighter weight"). A
 thread **forks** off the process when it starts and **joins** it when it ends.
@@ -155,26 +153,27 @@ Progress is a three-way loop rather than a chain. The software community supplie
 (performance) and restrictions, computer architecture supplies design, and process
 technology supplies restrictions and capabilities. Each constrains the other two.
 
-## From the reading
+## Background: the classical machine
 
-This covers material from §2.1-2.2 that the lecture leaves out or hands to CSO. It is part of
-the assigned reading, so it is fair game for homework.
+This covers material the course hands to CSO (Pacheco and Malensek's book covers it in its
+chapter on hardware). It is still fair game for homework.
 
 ### The von Neumann bottleneck
 
-*§2.1.1.* The classical machine is main memory, a CPU (control unit plus datapath, with
+The classical machine is main memory, a CPU (control unit plus datapath, with
 registers and a program counter), and an interconnect between them, traditionally a bus.
 It executes one instruction at a time on a few pieces of data. The separation of memory and
 CPU is the **von Neumann bottleneck**: the interconnect limits how fast instructions and
 data arrive, and in 2021 CPUs could execute instructions more than a hundred times faster
 than they could fetch from main memory. The book's analogy is a factory (the CPU) and a
 warehouse (memory) joined by one two-lane road. Caching, virtual memory and low-level
-parallelism are the three modifications §2.2 looks at, and the first two are aimed at that
-road. It is the same gap L3 calls the memory wall.
+parallelism are the three modifications that follow, and the first two are aimed at that
+road. It is the same gap [L3](note.html?course=CSCI-UA-480-parallel&note=03-hardware-advanced)
+calls the memory wall.
 
 ### Caches
 
-*§2.2.1-2.2.3; the schedule sends you to CSO for this.*
+The course leaves this to CSO.
 
 **Locality.** Programs tend to access locations near ones they just used (**spatial**
 locality) and to reuse them soon (**temporal** locality). So memory is moved in **cache
@@ -187,7 +186,7 @@ a **miss** does not, and a read miss can stall the processor until the line arri
 at the same time; **write-back** marks the line **dirty** and writes it to memory only when
 the line is evicted.
 
-**Where a line goes.** With a 16-line memory and a 4-line cache (the book's Table 2.1):
+**Where a line goes.** With a 16-line memory and a 4-line cache (the book's example):
 
 | Scheme | Memory line $i$ may go to | Example: line 5 |
 |---|---|---|
@@ -208,7 +207,7 @@ never controls the cache directly, but does control access order.
 
 ### Virtual memory
 
-*§2.2.4.* Main memory acts as a cache for secondary storage (disk). Programs are divided into
+Main memory acts as a cache for secondary storage (disk). Programs are divided into
 **pages** (commonly 4 to 16 KB) and compiled with **virtual** page numbers. At run time a
 **page table** maps them to physical addresses, which also keeps programs from overwriting
 each other. With 32-bit addresses and 4 KB pages, the low 12 bits ($2^{12} = 4096$) are
@@ -220,7 +219,7 @@ write-back, and the OS shares the management with the hardware.
 
 ### Pipelining and multiple issue
 
-*§2.2.5.* The book's pipelining example is a floating-point adder split into seven stages
+The book's pipelining example is a floating-point adder split into seven stages
 (fetch operands, compare exponents, shift, add, normalize, round, store). At 1 ns per stage,
 1000 additions take 7000 ns unpipelined. Pipelined, the first result appears after 7 ns and
 then one completes every nanosecond, for $7 + 999 = 1006$ ns: a speedup of about 6.96, not

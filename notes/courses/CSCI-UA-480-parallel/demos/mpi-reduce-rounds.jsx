@@ -1,14 +1,15 @@
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, useSteps, StepNav, Predict } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, useSteps, StepNav, Predict, FS } from "@course";
 
-/* Eight processes combine their numbers (note 08; L8, book
-   Figs 3.6, 3.8 and 3.9). Three plans for the same sum: the tree MPI_Reduce uses to
+/* Eight processes combine their numbers (note 08). Three plans for the same sum: the tree MPI_Reduce uses to
    leave the total on process 0; that tree followed by the reversed tree (a
    broadcast back down); and the butterfly, where partners exchange and both add.
    The question asked first is which of the last two is cheaper in messages and which
    in rounds. Plans are built by plan() below and checked by the node script
    in the session scratchpad: reduce 7 messages / 3 rounds, reduce then broadcast 14 / 6,
-   butterfly 24 / 3 (p log2 p). The numbers are the lecture's. */
+   butterfly 24 / 3 (p log2 p). The numbers are the lecture's: 5, 2, -1, -3, 6, 5, -7, 2,
+   which sum to 9. The per-plan counts of rounds and messages are in the Predict answer,
+   the readout and the note's prose, so the caption only explains the marks. */
 
 const VALUES = [5, 2, -1, -3, 6, 5, -7, 2];
 const P = 8;
@@ -61,7 +62,7 @@ function Panel({ C, mode, narrow }) {
   const pl = React.useMemo(() => plan(mode), [mode]);
   const R = pl.rounds.length;
   const s = useSteps(R + 1);
-  const DX = narrow ? 44 : 60, X0 = narrow ? 36 : 84, TOP = 40, GAP = 50, RAD = narrow ? 13 : 15;
+  const DX = narrow ? 36 : 60, X0 = narrow ? 30 : 84, TOP = 34, GAP = 44, RAD = narrow ? 12 : 15;
   const cx = (i) => X0 + i * DX, ly = (l) => TOP + l * GAP;
   const W = cx(P - 1) + 24, H = ly(R) + RAD + 12;
   const shown = s.i;
@@ -75,10 +76,10 @@ function Panel({ C, mode, narrow }) {
       <FigureSvg viewBox={`0 0 ${W} ${H}`} maxWidth={620} align="left"
         ariaLabel={`${PLANS[mode].label} on 8 processes: ${R} rounds, ${pl.messages} messages in all. Showing ${shown} rounds.`}>
         {Array.from({ length: P }, (_, i) => (
-          <Sym key={"h" + i} x={cx(i)} y={TOP - RAD - 8} text={narrow ? String(i) : `process ${i}`} size={11} fill={C.muted} anchor="middle" />
+          <Sym key={"h" + i} x={cx(i)} y={TOP - RAD - 8} text={narrow ? String(i) : `process ${i}`} size={FS.meta} fill={C.muted} anchor="middle" />
         ))}
         {pl.rounds.slice(0, shown).map((_, r) => (
-          <Sym key={"l" + r} x={2} y={ly(r + 1) + 4} text={narrow ? `r${r + 1}` : `round ${r + 1}`} size={12} fill={C.muted} />
+          <Sym key={"l" + r} x={2} y={ly(r + 1) + 4} text={narrow ? `r${r + 1}` : `round ${r + 1}`} size={FS.small} fill={C.muted} />
         ))}
         {pl.rounds.slice(0, shown).map((msgs, r) => {
           const l = r + 1, a = pl.levels[l - 1], b = pl.levels[l];
@@ -101,15 +102,15 @@ function Panel({ C, mode, narrow }) {
           return (
             <g key={`n${l}-${i}`}>
               <circle cx={cx(i)} cy={ly(l)} r={RAD} fill={C.bg} stroke={full ? C.acc : gone ? C.border : C.muted}
-                strokeWidth={full ? 2.6 : 1.4} strokeDasharray={gone ? "3 3" : undefined} />
-              <Sym x={cx(i)} y={ly(l) + 4.5} text={String(v).replace("-", "−")} size={narrow ? 11.5 : 13} fill={gone ? C.muted : C.fg} anchor="middle" />
+                strokeWidth={full ? 2 : 1.2} strokeDasharray={gone ? "3 3" : undefined} />
+              <Sym x={cx(i)} y={ly(l) + 4.5} text={String(v).replace("-", "−")} size={narrow ? FS.small : FS.code} fill={gone ? C.muted : C.fg} anchor="middle" />
             </g>
           );
         }))}
       </FigureSvg>
       <StepNav s={s} labels={labels} />
       <p style={{ ...readoutStyle(C), margin: 0, whiteSpace: "pre-wrap" }}>
-        {`messages sent so far: ${sent} of ${pl.messages}\nprocesses holding the total: ${holders} of ${P}`}
+        {`messages sent so far: ${sent} of ${pl.messages}    processes holding the total: ${holders} of ${P}`}
       </p>
     </>
   );
@@ -133,7 +134,7 @@ export default function MpiReduceRounds() {
   return (
     <Figure
       title="Eight processes sum their numbers three ways: a tree that leaves the total on process 0, that tree followed by a broadcast back, and a butterfly that leaves it everywhere."
-      caption={answered ? `The lecture's numbers 5, 2, −1, −3, 6, 5, −7, 2, which sum to 9. A solid circle is a process still taking part, a dashed one a process that has sent its value and dropped out, and a thick outline marks a process holding the total. In the tree only process 0 ends up with it; in the other two plans all eight do. Counting rounds: reduce ${red.rounds.length}, reduce then broadcast ${two.rounds.length}, butterfly ${fly.rounds.length}. Counting messages: reduce ${red.messages}, reduce then broadcast ${two.messages}, butterfly ${fly.messages}.` : undefined}
+      caption={answered ? "The lecture's eight numbers, which sum to 9. A dashed circle has sent its value and dropped out, and an accent outline holds the total: only process 0 in the tree, all eight in the other two plans." : undefined}
     >
       <div ref={box} style={{ display: "flex", flexDirection: "column", gap: 10 }}>
         <Predict

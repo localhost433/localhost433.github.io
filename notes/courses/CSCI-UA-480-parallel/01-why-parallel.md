@@ -3,25 +3,6 @@ title: "1 - Why Parallel Computing?"
 date: "2026-09-03"
 ---
 
-*Reading: Pacheco & Malensek §1.1-1.4.*
-
-## How to study, per the instructor
-
-The instructor states this as a ranking of study methods rather than advice:
-
-1. Slides only: "will most probably get you a bad grade. Because slides do not contain
-   everything."
-2. Slides plus reading material: better than the above.
-3. Slides, reading, and attending the lectures (or listening to the recordings): "much
-   better than the above two."
-
-This affects how to use these notes. The Brightspace schedule says the slides may hold
-more than the assigned reading but never less, so the slides cover the reading. Zahran's
-own claim, though, is that the *spoken lecture* carries material the slides do not. Every
-lecture is recorded, so the recording is the authoritative source. A note built from
-slides alone, like this one, is a scaffold to hang the recording on and does not replace
-it.
-
 ## Moore's law and what broke in 2002
 
 The implicit assumption was that more transistors per chip means more performance. Measured
@@ -42,7 +23,7 @@ scaling was the reason those transistors turned into speed. Named for Robert Den
 
 The last clause is the one that matters. It stopped holding around 2002, and the
 consequence is the power-density plot (credited to Patrick Gelsinger at Intel)
-that tracks 4004 → 8008 → 8080 → 8086 → 8085 → 286 → 386 → 486 → Pentium → P6 climbing
+that tracks 4004, 8008, 8080, 8086, 8085, 286, 386, 486, Pentium, P6 climbing
 toward the reference lines for a hot plate, a nuclear reactor, a rocket nozzle and the
 sun's surface. The plot's summary: **Moore's law is giving us more transistors than
 we can afford**, and scaling clock speed as usual will not work.
@@ -56,7 +37,7 @@ per chip (once Dennard scaling stopped paying for them) and higher frequency.
 
 ### The multicore power argument
 
-The derivation below is the analytical core of the lecture:
+The whole case for multicore is a short derivation:
 
 $$
 \text{Power} = C V^2 F, \qquad \text{Performance} = \text{Cores} \times F.
@@ -83,7 +64,7 @@ in speed per core and saves a factor of eight in power per core, so you can spen
 that saving on more cores.
 
 So several cores at a slower clock beat one big fat core at a high clock, if we can make good
-use of them. That condition is the rest of the course.
+use of them.
 
 ## The case for multiple processors
 
@@ -100,8 +81,8 @@ core is a CPU, a chip sits in a socket, and multicore means several cores per ch
 ## Why it is now the programmer's problem
 
 Adding cores does not help if programmers are unaware of them or do not know how to use
-them, and serial programs mostly do not benefit. Here are three attempts to avoid that
-conclusion, with the verdict on each:
+them, and serial programs mostly do not benefit. Three attempts to avoid that conclusion
+have failed so far:
 
 | Idea | Result so far |
 |---|---|
@@ -109,8 +90,8 @@ conclusion, with the verdict on each:
 | Design the hardware properly and parallel programming becomes easy | no one has yet succeeded |
 | Write software that automatically parallelizes existing sequential programs | "success here is inversely proportional to the number of cores" |
 
-The third verdict is the sharpest. Auto-parallelization gets *worse* as the hardware gets
-better, which is exactly the regime that matters.
+The third verdict is the sharpest: auto-parallelization gets *worse* as the hardware gets
+better.
 
 You only need to parallelize the steps of a sequential program that take most of the time,
 not every step. Sometimes a completely new algorithm is needed, and the strategy depends on
@@ -133,7 +114,7 @@ core holds the total.
 | 8 | 7 + 7 | 3 + 3 |
 | 1000 | 999 + 999 | 10 + 10 |
 
-The lecture's own numbers, both ways (switch between them and watch the height):
+The same numbers drawn both ways (switch between them and watch the height):
 
 ```artifact src=demos/global-sum-tree.jsx math
 ```

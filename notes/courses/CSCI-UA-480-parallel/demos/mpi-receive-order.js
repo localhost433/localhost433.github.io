@@ -1,14 +1,18 @@
 /* AUTO-GENERATED from mpi-receive-order.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, MONO } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useWidth, MONO, FS } from "@course";
 import { greetingsRun } from "@course/logic";
 
-/* Process 0's receive loop (note 07; L7 slides 19-20 and 25, book §3.1.9). Three
+/* Process 0's receive loop (note 07). Three
    processes finish their work at different times and each sends process 0 one
    message. With source = q, process 0 receives in rank order and blocks on the next
    rank while other messages already wait; with MPI_ANY_SOURCE it takes them as they
-   come. The timeline is greetingsRun in _logic.mjs; the tests pin the default case
+   come. In rank order the printed output is always 1, 2, 3, but process 0 can sit
+   waiting for process 1 while the others' messages queue up; with MPI_ANY_SOURCE it never
+   waits with work available and finishes no later, but the printed order depends on who
+   finished first (the stdout readout and the note's prose after the figure say this, so
+   the on-screen caption only explains the marks). The timeline is greetingsRun in _logic.mjs; the tests pin the default case
    (done at 15 vs 11, 6 units blocked with a message ready). */
 
 const PRESETS = {
@@ -33,7 +37,7 @@ export default function MpiReceiveOrder() {
   const box = React.useRef(null);
   const narrow = useWidth(box) < 560;
   const LEFT = narrow ? 30 : 92,
-    RIGHT = narrow ? 370 : 620;
+    RIGHT = narrow ? 292 : 620;
   const [mode, setMode] = React.useState("rank");
   const [finish, setFinish] = React.useState(PRESETS.reverse.finish);
   const [preset, setPreset] = React.useState("reverse");
@@ -58,7 +62,7 @@ export default function MpiReceiveOrder() {
   const call = mode === "rank" ? "MPI_Recv(greeting, MAX_STRING, MPI_CHAR, q, 0, ...)" : "MPI_Recv(greeting, MAX_STRING, MPI_CHAR, MPI_ANY_SOURCE, 0, ...)";
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Timeline of four MPI processes: processes 1 to 3 work for different times and then send to process 0, which receives either in rank order or with MPI_ANY_SOURCE.",
-    caption: "Each coloured bar is a process doing its work; the dot is its MPI_Send. On process 0's row, a block marked q is the receive and printf of process q's message, and a hatched stretch is time blocked in MPI_Recv while another message has already arrived. In rank order the printed output is always 1, 2, 3, but process 0 can sit waiting for process 1 while the others' messages queue up. With MPI_ANY_SOURCE process 0 takes each message as it arrives, so it never waits with work available and finishes no later, but the printed order now depends on who finished first."
+    caption: "A bar is a process working, and its dot is its `MPI_Send`. On process 0's row, block q is the receive and `printf` of process q's message, and hatching is time blocked in `MPI_Recv` while another message has already arrived."
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -103,7 +107,7 @@ export default function MpiReceiveOrder() {
   }), "Random")), /*#__PURE__*/React.createElement("div", {
     style: {
       ...readoutStyle(C),
-      fontSize: 12.5,
+      margin: 0,
       overflowX: "auto",
       whiteSpace: "nowrap"
     }
@@ -137,7 +141,7 @@ export default function MpiReceiveOrder() {
     x: LEFT - (narrow ? 8 : 12),
     y: rowY(q) + 5,
     text: narrow ? `p${q}` : `process ${q}`,
-    size: 12,
+    size: FS.small,
     fill: C.fg,
     anchor: "end"
   }), /*#__PURE__*/React.createElement("line", {
@@ -196,7 +200,7 @@ export default function MpiReceiveOrder() {
     x: (x(0) + x(COST)) / 2,
     y: rowY(0) + 4,
     text: "0",
-    size: 11.5,
+    size: FS.small,
     fill: C.ink,
     anchor: "middle",
     weight: 600
@@ -214,7 +218,7 @@ export default function MpiReceiveOrder() {
     x: (x(v.start) + x(v.end)) / 2,
     y: rowY(0) + 4,
     text: String(v.q),
-    size: 11.5,
+    size: FS.small,
     fill: C.ink,
     anchor: "middle",
     weight: 600
@@ -246,14 +250,14 @@ export default function MpiReceiveOrder() {
     x: x(t),
     y: H + 16,
     text: String(t),
-    size: 11,
+    size: FS.meta,
     fill: C.muted,
     anchor: "middle"
   }))), narrow ? null : /*#__PURE__*/React.createElement(Sym, {
     x: LEFT - 12,
     y: H + 16,
     text: "time",
-    size: 11,
+    size: FS.meta,
     fill: C.muted,
     anchor: "end"
   }))), /*#__PURE__*/React.createElement("div", {

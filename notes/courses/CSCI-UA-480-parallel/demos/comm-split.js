@@ -1,15 +1,17 @@
 /* AUTO-GENERATED from comm-split.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, Predict, useWidth, MONO } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, Predict, useWidth, MONO, FS } from "@course";
 
-/* MPI_Comm_split on 16 processes (note 10; L10 slides 31-37, book/Barlas, the
-   mpitutorial example). commSplit applies the rules the lecture states: processes
+/* MPI_Comm_split on 16 processes (note 10; the mpitutorial
+   example). commSplit applies the rules the lecture states: processes
    with the same color land in one new communicator, ranked there by key, ties broken
    by the rank in the old communicator; MPI_UNDEFINED as the color leaves the process
    with MPI_COMM_NULL. Verified under node: color = rank / 4 with key = rank gives
    new rank = rank % 4 and size 4 (the lecture's output); with key = -rank world rank 5
-   gets new rank 2; with all keys equal the old rank breaks every tie. */
+   gets new rank 2; with all keys equal the old rank breaks every tie. The per-colour
+   summary ("world ranks 7, 6, 5, 4 become new ranks 0 to 3") is in the SVG aria-label
+   only: on screen the grid already shows it. */
 
 // LOGIC-START
 const UNDEF = null;
@@ -71,9 +73,9 @@ const KEYS = {
   }
 };
 const CW = 104,
-  CH = 58,
-  GX = 8,
-  GY = 8;
+  CH = 46,
+  GX = 6,
+  GY = 6;
 export default function CommSplit() {
   const C = useColors();
   const box = React.useRef(null);
@@ -115,8 +117,11 @@ export default function CommSplit() {
   const undef = view.filter(x => x === null).length;
   return /*#__PURE__*/React.createElement(Figure, {
     title: "MPI_Comm_split on sixteen processes: a prediction about reversing the key, then a grid showing every process's rank and the size of its new communicator.",
-    caption: "Each box is one process of MPI_COMM_WORLD, shown as world rank on the first line and new rank / new size on the second. Processes with the same colour value share a new communicator, and a hatched box with MPI_COMM_NULL is a process that passed MPI_UNDEFINED and joined none. The original communicator is untouched."
-  }, /*#__PURE__*/React.createElement(Predict, {
+    caption: "Each box is one process of `MPI_COMM_WORLD`: its world rank, then new rank / new size. Boxes of one colour share a new communicator, a hatched box passed `MPI_UNDEFINED` and got `MPI_COMM_NULL`, and the original communicator is untouched."
+  }, /*#__PURE__*/React.createElement("span", {
+    "data-artifact-title": true,
+    hidden: true
+  }, "MPI_Comm_split on sixteen processes"), /*#__PURE__*/React.createElement(Predict, {
     stem: stem,
     choices: choices,
     why: why,
@@ -159,7 +164,7 @@ export default function CommSplit() {
       ...readoutStyle(C),
       margin: 0,
       fontFamily: MONO,
-      fontSize: 12,
+      fontSize: FS.small,
       overflowX: "auto",
       whiteSpace: "pre"
     }
@@ -186,7 +191,8 @@ export default function CommSplit() {
     x2: "0",
     y2: "6",
     stroke: C.muted,
-    strokeWidth: "1.4"
+    strokeWidth: "1",
+    strokeOpacity: "0.6"
   }))), view.map((x, r) => {
     const cx = r % COLS * (CW + GX),
       cy = Math.floor(r / COLS) * (CH + GY);
@@ -199,37 +205,32 @@ export default function CommSplit() {
       height: CH,
       rx: 5,
       fill: C.T[x.color % 4],
-      opacity: 0.88
+      fillOpacity: 0.32
     }) : /*#__PURE__*/React.createElement("rect", {
-      x: cx,
-      y: cy,
-      width: CW,
-      height: CH,
+      x: cx + 0.5,
+      y: cy + 0.5,
+      width: CW - 1,
+      height: CH - 1,
       rx: 5,
       fill: "url(#cs-none)",
       stroke: C.border,
-      strokeWidth: "1.2"
+      strokeWidth: "1"
     }), /*#__PURE__*/React.createElement(Sym, {
       x: cx + CW / 2,
-      y: cy + 22,
+      y: cy + 19,
       text: `world ${r}`,
-      size: 12,
-      fill: x ? C.ink : C.fg,
+      size: FS.small,
+      fill: C.fg,
       anchor: "middle",
       weight: 600
     }), /*#__PURE__*/React.createElement(Sym, {
       x: cx + CW / 2,
-      y: cy + 43,
+      y: cy + 36,
       text: x ? `${x.rank} / ${x.size}` : "MPI_COMM_NULL",
-      size: x ? 12.5 : 10.5,
-      fill: x ? C.ink : C.fg,
+      size: x ? FS.code : FS.meta,
+      fill: x ? C.fg : C.muted,
       anchor: "middle",
       mono: true
     }));
-  }))), /*#__PURE__*/React.createElement("div", {
-    style: {
-      ...readoutStyle(C),
-      whiteSpace: "pre-wrap"
-    }
-  }, summary.join("\n"), undef ? `\n${undef} processes passed MPI_UNDEFINED and get MPI_COMM_NULL` : ""));
+  }))));
 }

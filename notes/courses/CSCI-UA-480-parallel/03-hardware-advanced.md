@@ -3,10 +3,9 @@ title: "3 - Parallel Hardware: Advanced"
 date: "2026-09-15"
 ---
 
-*Reading: Pacheco & Malensek §2.3. The schedule note for this lecture: "You can neglect the
-discussion about bisection width in section 2.3." Parts of the lecture are adapted from the Barlas
-and Pacheco books. Where the reading goes past the lecture, the paragraph names its
-section.*
+Parts of this note are adapted from the Barlas and Pacheco books. Bisection width is
+skipped, so the interconnect section below leaves it out too. Where a paragraph goes past
+what the course teaches, it says so.
 
 ## Where L2 left off
 
@@ -34,8 +33,8 @@ Historic growth rates do not match:
 big problem on parallel machines, and cache coherence (below) has its own large negative
 effect on performance.
 
-This is the thesis of the whole lecture, and the last line of the lecture restates it:
-communication and memory access are the expensive operations, not computation.
+This is the thesis of the whole note: communication and memory access are the expensive
+operations, not computation.
 
 ## Flynn's taxonomy
 
@@ -68,7 +67,7 @@ The drawbacks: all execution units must execute the same instruction or sit idle
 classic design they must also operate synchronously. SIMD is efficient for large
 data-parallel problems but not for more complex kinds of parallelism.
 
-§2.3.2 gives an example of "or sit idle":
+Pacheco and Malensek give an example of "or sit idle":
 
 ```c
 for (i = 0; i < n; i++)
@@ -97,14 +96,14 @@ Instructions whose operands are vectors rather than scalars. Requires **vector r
 The last two pros are the memory wall showing up again: the vector win comes as much from
 bandwidth utilization as from arithmetic throughput.
 
-§2.3.2 adds three memory features that make that bandwidth possible: **interleaved
+The textbook adds three memory features that make that bandwidth possible: **interleaved
 memory** (multiple banks accessed more or less independently, so successive elements come
 from different banks and none waits for a bank to recover), **strided access** (every
 fourth element, say) and hardware **scatter/gather** (elements at irregular positions).
 Vector lengths run from 4 to 256 64-bit elements, and systems scale by adding vector
 processors, not by lengthening vectors.
 
-**GPUs** (§2.3.2) use SIMD within each core, with many datapaths per core, and rely heavily
+**GPUs** use SIMD within each core, with many datapaths per core, and rely heavily
 on hardware multithreading to hide memory stalls: some keep the state of more than a
 hundred suspended threads per executing thread. They therefore need many threads and a lot
 of data to stay busy, and do relatively poorly on small problems. They are not pure SIMD,
@@ -118,7 +117,7 @@ collection of fully independent processors or cores. Examples: multicore process
 multiprocessor systems.
 
 Flynn classifies by instruction and data streams. MIMD then subdivides by **how memory is
-used**. (Per §2.3.3, MIMD systems are usually **asynchronous**: there may be no global
+used**. (MIMD systems are usually **asynchronous**: there may be no global
 clock, and without imposed synchronization two cores running the same code are at
 different statements at any given instant.)
 
@@ -126,11 +125,11 @@ different statements at any given instant.)
 interconnection network. Each can access every memory location, and they usually
 communicate **implicitly**, by accessing shared data.
 
-> The lecture poses a question and leaves it: if one CPU accesses `addr1` and another accesses
-> `addr2`, do they see the same delay? Think about memory banks. The answer is worth getting from the
-> recording, since it seeds NUMA at the end of this note.
+> Open question: if one CPU accesses `addr1` and another accesses `addr2`, do they see
+> the same delay? Think about memory banks. The answer depends on where each address
+> lives, which is what NUMA (next) is about.
 
-§2.3.3 gives the two names. If the interconnect connects every processor directly to all
+The textbook gives the two names. If the interconnect connects every processor directly to all
 of main memory, every location takes the same time to reach: **UMA**, uniform memory access.
 If each processor is directly attached to its own block of memory and reaches the others'
 blocks through special hardware on the chips, local memory is faster than remote memory:
@@ -166,10 +165,10 @@ communication is very expensive. They fall into two categories.
 - In an **indirect** interconnect, switches may not be directly connected to a node, as in a
   crossbar.
 
-§2.3.4 goes further than the lecture. Bisection width is left out here, as the schedule
-allows; the rest of the section:
+The textbook compares more networks than the bullets above name (bisection width is left
+out):
 
-| Network | Kind | Cost in the reading | What it buys |
+| Network | Kind | Cost | What it buys |
 |---|---|---|---|
 | Ring | direct | $p$ switch-to-switch links; switches with 3 links | several simultaneous messages, unlike a bus, but easy to make processors wait on each other |
 | Toroidal mesh (2D) | direct | $2p$ links; switches with 5 links | more simultaneous communication patterns than a ring |
@@ -200,7 +199,7 @@ for latency $l$ seconds, message length $n$ bytes, bandwidth $b$ bytes/second. L
 paid once per message regardless of size, so many small messages are dominated by $l$ and a
 few large ones by $n/b$. This is why message aggregation is a standard optimization in MPI.
 
-§2.3.4 warns that the terms are not used consistently. "Latency" sometimes means the whole
+The textbook warns that the terms are not used consistently. "Latency" sometimes means the whole
 transmission time, and sometimes the fixed overhead of assembling a message (data plus
 destination, size and error-correction information) and taking it apart at the other end.
 
@@ -223,7 +222,7 @@ and `z1` by core 1. The two cores run these statements:
 indeterminate. "Such a situation is a big mess and must not happen as it leads to buggy
 code."
 
-Why `z1` is indeterminate (§2.3.5): at time 0 core 1 cached `x = 2`. Core 0's write at
+Why `z1` is indeterminate: at time 0 core 1 cached `x = 2`. Core 0's write at
 time 1 changes core 0's cached copy and, with write-through, main memory too, but nothing
 changes core 1's copy. Unless that copy happens to be evicted and reloaded, core 1 computes
 $4 \times 2 = 8$ instead of $4 \times 7 = 28$, **whichever write policy the caches use.**
@@ -237,7 +236,7 @@ directory, on four cores so that a broadcast and a targeted message look differe
 is visible to all. When a core updates its cached copy of `x` it broadcasts that fact; a
 core snooping the bus sees the update and marks its own copy invalid.
 
-§2.3.5 sharpens this: the broadcast says the cache line containing `x` was updated, not
+More precisely, the broadcast says the cache line containing `x` was updated, not
 `x` itself. The interconnect need not be a bus, only something that can broadcast.
 Snooping works with write-through and write-back caches, though write-back needs an extra
 message, since the update does not go to memory. Because it needs a broadcast on every
@@ -247,7 +246,7 @@ update, it does not scale: on a large network broadcasts are slow.
 line. On an update the directory is consulted, and the cache controllers of exactly those
 cores holding that line invalidate their copies.
 
-Per §2.3.5, the directory is typically distributed, each core/memory pair keeping the entries
+The directory is typically distributed, each core/memory pair keeping the entries
 for the lines in its own memory. It takes substantial extra storage, but an update only has
 to contact the cores that hold the variable.
 
@@ -263,8 +262,8 @@ while a directory notifies only the sharers.
 
 ### MESI
 
-The lecture gives one named protocol as a state diagram. Each cache's copy of a line is in one
-of four states:
+MESI is the one named protocol here, usually drawn as a state diagram. Each cache's copy of
+a line is in one of four states:
 
 | State | Meaning |
 |---|---|
@@ -298,11 +297,11 @@ knows nobody else has a copy, so it can write without telling anyone. Under MSI 
 write to a line read earlier always needs a bus transaction, in case another cache has a
 copy.
 
-> **Beyond the lecture.** The lecture's diagram has two write edges that end in E: PW from I
-> (drawn in red) and PW from S. Most textbook statements of MESI send a write
-> from I or S straight to M. The lecture's version is consistent if the first write to a line
-> also goes through to memory, which leaves the line clean, so E; a second write (E to M)
-> then makes it dirty. The figure lets you switch between the two readings. Every other edge
+> **Beyond the lecture.** Most textbook statements of MESI send a write from I or S
+> straight to M. The diagram used in the course instead has two write edges that end in
+> E: PW from I (drawn in red) and PW from S. That version is consistent if the first
+> write to a line also goes through to memory, which leaves the line clean, so E; a second
+> write (E to M) then makes it dirty. The figure lets you switch between the two readings. Every other edge
 > is the same in both.
 
 ```artifact src=demos/mesi-states.jsx
@@ -310,8 +309,7 @@ copy.
 
 ### False sharing
 
-L5 lists false sharing as one of the three ways coherence costs performance; §2.3.5 explains
-it. Caches are hardware, so they work on whole cache lines, not on variables. Two cores
+False sharing is one of the ways coherence costs performance. Caches are hardware, so they work on whole cache lines, not on variables. Two cores
 writing two *different* variables that happen to sit in the same line still trigger
 coherence on every write. Each write takes the line into one core's cache and invalidates
 the other core's copy, and the other core's next write misses and pulls it back.
@@ -338,7 +336,7 @@ a line of its own.
 
 ## Why not make everything shared memory?
 
-*§2.3.6.* Most programmers find shared data structures easier than explicit messages, so
+Most programmers find shared data structures easier than explicit messages, so
 why are most large MIMD systems distributed-memory? The main hardware reason is **the cost
 of scaling the interconnect.** Buses suit only a few processors, since conflicts rise sharply
 as processors are added, and large crossbars are very expensive. Distributed-memory
@@ -347,19 +345,18 @@ thousands of processors have been built on them.
 
 ## A machine at the top
 
-The lecture's closing example, from the November 2025 Top500 list: 11,340,000 cores (AMD 4th
+A closing example, from the November 2025 Top500 list: 11,340,000 cores (AMD 4th
 Gen EPYC 24C at 1.8 GHz), 43,808 AMD Instinct MI300A GPUs, 128 GB HBM3 per node,
 $R_{\max}$ 1.809 exaFLOP/s, $R_{\text{peak}}$ 2.8211 exaFLOP/s, 29.684 MW.
 
-> **Beyond the lecture.** The example is titled Frontier, but its source link is
-> `asc.llnl.gov/exascale/el-capitan` and the specs given are El Capitan's. Treat the figures
-> as El Capitan's, and confirm against the recording which machine Zahran named before
-> memorizing the pairing.
+> **Beyond the lecture.** The example is titled Frontier, but its source is
+> `asc.llnl.gov/exascale/el-capitan` and the specs are El Capitan's. Treat the figures as
+> El Capitan's.
 
-## Conclusions
+## Where the costs sit
 
 The trend is toward more cores per chip, more heterogeneity, non-bus interconnects, and
-NUMA and NUCA (non-uniform memory and cache access). The lecture builds to this line:
-
-> Communication and memory access are the two most expensive operations, **NOT**
-> computations.
+NUMA and NUCA (non-uniform memory and cache access). Communication and memory access are
+the two most expensive operations, not computation, and each section above is a case of
+it: the memory wall, the bandwidth behind the vector win, the latency $l$ paid once per
+message, coherence traffic, false sharing, and slow remote access in NUMA.

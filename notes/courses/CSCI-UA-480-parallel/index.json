@@ -63,6 +63,42 @@
     {
         "slug": "12-openmp-2",
         "title": "12 - OpenMP II",
-        "date": "2026-11-03"
+        "date": "2026-11-05"
+    },
+    {
+        "slug": "13-openmp-3",
+        "title": "13 - OpenMP III",
+        "date": "2026-11-10"
+    },
+    {
+        "slug": "14-openmp-4",
+        "title": "14 - OpenMP IV",
+        "date": "2026-11-12"
+    },
+    {
+        "slug": "15-openmp-5",
+        "title": "15 - OpenMP: Last Touch",
+        "date": "2026-11-17"
+    },
+    { "group": "GPUs & CUDA" },
+    {
+        "slug": "16-gpus",
+        "title": "16 - GPUs",
+        "date": "2026-11-19"
+    },
+    {
+        "slug": "17-cuda-1",
+        "title": "17 - CUDA I",
+        "date": "2026-11-24"
+    },
+    {
+        "slug": "18-cuda-2",
+        "title": "18 - CUDA II",
+        "date": "2026-12-01"
+    },
+    {
+        "slug": "19-cuda-3",
+        "title": "19 - CUDA III",
+        "date": "2026-12-03"
     }
 ]

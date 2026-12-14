@@ -1,15 +1,14 @@
 /* AUTO-GENERATED from odd-even-sort.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, useSteps, StepNav, useWidth } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, useSteps, StepNav, StepCaption, useWidth, FS } from "@course";
 
-/* Parallel odd-even transposition sort (note 10; L10 slides 10-12, book §3.7.2,
-   Table 3.8). Four processes hold four keys each. Every key is a tile coloured by
+/* Parallel odd-even transposition sort (note 10). Four processes hold four keys each. Every key is a tile coloured by
    the process it started on, so the figure shows keys travelling to their final
    process. The sort itself is oddEvenRun below: sort locally, then for phase =
    0..p-1 pair the processes with computePartner, exchange all n/p keys, and keep
    the smaller half (lower rank) or the larger half (higher rank). Verified under
-   node: the lecture's keys reproduce Table 3.8 row by row (sorted after 4 phases,
+   node: the lecture's keys reproduce the table in note 10 row by row (sorted after 4 phases,
    not after 3), the reversed keys need all 4, and for p = 3..8 a reversed input
    needs exactly p phases. */
 
@@ -89,20 +88,20 @@ export default function OddEvenSort() {
   const snap = snaps[s.i];
   const sorted = isSorted(snap.blocks);
   const phasesDone = Math.max(0, s.i - 1);
-  const ROW = narrow ? 62 : 52;
+  const ROW = narrow ? 62 : 44;
   const BRX = narrow ? 256 : BR;
   const rowY = r => TOP + r * ROW;
   const H = TOP + p * ROW;
   const status = r => {
-    if (s.i === 0) return "keys as they start";
-    if (s.i === 1) return "sorted locally";
+    if (s.i < 2) return "–"; // the caption already says what the start and the local sort did
     const q = snap.partners[r];
     if (q === null) return "idle: MPI_PROC_NULL";
     return `swap with ${q}, keep ${r < q ? "smaller" : "larger"}`;
   };
-  const narrate = () => {
-    if (s.i === 0) return "16 keys, 4 on each process, in no order.";
-    if (s.i === 1) return "Each process sorts its own four keys, for example with qsort. Nothing has moved between processes yet.";
+  const narrate = i => {
+    const snap = snaps[i];
+    if (i === 0) return "16 keys, 4 on each process, in no order.";
+    if (i === 1) return "Each process sorts its own four keys, for example with qsort. Nothing has moved between processes yet.";
     const ph = snap.phase;
     const pairs = snap.partners.map((q, r) => q !== null && r < q ? `(${r}, ${q})` : null).filter(Boolean).join(" and ");
     const idle = snap.partners.map((q, r) => q === null ? r : null).filter(x => x !== null);
@@ -111,11 +110,29 @@ export default function OddEvenSort() {
   const labels = snaps.map((x, i) => i === 0 ? "Start" : i === 1 ? "After local sort" : `After phase ${x.phase}`);
   const firstDone = Math.max(0, snaps.findIndex((x, i) => i >= 1 && isSorted(x.blocks)) - 1);
   const plural = k => `${k} phase${k === 1 ? "" : "s"}`;
-  const verdict = s.i < 2 ? null : sorted ? firstDone < phasesDone ? `sorted across the processes, and already sorted after ${plural(firstDone)}` : `sorted across the processes after ${plural(phasesDone)}` : `not yet sorted across the processes (${phasesDone} of ${p} phases done)`;
+  const verdictAt = i => {
+    const sn = snaps[i],
+      so = isSorted(sn.blocks),
+      pd = Math.max(0, i - 1);
+    return i < 2 ? null : so ? firstDone < pd ? `Sorted across the processes, and already sorted after ${plural(firstDone)}.` : `Sorted across the processes after ${plural(pd)}.` : `Not yet sorted across the processes: ${pd} of ${p} phases done.`;
+  };
+  const capAt = i => {
+    const v = verdictAt(i);
+    return {
+      lines: [[null, narrate(i)]],
+      note: v ? {
+        tone: isSorted(snaps[i].blocks) ? "pos" : null,
+        text: v
+      } : null
+    };
+  };
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Parallel odd-even transposition sort stepped on four processes with four keys each, showing the pairs that exchange keys in every phase.",
-    caption: "Each tile is one key, coloured by the process that held it at the start. A bracket joins the two processes that exchange keys in that phase. The loop runs for p phases whether or not the keys are already in order, because no process can see the whole list to know it is done."
-  }, /*#__PURE__*/React.createElement("div", {
+    caption: "Each tile is one key, coloured by the process that held it at the start; a bracket joins the two processes that exchange keys in that phase. The loop runs all p phases even when the keys are already in order, since no process can see the whole list."
+  }, /*#__PURE__*/React.createElement("span", {
+    "data-artifact-title": true,
+    hidden: true
+  }, "Odd-even transposition sort on four processes"), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
@@ -133,10 +150,7 @@ export default function OddEvenSort() {
       setSet(k);
       s.set(0);
     }
-  }), v.label))), /*#__PURE__*/React.createElement(StepNav, {
-    s: s,
-    labels: labels
-  }), /*#__PURE__*/React.createElement("div", {
+  }), v.label))), /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: `0 0 ${narrow ? 270 : 460} ${H + 4}`,
@@ -147,13 +161,13 @@ export default function OddEvenSort() {
     x: X0,
     y: 16,
     text: "keys held",
-    size: 11.5,
+    size: FS.small,
     fill: C.muted
   }), narrow ? null : /*#__PURE__*/React.createElement(Sym, {
     x: BR + 18,
     y: 16,
     text: "phase just applied",
-    size: 11.5,
+    size: FS.small,
     fill: C.muted
   }), snap.blocks.map((b, r) => /*#__PURE__*/React.createElement("g", {
     key: r
@@ -161,7 +175,7 @@ export default function OddEvenSort() {
     x: 4,
     y: rowY(r) + 18,
     text: `process ${r}`,
-    size: 12,
+    size: FS.small,
     fill: C.fg
   }), b.map((t, j) => /*#__PURE__*/React.createElement("g", {
     key: j
@@ -177,16 +191,17 @@ export default function OddEvenSort() {
     x: X0 + j * (TILE + GAP) + TILE / 2,
     y: rowY(r) + 19,
     text: String(t.v),
-    size: 12.5,
+    size: FS.code,
     fill: C.ink,
     anchor: "middle",
-    weight: 600
+    weight: 600,
+    mono: true
   }))), /*#__PURE__*/React.createElement(Sym, {
     x: narrow ? X0 : BR + 18,
     y: rowY(r) + (narrow ? 44 : 18),
     text: status(r),
-    size: narrow ? 11 : 12,
-    fill: snap.partners && snap.partners[r] === null ? C.muted : C.fg,
+    size: narrow ? FS.meta : FS.small,
+    fill: !snap.partners || snap.partners[r] === null ? C.muted : C.fg,
     mono: true
   }))), snap.partners ? snap.partners.map((q, r) => q !== null && r < q ? /*#__PURE__*/React.createElement("polyline", {
     key: r,
@@ -194,10 +209,13 @@ export default function OddEvenSort() {
     fill: "none",
     stroke: C.muted,
     strokeWidth: "1.6"
-  }) : null) : null)), /*#__PURE__*/React.createElement("div", {
-    style: {
-      ...readoutStyle(C),
-      whiteSpace: "pre-wrap"
-    }
-  }, narrate(), verdict ? `\n${verdict}` : ""));
+  }) : null) : null)), /*#__PURE__*/React.createElement(StepCaption, {
+    C: C,
+    lines: capAt(s.i).lines,
+    note: capAt(s.i).note,
+    reserve: snaps.map((_, i) => capAt(i))
+  }), /*#__PURE__*/React.createElement(StepNav, {
+    s: s,
+    labels: labels
+  }));
 }

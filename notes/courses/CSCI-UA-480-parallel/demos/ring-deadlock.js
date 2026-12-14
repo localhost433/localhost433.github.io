@@ -1,10 +1,9 @@
 /* AUTO-GENERATED from ring-deadlock.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, Predict, useWidth, MONO, threadColor } from "@course";
+import { useColors, Figure, FigureSvg, Sym, btn, labelStyle, readoutStyle, Predict, useWidth, MONO, FS, renderCaption, threadColor } from "@course";
 
-/* A ring pass under MPI's send rules (note 10; L10 slides 13-22, book §3.7.3,
-   Fig 3.13). Every process sends to rank + 1 (mod p) and receives from rank - 1.
+/* A ring pass under MPI's send rules (note 10). Every process sends to rank + 1 (mod p) and receives from rank - 1.
    ringRun plays the programs in lock-step rounds. Rules, in the order they are applied:
      - MPI_Send below the buffering cutoff copies into a buffer and completes at once;
      - a receive completes when a message for it is in an MPI buffer (including one
@@ -160,8 +159,8 @@ export default function RingDeadlock() {
   const [p, setP] = React.useState(4);
   const run = React.useMemo(() => ringRun(variant, big, p), [variant, big, p]);
   const R = run.rounds.length;
-  const LABEL = narrow ? 50 : 62,
-    CELL = narrow ? 96 : 112,
+  const LABEL = narrow ? 46 : 62,
+    CELL = narrow ? 88 : 112,
     ROW = 36,
     TOP = 26;
   const W = LABEL + R * CELL + 8,
@@ -183,8 +182,11 @@ export default function RingDeadlock() {
   const why = "MPI_Send may only return once the message is buffered or the matching receive has started. Above the cutoff nothing is buffered, so each process waits inside MPI_Send for a receive that its neighbour can only reach after its own send returns. All four wait on one another in a cycle, and the cycle never breaks.";
   return /*#__PURE__*/React.createElement(Figure, {
     title: "A four-process ring pass with MPI_Send and then MPI_Recv, first asked as a prediction and then replayed for each way of writing the exchange.",
-    caption: shown ? "Rows are processes, columns are rounds in which every runnable process makes one step. A filled cell is a call that completed in that round, a hatched cell is a call still waiting; when the last column is hatched, no process can move. Below its cutoff MPI_Send copies the message into MPI's buffer and returns, which is why the unsafe program often runs on small inputs." : undefined
-  }, /*#__PURE__*/React.createElement("div", {
+    caption: shown ? "Columns are rounds in which every runnable process makes one step: a filled cell is a call that completed, a hatched one a call still waiting, and a hatched last column means no process can move. Below its cutoff `MPI_Send` copies the message into a buffer and returns, which is why the unsafe program often runs on small inputs." : undefined
+  }, /*#__PURE__*/React.createElement("span", {
+    "data-artifact-title": true,
+    hidden: true
+  }, "Ring pass and deadlock"), /*#__PURE__*/React.createElement("div", {
     ref: box
   }, /*#__PURE__*/React.createElement(Predict, {
     stem: stem,
@@ -206,7 +208,7 @@ export default function RingDeadlock() {
   }, btn(variant === k), {
     "aria-pressed": variant === k,
     onClick: () => setVariant(k)
-  }), v.label))), /*#__PURE__*/React.createElement("div", {
+  }), narrow && k === "evenodd" ? "Even ranks send first" : v.label))), /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
       flexWrap: "wrap",
@@ -241,7 +243,7 @@ export default function RingDeadlock() {
       ...readoutStyle(C),
       margin: 0,
       fontFamily: MONO,
-      fontSize: 12,
+      fontSize: FS.small,
       overflowX: "auto",
       whiteSpace: "pre"
     }
@@ -266,13 +268,14 @@ export default function RingDeadlock() {
     x2: "0",
     y2: "6",
     stroke: C.neg,
-    strokeWidth: "2"
+    strokeWidth: "1.2",
+    strokeOpacity: "0.55"
   }))), run.rounds.map((_, k) => /*#__PURE__*/React.createElement(Sym, {
     key: k,
     x: LABEL + k * CELL + CELL / 2,
     y: 14,
     text: `round ${k + 1}`,
-    size: 11.5,
+    size: FS.small,
     fill: C.muted,
     anchor: "middle"
   })), Array.from({
@@ -283,7 +286,7 @@ export default function RingDeadlock() {
     x: 4,
     y: TOP + r * ROW + 20,
     text: `rank ${r}`,
-    size: 12,
+    size: FS.small,
     fill: C.fg
   }), run.rounds.map((cells, k) => {
     const c = cells[r];
@@ -304,27 +307,29 @@ export default function RingDeadlock() {
       fill: threadColor(C, r),
       opacity: 0.88
     }) : /*#__PURE__*/React.createElement("rect", {
-      x: x,
-      y: y,
-      width: w,
-      height: h,
+      x: x + 0.5,
+      y: y + 0.5,
+      width: w - 1,
+      height: h - 1,
       rx: 4,
       fill: "url(#rd-stuck)",
       stroke: C.neg,
-      strokeWidth: "1.2"
+      strokeWidth: "1"
     }), /*#__PURE__*/React.createElement(Sym, {
       x: x + w / 2,
       y: y + h / 2 + 4,
       text: label,
-      size: 11.5,
+      size: FS.small,
       fill: c.state === "done" ? C.ink : C.fg,
       anchor: "middle",
-      weight: 600
+      mono: true
     }));
   })))), /*#__PURE__*/React.createElement("div", {
     style: {
-      ...readoutStyle(C),
-      whiteSpace: "pre-wrap"
+      borderLeft: `3px solid ${run.deadlock ? C.neg : C.border}`,
+      padding: "2px 0 2px 12px",
+      fontSize: FS.text,
+      lineHeight: 1.5
     }
-  }, `${VARIANTS[variant].label}, ${p} processes, message ${sizeWord}\n${outcome}`)) : null);
+  }, renderCaption(outcome))) : null);
 }

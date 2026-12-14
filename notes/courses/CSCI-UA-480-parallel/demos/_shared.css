@@ -1,2 +1,11 @@
 /* CSCI-UA-480 defines no custom properties: colours come from useColors() in _kit.jsx,
    and only the .ui-* tier of notes/artifacts/theme.css applies here. */
+
+/* Inline code in captions: plain monospace, no chip. A caption here names several
+   identifiers per sentence, and a bordered chip on each made the text read in pieces. */
+.ui-ic { background: none; border: 0; padding: 0; font-size: .95em; color: inherit; }
+
+/* A toggle whose label is longer than a phone-width row wraps inside the button instead
+   of pushing the page wider (theme.css sets nowrap for every course). */
+.ui-btn { white-space: normal; max-width: 100%; text-align: center; height: auto; min-height: 2rem; line-height: 1.2; padding-top: .3rem; padding-bottom: .3rem; }
+.ui-btn.ui-btn--size-sm { min-height: 1.75rem; }

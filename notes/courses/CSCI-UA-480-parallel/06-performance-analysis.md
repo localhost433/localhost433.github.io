@@ -3,18 +3,18 @@ title: "6 - Performance Analysis"
 date: "2026-09-29"
 ---
 
-*Reading: book §2.6-2.6.4 (speedup and efficiency, Amdahl's law, scalability, taking
-timings). The lecture goes further than the reading in one direction, down to the single
-thread: execution time as instruction count × cycles per instruction × cycle time.*
+*Covers speedup and efficiency, Amdahl's law, scalability and how to take timings, and then goes
+down to the single thread: execution time as instruction count × cycles per instruction × cycle
+time. The first part follows Pacheco and Malensek, *An Introduction to Parallel Programming* (2nd ed.).*
 
 ## What "performance" means
 
-Which of four airplanes performs best? The answer depends on the axis:
+No single airplane among four performs best, because the ranking depends on the axis:
 the 747 carries the most passengers, the DC-8 flies furthest, the Concorde is fastest, and
 passengers × mph (throughput) puts the 747 on top again. A single word, several defensible
 rankings. The first thing a performance claim needs is the metric it is ranked on.
 
-The lecture's standard definition, for a program on machine X:
+The standard definition, for a program on machine X:
 
 $$\text{Performance}_X = \frac{1}{\text{Execution time}_X}$$
 
@@ -28,7 +28,7 @@ With $p$ cores, a serial run-time $T_{serial}$ and a parallel run-time $T_{paral
 $$S(p) = \frac{T_{serial}}{T_{parallel}} \qquad\qquad E = \frac{S}{p} = \frac{T_{serial}}{p \cdot T_{parallel}}$$
 
 The best case is dividing the work equally and adding no work: $T_{parallel} = T_{serial}/p$,
-so $S = p$ and $E = 1$. The book calls that **linear speedup**. $p$ can count threads,
+so $S = p$ and $E = 1$. That is called **linear speedup**. $p$ can count threads,
 processes or cores.
 
 Take one 100-unit job on four processors, run in four ways. The figure puts the
@@ -39,15 +39,14 @@ idle waiting for the slowest processor:
 ```
 
 | Scenario | Each processor | $T_{parallel}$ | $S$ | $E$ |
-|---|---|---|---|---|
+|----|----|----|----|----|
 | Perfect parallelization | 25 | 25 | 4.0 | 1.00 |
 | Perfect load balance, synchronization cost | 35 | 35 | 2.86 | 0.71 |
 | Load imbalance | 30, 20, 40, 10 | 40 | 2.5 | 0.63 |
 | Load imbalance and synchronization cost | 50 | 50 | 2.0 | 0.50 |
 
-(The lecture prints 2.85 for $100/35$, which is 2.857.) The lecture calls the last case
-"closest to real life parallel programs", and asks of the first, perfect parallelization,
-"does it ever occur?"
+($100/35$ is 2.857.) The last case is the closest to real parallel programs. The first,
+perfect parallelization, hardly ever occurs.
 
 The two middle rows get to a similar place by different routes. With synchronization cost
 every core is busy the whole time but some of that time is not the original problem. With
@@ -56,17 +55,17 @@ cannot tell these apart, because it only sees the tallest column.
 
 ### Efficiency as utilization
 
-The book (§2.6.1) reads efficiency as the fraction of the parallel run-time each core
+Pacheco and Malensek read efficiency as the fraction of the parallel run-time each core
 spends, on average, on the original problem. Multiply it out:
 
 $$E \cdot T_{parallel} = \frac{T_{serial}}{p \cdot T_{parallel}} \cdot T_{parallel} = \frac{T_{serial}}{p}$$
 
-The rest, $T_{parallel} - T_{serial}/p$, is overhead. The book's example: $T_{serial} = 24$ ms,
+The rest, $T_{parallel} - T_{serial}/p$, is overhead. An example: $T_{serial} = 24$ ms,
 $p = 8$, $T_{parallel} = 4$ ms, so $E = 24/(8 \cdot 4) = 3/4$. Each core spends 3 ms of its
 4 ms on the problem and 1 ms on overhead.
 
 When a program is built by splitting serial work and adding the coordination it needs,
-the book writes
+Pacheco and Malensek write
 
 $$T_{parallel} = \frac{T_{serial}}{p} + T_{overhead}$$
 
@@ -85,16 +84,16 @@ The sources of overhead:
   its own loop bounds)
 
 All six grow, or at least do not shrink, as $p$ grows: more threads means more of them
-queued at a critical section, and more processes means more data crossing the network
-(book §2.6.1). So in practice $S$ falls further below $p$, and $E$ falls, as $p$ rises.
+queued at a critical section, and more processes means more data crossing the network.
+So in practice $S$ falls further below $p$, and $E$ falls, as $p$ rises.
 
 ### Speedup depends on the problem size too
 
-The lecture plots the book's matrix-vector multiplication run (Tables 2.4-2.5) at half,
-the original and double the problem size:
+Pacheco and Malensek's book gives timings for a matrix-vector multiplication at half, the
+original and double the problem size:
 
 | $p$ | 1 | 2 | 4 | 8 | 16 |
-|---|---|---|---|---|---|
+|----|----|----|----|----|----|
 | Half size: $S$ | 1.0 | 1.9 | 3.1 | 4.8 | 6.2 |
 | Half size: $E$ | 1.0 | 0.95 | 0.78 | 0.60 | 0.39 |
 | Original: $S$ | 1.0 | 1.9 | 3.6 | 6.5 | 10.8 |
@@ -104,17 +103,16 @@ the original and double the problem size:
 
 Bigger problems parallelize better, and this is the common case: at a fixed $p$, the
 overhead usually grows much more slowly with the problem size than the useful work does.
-So a speedup quoted without its problem size is only half a number.
 
 ### What the fastest machines achieve
 
-The lecture lists the top five of the June 2026 Top500. Each row gives Rmax, the rate the
+The top five of the June 2026 Top500 give a feel for it. Each row has Rmax, the rate the
 machine sustained on the list's benchmark (the LINPACK dense solve), and Rpeak, its
-theoretical peak. Their ratio is an efficiency in exactly the sense above: work achieved
-over what the hardware could do if nothing were lost.
+theoretical peak. Their ratio is an efficiency in the sense above: work achieved over
+what the hardware could do if nothing were lost.
 
 | Rank | System | Cores | Rmax (PFlop/s) | Rpeak (PFlop/s) | Rmax / Rpeak | Power (kW) |
-|---|---|---|---|---|---|---|
+|----|----|----|----|----|----|----|
 | 1 | LineShine | 13,789,440 | 2,198.40 | 2,735.82 | 0.80 | 42,220 |
 | 2 | El Capitan | 11,340,000 | 1,809.00 | 2,821.10 | 0.64 | 29,685 |
 | 3 | Frontier | 9,066,176 | 1,353.00 | 2,055.72 | 0.66 | 24,607 |
@@ -127,30 +125,30 @@ parallelize well; ordinary programs typically do worse.
 
 ### Be careful about T
 
-Both times are wall-clock times. The lecture lists what moves them besides the algorithm:
-the programmer's skill, the compiler (GNU C++ versus Intel C++), its switches (optimization
-on or off), the operating system, the filesystem holding the input, and even the time of
-day, through other workloads and network traffic.
+Both times are wall-clock times. Besides the algorithm, they depend on the programmer's
+skill, the compiler (GNU C++ versus Intel C++), its switches (optimization on or off), the
+operating system, the filesystem holding the input, and even the time of day, through
+other workloads and network traffic.
 
-There is also the question of which $T_{serial}$ to divide by (book §2.6.1). One camp uses
+There is also the question of which $T_{serial}$ to divide by. One camp uses
 the fastest serial program on the fastest processor available; the other uses the serial
-program the parallel one was built from, on one core of the same machine. The book takes
+program the parallel one was built from, on one core of the same machine. Pacheco and Malensek take
 the second, which makes $E$ read as the utilization of that machine's
 cores. A parallel shell sort is compared with a serial shell sort, not with the best serial
 sort anywhere.
 
-## Amdahl's law, from the reading
+## Amdahl's law, revisited
 
-[L5](note.html?course=CSCI-UA-480-parallel&note=05-software-advanced) derived the law:
+[Note 05](note.html?course=CSCI-UA-480-parallel&note=05-software-advanced) derived the law:
 with a fraction $r$ of the serial run-time that cannot be parallelized, the speedup can
-never exceed $1/r$, however many cores are added. The book's numbers (§2.6.2): parallelize
+never exceed $1/r$, however many cores are added. Pacheco and Malensek's numbers: parallelize
 90% of a 20-second program perfectly and
 
 $$S = \frac{20}{18/p + 2} \le \frac{20}{2} = 10$$
 
 even with a thousand cores.
 
-The reading adds three reasons not to give up that L5 did not cover.
+Three further reasons not to give up, which note 05 did not cover:
 
 1. **The law holds the problem size fixed.** For many problems the inherently serial
    fraction shrinks as the problem grows; the mathematical form of this is **Gustafson's
@@ -170,7 +168,7 @@ efficiently; the course means software. Two special cases:
 - **Weakly scalable:** $E$ stays fixed when the problem size grows **at the same rate** as
   the number of processes or threads.
 
-The book's general definition (§2.6.3) sits between them: a program is scalable if, when
+A general definition sits between them: a program is scalable if, when
 $p$ grows, some rate of growth in the problem size keeps $E$ constant.
 
 Its example: $T_{serial} = n$ and $T_{parallel} = n/p + 1$ (units of microseconds, $n$ the
@@ -202,14 +200,12 @@ The **elapsed time** (wall-clock time) counts everything, and splits like this:
   behalf).
 - Time outside that: waiting on I/O, on the disk, and time the OS gives to other programs.
 
-Not stated in the lecture: a stall on a cache miss is still CPU time. The core is running your
-instruction, just slowly, so the memory hierarchy shows up inside CPU time. What leaves CPU
-time is the process not running at all: blocked on the disk or the network, or waiting
-for its turn.
+A stall on a cache miss is still CPU time. The core is running your instruction, just
+slowly, so the memory hierarchy shows up inside CPU time. What leaves CPU time is the
+process not running at all: blocked on the disk or the network, or waiting for its turn.
 
-The lecture's stated focus is **user CPU time**. That is the right lens for the next
-section, one thread's instructions on one core. For a parallel program's run-time, the
-book (§2.6.4) and the lecture's conclusion both use elapsed time.
+For one thread's instructions on one core, as in the next section, **user CPU time** is
+the right lens. For a parallel program's run-time, the usual practice is elapsed time.
 
 ### Two tools
 
@@ -234,15 +230,22 @@ int main() {
 }
 ```
 
-> **Beyond the lecture.** The lecture declares `clock_t start, end, total;`, so `total` is
-> a `clock_t` along with `start` and `end`. `clock_t` is an integer type on Linux, so the division's fraction is thrown away
-> (anything under a second prints as 0), and passing an integer to `%f` is undefined
-> behavior. It needs to be a `double`, as above. Two more traps in the same example: with
+The figure shows the instructions clang makes of this program, with and without
+optimization, and with `total` declared either way.
+
+```artifact src=demos/clock-empty-loop.jsx
+```
+
+> **Beyond the lecture.** `total` must be a `double`, as above, although the course's
+> version declares `clock_t start, end, total;`. `clock_t` is an integer type on Linux, so
+> the division's fraction is thrown away (anything under a second stores 0 in `total`),
+> and passing an integer to `%f` is undefined behavior: what prints depends on the
+> platform, a 0 on one machine and a leftover register value on another. Two more traps in the same example: with
 > optimization on (`-O2`), the compiler deletes the empty loop, and the program times
 > nothing. And `clock()`'s "clock ticks" are ticks of CPU time, not of the wall clock,
 > which is why the example's output line says CPU time.
 
-The lecture's warnings, which the next figure acts out:
+Three warnings, which the next figure acts out:
 
 - For a multithreaded program, `clock()` returns the **sum** of the CPU time of every
   thread.
@@ -258,11 +261,11 @@ The lecture's warnings, which the next figure acts out:
 Four threads that each compute for 2.25 s finish in 2.25 s of wall clock, and `clock()`
 reports 9 s. One of them blocking on a message makes the run take longer without adding a
 single second of CPU time. So `clock()` is useless as the $T_{parallel}$ of a speedup, and
-the reported run-times of parallel programs are wall-clock times (book §2.6.4).
+the reported run-times of parallel programs are wall-clock times.
 
-### How the book takes a parallel time
+### How to take a parallel time
 
-The book's recipe (§2.6.4):
+The usual recipe, in pseudo-code:
 
 ```c
 shared  double global_elapsed;
@@ -279,13 +282,18 @@ if (my_rank == 0)
     printf("The elapsed time = %e seconds\n", global_elapsed);
 ```
 
+The figure runs the recipe on four processes, one of which reaches the timed region late.
+
+```artifact src=demos/parallel-timing-barrier.jsx
+```
+
 `Get_current_time()` stands for a wall-clock timer: `MPI_Wtime` in MPI, `omp_get_wtime`
-in OpenMP. The other rules from the same section:
+in OpenMP. The other rules:
 
 - **Time the part of interest**, not the whole program: sorting the keys, not reading and
   printing them. That is why `time prog` is often the wrong tool.
 - **Check the timer's resolution**, the shortest nonzero duration it can report. A
-  millisecond timer doesn't move until roughly a million instructions have run.
+  millisecond timer does not move until roughly a million instructions have run.
 - **Report the minimum** over several runs, not the mean or median: nothing outside the
   program makes it run faster than its best, so the minimum is the least disturbed run.
 - **Run at most one thread per core.** More adds scheduling time and makes timings much
@@ -294,7 +302,7 @@ in OpenMP. The other rules from the same section:
 
 ## Two kinds of problems
 
-The lecture separates two goals, and it helps to know which one you are after:
+Two goals call for different measures, so it helps to know which one you are after:
 
 - **Capacity computing:** solve as many small or medium problems as possible at the same
   time.
@@ -323,8 +331,8 @@ count, CPI, IPC, MIPS and execution time. They tie together:
 
 $$\text{ET} = \frac{\text{seconds}}{\text{program}} = \frac{\text{instructions}}{\text{program}} \times \frac{\text{cycles}}{\text{instruction}} \times \frac{\text{seconds}}{\text{cycle}} = \text{IC} \times \text{CPI} \times \text{CT}$$
 
-IPC is $1/\text{CPI}$, and CT (cycle time) is $1/\text{clock rate}$. The lecture's four
-examples, worked:
+IPC is $1/\text{CPI}$, and CT (cycle time) is $1/\text{clock rate}$. Four examples,
+worked:
 
 **Clock rate:** a program takes 10 s on machine A at 4 GHz. Machine B should
 take 6 s, but its design needs 1.2 times as many cycles. With total cycles $\text{IC}
@@ -345,7 +353,7 @@ A is faster, by $600/500 = 1.2\times$, despite the higher CPI.
 same machine, so CT is common.
 
 | Sequence | Mix (A, B, C) | IC | Cycles | CPI |
-|---|---|---|---|---|
+|----|----|----|----|----|
 | 1 | 2, 1, 2 | 5 | $2 + 2 + 6 = 10$ | 2.0 |
 | 2 | 4, 1, 1 | 6 | $4 + 2 + 3 = 9$ | 1.5 |
 
@@ -355,7 +363,7 @@ The second sequence is faster ($10/9 = 1.11\times$) with more instructions.
 millions of instructions per second.
 
 | Compiler | Mix (millions) | Cycles | ET | MIPS |
-|---|---|---|---|---|
+|----|----|----|----|----|
 | 1 | 5, 1, 1 (7 M) | $10 \times 10^6$ | 2.5 ms | 2800 |
 | 2 | 10, 1, 1 (12 M) | $15 \times 10^6$ | 3.75 ms | 3200 |
 
@@ -383,13 +391,10 @@ machines usually run several programs or many threads at once. Independent progr
 slow each other down, because they compete for what the cores share: the caches at the
 levels they share, memory bandwidth, and the scheduler's time.
 
-## Conclusions
+## What to state beside a speedup
 
-- Performance evaluation assesses the programming, the architecture, and how they
-  interact.
-- Execution time is what matters, in all its parts: system time, CPU time, I/O and memory
-  time. To know whether a time is good, compare it with something: the sequential code,
-  another parallel version.
-- Scalability and efficiency measure the quality of the code.
-
-A speedup needs three things stated beside it: which serial program it divides, at what problem size, and how it was timed.
+A speedup needs three things stated beside it: which serial program it divides, at what
+problem size, and how it was timed. The time itself is execution time in all its parts
+(system time, CPU time, I/O and memory time), and it only means something against a
+baseline, either the sequential code or another parallel version. Scalability and
+efficiency then say how good the code is as $p$ and $n$ grow.

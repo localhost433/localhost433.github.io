@@ -1,11 +1,13 @@
 import React from "react";
-import { useColors, Figure, btn, labelStyle, readoutStyle, Predict, MONO } from "@course";
+import { useColors, Figure, btn, labelStyle, readoutStyle, Predict, MONO, FS, threadColor } from "@course";
 
 /* Six processes each run printf("Proc %d of %d > Does anyone have a toothpick?\n")
-   (note 08; L8, book §3.3.1, mpi_output.c). Nothing orders the six lines, so
+   (note 08, mpi_output.c). Nothing orders the six lines, so
    any of 6! = 720 orders can appear. "Run it" draws one order uniformly at random:
    an illustration, not a model of a real machine (real runs are usually close to rank
-   order). "Print through process 0" is the greetings-program fix: one order only. */
+   order). "Print through process 0" is the greetings-program fix: one order only.
+   The colour of a marker identifies the process that printed the line (threadColor, so
+   ranks 4 and 5 are gold and magenta); their markers are also round. */
 
 const P = 6;
 const FACT = (n) => (n <= 1 ? 1 : n * FACT(n - 1));
@@ -40,7 +42,7 @@ export default function MpiOutputOrder() {
   return (
     <Figure
       title="Six MPI processes each print one line to the same terminal, and the order in which the lines appear changes from run to run."
-      caption={answered ? `Each press of Run it draws one of the ${TOTAL} orders at random, which is an illustration: a real machine often prints near rank order, but nothing in MPI promises it. The colour and shape of a marker identify the process that printed the line. With every process printing, ${TOTAL} outputs are possible. When processes 1 to ${P - 1} send their line to process 0 and only process 0 prints, in rank order as the greetings program does, exactly one is.` : undefined}
+      caption={answered ? `Run it draws one of the ${TOTAL} orders at random, as an illustration: a real machine often prints near rank order, but nothing in MPI promises it. When only process 0 prints, in rank order as the greetings program does, exactly one output is possible.` : undefined}
     >
       <Predict
         stem={`Six processes run mpi_output, and each prints one line, "Proc q of 6 > Does anyone have a toothpick?", where q is its own rank. Nothing in the program makes any process wait for another. How many different orders of the six lines could appear on the terminal, over all possible runs?`}
@@ -60,16 +62,16 @@ export default function MpiOutputOrder() {
             <button type="button" {...btn()} onClick={() => run(20)}>Run it 20 times</button>
             <button type="button" {...btn()} onClick={() => setRuns([])} disabled={!runs.length}>Clear</button>
           </div>
-          <div style={{ ...readoutStyle(C), fontFamily: MONO, fontSize: 12.5, minHeight: 6 * 22 + 16 }}>
+          <div style={{ ...readoutStyle(C), margin: 0, fontFamily: MONO, fontSize: FS.code, minHeight: 6 * 22 }}>
             {last ? last.map((q, k) => (
               <div key={k} style={{ display: "flex", alignItems: "flex-start", gap: 8, lineHeight: "22px" }}>
-                <span aria-hidden="true" style={{ width: 10, height: 10, background: C.T[q % 4], border: `1.5px solid ${C.fg}`, borderRadius: q >= 4 ? 5 : 2, flex: "none", marginTop: 6 }} />
+                <span aria-hidden="true" style={{ width: 10, height: 10, background: threadColor(C, q), borderRadius: q >= 4 ? 5 : 2, flex: "none", marginTop: 6 }} />
                 <span>{`Proc ${q} of ${P} > Does anyone have a toothpick?`}</span>
               </div>
             )) : <span style={{ color: C.muted }}>no run yet</span>}
           </div>
           <p style={{ ...readoutStyle(C), margin: 0, whiteSpace: "pre-wrap" }}>
-            {`runs: ${runs.length}\ndifferent orders seen: ${seen.size} of ${funnel ? 1 : TOTAL} possible`}
+            {`runs: ${runs.length}    different orders seen: ${seen.size} of ${funnel ? 1 : TOTAL} possible`}
           </p>
         </>
       ) : null}

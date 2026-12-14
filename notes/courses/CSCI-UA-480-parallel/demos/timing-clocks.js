@@ -1,26 +1,30 @@
 /* AUTO-GENERATED from timing-clocks.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, FigureSvg, Sym, MONO, btn, readoutStyle, labelStyle } from "@course";
+import { useColors, useWidth, Figure, FigureSvg, Sym, MONO, FS, btn, readoutStyle, labelStyle } from "@course";
 import { timingRun } from "@course/logic";
 
-/* Three clocks on one threaded region (note 06; L6 slides 16-20, book §2.6.4).
+/* Three clocks on one threaded region (note 06).
    Each thread runs 2 s of its own code and 0.25 s in the kernel, on its own core.
    Toggle a 1.5 s wait on thread B (blocked on a message, asleep, off the CPU). The
    readout is what a stopwatch, `time prog` and clock() would each report. The point
    is the gap: clock() adds the threads' CPU time together, so it grows with the
-   thread count while the stopwatch does not, and it never sees time spent waiting. */
+   thread count while the stopwatch does not, and it never sees time spent waiting.
+   The readout sits beside the timeline (below it on a phone); the note's prose after
+   the figure draws the conclusion (reported run-times are wall-clock times). */
 
-const X0 = 110,
-  PX = 64,
-  ROW = 30,
-  TOP = 30;
+const ROW = 28,
+  TOP = 24;
 const USER = 2,
   SYS = 0.25,
   WAIT = 1.5;
 export default function TimingClocks() {
   const C = useColors();
   const [threads, setThreads] = React.useState(4);
+  const box = React.useRef(null);
+  // a phone gets a shorter second, so the labels keep their size instead of shrinking
+  const narrow = useWidth(box) < 520;
+  const [X0, PX] = narrow ? [30, 62] : [70, 96];
   const [waits, setWaits] = React.useState(false);
   const r = timingRun({
     threads,
@@ -28,12 +32,12 @@ export default function TimingClocks() {
     sys: SYS,
     wait: waits ? [0, WAIT] : []
   });
-  const W = X0 + 4 * PX + 40;
-  const H = TOP + threads * ROW + 46;
+  const W = X0 + 4 * PX + (narrow ? 14 : 24);
+  const H = TOP + threads * ROW + 40;
   const f = v => v.toFixed(2);
   return /*#__PURE__*/React.createElement(Figure, {
     title: "A timeline of several threads, each running its own code and some kernel time, with an optional wait on one thread, and the times a stopwatch, the time command and clock() would report for it.",
-    caption: "`time prog` prints real (the wall clock), user and sys, and the lecture warns that for a multithreaded program clock() returns the CPU time of all threads added together. Add threads and clock() climbs while the stopwatch stays put: it measures work done, not time elapsed. Turn on the wait and the stopwatch moves while clock() does not, because a blocked thread is asleep and uses no CPU (book \xA72.6.4). That is why reported parallel run-times are wall-clock times, taken from a barrier to the last thread's finish."
+    caption: "Add threads and `clock()` climbs while the stopwatch stays put: it adds up the CPU time of every thread. Turn on the wait and the stopwatch moves while `clock()` does not, because a blocked thread is asleep and uses no CPU."
   }, /*#__PURE__*/React.createElement("div", {
     style: {
       display: "flex",
@@ -47,17 +51,29 @@ export default function TimingClocks() {
     key: n,
     type: "button"
   }, btn(threads === n), {
-    "aria-pressed": threads === n,
     onClick: () => setThreads(n)
   }), n)), /*#__PURE__*/React.createElement("button", _extends({
     type: "button"
   }, btn(waits, threads < 2), {
     disabled: threads < 2,
-    "aria-pressed": waits,
     onClick: () => setWaits(w => !w)
-  }), "thread B waits for a message")), /*#__PURE__*/React.createElement(FigureSvg, {
+  }), "thread B waits for a message")), /*#__PURE__*/React.createElement("div", {
+    ref: box,
+    style: {
+      display: "flex",
+      flexWrap: "wrap",
+      gap: "10px 24px",
+      alignItems: "flex-end"
+    }
+  }, /*#__PURE__*/React.createElement("div", {
+    style: {
+      flex: `1 1 ${W - 60}px`,
+      maxWidth: W,
+      minWidth: 0
+    }
+  }, /*#__PURE__*/React.createElement(FigureSvg, {
     viewBox: `0 0 ${W} ${H}`,
-    maxWidth: 560,
+    maxWidth: W,
     align: "left",
     ariaLabel: `${threads} threads. ${r.threads.map((t, i) => `Thread ${"ABCD"[i]}: ${t.user} s user, ${t.sys} s sys${t.wait ? `, ${t.wait} s waiting` : ""}`).join("; ")}. Wall clock ${f(r.real)} s, clock() ${f(r.clock)} s.`
   }, /*#__PURE__*/React.createElement("defs", null, /*#__PURE__*/React.createElement("pattern", {
@@ -90,7 +106,7 @@ export default function TimingClocks() {
     x: X0 + s * PX,
     y: TOP + threads * ROW + 14,
     text: `${s} s`,
-    size: 11,
+    size: FS.meta,
     fill: C.muted,
     anchor: "middle"
   }))), r.threads.map((t, i) => {
@@ -117,9 +133,9 @@ export default function TimingClocks() {
     return /*#__PURE__*/React.createElement("g", {
       key: i
     }, /*#__PURE__*/React.createElement(Sym, {
-      x: X0 - 12,
-      y: y + 15,
-      text: `thread ${"ABCD"[i]}`,
+      x: X0 - (narrow ? 8 : 10),
+      y: y + 14,
+      text: narrow ? "ABCD"[i] : `thread ${"ABCD"[i]}`,
       size: 12,
       fill: C.fg,
       anchor: "end"
@@ -155,7 +171,7 @@ export default function TimingClocks() {
       x: X0 + (s.x + s.w / 2) * PX,
       y: y + 26,
       text: "asleep, waiting",
-      size: 10.5,
+      size: FS.meta,
       fill: C.muted,
       anchor: "middle"
     }))));
@@ -173,14 +189,22 @@ export default function TimingClocks() {
     text: "last thread done",
     size: 11,
     fill: C.fg,
-    anchor: "middle"
+    anchor: narrow && r.real > 3 ? "end" : "middle"
   }), /*#__PURE__*/React.createElement(Sym, {
     x: X0,
-    y: TOP + threads * ROW + 32,
+    y: TOP + threads * ROW + 30,
     text: "start (after a barrier)",
     size: 11,
     fill: C.muted
-  })), /*#__PURE__*/React.createElement("div", {
+  }))), /*#__PURE__*/React.createElement("p", {
+    style: {
+      ...readoutStyle(C),
+      margin: 0,
+      whiteSpace: "pre",
+      fontFamily: MONO,
+      flex: "0 0 auto"
+    }
+  }, `stopwatch        ${f(r.real)} s\ntime prog: real  ${f(r.real)} s\n           user  ${f(r.user)} s\n           sys   ${f(r.sys)} s\nclock()          ${f(r.clock)} s`)), /*#__PURE__*/React.createElement("div", {
     style: {
       ...labelStyle(C),
       display: "flex",
@@ -236,12 +260,5 @@ export default function TimingClocks() {
     stroke: C.muted,
     strokeWidth: "1.4",
     strokeDasharray: "3 3"
-  })), "blocked, no CPU")), /*#__PURE__*/React.createElement("p", {
-    style: {
-      ...readoutStyle(C),
-      margin: 0,
-      whiteSpace: "pre-wrap",
-      fontFamily: MONO
-    }
-  }, `stopwatch        ${f(r.real)} s\ntime prog: real  ${f(r.real)} s\n           user  ${f(r.user)} s\n           sys   ${f(r.sys)} s\nclock()          ${f(r.clock)} s  (${threads} thread${threads > 1 ? "s" : ""})`));
+  })), "blocked, no CPU")));
 }

@@ -1,13 +1,15 @@
 /* AUTO-GENERATED from mpi-output-order.jsx by `npm run build:artifacts`. Do not edit. */
 function _extends() { return _extends = Object.assign ? Object.assign.bind() : function (n) { for (var e = 1; e < arguments.length; e++) { var t = arguments[e]; for (var r in t) ({}).hasOwnProperty.call(t, r) && (n[r] = t[r]); } return n; }, _extends.apply(null, arguments); }
 import React from "react";
-import { useColors, Figure, btn, labelStyle, readoutStyle, Predict, MONO } from "@course";
+import { useColors, Figure, btn, labelStyle, readoutStyle, Predict, MONO, FS, threadColor } from "@course";
 
 /* Six processes each run printf("Proc %d of %d > Does anyone have a toothpick?\n")
-   (note 08; L8, book §3.3.1, mpi_output.c). Nothing orders the six lines, so
+   (note 08, mpi_output.c). Nothing orders the six lines, so
    any of 6! = 720 orders can appear. "Run it" draws one order uniformly at random:
    an illustration, not a model of a real machine (real runs are usually close to rank
-   order). "Print through process 0" is the greetings-program fix: one order only. */
+   order). "Print through process 0" is the greetings-program fix: one order only.
+   The colour of a marker identifies the process that printed the line (threadColor, so
+   ranks 4 and 5 are gold and magenta); their markers are also round. */
 
 const P = 6;
 const FACT = n => n <= 1 ? 1 : n * FACT(n - 1);
@@ -53,7 +55,7 @@ export default function MpiOutputOrder() {
   const why = `Each of the ${P} lines can land in any position, so the number of possible outputs is ${P}! = ${TOTAL}, and with 10 processes it would be ${FACT(10).toLocaleString("en-US")}. The answer 46656 (6 to the power 6) counts outputs in which one process fills two positions, and each process prints exactly once.`;
   return /*#__PURE__*/React.createElement(Figure, {
     title: "Six MPI processes each print one line to the same terminal, and the order in which the lines appear changes from run to run.",
-    caption: answered ? `Each press of Run it draws one of the ${TOTAL} orders at random, which is an illustration: a real machine often prints near rank order, but nothing in MPI promises it. The colour and shape of a marker identify the process that printed the line. With every process printing, ${TOTAL} outputs are possible. When processes 1 to ${P - 1} send their line to process 0 and only process 0 prints, in rank order as the greetings program does, exactly one is.` : undefined
+    caption: answered ? `Run it draws one of the ${TOTAL} orders at random, as an illustration: a real machine often prints near rank order, but nothing in MPI promises it. When only process 0 prints, in rank order as the greetings program does, exactly one output is possible.` : undefined
   }, /*#__PURE__*/React.createElement(Predict, {
     stem: `Six processes run mpi_output, and each prints one line, "Proc q of 6 > Does anyone have a toothpick?", where q is its own rank. Nothing in the program makes any process wait for another. How many different orders of the six lines could appear on the terminal, over all possible runs?`,
     choices: CHOICES,
@@ -101,9 +103,10 @@ export default function MpiOutputOrder() {
   }), "Clear")), /*#__PURE__*/React.createElement("div", {
     style: {
       ...readoutStyle(C),
+      margin: 0,
       fontFamily: MONO,
-      fontSize: 12.5,
-      minHeight: 6 * 22 + 16
+      fontSize: FS.code,
+      minHeight: 6 * 22
     }
   }, last ? last.map((q, k) => /*#__PURE__*/React.createElement("div", {
     key: k,
@@ -118,8 +121,7 @@ export default function MpiOutputOrder() {
     style: {
       width: 10,
       height: 10,
-      background: C.T[q % 4],
-      border: `1.5px solid ${C.fg}`,
+      background: threadColor(C, q),
       borderRadius: q >= 4 ? 5 : 2,
       flex: "none",
       marginTop: 6
@@ -134,5 +136,5 @@ export default function MpiOutputOrder() {
       margin: 0,
       whiteSpace: "pre-wrap"
     }
-  }, `runs: ${runs.length}\ndifferent orders seen: ${seen.size} of ${funnel ? 1 : TOTAL} possible`)) : null);
+  }, `runs: ${runs.length}    different orders seen: ${seen.size} of ${funnel ? 1 : TOTAL} possible`)) : null);
 }
