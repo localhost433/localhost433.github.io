@@ -31,6 +31,25 @@ logs/
 dist/
 build/
 
+# LaTeX build output
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.lof
+*.lot
+*.bbl
+*.blg
+*.bcf
+*.run.xml
+*.nav
+*.snm
+*.vrb
+*.xdv
+*.synctex.gz
+*.synctex(busy)
+
 # OS & editor
 .DS_Store
 Thumbs.db
