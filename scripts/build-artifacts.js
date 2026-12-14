@@ -34,8 +34,12 @@ if (fs.existsSync(coursesDir)) {
   }
 }
 
+// Optional file arguments compile just those (several demos are often built at once).
+const only = process.argv.slice(2).map((f) => path.resolve(f));
+const todo = only.length ? only.filter((f) => f.endsWith(".jsx")) : sources;
+
 let n = 0;
-for (const src of sources) {
+for (const src of todo) {
   const code = fs.readFileSync(src, "utf8");
   const { code: out } = Babel.transform(code, {
     presets: ["react"],

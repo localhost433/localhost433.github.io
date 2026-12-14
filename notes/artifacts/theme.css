@@ -19,6 +19,20 @@
   --ui-ok:#2e7d32;        --ui-danger:#b3261e;
   --ui-chip-bg:#f2f2f2;   --ui-chip-bd:#dddddd;   --ui-chip-fg:#333333;
   --ui-font: Georgia, serif;
+
+  /* Type, for every course. Two families: --font-prose for prose and labels,
+     --font-code for code, identifiers and values (also inside prose). One scale:
+     meta only for dense diagram annotations (byte sizes, addresses), small for tags,
+     code for listings and control labels, text for captions and headers, value and
+     display for the one or two numbers a figure is about. Nothing else. */
+  --font-prose: var(--ui-font);
+  --font-code: ui-monospace, "JetBrains Mono", Menlo, monospace;
+  --fs-meta: 11px; --fs-small: 12px; --fs-code: 13px; --fs-text: 14px;
+  --fs-value: 18px; --fs-display: 26px;
+
+  /* Code listings (.mm-code, drawn by @kit's CodeBlock), shared by every course. */
+  --mm-code-bg:#f5f5f5; --mm-code-fg:#2d2d2d; --mm-code-ln:#9a9a9a; --mm-code-hl:#e8eef6;
+  --tok-kw:#d73a49; --tok-ty:#6f42c1; --tok-fn:#e36209; --tok-str:#032f62; --tok-num:#005cc5; --tok-com:#6a737d; --tok-pre:#d73a49;
 }
 html.dark-mode {
   --background: 0 0% 5.5%;            --foreground: 0 0% 80%;
@@ -35,15 +49,44 @@ html.dark-mode {
   --ui-accent:#88aaff;    --ui-accent-bg:#1a2233;   --ui-on-accent:#0e0e0e;
   --ui-ok:#7bc47f;        --ui-danger:#f2867e;
   --ui-chip-bg:#1a1a1a;   --ui-chip-bd:#333333;   --ui-chip-fg:#cccccc;
+
+  --mm-code-bg:#1e1e1e; --mm-code-fg:#d4d4d4; --mm-code-ln:#6e6e6e; --mm-code-hl:#1a2233;
+  --tok-kw:#ff7b72; --tok-ty:#d2a8ff; --tok-fn:#ffa657; --tok-str:#a5d6ff; --tok-num:#79c0ff; --tok-com:#8b949e; --tok-pre:#ff7b72;
 }
 
 * { box-sizing: border-box; }
 #root {
   background: hsl(var(--background));
   color: hsl(var(--foreground));
-  font-family: var(--ui-font);
-  font-size: 14px; line-height: 1.5;
+  font-family: var(--font-prose);
+  font-size: var(--fs-text); line-height: 1.5;
 }
+
+/* Code listing tier (moved here from CSCI-UA-470's _shared.css so 473 and 480 get it
+   too; 473 re-exported CodeBlock without these rules and drew unstyled code).
+   Elision rows ("..." for trimmed boilerplate) are muted code, not italic prose. */
+.mm-code { margin: 0; background: var(--mm-code-bg); color: var(--mm-code-fg);
+  border-radius: var(--radius); padding: .5rem 0;
+  font-family: var(--font-code); font-size: var(--fs-code); line-height: 1.6; }
+.mm-code__line { display: flex; gap: .7rem; padding: 0 .8rem; }
+.mm-code__line--active { background: var(--mm-code-hl); }
+.mm-code__ln { color: var(--mm-code-ln); user-select: none; min-width: 2ch; text-align: right; flex: 0 0 auto; }
+.mm-code__txt { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: break-word; }
+/* same grey and opacity 470 always had (--ui-muted equals 470's --mm-muted in both themes) */
+.mm-code__line--elide { color: var(--ui-muted); opacity: .85; }
+.mm-code__line--elide .mm-code__ln { color: var(--ui-muted); }
+.mm-code__line--pick { cursor: pointer; }
+.mm-code__line--pick:hover { background: var(--mm-code-hl); }
+/* per-thread markers in the gutter (CodeBlock `marks`), for listings several threads run */
+.mm-code__marks { display: inline-flex; gap: 2px; flex: 0 0 auto; min-width: 1.4rem; justify-content: flex-end; user-select: none; }
+.mm-code__mark { font-size: var(--fs-small); line-height: inherit; }
+.mm-tok-kw  { color: var(--tok-kw); font-weight: 600; }
+.mm-tok-ty  { color: var(--tok-ty); }
+.mm-tok-fn  { color: var(--tok-fn); }
+.mm-tok-str { color: var(--tok-str); }
+.mm-tok-num { color: var(--tok-num); }
+.mm-tok-com { color: var(--tok-com); font-style: italic; }
+.mm-tok-pre { color: var(--tok-pre); }
 
 /* Button */
 /* Button: the one control style for every demo in every course. Three kinds, told
@@ -97,7 +140,7 @@ html.dark-mode {
 .ui-card { background: hsl(var(--card)); color: hsl(var(--card-foreground));
   border: 1px solid hsl(var(--border)); border-radius: var(--radius); }
 .ui-card__header { display: flex; flex-direction: column; gap: .375rem; padding: 1.25rem 1.25rem 0; }
-.ui-card__title { font-weight: 600; font-size: 1rem; line-height: 1.2; letter-spacing: -.01em; margin: 0; }
+.ui-card__title { font-weight: 600; font-size: 1rem; line-height: 1.2; margin: 0; }
 .ui-card__description { color: hsl(var(--muted-foreground)); font-size: .875rem; margin: 0; }
 .ui-card__content { padding: 1.25rem; }
 .ui-card__footer { display: flex; align-items: center; padding: 0 1.25rem 1.25rem; gap: .5rem; }
@@ -149,7 +192,7 @@ html.dark-mode {
 /* Stat / big number */
 .ui-stat { display: flex; flex-direction: column; gap: .125rem; }
 .ui-stat__label { font-size: .8125rem; color: hsl(var(--muted-foreground)); }
-.ui-stat__value { font-size: 2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.ui-stat__value { font-size: 2rem; font-weight: 600; line-height: 1; font-variant-numeric: tabular-nums; }
 
 /* Field */
 .ui-field { display: flex; flex-direction: column; gap: .375rem; }
@@ -173,15 +216,14 @@ html.dark-mode {
 }
 
 /* Inline code inside a caption or stem (renderCaption's `code` spans). */
-.ui-ic { font-family: ui-monospace, "JetBrains Mono", Menlo, monospace; font-size: .86em;
+.ui-ic { font-family: var(--font-code); font-size: .86em;
   background: var(--ui-chip-bg); border: 1px solid var(--ui-chip-bd); border-radius: 3px;
   padding: .02em .32em; color: var(--ui-chip-fg); }
 
 /* Quiz nav shell; shared Prev/Next chrome, reused by Mcq. */
 .ui-quiz { display: flex; flex-direction: column; gap: .6rem; }
 .ui-quiz__nav { display: flex; align-items: center; justify-content: space-between; gap: .6rem; }
-.ui-quiz__pos { font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase;
-  color: var(--ui-muted); }
+.ui-quiz__pos { font-size: .8rem; color: var(--ui-muted); }
 /* MCQ; paged multiple-choice quiz (reuses .ui-quiz nav). No score. */
 .ui-mcq { display: flex; flex-direction: column; gap: .6rem; }
 .ui-mcq__stem { margin: 0; font-size: .9rem; line-height: 1.5; color: hsl(var(--foreground)); }

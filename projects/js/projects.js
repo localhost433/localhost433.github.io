@@ -237,7 +237,7 @@ fetch("projects/metadata.json")
 
       const techLabel = document.createElement("div");
       techLabel.className = "languages-label";
-      techLabel.textContent = "repository languages";
+      techLabel.textContent = "Languages";
       techContainer.appendChild(techLabel);
 
       const wrapper = document.createElement("div");
