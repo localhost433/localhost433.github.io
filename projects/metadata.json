@@ -4,7 +4,7 @@
         "period": "Jun–Jul 2026",
         "category": "Forecasting & calibration",
         "tech": "Python (stdlib only), pytest, cron, probability calibration, walk-forward A/B gates",
-        "description": "Finalist in the 2026 Jump Trading Probability Cup, 131st of 4,013 entrants and 43rd among bots. Every market is priced from one joint scoreline grid (bivariate Poisson with a negative-binomial layer), so the goal, total and prop quotes cannot disagree with each other. A small classifier maps free-text questions onto 62 market types, and a reliability map is refit on settled markets. There is more test code than source: 1,548 tests plus a golden snapshot of 3,440 posted probabilities. It ran under cron for the 27 days of the tournament.",
+        "description": "It's the bot I built for Jump Trading's 2026 World Cup contest. It forecast things like scores and corner counts on its own until the tournament ended. It reads English questions using rules and adjusts its confidence from settled ones. All goal and score answers agree since they use the same probability table built from two independent Poisson distributions, one per team. I was a finalist, 131st out of 4,013 entrants.",
         "private": true,
         "languages": {
             "Python": 3079677,
@@ -21,7 +21,7 @@
         "period": "Mar–May 2026",
         "category": "Team full-stack (NYU Software Engineering)",
         "tech": "Flask, MongoDB, Docker Compose, GitHub Actions, DigitalOcean, Gemini",
-        "description": "Course project for NYU's software engineering class, team of five. Course search, a schedule builder and a graduation tracker on Flask and MongoDB, run as four Docker Compose services with a CI pipeline for each. My parts were the degree-requirement evaluator (prerequisites, electives, waivers, honors, minors) and the rate limiter and token guard in front of the AI chat route."
+        "description": "Five of us made a website for a software engineering class where NYU students can search for courses, put together a schedule and see what they still need to graduate. We used Flask and MongoDB, and I wrote the code that checks prerequisites, electives, waivers, honors and minors. I also put limits on how much people can use the AI chat."
     },
     {
         "title": "LeetHub: Revived & Enhanced",
@@ -31,7 +31,7 @@
         "period": "2026–present",
         "category": "Developer tools",
         "tech": "JavaScript, Chrome Extension API (MV3), GitHub API",
-        "description": "A LeetCode-to-GitHub sync extension that had gone unmaintained. Moved it to Manifest V3, which broke the old OAuth flow, so it now uses a personal access token that never leaves the background worker. Failed uploads go to a retry queue. A first sync reads the repo tree so nothing gets committed twice."
+        "description": "Get a solution accepted on LeetCode and this Chrome extension saves it to your GitHub repository automatically. It skips duplicates, retries failed uploads and can import earlier solutions. I based it on LeetHub, which was no longer maintained. I updated it to Chrome's current extension format, Manifest V3, and replaced the old login with a personal access token that LeetCode pages never see."
     },
     {
         "title": "Vibe Semantic Search",
@@ -41,7 +41,7 @@
         "period": "2025",
         "category": "Search & retrieval",
         "tech": "Python, FastAPI, FAISS, Sentence Transformers, Render",
-        "description": "Won the 2025 Corner-DSC-BAC Datathon with two teammates. Semantic search over places and reviews: Sentence Transformer embeddings in two FAISS indices, FastAPI in front, a plain JavaScript page on top. Deployed on Render, which rebuilds the indices at deploy time."
+        "description": "You can describe a place in your own words and this search engine looks through place information and reviews for what you mean, so the exact words don't have to match. Two teammates and I built it using Sentence Transformers and FAISS for search and FastAPI for the server. We won the 2025 Corner-DSC-BAC Datathon."
     },
     {
         "title": "Pennsylvania Toponym Atlas",
@@ -50,7 +50,7 @@
         "period": "Oct 2025–present",
         "category": "Interactive research",
         "tech": "Python, JavaScript, Leaflet, Census ACS, GeoJSON",
-        "description": "An interactive atlas of Pennsylvania place names. Its gazetteer has 2,572 municipalities; 68 of them are hand-checked against sources, with the evidence shown next to each claim instead of buried in a spreadsheet. Context layers (terrain, coal fields, urban areas, census demographics) come from six government APIs, and the build refuses to run if the tract join does not line up.",
+        "description": "I checked how 68 Pennsylvania municipalities got their names by hand and put them on an interactive map. You can read the source and any caveats next to each name. The origins include Indigenous languages, places in Europe, local industries and people. You can also put terrain, coal areas, urban areas and census data on ancestry and race behind the names.",
         "private": true,
         "languages": {
             "Python": 58288,
@@ -66,7 +66,7 @@
         "period": "2025–2026",
         "category": "Applied modeling",
         "tech": "Python, NumPy, pandas, scikit-learn, census data, Leaflet",
-        "description": "A forecast of the 2025 NYC Democratic mayoral primary for each of the city's 3,972 election districts, made from what was knowable before the vote and then graded against the real result. Correlation 0.61 with the actual progressive share, against 0.42 for simply reusing 2021. Where the model breaks down (leave-one-borough-out cross-validation) is reported rather than hidden. Its ranked-choice simulator takes the first-choice estimate as an input, so it also works for races with no polling.",
+        "description": "I forecast how each New York City election district would vote in the 2025 Democratic mayoral primary using only information available before the vote, then checked against the results. The district pattern had a correlation of 0.61 with the results, compared with 0.39 for reusing the 2021 map. But it predicts poorly in a borough it hasn't seen, and the site says so. There's also a November general election forecast.",
         "private": true,
         "languages": {
             "Python": 149260,
@@ -83,14 +83,14 @@
         "period": "2025",
         "category": "Systems & integrations",
         "tech": "Python, fastmcp, CalDAV, Docker, MCP",
-        "description": "A Model Context Protocol server for iCloud Calendar over CalDAV. Two modes: a read-only search/fetch pair for ChatGPT's Deep Research, or six read/write tools. Recurring events are built as RFC 5545 rules. Scans are bounded, and the server refuses to start without credentials."
+        "description": "I built a server so AI assistants like ChatGPT and Claude can read and edit my iCloud Calendar. It uses MCP (Model Context Protocol) to connect to the assistant and CalDAV to talk to iCloud. You can ask what's on your calendar or have it add, change or delete events, including repeating ones. In read-only mode it can only search and read."
     },
     {
         "title": "Exonym Usage in the New York Times",
         "period": "Dec 2025",
         "category": "Corpus & visualization",
         "tech": "Python, Selenium, pandas, matplotlib",
-        "description": "Small corpus study for a linguistics class. 15,577 New York Times search results from 1900 to 2025, tracing when the paper moved from Peking to Peiping to Beijing, with Kiev/Kyiv as a control. Scraping can be interrupted and resumed; de-duplication keeps the cleanest OCR copy of each headline.",
+        "description": "The New York Times has used Peking, Peiping and Beijing for the same city, so for a linguistics class I looked at when the paper used each name from 1900 to 2025. I wrote a program to collect 15,577 search results from the paper's site and counted the names over time. I also looked at Kiev and Kyiv from 1975 for comparison.",
         "private": true,
         "languages": {
             "Python": 37023
@@ -103,7 +103,7 @@
         "period": "2024–present",
         "category": "Interactive web",
         "tech": "JavaScript, CSS, Supabase",
-        "description": "A timed prime factorization game, mostly built to learn Supabase. Five difficulty bands with separate streaks and a global leaderboard. Best scores are reconciled on the server, so a slow round cannot overwrite a record.",
+        "description": "You get a number in this web game and try to break it down into prime factors as fast as you can. There are five difficulty levels, and each keeps its own streak and leaderboard. I built the game mostly to learn Supabase, so that's where the scores are stored.",
         "private": true,
         "languages": {
             "JavaScript": 19050,

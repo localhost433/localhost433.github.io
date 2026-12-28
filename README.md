@@ -1,17 +1,17 @@
 # Robin's Personal Site
 
-This repository contains the source code for my personal website. The site serves as a platform to share my thoughts, projects, and other content I find interesting.
+I share my thoughts and projects (and other stuff I find interesting) on my personal website. Here's the source code for it.
 
 ## Features
 
-- **Blog**: Posts about various topics, including school, life, and random ideas.
-- **Projects**: A showcase of personal projects and experiments.
-- **Comments**: Visitors can leave comments on blog posts, with support for author names and timestamps.
-- **Dark Mode**: Toggle between light and dark themes.
+- **Blog**: I post about school and life and whatever random ideas I have, plus stuff like that.
+- **Projects**: Personal projects and experiments I've made.
+- **Comments**: People can leave comments on blog posts, with author names and timestamps.
+- **Dark Mode**: Toggle light and dark themes.
 - **Math Support**: Render mathematical expressions using MathJax.
-- **Markdown Parsing**: Blog posts are written in Markdown and rendered dynamically.
-- **Notes**: Course notes rendered from Markdown (with front-matter), featuring MathJax support and an auto-generated table of contents.
-- **Pagination & Filtering**: Browse blog posts by tag or search with pagination.
+- **Markdown Parsing**: The site dynamically renders blog posts (written in Markdown).
+- **Notes**: Course notes rendered from Markdown (with front-matter), with MathJax support and an auto-generated table of contents.
+- **Pagination & Filtering**: Browse posts by tag or search, with pagination.
 
 ## Tech Stack
 
@@ -28,30 +28,30 @@ This repository contains the source code for my personal website. The site serve
   - [@upstash/redis](https://github.com/upstash/upstash-redis) — KV caching  
   - [pg](https://github.com/brianc/node-postgres) — Neon Serverless Postgres driver
 - **Backend**: Node.js (serverless via Vercel)
-  - Comments: cached in Upstash Redis + kept in Neon Postgres
+  - Comments: Neon Postgres stores them and Upstash Redis caches them
 
 ## Deployment
 
-This site is deployed on [Vercel](https://vercel.com/) with automatic GitHub-triggered builds.  
+I use [Vercel](https://vercel.com/) for deployment, and the site builds automatically whenever GitHub is updated.
 
 ### Comment abuse controls
 
-The comments endpoint sanitizes input, limits request and field sizes, rate-limits
-posts per IP and post slug through Upstash Redis, rejects duplicate comments for a
-short cooldown window, and uses a hidden honeypot field. Turnstile is optional and
-is requested only for suspicious submissions or bursts of activity.
+The comments endpoint sanitizes the input and limits how big requests and fields can be, and it rate-limits
+posts per IP and post slug through Upstash Redis, rejects duplicate comments during a
+short cooldown window, and uses a hidden honeypot field. Turnstile is optional, and
+only requested for suspicious submissions or bursts of activity.
 
 To enable the optional challenge in production:
 
 1. Set `TURNSTILE_SECRET_KEY` and `TURNSTILE_SITE_KEY` as Vercel environment variables.
-2. Put the public site key in the `data-site-key` attribute of `#comment-turnstile` in `post.html`.
+2. The public site key goes in the `data-site-key` attribute of `#comment-turnstile` in `post.html`.
 
-The GitHub language proxy is restricted to repositories featured on the Projects
+The GitHub language proxy only works for repositories that are featured on the Projects
 page and caches successful responses.
 
 ## Terms / AI Usage
 
-Use of this content for training machine learning or AI models is expressly prohibited without prior written consent. See `TERMS.md` for full details.
+Using this content to train machine learning or AI models is expressly prohibited without prior written consent. See `TERMS.md` for full details.
 
 ## Contact
 

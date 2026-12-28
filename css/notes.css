@@ -1,73 +1,73 @@
 /* ==========================================================================
   NOTES PAGES
   ========================================================================== */
-  .course-entry,
-  .note-entry {
-    padding: 0.7rem 0;
-    border-bottom: 1px solid #dddddd;
-  }
+.course-entry,
+.note-entry {
+  padding: 0.7rem 0;
+  border-bottom: 1px solid #dddddd;
+}
 
-  .course-entry {
-    display: flex;
-    justify-content: space-between;
-  }
+.course-entry {
+  display: flex;
+  justify-content: space-between;
+}
 
-  .note-entry {
-    display: grid;
-    grid-template-columns: 1fr 13.5ch;
-    column-gap: 1rem;
-  }
+.note-entry {
+  display: grid;
+  grid-template-columns: 1fr 13.5ch;
+  column-gap: 1rem;
+}
 
-  .course-title,
-  .note-title {
-    font-weight: bold;
-    color: var(--link-color, #0055aa);
-  }
+.course-title,
+.note-title {
+  font-weight: bold;
+  color: var(--link-color, #0055aa);
+}
 
-  .course-meta,
-  .note-date {
-    font-size: 0.9rem;
-    color: #555555;
-  }
+.course-meta,
+.note-date {
+  font-size: 0.9rem;
+  color: #555555;
+}
 
-  .note-date {
-    width: 16ch;
-    text-align: left;
-    white-space: nowrap;
-    flex-shrink: 0;
-  }
+.note-date {
+  width: 16ch;
+  text-align: left;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
-  .top-back-link {
-    display: inline-block;
-    font-size: 0.9rem;
-    color: #666666;
-  }
+.top-back-link {
+  display: inline-block;
+  font-size: 0.9rem;
+  color: #666666;
+}
 
-  .dark-mode .course-entry,
-  .dark-mode .note-entry {
-    border-bottom: 1px solid #777777;
-  }
+.dark-mode .course-entry,
+.dark-mode .note-entry {
+  border-bottom: 1px solid #777777;
+}
 
-  .dark-mode .course-meta,
-  .dark-mode .note-date {
-    color: #aaaaaa;
-  }
+.dark-mode .course-meta,
+.dark-mode .note-date {
+  color: #aaaaaa;
+}
 
-  /* Topic-group headers in the notes index (index.json { "group": ... }). */
-  .note-group {
-    margin: 1.8rem 0 0.2rem;
-    padding-bottom: 0.3rem;
-    border-bottom: 2px solid var(--link-color, #0055aa);
-    font-size: 1.25rem;
-  }
+/* Topic-group headers in the notes index (index.json { "group": ... }). */
+.note-group {
+  margin: 1.8rem 0 0.2rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 2px solid var(--link-color, #0055aa);
+  font-size: 1.25rem;
+}
 
-  .note-group:first-child {
-    margin-top: 0.4rem;
-  }
+.note-group:first-child {
+  margin-top: 0.4rem;
+}
 
-  .dark-mode .note-group {
-    border-bottom-color: #88aaff;
-  }
+.dark-mode .note-group {
+  border-bottom-color: #88aaff;
+}
 
 /* ==========================================================================
   NOTE CONTENT
@@ -89,7 +89,7 @@
   margin-left: 0.25rem;
 }
 
-#note-content li + li {
+#note-content li+li {
   margin-top: 0.1rem;
 }
 
@@ -117,8 +117,8 @@ nav.table-of-contents ul,
   padding: 0;
 }
 
-nav.table-of-contents li + li,
-.table-of-contents li + li {
+nav.table-of-contents li+li,
+.table-of-contents li+li {
   margin-top: 0.3em;
 }
 
@@ -196,7 +196,7 @@ nav.table-of-contents a:hover,
 /* Long unbroken tokens in inline code (URLs, snake_case identifiers) may break
    anywhere rather than push the article wider than a phone. Code blocks keep
    their own horizontal scroll. */
-#note-content :not(pre) > code {
+#note-content :not(pre)>code {
   overflow-wrap: anywhere;
 }
 
@@ -264,34 +264,161 @@ hr {
   margin: 1em 0;
 }
 
-red {color: #a03040;}
-cyan {color: #00a0a0;}
-orange {color: #ff8a2a;}
-purple {color: #7044aa;}
-green {color: #338000;}
-blue {color: #0088dd;}
-pink {color: #dd6388;}
-scarlet{color: #790032;}
+red {
+  color: #a03040;
+}
+
+cyan {
+  color: #00a0a0;
+}
+
+orange {
+  color: #ff8a2a;
+}
+
+purple {
+  color: #7044aa;
+}
+
+green {
+  color: #338000;
+}
+
+blue {
+  color: #0088dd;
+}
+
+pink {
+  color: #dd6388;
+}
+
+scarlet {
+  color: #790032;
+}
 
 /* ---- interactive artifacts ---- */
-.artifact-block { margin: 1.25rem 0; }
-.artifact-mount { margin: 0; }
+.artifact-block {
+  margin: 1.25rem 0;
+}
+
+.artifact-mount {
+  margin: 0;
+}
+
 /* collapsible title bar over each artifact (click to fold the whole demo) */
-.artifact-bar { display: flex; align-items: center; gap: .4rem; width: 100%; margin: 0 0 .5rem;
-  padding: 0; background: none; color: #666666; border: none; border-radius: 0; cursor: pointer;
-  font-family: inherit; font-size: .95rem; font-style: italic; text-align: left; }
-.artifact-bar:hover { color: #333333; background: none; }
-.artifact-bar__chev { flex: 0 0 auto; display: inline-block; font-size: .75rem; font-style: normal;
-  line-height: 1; color: #0055aa; transition: transform .15s; }
-.artifact-block:not(.artifact-block--collapsed) .artifact-bar__chev { transform: rotate(90deg); }
-.artifact-bar__title { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.artifact-block--collapsed .artifact-mount { display: none; }
-html.dark-mode .artifact-bar { background: none; color: #999999; }
-html.dark-mode .artifact-bar:hover { color: #cccccc; background: none; }
-html.dark-mode .artifact-bar__chev { color: #88aaff; }
-.artifact-frame { width: 100%; border: none; background: transparent; display: block; }
-.artifact-spinner { width: 22px; height: 22px; margin: 18px auto; border: 3px solid rgba(127,127,127,.3); border-top-color: rgba(127,127,127,.9); border-radius: 50%; animation: artifact-spin .8s linear infinite; }
-@keyframes artifact-spin { to { transform: rotate(360deg); } }
-.artifact-mount.ready .artifact-spinner { display: none; }
-.artifact-error { font-family: ui-monospace, Menlo, monospace; font-size: 13px; color: #b00020; background: #fff0f1; border: 1px solid #f3c2c7; border-radius: 4px; padding: 12px 14px; white-space: pre-wrap; }
-html.dark-mode .artifact-error { color: #ff9aa2; background: #2a1416; border-color: #5a2a2f; }
+.artifact-bar {
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+  width: 100%;
+  margin: 0 0 .5rem;
+  padding: 0;
+  background: none;
+  color: #666666;
+  border: none;
+  border-radius: 0;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: .95rem;
+  font-style: italic;
+  text-align: left;
+}
+
+.artifact-bar:hover {
+  color: #333333;
+  background: none;
+}
+
+.artifact-bar__chev {
+  flex: 0 0 auto;
+  display: inline-block;
+  font-size: .75rem;
+  font-style: normal;
+  line-height: 1;
+  color: #0055aa;
+  transition: transform .15s;
+}
+
+.artifact-block:not(.artifact-block--collapsed) .artifact-bar__chev {
+  transform: rotate(90deg);
+}
+
+.artifact-bar__title {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.artifact-block--collapsed .artifact-mount {
+  display: none;
+}
+
+html.dark-mode .artifact-bar {
+  background: none;
+  color: #999999;
+}
+
+html.dark-mode .artifact-bar:hover {
+  color: #cccccc;
+  background: none;
+}
+
+html.dark-mode .artifact-bar__chev {
+  color: #88aaff;
+}
+
+.artifact-frame {
+  width: 100%;
+  border: none;
+  background: transparent;
+  display: block;
+}
+
+.artifact-spinner {
+  width: 22px;
+  height: 22px;
+  margin: 18px auto;
+  border: 3px solid rgba(127, 127, 127, .3);
+  border-top-color: rgba(127, 127, 127, .9);
+  border-radius: 50%;
+  animation: artifact-spin .8s linear infinite;
+}
+
+@keyframes artifact-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.artifact-mount.ready .artifact-spinner {
+  display: none;
+}
+
+.artifact-error {
+  font-family: ui-monospace, Menlo, monospace;
+  font-size: 13px;
+  color: #b00020;
+  background: #fff0f1;
+  border: 1px solid #f3c2c7;
+  border-radius: 4px;
+  padding: 12px 14px;
+  white-space: pre-wrap;
+}
+
+html.dark-mode .artifact-error {
+  color: #ff9aa2;
+  background: #2a1416;
+  border-color: #5a2a2f;
+}
+
+/* AI help line above every note */
+.ai-disclosure {
+  font-size: 0.9rem;
+  color: #555;
+}
+
+.dark-mode .ai-disclosure {
+  color: #aaa;
+}

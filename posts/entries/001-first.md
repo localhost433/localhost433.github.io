@@ -6,11 +6,11 @@ author: R
 location: Brittany Hall, New York, NY
 ---
 
-This is the first post—a small hello to the project that got me out of a Reddit rabbit hole and into building something I’ll actually use. I almost wrote the whole thing in $\LaTeX$, but then I remembered I’m trying to make a blog, not a math textbook.
+This is the first post, and the first thing I'm writing in Markdown. I thought about doing the whole thing in $\LaTeX$, but it would be weird for a blog, so yeah... I came to this idea of a blog website only after going down a rabbit hole on Reddit, and I started wondering "it would actually be cool if I have some type of project that I work on", so here I am. I feel like I only learn the practical stuff that I'm actually going to use while doing "side quests" like this.
 
-Writing here feels slightly more formal than talking. It nudges me to say things clearly, even when I’m just thinking out loud.
+No matter what I write, it appears more formal than I would do while I'm talking. It does push me to say things clearly, even when I'm just thinking out loud.
 
-Anyways, I have to complete orthogonal projection, least squares, adjoints, and orthogonal transformations before lecture tomorrow. (Because I left my notebook in Canada and deadlines remain undefeated.) It’s not going well.
+Anyways, I have to complete orthogonal projection, least squares, adjoint operators, and orthogonal transformations before lecture tomorrow, and I left my notebook in Canada while coming back from the spring break. This is not going well.
 
 What I want from this site:
 
@@ -18,4 +18,4 @@ What I want from this site:
 - A reason to make small things often.
 - A record of what I learned.
 
-If nothing else, this is a start. $\qed{}$ (After typing this \qed{} I realized it has become some type of ritual I was unaware of.)
+If nothing else, this is a start. $\qed{}$ (After typing this \qed{} I realized it became some type of ritual I was unaware of.)

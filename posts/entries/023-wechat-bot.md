@@ -6,44 +6,57 @@ author: R
 location: Manhattan, NYC
 ---
 
-Tonight I noticed that I had never replied to someone I met at a networking event. It was already late, and sending the message the next morning seemed slightly more appropriate. Email has “send later,” so I wondered whether WeChat had an equivalent.
+Tonight I noticed that I still hadn't replied to someone I met at a networking event. It was late enough that the next morning seemed like a better time to send the message. Email has a "send later" option, so I wondered if WeChat had an equivalent.
 
-It turns out it doesn't have one. WeCom has APIs for workplace use, but ordinary WeChat accounts do not have a built-in scheduling feature. The practical options are to set a reminder or to automate the desktop client.
+Ordinary WeChat accounts don't seem to have it. WeCom has APIs for workplace use, but for my message I could either set a reminder or try automating the Mac app.
 
 ## The desktop-automation version
 
-The simplest program would use the WeChat Mac app and a tool such as `pyautogui`:
+The simplest idea I had in mind was to use Python plus something like `pyautogui` on my Mac:
 
 1. Open WeChat.
 2. Search for the contact.
-3. Paste the drafted message.
-4. Press Enter.
+3. Paste the message into the input box.
+4. Hit Enter.
 
-`cron` could start the script at 9:15 the next morning. That sounds easy until the assumptions are written down. The Mac has to be awake, logged in, and running WeChat. The correct window must have focus. A notification or interface change can redirect the keystrokes. A script based on screen coordinates could easily paste the message into the wrong place.
+A `cron` job could run `python3 send_wechat.py ...` at 9:15 the next morning. If I closed the MacBook overnight and it slept through that time, the job would miss its run. I'd have to leave it awake and logged in, with WeChat running.
 
-For one follow-up, keeping a laptop awake overnight and trusting simulated clicks is not a good trade.
+There's also the question of window focus. A notification could send the keystrokes to another app, and a change in the WeChat window could throw off a click based on screen coordinates. For one follow-up, keeping the Mac awake and relying on simulated clicks seemed like a lot to arrange.
 
 ## The bot version
 
-I also looked through existing WeChat bot projects. Some automate the desktop client; others imitate a web, iPad, or Mac client through reverse-engineered protocols. The latter are much closer to complete messaging systems than to small scheduling scripts.
+I looked through some WeChat bots on GitHub. Some automate the desktop client. Others use reverse-engineered protocols to imitate a web, iPad or Mac client. The latter have quite a bit of code for maintaining a messaging connection.
 
-Most of them contain the same layers:
+Several parts came up in more than one project.
 
 ### Transport
 
-The transport maintains the connection, handles heartbeats and reconnections, and converts WeChat's internal messages into data the rest of the program can use. For personal accounts this is unofficial and may stop working when WeChat changes its protocol.
+The transport manages the connection to WeChat's servers, handles heartbeats, reconnects when needed, and turns the raw frames, XML or JSON used internally into something the rest of the code can use.
+
+For personal accounts this is unofficial. A change to WeChat’s protocol could break the connection.
 
 ### Login and sessions
 
-A typical bot requests a QR code, waits for the user to scan it, and stores the resulting session tokens until they expire. Official accounts and WeCom use different credentials, but they still need a layer that manages authentication and token renewal.
+A typical personal-account bot logs in with a QR code.
+
+1. The bot asks WeChat for a QR code.
+2. It waits for you to scan it with your phone.
+3. The bot gets session tokens/cookies.
+4. The bot saves these tokens somewhere (file, DB) for reconnecting until expiration.
+
+Official accounts and WeCom use different credentials (app IDs, secrets, access tokens), but you still need some layer to handle authentication and renew the tokens.
 
 ### Messages and contacts
 
-Higher-level code works with objects such as `Message`, `Contact`, and `Room` instead of raw protocol frames. A message records its sender, recipient, room, and content type; those objects usually provide methods for replying or sending a new message.
+Higher-level code works with objects like `Message`, `Contact`, and `Room`.
+
+A `Message` has `from`, `to`, an optional `room`, and a type (text, image, etc.). These objects usually come with convenience methods like `.say(...)` to reply or send a new message.
 
 ### Events and handlers
 
-An event loop receives data from the transport and emits events such as `on_message`, `on_login`, or `on_room_join`. Plugins or handlers implement the actual behavior:
+An event loop listens for new messages from the transport. For each one, it constructs a `Message` / `Room` / `Contact` object. It emits events like `on_message(message)`, `on_room_join(...)`, `on_friendship(...)`, `on_login(...)`.
+
+Handlers implement the behavior. In a project that uses plugins, they might live in a directory like this.
 
 ```text
 handlers/
@@ -53,12 +66,12 @@ handlers/
     send_daily_summary.py
 ```
 
-A scheduled-message feature would sit on top of this, along with configuration, persistent state, and a scheduler such as APScheduler, cron, or Celery.
+If I did write a scheduled follow-up bot, this is probably where the logic would go. I'd also need config files (for tokens, IDs, etc.), a database or key-value store to remember state, and some kind of scheduler (APScheduler, cron, Celery, etc.).
 
-That is reasonable architecture for a bot that continuously receives and sends messages. It is a lot of machinery for sending one follow-up nine hours later. It also comes with reliability and account-risk questions that a reminder does not have.
+That setup makes sense for a bot that sends and receives messages regularly. For one follow-up, I'd still need to know whether the unofficial login would work in the morning and what using it might mean for my account.
 
 ## What I did instead
 
-I sent the message that night. The timing was not ideal, but it was less awkward than leaving the message unanswered while building an unreliable bot. If the timing had mattered more, a morning reminder and a manual send would have been enough.
+I sent the message that night. If the timing had mattered more, a reminder in the morning and a manual send would have been enough.
 
-The useful part of the detour was seeing where a tiny automation request stops being tiny. Scheduling one message sounds like a timer problem; on a closed messaging platform, it quickly becomes a problem involving authentication, sessions, protocol maintenance, and account policy. Sometimes that investigation is worthwhile. This time it answered the question before I wrote any code.
+> In retrospect this is a much easier problem now and with the amount of AI tools available there's now a dozen of MCPs... Which is not something I'd expect a year ago, sometimes even if you follow up with everything happened you just don't get deep enough into it.
